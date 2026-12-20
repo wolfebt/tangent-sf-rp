@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "tangent-3d-bridge-v1",
+  "compendiumVersion": "v1.1-LAW-62",
+  "sliceId": "void-crash-core",
+  "mode": "curated",
+  "includeCoreRules": true,
+  "unitySandboxRoot": "D:/UNITY/Projects/SANDBOX",
+  "inboxBriefsDir": "C:/3D_Unity_Inbox/Briefs",
+  "entities": {
+    "weaponry": [
+      "grav-pulse-rifle",
+      "grav-pulse-pistol",
+      "disruptor",
+      "disrupter-pistol",
+      "plasma-rifle",
+      "plasma-pistol",
+      "heavy-laser-rifle",
+      "scattergun-shot",
+      "sword",
+      "great-sword"
+    ],
+    "armoring": [
+      "armored-jacket-heavy",
+      "battle-suit-standard-pa",
+      "battle-suit-bulwark",
+      "heavy-tactical-helmet",
+      "projected-riot-shield",
+      "heavy-force-field"
+    ],
+    "mecha": [
+      "bipedal-recon-walker",
+      "heavy-railgun-platform",
+      "modular-heavy-battle-walker",
+      "armored-grav-gunship",
+      "general-purpose-light-mecha"
+    ],
+    "species": [
+      "species-human-base",
+      "species-human-cyberform",
+      "species-synthetic-android",
+      "species-synthetic-mekan",
+      "species-kitin-rakne",
+      "species-auluran-koda",
+      "species-aeld-alterian",
+      "species-shanor-base"
+    ],
+    "factions": [
+      "faction-impyrium",
+      "faction-syndicate",
+      "faction-coalition",
+      "faction-kitin-collective",
+      "faction-mekan",
+      "faction-dracon-dynasty"
+    ],
+    "architecture": [
+      "orbital-habitat",
+      "orbital-research-station",
+      "forward-operating-base",
+      "armory-module",
+      "med-bay-module",
+      "planetary-shield-generator"
+    ],
+    "augmentations": [
+      "micro-optics",
+      "neural-processor",
+      "dermal-armor",
+      "blade-fist-claws",
+      "kinetic-shield",
+      "full-arm-assembly"
+    ]
+  }
+}

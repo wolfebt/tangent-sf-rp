@@ -20,6 +20,7 @@ import { getEnrichedAugmentationData } from '../../data/augmentationsData';
 import { getEnrichedHindranceData } from '../../data/speciesDisadvantagesData';
 import { enrichItemWithModifiers } from '../../engines/tangentModifierEngine';
 import { AudioService } from '../../services/audioService';
+import { build3dForgeBrief, download3dForgeBrief } from '../../services/forge3dBriefService';
 import { getFolioTombstones, isFolioPersonaDeleted, isPersonaEmptyTemplate } from '../../utils/personaValidationUtils';
 import RosterCatalogView from './views/RosterCatalogView';
 import { BreadcrumbNav } from '../UI/BreadcrumbNav';
@@ -1023,6 +1024,31 @@ const FolioContainer = () => {
         rightSlot={
           isCharacterSelected && activeTab !== 'catalog' ? (
             <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  const brief = build3dForgeBrief({
+                    sourceSystem: 'PersonaFolio',
+                    categoryKey: 'Persona',
+                    record: characterData
+                  });
+                  const res = download3dForgeBrief(brief);
+                  if (res.ok) {
+                    AudioService.playTerminalBeep(1380, 0.04);
+                    showToast({
+                      type: 'success',
+                      title: '3D Forge Brief Exported',
+                      text: `Saved ${res.filename}. Drop into C:\\3D_Unity_Inbox\\Briefs\\ for Blender 5.3 / Unity.`
+                    });
+                  }
+                }}
+                className="min-h-[26px] px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer border select-none bg-emerald-950/60 hover:bg-emerald-900/70 border-emerald-500/40 text-emerald-300"
+                title="Export Persona Folio character as .3d-brief.json for Blender 5.3 / Unity"
+                aria-label="Export to 3D Forge"
+              >
+                <FileText size={11} className="text-emerald-400" />
+                <span>3D Forge</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {

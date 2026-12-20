@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "tangent-3d-bridge-v1",
+  "compendiumVersion": "v1.1-LAW-62",
+  "updatedAtUtc": "2026-12-20T14:27:40Z",
+  "entries": [
+    {
+      "canonicalId": "omnicortex:weaponry:grav-pulse-rifle",
+      "assetId": "wpn_grav_pulse_rifle",
+      "displayName": "Grav Pulse (Rifle)",
+      "sourceSystem": "OmniCortex",
+      "unityCategory": "Weapons",
+      "recommendedPipeline": "FreeCAD -> Blender",
+      "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD0.fbx",
+      "fbxFiles": [
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD0.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD1.fbx",
+        "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD2.fbx"
+      ],
+      "lod0Triangles": 308,
+      "briefPath": "C:/3D_Unity_Inbox/Briefs/wpn_grav_pulse_rifle.3d-brief.json",
+      "updatedAtUtc": "2026-12-20T14:27:40Z"
+    }
+  ]
+}

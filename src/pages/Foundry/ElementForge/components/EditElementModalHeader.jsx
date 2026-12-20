@@ -14,6 +14,7 @@ import { getElementFileExtension, getTypePillStyle } from '../elementSchemas';
 import { AimeGuidanceButton } from '../../../../components/StoryFoundry/AimeGuidanceButton';
 import { AudioService } from '../../../../services/audioService';
 import { applyAutoFix } from '../../../../services/canonRulesLinterService';
+import { build3dForgeBrief, download3dForgeBrief } from '../../../../services/forge3dBriefService';
 import {
   sendMcmToFolioRoster,
   convertPersonaElementToFolio
@@ -255,6 +256,38 @@ export default function EditElementModalHeader({
                   >
                     <Download size={13} />
                     <span>Export {getElementFileExtension(type, fields?.propertySubcategory)} Asset</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsFileMenuOpen(false);
+                      const brief = build3dForgeBrief({
+                        sourceSystem: 'ADE',
+                        categoryKey: fields?.propertySubcategory || type || 'Element',
+                        record: {
+                          ...element,
+                          title: title || element?.title || 'Unnamed Element',
+                          type,
+                          content,
+                          fields,
+                          customFields,
+                          imageUrl
+                        }
+                      });
+                      const res = download3dForgeBrief(brief);
+                      if (res.ok) {
+                        AudioService.playTerminalBeep(1380, 0.04);
+                        showToast?.({
+                          type: 'success',
+                          title: '3D Forge Brief Exported',
+                          text: `Saved ${res.filename}. Drop into C:\\3D_Unity_Inbox\\Briefs\\ for Blender 5.3 / Unity.`
+                        });
+                      }
+                    }}
+                    className="w-full text-left px-3 py-1.5 hover:bg-emerald-950/60 text-emerald-300 hover:text-emerald-200 flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Download size={13} />
+                    <span>Export 3D Forge Brief (.3d-brief.json)</span>
                   </button>
                   <button
                     type="button"

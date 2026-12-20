@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { db } from '../../firebase';
 import { doc, setDoc, deleteDoc } from 'firebase/firestore';
+import { build3dForgeBrief, download3dForgeBrief } from '../../services/forge3dBriefService';
 import { 
   Save, 
   X, 
@@ -428,6 +429,29 @@ export const StudioTransferBar = ({ item, categoryKey }) => {
     }
   };
 
+  const handleExport3dBrief = () => {
+    const brief = build3dForgeBrief({
+      sourceSystem: 'OmniCortex',
+      categoryKey: categoryKey || item.category || 'props',
+      record: item
+    });
+    const res = download3dForgeBrief(brief);
+    if (res.ok) {
+      AudioService.playTerminalBeep(1380, 0.05);
+      setTransferStatus('forge3d_success');
+      setStatusMessage(`Exported ${res.filename}`);
+      showToast?.({
+        type: 'success',
+        title: '3D Forge Brief Exported',
+        text: `Saved ${res.filename}. Drop into C:\\3D_Unity_Inbox\\Briefs\\ for Blender 5.3 / Unity.`
+      });
+      setTimeout(() => {
+        setTransferStatus(null);
+        setStatusMessage('');
+      }, 3000);
+    }
+  };
+
   return (
     <div className="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 rounded-xl px-2 py-1">
       <button
@@ -448,6 +472,16 @@ export const StudioTransferBar = ({ item, categoryKey }) => {
       >
         <Coins size={11} className="text-amber-400" />
         <span className="hidden sm:inline">Scenario Loot</span>
+      </button>
+
+      <button
+        type="button"
+        onClick={handleExport3dBrief}
+        className="px-2.5 py-1 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 rounded text-[11px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer"
+        title="Download tangent-3d-bridge-v1 brief (.3d-brief.json) for Blender 5.3 / FreeCAD / Unity"
+      >
+        <Wrench size={11} className="text-emerald-400" />
+        <span className="hidden sm:inline">3D Forge</span>
       </button>
 
       {statusMessage && (
