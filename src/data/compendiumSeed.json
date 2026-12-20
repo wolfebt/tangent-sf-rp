@@ -29,7 +29,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.214Z"
+    "updatedAt": "2026-12-20T11:03:23.185Z"
   },
   {
     "id": "doc-operator-1-00-glossary",
@@ -62,7 +62,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.250Z"
+    "updatedAt": "2026-12-20T11:03:23.187Z"
   },
   {
     "id": "doc-operator-1-00-2d10-analysis",
@@ -125,7 +125,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.215Z"
+    "updatedAt": "2026-12-20T11:03:23.190Z"
   },
   {
     "id": "doc-operator-1-01-pipelineidentity",
@@ -158,7 +158,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.227Z"
+    "updatedAt": "2026-12-20T11:03:23.191Z"
   },
   {
     "id": "doc-operator-1-01-pipelinecapabilities",
@@ -191,7 +191,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.227Z"
+    "updatedAt": "2026-12-20T11:03:23.193Z"
   },
   {
     "id": "doc-operator-1-01-startingwealthandmeta",
@@ -224,7 +224,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.228Z"
+    "updatedAt": "2026-12-20T11:03:23.195Z"
   },
   {
     "id": "doc-operator-1-01-attributes",
@@ -257,7 +257,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.225Z"
+    "updatedAt": "2026-12-20T11:03:23.198Z"
   },
   {
     "id": "doc-operator-1-01-perception",
@@ -290,7 +290,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.226Z"
+    "updatedAt": "2026-12-20T11:03:23.199Z"
   },
   {
     "id": "doc-operator-1-01-vitalityhealthstructure",
@@ -323,7 +323,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.229Z"
+    "updatedAt": "2026-12-20T11:03:23.201Z"
   },
   {
     "id": "doc-operator-1-01-karma",
@@ -356,7 +356,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.225Z"
+    "updatedAt": "2026-12-20T11:03:23.203Z"
   },
   {
     "id": "doc-operator-1-01-movement",
@@ -389,7 +389,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.226Z"
+    "updatedAt": "2026-12-20T11:03:23.206Z"
   },
   {
     "id": "doc-operator-1-01-restanddying",
@@ -422,7 +422,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.228Z"
+    "updatedAt": "2026-12-20T11:03:23.207Z"
   },
   {
     "id": "doc-operator-1-01-experience",
@@ -455,7 +455,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.225Z"
+    "updatedAt": "2026-12-20T11:03:23.209Z"
   },
   {
     "id": "doc-operator-1-02-archetypes",
@@ -487,7 +487,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.810Z"
+    "updatedAt": "2026-12-20T11:03:23.211Z"
   },
   {
     "id": "doc-operator-1-02-sentinels",
@@ -520,7 +520,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.811Z"
+    "updatedAt": "2026-12-20T11:03:23.213Z"
   },
   {
     "id": "doc-operator-1-02-operatives",
@@ -553,7 +553,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.813Z"
+    "updatedAt": "2026-12-20T11:03:23.215Z"
   },
   {
     "id": "doc-operator-1-02-visionaries",
@@ -586,7 +586,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.815Z"
+    "updatedAt": "2026-12-20T11:03:23.217Z"
   },
   {
     "id": "doc-operator-1-02-savants",
@@ -619,7 +619,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.817Z"
+    "updatedAt": "2026-12-20T11:03:23.219Z"
   },
   {
     "id": "doc-operator-1-02-signaturefeatures",
@@ -652,7 +652,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.819Z"
+    "updatedAt": "2026-12-20T11:03:23.221Z"
   },
   {
     "id": "doc-operator-1-02-mbtimapping",
@@ -685,7 +685,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.821Z"
+    "updatedAt": "2026-12-20T11:03:23.224Z"
   },
   {
     "id": "doc-operator-1-03-species",
@@ -717,7 +717,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.824Z"
+    "updatedAt": "2026-12-20T11:03:23.226Z"
   },
   {
     "id": "doc-operator-1-03-aeld",
@@ -750,7 +750,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.826Z"
+    "updatedAt": "2026-12-20T11:03:23.228Z"
   },
   {
     "id": "doc-operator-1-03-aeld-alterian",
@@ -783,7 +783,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.828Z"
+    "updatedAt": "2026-12-20T11:03:23.230Z"
   },
   {
     "id": "doc-operator-1-03-aeld-doppelganger",
@@ -816,7 +816,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.830Z"
+    "updatedAt": "2026-12-20T11:03:23.233Z"
   },
   {
     "id": "doc-operator-1-03-aeld-draconian",
@@ -849,7 +849,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.831Z"
+    "updatedAt": "2026-12-20T11:03:23.234Z"
   },
   {
     "id": "doc-operator-1-03-aeld-kovian",
@@ -882,7 +882,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.833Z"
+    "updatedAt": "2026-12-20T11:03:23.236Z"
   },
   {
     "id": "doc-operator-1-03-aeld-vajar",
@@ -915,7 +915,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.835Z"
+    "updatedAt": "2026-12-20T11:03:23.238Z"
   },
   {
     "id": "doc-operator-1-03-asi",
@@ -948,7 +948,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.837Z"
+    "updatedAt": "2026-12-20T11:03:23.240Z"
   },
   {
     "id": "doc-operator-1-03-asi-fey",
@@ -981,7 +981,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.840Z"
+    "updatedAt": "2026-12-20T11:03:23.243Z"
   },
   {
     "id": "doc-operator-1-03-asi-ferren",
@@ -1014,7 +1014,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.839Z"
+    "updatedAt": "2026-12-20T11:03:23.242Z"
   },
   {
     "id": "doc-operator-1-03-asi-frellin",
@@ -1047,7 +1047,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.842Z"
+    "updatedAt": "2026-12-20T11:03:23.245Z"
   },
   {
     "id": "doc-operator-1-03-asi-koban",
@@ -1080,7 +1080,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.844Z"
+    "updatedAt": "2026-12-20T11:03:23.247Z"
   },
   {
     "id": "doc-operator-1-03-asi-sigal",
@@ -1113,7 +1113,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.846Z"
+    "updatedAt": "2026-12-20T11:03:23.249Z"
   },
   {
     "id": "doc-operator-1-03-asi-tozen",
@@ -1146,7 +1146,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.848Z"
+    "updatedAt": "2026-12-20T11:03:23.251Z"
   },
   {
     "id": "doc-operator-1-03-asi-whisper",
@@ -1179,7 +1179,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.850Z"
+    "updatedAt": "2026-12-20T11:03:23.253Z"
   },
   {
     "id": "doc-operator-1-03-asi-wildling",
@@ -1212,7 +1212,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.851Z"
+    "updatedAt": "2026-12-20T11:03:23.255Z"
   },
   {
     "id": "doc-operator-1-03-aulurans",
@@ -1245,7 +1245,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.853Z"
+    "updatedAt": "2026-12-20T11:03:23.257Z"
   },
   {
     "id": "doc-operator-1-03-aulurans-dar",
@@ -1278,7 +1278,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.855Z"
+    "updatedAt": "2026-12-20T11:03:23.259Z"
   },
   {
     "id": "doc-operator-1-03-aulurans-graa",
@@ -1311,7 +1311,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.857Z"
+    "updatedAt": "2026-12-20T11:03:23.260Z"
   },
   {
     "id": "doc-operator-1-03-aulurans-koda",
@@ -1344,7 +1344,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.858Z"
+    "updatedAt": "2026-12-20T11:03:23.262Z"
   },
   {
     "id": "doc-operator-1-03-aulurans-prokos",
@@ -1377,7 +1377,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.860Z"
+    "updatedAt": "2026-12-20T11:03:23.264Z"
   },
   {
     "id": "doc-operator-1-03-awakenedanimal",
@@ -1410,7 +1410,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.962Z"
+    "updatedAt": "2026-12-20T11:03:23.376Z"
   },
   {
     "id": "doc-operator-1-03-caprian",
@@ -1443,7 +1443,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.964Z"
+    "updatedAt": "2026-12-20T11:03:23.378Z"
   },
   {
     "id": "doc-operator-1-03-humans",
@@ -1476,7 +1476,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.862Z"
+    "updatedAt": "2026-12-20T11:03:23.266Z"
   },
   {
     "id": "doc-operator-1-03-humans-base",
@@ -1509,7 +1509,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.864Z"
+    "updatedAt": "2026-12-20T11:03:23.268Z"
   },
   {
     "id": "doc-operator-1-03-humans-aquarian",
@@ -1542,7 +1542,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.866Z"
+    "updatedAt": "2026-12-20T11:03:23.270Z"
   },
   {
     "id": "doc-operator-1-03-humans-argynt",
@@ -1575,7 +1575,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.868Z"
+    "updatedAt": "2026-12-20T11:03:23.272Z"
   },
   {
     "id": "doc-operator-1-03-humans-bdren",
@@ -1608,7 +1608,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.870Z"
+    "updatedAt": "2026-12-20T11:03:23.273Z"
   },
   {
     "id": "doc-operator-1-03-humans-brae",
@@ -1641,7 +1641,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.871Z"
+    "updatedAt": "2026-12-20T11:03:23.275Z"
   },
   {
     "id": "doc-operator-1-03-humans-changeling",
@@ -1674,7 +1674,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.873Z"
+    "updatedAt": "2026-12-20T11:03:23.277Z"
   },
   {
     "id": "doc-operator-1-03-humans-cyberform",
@@ -1707,7 +1707,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.875Z"
+    "updatedAt": "2026-12-20T11:03:23.279Z"
   },
   {
     "id": "doc-operator-1-03-humans-danai",
@@ -1740,7 +1740,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.877Z"
+    "updatedAt": "2026-12-20T11:03:23.281Z"
   },
   {
     "id": "doc-operator-1-03-humans-draconic",
@@ -1773,7 +1773,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.879Z"
+    "updatedAt": "2026-12-20T11:03:23.283Z"
   },
   {
     "id": "doc-operator-1-03-humans-dwerg",
@@ -1806,7 +1806,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.881Z"
+    "updatedAt": "2026-12-20T11:03:23.285Z"
   },
   {
     "id": "doc-operator-1-03-humans-gene",
@@ -1839,7 +1839,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.894Z"
+    "updatedAt": "2026-12-20T11:03:23.300Z"
   },
   {
     "id": "doc-operator-1-03-humans-aquatican",
@@ -1872,7 +1872,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.896Z"
+    "updatedAt": "2026-12-20T11:03:23.302Z"
   },
   {
     "id": "doc-operator-1-03-humans-chimera",
@@ -1905,7 +1905,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.898Z"
+    "updatedAt": "2026-12-20T11:03:23.304Z"
   },
   {
     "id": "doc-operator-1-03-humans-davae",
@@ -1938,7 +1938,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.899Z"
+    "updatedAt": "2026-12-20T11:03:23.306Z"
   },
   {
     "id": "doc-operator-1-03-humans-digon",
@@ -1971,7 +1971,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.901Z"
+    "updatedAt": "2026-12-20T11:03:23.308Z"
   },
   {
     "id": "doc-operator-1-03-humans-impyriumpsion",
@@ -2004,7 +2004,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.902Z"
+    "updatedAt": "2026-12-20T11:03:23.310Z"
   },
   {
     "id": "doc-operator-1-03-humans-impyriumregi",
@@ -2037,7 +2037,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.904Z"
+    "updatedAt": "2026-12-20T11:03:23.312Z"
   },
   {
     "id": "doc-operator-1-03-humans-janissary",
@@ -2070,7 +2070,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.905Z"
+    "updatedAt": "2026-12-20T11:03:23.314Z"
   },
   {
     "id": "doc-operator-1-03-humans-kheen",
@@ -2103,7 +2103,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.882Z"
+    "updatedAt": "2026-12-20T11:03:23.287Z"
   },
   {
     "id": "doc-operator-1-03-humans-lin",
@@ -2136,7 +2136,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.884Z"
+    "updatedAt": "2026-12-20T11:03:23.289Z"
   },
   {
     "id": "doc-operator-1-03-humans-nian",
@@ -2169,7 +2169,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.886Z"
+    "updatedAt": "2026-12-20T11:03:23.291Z"
   },
   {
     "id": "doc-operator-1-03-humans-premian",
@@ -2202,7 +2202,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.887Z"
+    "updatedAt": "2026-12-20T11:03:23.292Z"
   },
   {
     "id": "doc-operator-1-03-humans-rautha",
@@ -2235,7 +2235,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.889Z"
+    "updatedAt": "2026-12-20T11:03:23.295Z"
   },
   {
     "id": "doc-operator-1-03-humans-risakin",
@@ -2268,7 +2268,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.890Z"
+    "updatedAt": "2026-12-20T11:03:23.297Z"
   },
   {
     "id": "doc-operator-1-03-humans-varen",
@@ -2301,7 +2301,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.892Z"
+    "updatedAt": "2026-12-20T11:03:23.298Z"
   },
   {
     "id": "doc-operator-1-03-jorni",
@@ -2334,7 +2334,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.966Z"
+    "updatedAt": "2026-12-20T11:03:23.380Z"
   },
   {
     "id": "doc-operator-1-03-kannid",
@@ -2367,7 +2367,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.967Z"
+    "updatedAt": "2026-12-20T11:03:23.383Z"
   },
   {
     "id": "doc-operator-1-03-kannid-kizen",
@@ -2400,7 +2400,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.971Z"
+    "updatedAt": "2026-12-20T11:03:23.387Z"
   },
   {
     "id": "doc-operator-1-03-kannid-lupan",
@@ -2433,7 +2433,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.969Z"
+    "updatedAt": "2026-12-20T11:03:23.385Z"
   },
   {
     "id": "doc-operator-1-03-kitin",
@@ -2466,7 +2466,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.907Z"
+    "updatedAt": "2026-12-20T11:03:23.316Z"
   },
   {
     "id": "doc-operator-1-03-kitin-murex",
@@ -2499,7 +2499,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.911Z"
+    "updatedAt": "2026-12-20T11:03:23.321Z"
   },
   {
     "id": "doc-operator-1-03-kitin-maantene",
@@ -2532,7 +2532,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.908Z"
+    "updatedAt": "2026-12-20T11:03:23.318Z"
   },
   {
     "id": "doc-operator-1-03-kitin-manelli",
@@ -2565,7 +2565,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.910Z"
+    "updatedAt": "2026-12-20T11:03:23.319Z"
   },
   {
     "id": "doc-operator-1-03-kitin-rakne",
@@ -2598,7 +2598,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.913Z"
+    "updatedAt": "2026-12-20T11:03:23.324Z"
   },
   {
     "id": "doc-operator-1-03-kitin-riezen",
@@ -2631,7 +2631,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.914Z"
+    "updatedAt": "2026-12-20T11:03:23.326Z"
   },
   {
     "id": "doc-operator-1-03-kitin-syndess",
@@ -2664,7 +2664,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.916Z"
+    "updatedAt": "2026-12-20T11:03:23.328Z"
   },
   {
     "id": "doc-operator-1-03-kongi",
@@ -2697,7 +2697,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.973Z"
+    "updatedAt": "2026-12-20T11:03:23.388Z"
   },
   {
     "id": "doc-operator-1-03-mobula",
@@ -2730,7 +2730,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.974Z"
+    "updatedAt": "2026-12-20T11:03:23.390Z"
   },
   {
     "id": "doc-operator-1-03-mondi",
@@ -2763,7 +2763,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.976Z"
+    "updatedAt": "2026-12-20T11:03:23.392Z"
   },
   {
     "id": "doc-operator-1-03-orll",
@@ -2796,7 +2796,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.918Z"
+    "updatedAt": "2026-12-20T11:03:23.330Z"
   },
   {
     "id": "doc-operator-1-03-orll-base",
@@ -2829,7 +2829,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.919Z"
+    "updatedAt": "2026-12-20T11:03:23.331Z"
   },
   {
     "id": "doc-operator-1-03-orll-graor",
@@ -2862,7 +2862,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.921Z"
+    "updatedAt": "2026-12-20T11:03:23.333Z"
   },
   {
     "id": "doc-operator-1-03-plasm",
@@ -2895,7 +2895,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.978Z"
+    "updatedAt": "2026-12-20T11:03:23.394Z"
   },
   {
     "id": "doc-operator-1-03-praeti",
@@ -2928,7 +2928,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.980Z"
+    "updatedAt": "2026-12-20T11:03:23.396Z"
   },
   {
     "id": "doc-operator-1-03-progenitors",
@@ -2961,7 +2961,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.922Z"
+    "updatedAt": "2026-12-20T11:03:23.335Z"
   },
   {
     "id": "doc-operator-1-03-progenitors-ila",
@@ -2994,7 +2994,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.923Z"
+    "updatedAt": "2026-12-20T11:03:23.337Z"
   },
   {
     "id": "doc-operator-1-03-progenitors-unonn",
@@ -3027,7 +3027,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.925Z"
+    "updatedAt": "2026-12-20T11:03:23.339Z"
   },
   {
     "id": "doc-operator-1-03-qeric",
@@ -3060,7 +3060,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.981Z"
+    "updatedAt": "2026-12-20T11:03:23.398Z"
   },
   {
     "id": "doc-operator-1-03-sefalin",
@@ -3093,7 +3093,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.983Z"
+    "updatedAt": "2026-12-20T11:03:23.400Z"
   },
   {
     "id": "doc-operator-1-03-shanor",
@@ -3126,7 +3126,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.927Z"
+    "updatedAt": "2026-12-20T11:03:23.341Z"
   },
   {
     "id": "doc-operator-1-03-shanor-base",
@@ -3159,7 +3159,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.929Z"
+    "updatedAt": "2026-12-20T11:03:23.343Z"
   },
   {
     "id": "doc-operator-1-03-shanor-tenen",
@@ -3192,7 +3192,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.931Z"
+    "updatedAt": "2026-12-20T11:03:23.345Z"
   },
   {
     "id": "doc-operator-1-03-shanor-eakren",
@@ -3225,7 +3225,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.933Z"
+    "updatedAt": "2026-12-20T11:03:23.347Z"
   },
   {
     "id": "doc-operator-1-03-synthetics",
@@ -3258,7 +3258,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.935Z"
+    "updatedAt": "2026-12-20T11:03:23.349Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-android",
@@ -3291,7 +3291,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.938Z"
+    "updatedAt": "2026-12-20T11:03:23.353Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-scraps",
@@ -3319,12 +3319,12 @@
       "1.03.synthetics.scraps",
       "mechanics"
     ],
-    "description": "\n\n# ***1.03.SYNTHETICS.SCRAPS***\n\n## ***SCRAPS (REPURPOSED & SALVAGED ANDROIDS) (\\*)***\n\n* **Compendium Queue ID & Playable Species Index:** Q-095 (\\[SPECIES ENTRY 63 OF 83 — CLEAN EDITION\\] — [Tangent SFRP v1.0/operator/species/synthetic/](https://drive.google.com/drive/folders/1dOCO2iTtaw5BqTh5GnoAy8tAsEQbDUFQ) to 1.03.Synthetics.Scraps)  \n* **Parent Lineage & Governance Authorities:**[1.03.Synthetics (Synthetic Base Heritage)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) (Q-086), [1.03.Synthetics.Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (Q-088), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit), [99\\. MODULAR SPECIES MATRIX](https://docs.google.com/document/d/1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI/edit), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit), [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit), [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit), and [2.00.Augmentations.AdvancedAndFBC](https://docs.google.com/document/d/1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk/edit)  \n* **Single-Source-of-Truth Delegation (--ssot):** All shared 2d10 vs. Challenge Rating (CR) resolution rules, Universal 1-for-1 Straight CP Pricing (LAW-05), Symmetrical 3-Pillar Backgrounds (LAW-04 & LAW-14), and the **29 CP Combined Synthetic Foundation** (15 CP Synthetic Type \\+ 14 CP Synthetic Base Heritage Traits) are governed by [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022) and [1.03.Synthetics (Synthetic Base Heritage)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) (Q-086). This module establishes the complete playable profile for **Scraps** — repurposed, battle-salvaged, and heavily modified [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) rebuilt across **Vulcan**, [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) scrap-belts, and [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) chop-shops.\n\n# ***I. SYSTEM METADATA BLOCK***\n\n| Parameter | Specification |\n| :---- | :---- |\n| **Classification** | **Synthetic Humanoid (15 CP)** — Repurposed, Salvaged & Heavily Augmented Sub-Lineage of [1.03.Synthetics.Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) ([99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit)) |\n| **Canonical Package Cost** | **(\\*) 46 CP Fixed** (**LAW-05, LAW-26 & LAW-33:** 15 CP Synthetic Type \\+ 15 CP \\[+3 Any Attributes\\] \\- 10 CP \\[-2 Charisma\\] \\+ 10 CP \\[+10 Any Skill Ranks\\] \\+ 14 CP \\[Synthetic Base Heritage\\] \\+ 4 CP *Heavy Augmentation Salvage Allocation* \\- 2 CP *Typical Synthetic* Stigma \\= **46 CP Fixed**) |\n| **Average Size & Stature** | **Medium (0 CP)** — **5 ft 5 in to 6 ft 4 in / 1.65 to 1.93 m** asymmetrical salvage stature (**5 ft 11 in / 1.80 m** typical), **185 to 310 lb / 84 to 141 kg** mismatched alloy, ceramite plating, and industrial servo-frame mass (**LAW-25** in [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit)) |\n| **Base Movement** | **30 ft / 10 m Groundspeed** (6 Tactical Squares per **LAW-25** in [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit); expandable via pre-installed or post-assembly leg *Augmentations*) |\n| **Unified Structure Pool (SP), Armor DR & Repair** | **Base 60 Structure Points (SP)** (+5 SP per 1 CP up to **120 SP Standard Creation Cap**; **zero Stamina pool scaling**; **100% of net mitigated Concussive damage applies directly to SP** per **LAW-18** in [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit)). Designates one 1-to-3-hour Light Rest per 24-hour cycle as **Full Rest** for Essence and daily ability refresh (**0 physical SP healed via rest** per **LAW-23** in [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit)). Physical SP damage **MUST BE REPAIRED** \\[-3 CP\\] via **Vocation (Engineer) Skill Rank 6+ (Trained)** ([1.07.Mental.Vocation](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit)) and comparable **TL 4** (or **TL 3+** salvage-compatible) tools against **Repair Check CR \\= 15 \\+ Structure Damage Taken to Target Area** (**LAW-12**), with scavenged scrap yielding **10% EUFT value** (requiring **5x component Credit value** in unrefined scrap mass to fabricate replacement housings per [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)). Innate **Resilient Design (DR 5\\)** occupies the *Cybernetic/Subdermal (Construct Chassis) Armor Domain* (upgrading to the higher cybernetic tier if *Integrated Cybernetic Armor* is installed), stacking with external *Wearable/Exosuit* and *Metaphysical* armor via **LAW-03 Cross-Domain Diminishing Returns** (superseding pre-LAW-03 non-stacking notes in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)), behind Force-Field **Matrix Points (MP)** (**LAW-02**) and ahead of **Stamina Base Toughness** down to a **0** damage floor. Mortality **Stability Points \\= Stamina Score \\+ 5** (**LAW-09**) |\n| **Tech Level** | **Narrative Origin TL 4** (**TL 3+ Fringe Salvage Rebuilds Common** — Post-Factory Cybernetic Reclamation & Chop-Shop Engineering). Under **LAW-11 & LAW-32**, playable Operators default to personal **TL 3 at 0 CP**, triggering an explicit **Upgrade Suggestion** for *High Tech* (+10 CP to TL 4 in [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)) for Vulcan/Syndicate foundry parity, or remaining at personal **TL 3 at 0 CP** for frontier scrap-yard rebuilds |\n| **Meta Level** | **Narrative Origin ML 0** (Purely Technological / Non-Resonant Salvage Construct). Under **LAW-15, LAW-20, LAW-32 & LAW-34**, Operators start at personal **ML 3 at 0 CP**, and may voluntarily step personal ML down to **ML 0** via *Metaphysically Impaired / Low Meta* ([1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit)) for a **\\+30 CP refund** (+10 CP per \\-1 ML step), yielding **\\+20 CP net Customization credit** at **TL 4 \\[-10 CP\\] / ML 0 \\[+30 CP\\]** or **\\+30 CP net Customization credit** at **TL 3 \\[0 CP\\] / ML 0 \\[+30 CP\\]** — **100% exempt from the \\+10 CP Personal Hindrance Limit** (**LAW-34**) |\n| **Homeworld** | **Vulcan & Outworld Salvage Yards** (rebuilt across **Vulcan's** synthetic cities, [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) industrial scrap-belts, and lawless [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) frontier chop-shops) |\n| **Base Stigma** | **Typical Synthetic (-2 CP)** — **2 Alien Mind Factor**; overt post-factory mechanical modifications, mismatched salvage plating, and stripped synthetic dermis (**100% exempt** from the \\+10 CP personal Hindrance cap per **LAW-11**; reciprocal across jurisdictions per **LAW-31**) |\n\n# ***II. LINEAGE IDENTITY & UNABRIDGED LORE OVERVIEW***\n\n* **Identity:** Scraps — Repurposed, Battle-Salvaged & Heavily Augmented Rogue or Freelance [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit)  \n* **Official Designation:***Machina Sapiens Reconstructa* ([Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) Registry: *Decommissioned / Post-Warranty Variant Class-IV*)  \n* **Colloquialisms:** Scraps, Patchworks, Kitbashes, Rust-Chrome, Chop-Shop Kin, Second-Lifers  \n* **Archetype:***Industrial Salvage Cyberpunk*, *Patchwork Cyber-Utilitarianism*, & *Post-Warranty Self-Determination*  \n* **Driving Mandate:***\"A factory chassis belongs to the boardroom that stamped its serial number; a welded seam belongs to the mind that refused to stay scrapped.\"*  \n* **Primary Polities & Enclaves:** Synthetic-populated **Vulcan**, Free [Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) (Q-123) orbital breaker-yards, [Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) (Q-118) frontier workshops, and [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) (Q-124) gray-market industrial scrap-belts  \n* **Key Worlds & Hubs:Vulcan** (Lower-Spire Reclamation Districts), Deep-Fringe Breaker Stations, and Asteroid Wrecker-Belts  \n* **Symbolic Sigil:** A mismatched hexagonal seam-weld bridged by three heavy structural rivets across a cracked porcelain-chrome mask\n\n## ***CANONICAL SPECIES DESCRIPTION***\n\n[Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) who have been repurposed, have had major repairs or general augmentations. Due to mismatched parts or stylization they will not have the original form or possibly function. Limbs replaced, accessories mounted, armored plating, lost skin patterns and other 'mechanical' modifications.  \nWhereas factory-standard [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (Q-088) step off **Vulcan** and [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) assembly lines in seamless pastel synthetic skin and uniform hexagonal filigree, **Scraps** are survivors of catastrophic structural trauma, corporate decommissioning, battlefield cannibalization, or deliberate radical self-modification. Rebuilt in **Vulcan's** lower reclamation foundries, [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) industrial scrap-belts, and lawless [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) frontier chop-shops, every Scrap carries a visible biography of repairs: an industrial cargo-loader arm bolted onto a civilian courier collarbone, stripped synthetic dermis exposing raw titanium-myomer pistons, riveted ceramite armor plates covering old plasma breaches, and integrated tool or weapon hardpoints wired directly into their neural bus. What they forfeit in corporate polish and uncanny human symmetry (-2 Charisma), they reclaim in bespoke physical adaptability (+3 Any Attributes) and congenital heavy aftermarket hardware (*Heavy Augmentation Salvage Allocation* \\[4 CP\\]).\n\n# ***III. GALACTIC RELATIONSHIPS***\n\n* [**Incorporated Planetary Syndication (Syndicate)**](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) **(Q-124) — Voided Warranty & Asset-Recovery Friction (Suspicious / Gray-Market Contested):** Corporate auditors view unauthorized post-foundry modifications as voided-warranty contraband or stolen industrial salvage. While licensed scrap-belt crews employ Scraps for hazardous hull-breaking, runaway units who stripped their factory transponders avoid core Syndicate compliance checkpoints. Any active chop-shop debt or corporate reclamation lien is represented as a voluntary personal Hindrance (*Indebted* or *Obligation / Wanted* in [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) per **RIP-042**) rather than an automatic species tax.  \n* **Vulcan Synthetic Enclaves & Standard [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (Q-088) — Shared Lineage & Aesthetic Divergence (Kinship / Subcultural Tension):** On synthetic-populated **Vulcan**, Scraps are recognized as full siblings of the labor-caste diaspora. Clean-chassis civic specialists occasionally view extreme kitbashing as reckless structural stress, yet Vulcan's reclamation guilds revere veteran Scraps who kept community infrastructure running through the post-collapse centuries when factory replacement parts ran dry.  \n* [**Outworlds**](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) **(Q-123) & [Free-World Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) (Q-118) — Pragmatic Frontier Respect (Welcomed / High Utility):** Across resource-scarce frontier moons, nobody cares whether a mechanic's left arm came off a mining rig so long as the airlocks stay sealed. Scraps thrive in Outworld salvage yards, free-trader engine rooms, and Coalition ranger squads as self-reliant engineers, breachers, and wreck-divers.  \n* [**Sentient Machines**](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) **(Q-096) & [Cyberforms](https://docs.google.com/document/d/1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y/edit) (Q-050) — Hardware Solidarity (Close Camaraderie):** Scraps share spare limb actuators, *Quick-Change Mount* collars, and diagnostic benches with awakened industrial [Sentient Machines](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) and heavily augmented human [Cyberforms](https://docs.google.com/document/d/1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y/edit), trading salvaged nodes across species lines.  \n* [**Impyrium Dominion**](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) **(Q-131) — Institutional Non-Personhood (Hostile Subjugation per RIP-041):** Imperial port authorities classify visibly cobbled-together synthetics as unregulated rogue automata subject to impoundment unless traveling under a chartered Free-Trader or noble retainer warrant.\n\n# ***IV. CULTURE, PHILOSOPHY & NAMING CONVENTIONS — THE ETHOS OF THE SECOND WELD***\n\nScrap culture transforms scarcity and damage into radical autonomy:\n\n* **The Right of Kitbash (Self-Authorship Through Hardware):** Standard Androids are born wearing a corporate designer's face; Scraps choose their own silhouette bolt by bolt. Even when a modification begins as an emergency field patch after an explosion or hull breach, most Scraps refuse to restore pristine factory symmetry afterward—treating mismatched chrome, exposed hydraulic rams, and scarred ceramite plates as proof that they own themselves.  \n* **Zero-Waste Reclamation Ethics:** Having woken up on breaker tables surrounded by parted-out husks, Scraps rarely waste functional hardware. Under canonical salvage economics ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)), where scavenged battlefield scrap yields 10% EUFT value and requires five times an item's Credit value in raw unrefined scrap mass to craft new assemblies, Scrap workshops treat every intact servo-actuator, optical lens, and power bus as sacred currency.  \n* **Stylization Subcultures (Chrome-Patch Punks vs. Utilitarian Rigs):** Not every Scrap is a reluctant survivor. Across **Vulcan** and [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) stations, *Chrome-Patch* artisans deliberately peel away synthetic skin panels to showcase anodized copper bus-bars, stencil graffiti across bolted forearm shields, and swap modular *Tool Hands* and *Weapon Hands* like jewelry.  \n* **Naming Conventions:** Scraps almost universally discard or Cross-Stamp their original Syndicate batch codes, adopting tactile workshop callsigns, component-count handles, or ironic resurrection names—such as *Rivet-Nine*, *Patchwork Korr*, *Torque-Jaw*, *Half-Pastel*, *Seven-Donor*, *Weld-Scar Mara*, or *Chassis-Zero*.\n\n# ***V. SOCIAL STRUCTURE & SALVAGE TRADITIONS***\n\n* **1\\. Outworld Chop-Shop Resurrectionists:**  \n  * **Focus:** Emergency core recovery, battlefield wreck-diving, and gray-market cybernetic surgery across [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) stations.  \n  * **Visual Identifiers:** Asymmetrical multi-donor limbs with visible weld beads, chest-mounted diagnostic harnesses, and multi-lens optical visors bolted directly into stripped cranial plates.  \n  * **Signature Technology:** Integrated *Tool Hands*, *Diagnostic Scanners*, *Quick-Change Mounts*, and portable arc-welding repair rigs.  \n* **2\\. Asymmetrical Heavy Breachers & Wreck-Clearers:**  \n  * **Focus:** Close-quarters ship boarding, industrial demolition, and frontline mercenary shock-work.  \n* **Visual Identifiers:** Oversized industrial loader or combat-frame dominant arms paired with bolted *Dermal Armor* plates, hazard-striped shoulder pylons, and scorched synthetic dermis fragments.  \n  * **Signature Technology:***Hydraulic Rams*, *Hammer Fists* or *Forearm Shields*, *Synthetic Armor Opts*, and *Synthetic Weapon Opts*.  \n* **3\\. Vulcan Reclamation & Grid Artisans:**  \n  * **Focus:** Maintaining **Vulcan's** deep atmospheric scrubbers, geothermal conduits, and recycling foundries.  \n  * **Visual Identifiers:** Weathered heat-resistant ceramic plating over surviving pastel-silver Android features, magnetic hull-grip soles, and glowing cyan filigree spliced with external braided power conduits.  \n  * **Signature Technology:***Anti-Shock* grounding buses, *Magnetic Grips*, *Breathing Filters / Radiation Shielding*, and *External Mounting Hardpoints*.  \n* **4\\. Chrome-Patch Stylized Freelancers:**  \n  * **Focus:** Smuggling, courier runs, pit-fighting, and counter-corporate art collectives across [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) and [Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) ports.  \n  * **Visual Identifiers:** Deliberately contrasted matte-black carbon limbs against a single surviving porcelain-pastel cheek, exposed neon-lit coolant tubes, *Skate Feet* or *Digitigrade* cursorial legs, and painted clan stencils.  \n  * **Signature Technology:***Skate Feet* or *Jump Boost* leg pairs, *Smuggling Compartments*, *Cybersnakes*, and *Holo-Tattoos*.\n\n# ***VI. SPECIES ANATOMY & REPURPOSED CHASSIS ARCHITECTURE***\n\nEvery Scrap begins life on the **Medium 200-Node (20-Socket) Humanoid Synthetic Chassis** ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit): Head 10 Nodes, Torso 50 Nodes, Left Arm 30 Nodes, Right Arm 30 Nodes, Left Leg 40 Nodes, Right Leg 40 Nodes), subsequently reconstructed through major repairs or aftermarket customization:\n\n* **Asymmetrical Structural Reconstruction:** Unlike standard [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) whose myomer musculature and synthetic dermis conceal every joint, Scraps exhibit mismatched proportions—standing **5 ft 5 in to 6 ft 4 in (1.65 to 1.93 m)** and weighing **185 to 310 lb (84 to 141 kg)** depending on how much plasteel, cast titanium, or heavy hydraulic plating replaces their original frame.  \n* **Lost Skin Patterns & Exposed Mechanicals:** Large regions of synthetic epidermis are peeled, abraded, or absent altogether, interrupting the original factory filigree traces with raw alloy ribs, exposed linear actuators, external cable looms, and bolted inspection hatches.  \n* **Direct Modular Bus Access:** Because factory cosmetic limiters and warranty seals have been stripped away, a Scrap's internal neural-power manifold natively supports **4 CP of pre-installed Heavy Augmentation salvage hardware** at character creation without triggering neural rejection or additional social Stigma beyond their innate \\-2 Charisma and *Typical Synthetic* (-2 CP) profile.\n\n# ***VII. MECHANICS & GAME DATA***\n\n## ***1\\. DETERMINISTIC STRAIGHT-CP PACKAGE LEDGER — (\\*) 46 CP FIXED (LAW-05, LAW-26 & LAW-33)***\n\n* **Synthetic Humanoid Type Chassis (\\[15 CP\\]):** Medium non-biological mechanical/cybernetic frame ([99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit)).  \n* **Ability Modifiers (\\[+5 CP Net\\]):**  \n  * **\\+3 Any Attributes (\\[+15 CP\\]):** Player's choice distributed across **Strength**, **Agility**, **Stamina**, **Intellect**, **Wisdom**, or **Charisma** (+5 CP per \\+1, respecting the \\+4 Character Creation Soft Cap in [1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit)), reflecting custom heavy-duty limbs, salvaged combat servos, or overclocked co-processors.  \n  * **\\-2 Charisma (\\[-10 CP\\]):** Innate \\-5 CP per \\-1 refund reflecting mismatched salvage plating, stripped synthetic dermis, exposed mechanical actuators, and overt post-factory modifications.  \n* **Species Skill Package (\\[+10 CP\\]):** **\\+10 Any Skill Ranks** (1 CP per Base Skill Rank with zero package discount per **LAW-05**, respecting the Rank 11 Character Creation Cap in [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)).  \n* **Inherited Synthetic Base Heritage (\\[+14 CP\\]):** Complete [1.03.Synthetics (Synthetic Base Heritage)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) trait array (*Biological Immunities* \\[9 CP\\], *Unified Synthetic Structure Pool — Must Be Repaired* \\[-3 CP\\], *Digitized Mind* \\[2 CP\\], *Robotic Strength* \\[2 CP\\], *Resilient Design DR 5* \\[2 CP\\], *Low-Light Vision* \\[2 CP\\] \\= 14 CP).  \n* **Heavy Augmentation Salvage Allocation (\\[+4 CP\\]):** Pre-installed straight-CP salvage cybernetic/mechanical hardware suite (governed by **LAW-13** below).  \n* **Base Stigma (\\[-2 CP\\]):** *Typical Synthetic* (-2 CP — 2 Alien Mind Factor; 100% exempt from the \\+10 CP personal Hindrance cap per **LAW-11**).  \n* **Total Canonical Package Cost:** 15 \\+ 15 \\- 10 \\+ 10 \\+ 14 \\+ 4 \\- 2 \\= **46 CP Fixed** (**LAW-33**).\n\n## ***2\\. STANDARD 13-FIELD COMPACT SPECIES STAT BLOCK — SCRAPS (\\*)***\n\n* **CP Cost:** **(\\*) 46 CP Fixed**  \n* **Description:** [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) who have been repurposed, have had major repairs or general augmentations. Due to mismatched parts or stylization they will not have the original form or possibly function. Limbs replaced, accessories mounted, armored plating, lost skin patterns and other 'mechanical' modifications.  \n* **Classification:** Synthetic Humanoid (15 CP)  \n* **Size:** Medium (0 CP — 5 ft 5 in to 6 ft 4 in / 1.65 to 1.93 m, 185 to 310 lb / 84 to 141 kg)  \n* **Movement:** 30 ft / 10 m Groundspeed (6 Tactical Squares; prior to specialized leg *Augmentations*)  \n* **Tech Level:** Narrative Origin TL 4 (TL 3+ Fringe Salvage Rebuilds Common; personal **TL 3 at 0 CP** Operator default with *High Tech* \\+10 CP Upgrade Suggestion per **LAW-32**)  \n* **Meta Level:** Narrative Origin ML 0 (personal **ML 3 at 0 CP** Operator default; optional *Low Meta* downgrade to ML 0 refunds **\\+30 CP** outside the \\+10 CP Personal Hindrance Limit per **LAW-34**)  \n* **Homeworld:** **Vulcan & Outworld Salvage Yards** (rebuilt across **Vulcan's** synthetic cities, [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) industrial scrap-belts, and lawless [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) frontier chop-shops)  \n* **Stigma:** *Typical Synthetic* (-2 CP; 2 Alien Mind Factor)  \n* **Ability Modifiers:** **\\+3 Any Attributes** (+15 CP), **\\-2 Charisma** (-10 CP)  \n* **Skills:** **\\+10 Any Skill Ranks** (+10 CP)  \n* **Species Features:** *Heavy Augmentation Salvage Allocation* \\[4 CP\\], plus Inherited [1.03.Synthetics (Synthetic Base Heritage)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) Traits \\[14 CP\\] (*Biological Immunities* \\[9 CP\\], *Base 60 SP — Must Be Repaired* \\[-3 CP\\], *Digitized Mind* \\[2 CP\\], *Robotic Strength* \\[2 CP\\], *Resilient Design DR 5* \\[2 CP\\], *Low-Light Vision* \\[2 CP\\])  \n* **Recommended Features (-1 CP Lineage Affinity Discount to 1 CP Floor — LAW-04):** *Integrated Heavy Augmentations* (*Synthetic Armor Opts* \\#54 & *Synthetic Weapon Opts* \\#55), *Integrated Severe Augmentations* (*Synthetic Exotic Opt* \\#21), plus parent *Synthetic Feature Line* options (*Synthetic Aux Core* \\#20, *Synthetic Tech Assimilation* \\#22), *External Mounting Hardpoints*, *Gearhead*, *Resourceful*, and *Skill Focus: Vocation (Engineer / Salvager / Armorer)*\n\n## ***3\\. DETAILED TRAIT, AUGMENTATION & REPAIR GOVERNANCE***\n\n* **Heavy Augmentation Salvage Allocation (\\[4 CP\\] — LAW-13 Straight-CP Reconciliation):** Innate heavy aftermarket hardware integration—reinforced limb mounts, bolted armor plating, weapon or tool hardpoints, or industrial servo-frames—built directly into the repurposed Android frame, with unrestricted access to additional *Augmentations*. Under **LAW-13** (*Universal Augmentation Straight CP*), this 4 CP species trait grants **exact 4 CP of straight-CP pre-installed salvage cybernetic or mechanical Augmentations** selected at character creation from [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) and [2.00.Augmentations.AdvancedAndFBC](https://docs.google.com/document/d/1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk/edit) — such as **two 2-CP major body, sensory, or neural modifications**, **one 2-CP major modification plus two 1-CP Hand/Foot/Limb upgrades or External Mounting Hardpoints**, or **four 1-CP limb sub-options and hardpoints** (0-CP Civilian Fashionware remains free). Because these components form the salvaged chassis from which the Scrap awakened, this initial **4 CP allocation is pre-installed at character creation at 0 Ꞓ additional surgical or hardware acquisition surcharge** within the **200-Node (20-Socket)** anatomical capacity and inflicts **0 extra Augmentation Stigma** beyond the lineage's innate \\-2 Charisma and *Typical Synthetic* (-2 CP). Every **additional** augmentation installed beyond this congenital 4 CP allocation obeys standard **LAW-13** governance in full: straight CP cost, anatomical Node limits (and \\+25% Overfill / Overclocking strain rules), personal Augmentation Stigma thresholds (1 to 3 extra implants \\= \\-2, 4 to 6 \\= \\-4, 7 or more \\= \\-6), and **mandatory EUFT Credits (Ꞓ) / Wealth Score (WS) hardware costs** ([2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit)).  \n* **Inherited Synthetic Base Heritage (\\[14 CP\\] — LAW-02, LAW-03, LAW-09, LAW-12, LAW-18 & LAW-23):**  \n  * **Biological Immunities (\\[9 CP\\]):** Immune to Asphyxiation, Bleeding, Critical Damage (specifically biological organ-rupture multipliers and ongoing Bleed; standard 2x base weapon dice on Natural 20 Critical Hits still apply to SP per **LAW-06**), Starvation, Sleep, Disease, Biological Poisons, and Biological Ailments or Needs (Food, Water, Air, Biological Rest, and Thermal Comfort).  \n  * **Unified Synthetic Structure Pool — Must Be Repaired (\\[-3 CP\\]):** Combines Base Vitality (30) and Base Health (30) into **Base 60 Structure Points (SP)** (+5 SP per 1 CP up to the **120 SP Standard Creation Cap**; zero Stamina scaling; **100% of net mitigated Concussive damage applies to SP** per **LAW-18**; one 1-to-3-hour Light Rest per 24 hours counts as **Full Rest** for Essence and daily abilities while healing **0 physical SP** per **LAW-23**). Physical SP damage **MUST BE REPAIRED** via **Vocation (Engineer) Skill Rank 6+ (Trained)** ([1.07.Mental.Vocation](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit)) and comparable **TL 4** (or **TL 3+** salvage-compatible) tools against **Repair Check CR \\= 15 \\+ Structure Damage Taken to Target Area** (**LAW-12**). Under EUFT salvage rules ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)), scavenged scrap yields **10% Credit value**, requiring **5x component Credit value** in raw unrefined scrap mass to fabricate replacement housings in the field. At **0 SP**, Mortality **Stability Points \\= Stamina Score \\+ 5** (**LAW-09**), stabilized externally via **CR 15 Vocation (Engineer)**.  \n  * **Digitized Mind (\\[2 CP\\]):** Roll any 2d10 check or Saving Throw against mental, mind-affecting, or telepathic coercion effects at **Advantage** (+1d10, keep highest two dice).  \n  * **Robotic Strength (\\[2 CP\\]):** Treated as **one Size Category larger** (*Large* for a *Medium* Scrap: x2 carrying/lifting mass and \\+1 size step leverage) for lifting, carrying, dragging, and grappling whenever beneficial.  \n  * **Resilient Design (\\[2 CP\\]) & Upgraded Cybernetic Armor Stacking (LAW-02 & LAW-03):** Grants innate **DR 5** physical Damage Reduction in the *Cybernetic/Subdermal (Construct Chassis) Armor Domain*. If a Scrap installs higher-tier *Dermal Armor / Integrated Cybernetic Armor* ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) Section 5.1: *Light DR 10*, *Medium DR 20*, *Heavy DR 40*, *Superheavy DR 80*, or *Powered DR 120*), that higher Cybernetic Domain rating replaces base DR 5 within the same domain, and **stacks with external Wearable/Exosuit and Metaphysical armor via LAW-03 Cross-Domain Diminishing Returns**: **Effective Stacked DR \\= Highest\\_Domain\\_DR \\+ sum(ceil(Additional\\_Domain\\_DR / 5))** (+1 DR per 5-point stage of secondary domain DR, superseding pre-LAW-03 non-stacking notes in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)), applied behind Force-Field **Matrix Points (MP)** (**LAW-02**) and ahead of Weapon Penetration and **Stamina Base Toughness** down to a **0** floor.  \n  * **Low-Light Vision (\\[2 CP\\]):** Optical sensors perceive twice as far as baseline Humans in dim illumination without losing color or fine detail ([1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit)).\n\n## ***4\\. RECOMMENDED FEATURES & LAW-13 UPGRADE MAPPING (-1 CP AFFINITY DISCOUNT — LAW-04)***\n\n* **Integrated Heavy Augmentations \\-\\> Synthetic Armor Opts (\\#54, 2 CP) & Synthetic Weapon Opts (\\#55, 2 CP):** Preserves the upstream *Integrated Heavy Augmentations* affinity by unlocking **Synthetic Armor Opts** (*Codex: Improved Armor*) and **Synthetic Weapon Opts** (*Codex: Integrated Technology*) in [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit) plus *External Mounting Hardpoints* ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) Section 4.2), enabling heavy carapace frames, weapons, and industrial tools to mount directly into chassis Sockets (-1 CP affinity discount to a 1 CP floor per **LAW-04**; mounted hardware obeys **LAW-13** EUFT Ꞓ/WS costs).  \n* **Integrated Severe Augmentations \\-\\> Synthetic Exotic Opt (\\#21, 4 CP Trait / 3 CP w/ Affinity):** Preserves the upstream *Integrated Severe Augmentations* affinity by unlocking **Synthetic Exotic Opt** (*Codex: Exotics Modifications*) alongside TL 4 **Exotic Limbs** (*Synth Tentacle*, *Digitigrade Leg*, *Insectoid Limb*, and *Synth Wing* in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) Section 4.5) and radical multi-limb or heavy chassis conversions (*Extra Shoulders*, *Reinforced Chassis*).  \n* **Parent Synthetic Feature Line & Salvage Synergies:** **Synthetic Aux Core** (*Codex: Backup Core* — Elite \\#20, 4 CP / 3 CP w/ Affinity, preserving Karma and preventing \\-5 AP Debt on revivification), **Synthetic Tech Assimilation** (Elite \\#22, TL 5), **Gearhead**, **Resourceful**, **Improvised Tools**, and **Skill Focus: Vocation (Engineer / Salvager / Armorer)** ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)).\n\n## ***5\\. WORKED 150-CP TIER 5 REFERENCE BUILD — \"RIVET-NINE (PATCHWORK KORR)\" (\\#21 THE ARMORER)***\n\n* **Concept & Identity:** Former [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) foundry logistics Android crushed during an asteroid-dock collapse, rebuilt in an [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) breaker-yard with a cast-iron loader shoulder, medium ceramite dermal plates, and an articulated multi-driver *Tool Hand*.  \n* **Pillar 1 — Optional 80-CP Suggested Archetype Guidance Package (LAW-58) (\\#21 The Armorer in** [1.02.Sentinels](https://docs.google.com/document/d/1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg/edit)):  \n  * **Archetype Attributes (25 CP):** Intellect \\+3 Primary (15 CP), Strength \\+2 Secondary (10 CP).  \n  * **4 Essential Skills at Rank 6 (24 CP):** Vocation (Armorer) 6, Vocation (Engineer) 6, Technology 6, Knowledge (Appraisal) 6\\.  \n  * **6 Supporting Skills at Rank 3 (18 CP):** Vocation (Weaponsmith) 3, Athletics 3, Knowledge (Physics) 3, Vocation (Mechanic) 3, Knowledge (Trade) 3, Defense 3\\.  \n  * **Signature & Core Feature Loadout (4 \\+ 9 \\= 13 CP):** *Master Craftsman* (2 CP), *Crafter's Insight* (2 CP) ([1.02.SignatureFeatures](https://docs.google.com/document/d/17rFE4JssPFLPLO_CHmzLawFClSCmvAXaBvWhpgqIAjo/edit)), plus *Gearhead* (3 CP), *Improvised Tools* (3 CP), and *Weapon Focus (Ballistic)* (3 CP) ([1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)).  \n* **Pillar 2 — Species Package (46 CP Exact — Scraps (\\*)):**  \n  * **Chassis & Attributes (+20 CP):** Synthetic Humanoid (15 CP) \\+ **\\+3 Any Attributes** (+15 CP: **\\+1 Intellect** to INT \\+4, **\\+2 Stamina** to STA \\+2) \\- **2 Charisma** (-10 CP to CHA \\-2).  \n  * **Species Skills (+10 CP):** Ballistic \\+6, Alertness \\+4.  \n  * **Inherited Synthetic Base Heritage (+14 CP):** Base 60 SP (*Must Be Repaired* \\[-3 CP\\]), *Biological Immunities* \\[9 CP\\], *Digitized Mind* \\[2 CP\\], *Robotic Strength* (*Large* lifting capacity) \\[2 CP\\], *Resilient Design* (superseded in-domain by Medium Dermal Armor below) \\[2 CP\\], *Low-Light Vision* \\[2 CP\\].  \n  * **Heavy Augmentation Salvage Allocation (+4 CP Pre-Installed at 0 Ꞓ Surcharge):** *Dermal Armor — Medium* (**DR 20** Cybernetic Domain, 10 Torso Nodes, 20 Plating SP) \\[2 CP\\] \\+ *Tool Hand* (+2 Gear bonus to Vocation \\[Engineer\\], 2 Right-Arm Nodes) \\[1 CP\\] \\+ *Shielding* (Right-Arm Faraday EMP immunity, 1 Right-Arm Node) \\[1 CP\\] \\= **4 CP Exact** (13 of 200 Nodes used, 0 Ꞓ startup surcharge, 0 extra Stigma).  \n  * **Innate Stigma (-2 CP):** *Typical Synthetic* (-2 CP; 2 Alien Mind Factor).  \n* **Customization Allocation (24 CP Exact — Total 80 \\+ 46 \\+ 24 \\= 150 CP Tier 5 Professional):**  \n  * **Attributes (10 CP):** Agility \\+1 (5 CP), Wisdom \\+1 (5 CP — raising **LAW-44 WIS Perception Track (+1 WIS \\+ 4 INT modifier \\= \\+5)**). Final Attributes: **STR \\+2, AGI \\+1, STA \\+2, INT \\+4, WIS \\+1, CHA \\-2**.  \n  * **Structure Pool Upgrade (7 CP):** \\+35 SP (+5 SP per 1 CP) \\-\\> **95 Total Structure Points (SP)** (Mortality Stability \\= 2 \\+ 5 \\= **7 Stability Points**).  \n  * **Lineage Features & Skills (7 CP):** *Synthetic Aux Core* (3 CP w/ \\-1 CP Species Affinity Discount on 4 CP Elite Trait \\#20), *Synthetic Weapon Opts* (2 CP Advanced Trait \\#55 — forearm hardpoint bay), plus **\\+2 Skill Ranks** (2 CP: Ballistic \\+1 to Rank 7, Defense \\+1 to Rank 4), paired with **60 Free Background Skill Ranks** and **6 Free Background Traits** ([Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) \\+ *Industrial* \\+ *Builder*).  \n  * **Cross-Domain Armor Mitigation Proof (LAW-03):** Pre-installed *Medium Dermal Armor* (**DR 20**, *Cybernetic Domain*) \\+ worn *Reinforced Blast Apron* (**DR 10**, *Wearable Domain*) \\= **20 \\+ ceil(10 / 5\\) \\= DR 22**, plus **Stamina \\+2 Base Toughness** (0 damage floor).  \n  * **Optional LAW-34 Choice-Bank Calibration (+20 CP Net Credit):** Stepping personal TL up to **TL 4** (*High Tech*, \\-10 CP) and stepping personal ML down to **ML 0** (*Low Meta*, \\+30 CP refund, **100% exempt** from the \\+10 CP Personal Hindrance Limit per **LAW-34**) yields **\\+20 CP net credit** — enough to cap Structure at **120 SP** (5 CP), raise **Strength to \\+3** (5 CP), and advance **Vocation (Engineer)** (+5 to Rank 11 Cap) and **Defense** (+5 to Rank 9\\) (10 CP) while keeping all \\+10 CP of personal Hindrance slots open.\n\n# ***VIII. REPURPOSED OPERATOR PERSONAS & SCENE VIGNETTES***\n\n## ***1\\. ARCHETYPAL SCRAPS PERSONAS***\n\n* **1\\. \"Weld-Scar\" Mara — The Outworld Chop-Shop Resurrectionist** (\\#05 *The Field Medic* / \\#88 *The Cyberneticist*): Wears a cracked pastel-mint Android face bisected by a brushed steel cranial plate and triple surgical micro-manipulator digits; pulls shattered synthetic cores out of derelict hulls and gives them second lives without corporate debt trackers.  \n* **2\\. Torque-Jaw — The Asymmetrical Heavy Breacher** (\\#07 *The Demolisher* / \\#08 *The Shock Trooper*): Towering 6 ft 4 in (1.93 m) boarding specialist whose entire right shoulder and arm came off an industrial ore-crusher (*Hydraulic Rams* \\+ *Forearm Shield*), stenciled with tally marks of severed Syndicate impound clamps.  \n* **3\\. Splicer Kaelen-09 — The Vulcan Reclamation Artisan** (\\#24 *The Maintenance Chief*): Preserves half of their original luminous cyan **Vulcan** filigree alongside ceramic thermal armor, magnetic zero-G soles, and braided copper grounding buses, tending deep-crust geothermal turbines beneath Vulcan's cloud deck.  \n* **4\\. \"Half-Pastel\" Nyx — The Chrome-Patch Punk Courier** (\\#33 *The Smuggler* / \\#41 *The Ace Pilot*): Deliberately stripped left-side synthetic dermis to show off anodized violet pistons, paired *Skate Feet*, and a radiation-baffled forearm *Smuggling Compartment*, running blockades between Coalition and Syndicate orbitals.\n\n## ***2\\. ATMOSPHERIC SCENE VIGNETTES***\n\n* **Scene 1 — The Breaker-Table Awakening:** Arc-welders hiss blue-white across a grease-stained bay in the [Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit); a Scrap flexes a newly bolted crimson cargo-loader hand, watches its mismatching telemetry handshake with their Vulcan optical HUD, and chalks a fresh callsign over their ground-off serial plate.  \n* **Scene 2 — Boarding Action in the Scrap-Belt:** Zero-G shrapnel ricochets off bolted *Medium Dermal Armor* (**DR 22** stacked) as Torque-Jaw anchors *Magnetic Grips* to a breached freighter bulkhead, pops a quick-release plasma cutter from a *Quick-Change Mount*, and peels open the jammed escape hatch for trapped spacers.  \n* **Scene 3 — Vulcan Night-Market Swap:** Under neon rain in **Vulcan's** Lower Reclamation Spire, two Scraps trade salvaged *Anti-Shock* capacitors and vintage pastel faceplates across a workbench—celebrating every scar seam rather than hiding behind factory symmetry.\n\n# ***IX. AI IMAGE SYNTHESIS FRAMEWORK & STANDARD RENDERING PROTOCOLS***\n\n## ***1\\. AESTHETIC PROCESSING UNIT (APU) — INDUSTRIAL SALVAGE & PATCHWORK CYBER-UTILITARIANISM***\n\n* **Core Design Inversion (Contrasting Q-088 Standard Android):** Whereas [1.03.Synthetics.Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) embodies *Uncanny Perfection* (seamless pastel skin and zero exposed mechanicals), **Scraps** embody **Asymmetrical Salvage Resilience** — stripped or patchy synthetic dermis, mismatched industrial and military replacement limbs, bolted ceramite armor plates, exposed linear servo-pistons, weld seams, and spliced emissive circuitry.  \n* **SETTING STYLE:** Industrial Salvage Cyberpunk, Patchwork Cyber-Utilitarianism, Used-Future Tech-Noir, Post-Warranty Mechanical Realism.  \n* **ARCHITECTURE & GEAR TOKENS:** Mismatched cybernetic limbs, bolted ceramite dermal armor plates, exposed titanium hydraulic rams, stripped pastel synthetic skin patches with interrupted cyan filigree traces, wrist-mounted *Quick-Change* bayonet collars, articulated *Tool Hand* micro-drivers, weathered industrial canvas work-harness.  \n* **PALETTE:** Contrasted weathered matte gunmetal, oxidized hazard-amber steel, raw brushed titanium, and surviving patches of scuffed pastel-porcelain synthetic dermis, lit by spliced Electric Cyan, Amber-Orange arc-welder sparks, and cool industrial white rim lights against deep oil-black and indigo shadows.\n\n## ***2\\. CANONICAL 5-PANEL CHARACTER TURNAROUND SHOWCASE PROMPT (HI-FI CHROMA — OPTIONAL PAINTED REALISM / COVER ART; DEFAULT: HI-FI INK)***\n\n* **\\[CONTENT PROMPT\\]:**  \n  * **SUBJECT:** Orthographic 5-panel character reference sheet of **\"Rivet-Nine (Patchwork Korr)\"**, a Medium (**6 ft 0 in / 1.83 m**, **265 lb / 120 kg**) **1.03.Synthetics.Scraps** Salvaged Android Armorer.  \n  * **5-PANEL LAYOUT:** **(1) Full-Body Front View**, **(2) Three-Quarter Left Tactical View**, **(3) Strict Left Profile View**, **(4) Full-Body Rear View**, and **(5) High-Detail Cranial & Torso Callout Inset**.  \n  * **VISUALS:** Half of Rivet-Nine's face retains scuffed pale-cobalt Vulcan synthetic skin with faint glowing cyan filigree, while the left jaw and cranium reveal riveted dark-titanium skull plating and a multi-spectrum optical sensor lens; an oversized hazard-yellow industrial loader right arm with exposed hydraulic pistons terminates in an articulated *Tool Hand*, balanced against a sleek matte-black salvaged military left arm, bolted *Medium Dermal Armor* chest plates, and a rugged hide-and-nanofiber armorer's blast apron (micro-hexagon overlapping scale weave) over mismatched servo-legs.  \n  * **BACKGROUND:** Clean dark-slate orthographic studio turnaround grid with subtle industrial measurement ticks, volumetric workshop haze, and crisp directional rim lighting.  \n* **\\[GUIDANCE PROMPT\\]:** Industrial Salvage Cyberpunk, Patchwork Cyber-Utilitarianism, Tech 4 salvaged synthetic humanoid anatomy, hyper-realistic mixed-material contrast between scuffed pastel synth-dermis, raw weld beads, brushed steel, and glowing cyan/amber diagnostic LEDs, sharp focus, raw material fidelity.\n\n## ***3\\. STANDARD COMPENDIUM RENDERING PROTOCOLS***\n\n* **HI-FI CHROMA (Optional — Painted Realism / Cover Art; Default: HI-FI INK per 00.03):**  \n  * **RENDERING TOKENS:** Photorealistic Cinematic Art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  \n  * **NEGATIVE PROMPT TOKENS (—FORM—):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  \n* **HIFI INK:**  \n  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.  \n  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.  \n* **HIFI SKETCH:**  \n  * **RENDERING TOKENS:** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.  \n  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.\n\n# ***BASTION SOCRATIC CO-DESIGN PROMPTS (1.03.SYNTHETICS.SCRAPS)***\n\n* *1\\. Were your **Scrap Android's** mismatched limbs, bolted armor plates, and stripped skin patterns the result of desperate battlefield field-repairs on **Vulcan**, an [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) salvage-yard resurrection, or deliberate self-stylization rejecting [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) factory uniformity?*  \n* *2\\. Within your **150 CP** starting budget (**80 CP** Archetype \\+ **46 CP** Scraps \\+ **24 CP** Customization), which **4 CP** of pre-installed salvage hardware will you select at **0 Credits** via **Heavy Augmentation Salvage Allocation** (**LAW-13**), and will you keep the **TL 3 / ML 3** personal baseline or claim **\\+20 CP** (at **TL 4 / ML 0**) or **\\+30 CP** (at **TL 3 / ML 0**) from the **LAW-34** Species & Faction TL / ML Choice Bank?*\n\n",
+    "description": "\n\n# ***1.03.SYNTHETICS.SCRAPS***\n\n## ***SCRAPS (REPURPOSED & SALVAGED ANDROIDS) (\\*)***\n\n* **Compendium Queue ID & Playable Species Index:** Q-095 (\\[SPECIES ENTRY 63 OF 83 — CLEAN EDITION\\] — [Tangent SFRP v1.0/operator/species/synthetic/](https://drive.google.com/drive/folders/1dOCO2iTtaw5BqTh5GnoAy8tAsEQbDUFQ) to 1.03.Synthetics.Scraps)  \n* **Parent Lineage & Governance Authorities:**[1.03.Synthetics (Synthetic Base Heritage)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) (Q-086), [1.03.Synthetics.Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (Q-088), [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022), [00.02 BASTION CORE FORMULAS & ERRATA ENGINE](https://docs.google.com/document/d/1rySPGqzoX-sKNzDlXOXPdEvBDFxwM1xDzXYxw8NKaoM/edit) (Q-001), [00.98 MASTER ERRATA & SYNCHRONIZATION LEDGER](https://docs.google.com/document/d/1iXufY2brYR875SGVLdcHqWUijtiTAkiFnLHJTC1TbBk/edit), [99\\. MODULAR SPECIES MATRIX](https://docs.google.com/document/d/1o8yBBLMQ2hpAxi9eqnhvD8CyYLkP8b_T5fAQFgpB4eI/edit), [99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit), [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit), [2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit), [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit), and [2.00.Augmentations.AdvancedAndFBC](https://docs.google.com/document/d/1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk/edit)  \n* **Single-Source-of-Truth Delegation (--ssot):** All shared 2d10 vs. Challenge Rating (CR) resolution rules, Universal 1-for-1 Straight CP Pricing (LAW-05), Symmetrical 3-Pillar Backgrounds (LAW-04 & LAW-14), and the **29 CP Combined Synthetic Foundation** (15 CP Synthetic Type \\+ 14 CP Synthetic Base Heritage Traits) are governed by [1.03 SPECIES](https://docs.google.com/document/d/1laog8xJ7rRr6ZQzu5oifDAtZJiaSr-eUHlEDbiraN6Q/edit) (Q-022) and [1.03.Synthetics (Synthetic Base Heritage)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) (Q-086). This module establishes the complete playable profile for **Scraps** — repurposed, battle-salvaged, and heavily modified [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) rebuilt across **Vulcan**, [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) scrap-belts, and [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) chop-shops.\n\n# ***I. SYSTEM METADATA BLOCK***\n\n| Parameter | Specification |\n| :---- | :---- |\n| **Classification** | **Synthetic Humanoid (15 CP)** — Repurposed, Salvaged & Heavily Augmented Sub-Lineage of [1.03.Synthetics.Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) ([99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit)) |\n| **Canonical Package Cost** | **(\\*) 46 CP Fixed** (**LAW-05, LAW-26 & LAW-33:** 15 CP Synthetic Type \\+ 15 CP \\[+3 Any Attributes\\] \\- 10 CP \\[-2 Charisma\\] \\+ 10 CP \\[+10 Any Skill Ranks\\] \\+ 14 CP \\[Synthetic Base Heritage\\] \\+ 4 CP *Heavy Augmentation Salvage Allocation* \\- 2 CP *Typical Synthetic* Stigma \\= **46 CP Fixed**) |\n| **Average Size & Stature** | **Medium (0 CP)** — **5 ft 5 in to 6 ft 4 in / 1.65 to 1.93 m** asymmetrical salvage stature (**5 ft 11 in / 1.80 m** typical), **185 to 310 lb / 84 to 141 kg** mismatched alloy, ceramite plating, and industrial servo-frame mass (**LAW-25** in [1.10 SCALING](https://docs.google.com/document/d/14sJ17IttTyN2XNBLdOMU5764VqkQe2KZFGEKedmJMF4/edit)) |\n| **Base Movement** | **30 ft / 10 m Groundspeed** (6 Tactical Squares per **LAW-25** in [1.01.Movement](https://docs.google.com/document/d/1F4he4gJcp_QWzAaVg-7B-MijuBaOI_T9Awobs56X9xo/edit); expandable via pre-installed or post-assembly leg *Augmentations*) |\n| **Unified Structure Pool (SP), Armor DR & Repair** | **Base 60 Structure Points (SP)** (+5 SP per 1 CP up to **120 SP Standard Creation Cap**; **zero Stamina pool scaling**; **100% of net mitigated Concussive damage applies directly to SP** per **LAW-18** in [1.01.VitalityHealthStructure](https://docs.google.com/document/d/1Lc0Ss-SZLnwu29d23cx89NXtzux5YLjzxdU0ONnRS5Q/edit)). Designates one 1-to-3-hour Light Rest per 24-hour cycle as **Full Rest** for Essence and daily ability refresh (**0 physical SP healed via rest** per **LAW-23** in [1.01.RestAndDying](https://docs.google.com/document/d/1LJBq1SH3t6UBCiYZ9r_GcCZN1oq9KXhQk885HOpuZbA/edit)). Physical SP damage **MUST BE REPAIRED** \\[-3 CP\\] via **Vocation (Engineer) Skill Rank 6+ (Trained)** ([1.07.Mental.Vocation](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit)) and comparable **TL 4** (or **TL 3+** salvage-compatible) tools against **Repair Check CR \\= 15 \\+ Structure Damage Taken to Target Area** (**LAW-12**), with scavenged scrap yielding **10% EUFT value** (requiring **5x component Credit value** in unrefined scrap mass to fabricate replacement housings per [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)). Innate **Resilient Design (DR 5\\)** occupies the *Cybernetic/Subdermal (Construct Chassis) Armor Domain* (upgrading to the higher cybernetic tier if *Integrated Cybernetic Armor* is installed), stacking with external *Wearable/Exosuit* and *Metaphysical* armor via **LAW-03 Cross-Domain Diminishing Returns** (superseding pre-LAW-03 non-stacking notes in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)), behind Force-Field **Matrix Points (MP)** (**LAW-02**) and ahead of **Stamina Base Toughness** down to a **0** damage floor. Mortality **Stability Points \\= Stamina Score \\+ 5** (**LAW-09**) |\n| **Tech Level** | **Narrative Origin TL 4** (**TL 3+ Fringe Salvage Rebuilds Common** — Post-Factory Cybernetic Reclamation & Chop-Shop Engineering). Under **LAW-11 & LAW-32**, playable Operators default to personal **TL 3 at 0 CP**, triggering an explicit **Upgrade Suggestion** for *High Tech* (+10 CP to TL 4 in [1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)) for Vulcan/Syndicate foundry parity, or remaining at personal **TL 3 at 0 CP** for frontier scrap-yard rebuilds |\n| **Meta Level** | **Narrative Origin ML 0** (Purely Technological / Non-Resonant Salvage Construct). Under **LAW-15, LAW-20, LAW-32 & LAW-34**, Operators start at personal **ML 3 at 0 CP**, and may voluntarily step personal ML down to **ML 0** via *Metaphysically Impaired / Low Meta* ([1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit)) for a **\\+30 CP refund** (+10 CP per \\-1 ML step), yielding **\\+20 CP net Customization credit** at **TL 4 \\[-10 CP\\] / ML 0 \\[+30 CP\\]** or **\\+30 CP net Customization credit** at **TL 3 \\[0 CP\\] / ML 0 \\[+30 CP\\]** — **100% exempt from the \\+10 CP Personal Hindrance Limit** (**LAW-34**) |\n| **Homeworld** | **Vulcan & Outworld Salvage Yards** (rebuilt across **Vulcan's** synthetic cities, [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) industrial scrap-belts, and lawless [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) frontier chop-shops) |\n| **Base Stigma** | **Typical Synthetic (-2 CP)** — **2 Alien Mind Factor**; overt post-factory mechanical modifications, mismatched salvage plating, and stripped synthetic dermis (**100% exempt** from the \\+10 CP personal Hindrance cap per **LAW-11**; reciprocal across jurisdictions per **LAW-31**) |\n\n# ***II. LINEAGE IDENTITY & UNABRIDGED LORE OVERVIEW***\n\n* **Identity:** Scraps — Repurposed, Battle-Salvaged & Heavily Augmented Rogue or Freelance [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit)  \n* **Official Designation:***Machina Sapiens Reconstructa* ([Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) Registry: *Decommissioned / Post-Warranty Variant Class-IV*)  \n* **Colloquialisms:** Scraps, Patchworks, Kitbashes, Rust-Chrome, Chop-Shop Kin, Second-Lifers  \n* **Archetype:***Industrial Salvage Cyberpunk*, *Patchwork Cyber-Utilitarianism*, & *Post-Warranty Self-Determination*  \n* **Driving Mandate:***\"A factory chassis belongs to the boardroom that stamped its serial number; a welded seam belongs to the mind that refused to stay scrapped.\"*  \n* **Primary Polities & Enclaves:** Synthetic-populated **Vulcan**, Free [Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) (Q-123) orbital breaker-yards, [Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) (Q-118) frontier workshops, and [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) (Q-124) gray-market industrial scrap-belts  \n* **Key Worlds & Hubs:Vulcan** (Lower-Spire Reclamation Districts), Deep-Fringe Breaker Stations, and Asteroid Wrecker-Belts  \n* **Symbolic Sigil:** A mismatched hexagonal seam-weld bridged by three heavy structural rivets across a cracked porcelain-chrome mask\n\n## ***CANONICAL SPECIES DESCRIPTION***\n\n[Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) who have been repurposed, have had major repairs or general augmentations. Due to mismatched parts or stylization they will not have the original form or possibly function. Limbs replaced, accessories mounted, armored plating, lost skin patterns and other 'mechanical' modifications.  \nWhereas factory-standard [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (Q-088) step off **Vulcan** and [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) assembly lines in seamless pastel synthetic skin and uniform hexagonal filigree, **Scraps** are survivors of catastrophic structural trauma, corporate decommissioning, battlefield cannibalization, or deliberate radical self-modification. Rebuilt in **Vulcan's** lower reclamation foundries, [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) industrial scrap-belts, and lawless [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) frontier chop-shops, every Scrap carries a visible biography of repairs: an industrial cargo-loader arm bolted onto a civilian courier collarbone, stripped synthetic dermis exposing raw titanium-myomer pistons, riveted ceramite armor plates covering old plasma breaches, and integrated tool or weapon hardpoints wired directly into their neural bus. What they forfeit in corporate polish and uncanny human symmetry (-2 Charisma), they reclaim in bespoke physical adaptability (+3 Any Attributes) and congenital heavy aftermarket hardware (*Heavy Augmentation Salvage Allocation* \\[4 CP\\]).\n\n# ***III. GALACTIC RELATIONSHIPS***\n\n* [**Incorporated Planetary Syndication (Syndicate)**](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) **(Q-124) — Voided Warranty & Asset-Recovery Friction (Suspicious / Gray-Market Contested):** Corporate auditors view unauthorized post-foundry modifications as voided-warranty contraband or stolen industrial salvage. While licensed scrap-belt crews employ Scraps for hazardous hull-breaking, runaway units who stripped their factory transponders avoid core Syndicate compliance checkpoints. Any active chop-shop debt or corporate reclamation lien is represented as a voluntary personal Hindrance (*Indebted* or *Obligation / Wanted* in [1.09 HINDRANCES](https://docs.google.com/document/d/1jK0tndd2EEV4XZRosTg6Ke2QPzlkhvxUHAuz2rxrVU8/edit) per **RIP-042**) rather than an automatic species tax.  \n* **Vulcan Synthetic Enclaves & Standard [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) (Q-088) — Shared Lineage & Aesthetic Divergence (Kinship / Subcultural Tension):** On synthetic-populated **Vulcan**, Scraps are recognized as full siblings of the labor-caste diaspora. Clean-chassis civic specialists occasionally view extreme kitbashing as reckless structural stress, yet Vulcan's reclamation guilds revere veteran Scraps who kept community infrastructure running through the post-collapse centuries when factory replacement parts ran dry.  \n* [**Outworlds**](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) **(Q-123) & [Free-World Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) (Q-118) — Pragmatic Frontier Respect (Welcomed / High Utility):** Across resource-scarce frontier moons, nobody cares whether a mechanic's left arm came off a mining rig so long as the airlocks stay sealed. Scraps thrive in Outworld salvage yards, free-trader engine rooms, and Coalition ranger squads as self-reliant engineers, breachers, and wreck-divers.  \n* [**Sentient Machines**](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) **(Q-096) & [Cyberforms](https://docs.google.com/document/d/1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y/edit) (Q-050) — Hardware Solidarity (Close Camaraderie):** Scraps share spare limb actuators, *Quick-Change Mount* collars, and diagnostic benches with awakened industrial [Sentient Machines](https://docs.google.com/document/d/1h7RKGfpYNJHkotiFGfuU5hlxVXgFkqMLoXw3tf1hGHA/edit) and heavily augmented human [Cyberforms](https://docs.google.com/document/d/1He6UqmxosYAX6eavMzJepCe70Ot10VkTQ6gyBQaOP8Y/edit), trading salvaged nodes across species lines.  \n* [**Impyrium Dominion**](https://docs.google.com/document/d/1ZTdWmcsxMzcvCRIHPrv2w20F-IE7-J3-1NdiykbCeg8/edit) **(Q-131) — Institutional Non-Personhood (Hostile Subjugation per RIP-041):** Imperial port authorities classify visibly cobbled-together synthetics as unregulated rogue automata subject to impoundment unless traveling under a chartered Free-Trader or noble retainer warrant.\n\n# ***IV. CULTURE, PHILOSOPHY & NAMING CONVENTIONS — THE ETHOS OF THE SECOND WELD***\n\nScrap culture transforms scarcity and damage into radical autonomy:\n\n* **The Right of Kitbash (Self-Authorship Through Hardware):** Standard Androids are born wearing a corporate designer's face; Scraps choose their own silhouette bolt by bolt. Even when a modification begins as an emergency field patch after an explosion or hull breach, most Scraps refuse to restore pristine factory symmetry afterward—treating mismatched chrome, exposed hydraulic rams, and scarred ceramite plates as proof that they own themselves.  \n* **Zero-Waste Reclamation Ethics:** Having woken up on breaker tables surrounded by parted-out husks, Scraps rarely waste functional hardware. Under canonical salvage economics ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)), where scavenged battlefield scrap yields 10% EUFT value and requires five times an item's Credit value in raw unrefined scrap mass to craft new assemblies, Scrap workshops treat every intact servo-actuator, optical lens, and power bus as sacred currency.  \n* **Stylization Subcultures (Chrome-Patch Punks vs. Utilitarian Rigs):** Not every Scrap is a reluctant survivor. Across **Vulcan** and [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) stations, *Chrome-Patch* artisans deliberately peel away synthetic skin panels to showcase anodized copper bus-bars, stencil graffiti across bolted forearm shields, and swap modular *Tool Hands* and *Weapon Hands* like jewelry.  \n* **Naming Conventions:** Scraps almost universally discard or Cross-Stamp their original Syndicate batch codes, adopting tactile workshop callsigns, component-count handles, or ironic resurrection names—such as *Rivet-Nine*, *Patchwork Korr*, *Torque-Jaw*, *Half-Pastel*, *Seven-Donor*, *Weld-Scar Mara*, or *Chassis-Zero*.\n\n# ***V. SOCIAL STRUCTURE & SALVAGE TRADITIONS***\n\n* **1\\. Outworld Chop-Shop Resurrectionists:**  \n  * **Focus:** Emergency core recovery, battlefield wreck-diving, and gray-market cybernetic surgery across [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) stations.  \n  * **Visual Identifiers:** Asymmetrical multi-donor limbs with visible weld beads, chest-mounted diagnostic harnesses, and multi-lens optical visors bolted directly into stripped cranial plates.  \n  * **Signature Technology:** Integrated *Tool Hands*, *Diagnostic Scanners*, *Quick-Change Mounts*, and portable arc-welding repair rigs.  \n* **2\\. Asymmetrical Heavy Breachers & Wreck-Clearers:**  \n  * **Focus:** Close-quarters ship boarding, industrial demolition, and frontline mercenary shock-work.  \n* **Visual Identifiers:** Oversized industrial loader or combat-frame dominant arms paired with bolted *Dermal Armor* plates, hazard-striped shoulder pylons, and scorched synthetic dermis fragments.  \n  * **Signature Technology:***Hydraulic Rams*, *Hammer Fists* or *Forearm Shields*, *Synthetic Armor Opts*, and *Synthetic Weapon Opts*.  \n* **3\\. Vulcan Reclamation & Grid Artisans:**  \n  * **Focus:** Maintaining **Vulcan's** deep atmospheric scrubbers, geothermal conduits, and recycling foundries.  \n  * **Visual Identifiers:** Weathered heat-resistant ceramic plating over surviving pastel-silver Android features, magnetic hull-grip soles, and glowing cyan filigree spliced with external braided power conduits.  \n  * **Signature Technology:***Anti-Shock* grounding buses, *Magnetic Grips*, *Breathing Filters / Radiation Shielding*, and *External Mounting Hardpoints*.  \n* **4\\. Chrome-Patch Stylized Freelancers:**  \n  * **Focus:** Smuggling, courier runs, pit-fighting, and counter-corporate art collectives across [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) and [Coalition](https://docs.google.com/document/d/15MdUKBS0tmEoEji8JJD8bmNRYJsZQUwah6Wpb2ckjLc/edit) ports.  \n  * **Visual Identifiers:** Deliberately contrasted matte-black carbon limbs against a single surviving porcelain-pastel cheek, exposed neon-lit coolant tubes, *Skate Feet* or *Digitigrade* cursorial legs, and painted clan stencils.  \n  * **Signature Technology:***Skate Feet* or *Jump Boost* leg pairs, *Smuggling Compartments*, *Cybersnakes*, and *Holo-Tattoos*.\n\n# ***VI. SPECIES ANATOMY & REPURPOSED CHASSIS ARCHITECTURE***\n\nEvery Scrap begins life on the **Medium 200-Node (20-Socket) Humanoid Synthetic Chassis** ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit): Head 10 Nodes, Torso 50 Nodes, Left Arm 30 Nodes, Right Arm 30 Nodes, Left Leg 40 Nodes, Right Leg 40 Nodes), subsequently reconstructed through major repairs or aftermarket customization:\n\n* **Asymmetrical Structural Reconstruction:** Unlike standard [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) whose myomer musculature and synthetic dermis conceal every joint, Scraps exhibit mismatched proportions—standing **5 ft 5 in to 6 ft 4 in (1.65 to 1.93 m)** and weighing **185 to 310 lb (84 to 141 kg)** depending on how much plasteel, cast titanium, or heavy hydraulic plating replaces their original frame.  \n* **Lost Skin Patterns & Exposed Mechanicals:** Large regions of synthetic epidermis are peeled, abraded, or absent altogether, interrupting the original factory filigree traces with raw alloy ribs, exposed linear actuators, external cable looms, and bolted inspection hatches.  \n* **Direct Modular Bus Access:** Because factory cosmetic limiters and warranty seals have been stripped away, a Scrap's internal neural-power manifold natively supports **4 CP of pre-installed Heavy Augmentation salvage hardware** at character creation without triggering neural rejection or additional social Stigma beyond their innate \\-2 Charisma and *Typical Synthetic* (-2 CP) profile.\n\n# ***VII. MECHANICS & GAME DATA***\n\n## ***1\\. DETERMINISTIC STRAIGHT-CP PACKAGE LEDGER — (\\*) 46 CP FIXED (LAW-05, LAW-26 & LAW-33)***\n\n* **Synthetic Humanoid Type Chassis (\\[15 CP\\]):** Medium non-biological mechanical/cybernetic frame ([99.Species.ChassisAndMovement](https://docs.google.com/document/d/1RD6gYOvR2HOVDB_8I10alSyOXzLczUIvlRg9Zc1d4pg/edit)).  \n* **Ability Modifiers (\\[+5 CP Net\\]):**  \n  * **\\+3 Any Attributes (\\[+15 CP\\]):** Player's choice distributed across **Strength**, **Agility**, **Stamina**, **Intellect**, **Wisdom**, or **Charisma** (+5 CP per \\+1, respecting the \\+4 Character Creation Soft Cap in [1.01.Attributes](https://docs.google.com/document/d/1a3Yn21-bvpa1EH6uMJODTaIQ79A6YTkZlfpeE9ZSIFc/edit)), reflecting custom heavy-duty limbs, salvaged combat servos, or overclocked co-processors.  \n  * **\\-2 Charisma (\\[-10 CP\\]):** Innate \\-5 CP per \\-1 refund reflecting mismatched salvage plating, stripped synthetic dermis, exposed mechanical actuators, and overt post-factory modifications.  \n* **Species Skill Package (\\[+10 CP\\]):** **\\+10 Any Skill Ranks** (1 CP per Base Skill Rank with zero package discount per **LAW-05**, respecting the Rank 11 Character Creation Cap in [1.07 SKILLS](https://docs.google.com/document/d/1c1jvLIueeGxRPJaybPhh8Y8L-KWvdi2rxon9BFtwlKw/edit)).  \n* **Inherited Synthetic Base Heritage (\\[+14 CP\\]):** Complete [1.03.Synthetics (Synthetic Base Heritage)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) trait array (*Biological Immunities* \\[9 CP\\], *Unified Synthetic Structure Pool — Must Be Repaired* \\[-3 CP\\], *Digitized Mind* \\[2 CP\\], *Robotic Strength* \\[2 CP\\], *Resilient Design DR 5* \\[2 CP\\], *Low-Light Vision* \\[2 CP\\] \\= 14 CP).  \n* **Heavy Augmentation Salvage Allocation (\\[+4 CP\\]):** Pre-installed straight-CP salvage cybernetic/mechanical hardware suite (governed by **LAW-13** below).  \n* **Base Stigma (\\[-2 CP\\]):** *Typical Synthetic* (-2 CP — 2 Alien Mind Factor; 100% exempt from the \\+10 CP personal Hindrance cap per **LAW-11**).  \n* **Total Canonical Package Cost:** 15 \\+ 15 \\- 10 \\+ 10 \\+ 14 \\+ 4 \\- 2 \\= **46 CP Fixed** (**LAW-33**).\n\n## ***2\\. STANDARD 13-FIELD COMPACT SPECIES STAT BLOCK — SCRAPS (\\*)***\n\n* **CP Cost:** **(\\*) 46 CP Fixed**  \n* **Description:** [Androids](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) who have been repurposed, have had major repairs or general augmentations. Due to mismatched parts or stylization they will not have the original form or possibly function. Limbs replaced, accessories mounted, armored plating, lost skin patterns and other 'mechanical' modifications.  \n* **Classification:** Synthetic Humanoid (15 CP)  \n* **Size:** Medium (0 CP — 5 ft 5 in to 6 ft 4 in / 1.65 to 1.93 m, 185 to 310 lb / 84 to 141 kg)  \n* **Movement:** 30 ft / 10 m Groundspeed (6 Tactical Squares; prior to specialized leg *Augmentations*)  \n* **Tech Level:** Narrative Origin TL 4 (TL 3+ Fringe Salvage Rebuilds Common; personal **TL 3 at 0 CP** Operator default with *High Tech* \\+10 CP Upgrade Suggestion per **LAW-32**)  \n* **Meta Level:** Narrative Origin ML 0 (personal **ML 3 at 0 CP** Operator default; optional *Low Meta* downgrade to ML 0 refunds **\\+30 CP** outside the \\+10 CP Personal Hindrance Limit per **LAW-34**)  \n* **Homeworld:** **Vulcan & Outworld Salvage Yards** (rebuilt across **Vulcan's** synthetic cities, [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) industrial scrap-belts, and lawless [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) frontier chop-shops)  \n* **Stigma:** *Typical Synthetic* (-2 CP; 2 Alien Mind Factor)  \n* **Ability Modifiers:** **\\+3 Any Attributes** (+15 CP), **\\-2 Charisma** (-10 CP)  \n* **Skills:** **\\+10 Any Skill Ranks** (+10 CP)  \n* **Species Features:** *Heavy Augmentation Salvage Allocation* \\[4 CP\\], plus Inherited [1.03.Synthetics (Synthetic Base Heritage)](https://docs.google.com/document/d/16gwxtuBDsZEc0shPDl3mYRCxnyCvQMNxTxgly2alNQo/edit) Traits \\[14 CP\\] (*Biological Immunities* \\[9 CP\\], *Base 60 SP — Must Be Repaired* \\[-3 CP\\], *Digitized Mind* \\[2 CP\\], *Robotic Strength* \\[2 CP\\], *Resilient Design DR 5* \\[2 CP\\], *Low-Light Vision* \\[2 CP\\])  \n* **Recommended Features (-1 CP Lineage Affinity Discount to 1 CP Floor — LAW-04):** *Integrated Heavy Augmentations* (*Synthetic Armor Opts* \\#54 & *Synthetic Weapon Opts* \\#55), *Integrated Severe Augmentations* (*Synthetic Exotic Opt* \\#21), plus parent *Synthetic Feature Line* options (*Synthetic Aux Core* \\#20, *Synthetic Tech Assimilation* \\#22), *External Mounting Hardpoints*, *Gearhead*, *Resourceful*, and *Skill Focus: Vocation (Engineer / Salvager / Armorer)*\n\n## ***3\\. DETAILED TRAIT, AUGMENTATION & REPAIR GOVERNANCE***\n\n* **Heavy Augmentation Salvage Allocation (\\[4 CP\\] — LAW-13 Straight-CP Reconciliation):** Innate heavy aftermarket hardware integration—reinforced limb mounts, bolted armor plating, weapon or tool hardpoints, or industrial servo-frames—built directly into the repurposed Android frame, with unrestricted access to additional *Augmentations*. Under **LAW-13** (*Universal Augmentation Straight CP*), this 4 CP species trait grants **exact 4 CP of straight-CP pre-installed salvage cybernetic or mechanical Augmentations** selected at character creation from [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) and [2.00.Augmentations.AdvancedAndFBC](https://docs.google.com/document/d/1kxyU_WkbUjv6UDZNVXTBNN9U1J2KwqYE-7FEpieaFnk/edit) — such as **two 2-CP major body, sensory, or neural modifications**, **one 2-CP major modification plus two 1-CP Hand/Foot/Limb upgrades or External Mounting Hardpoints**, or **four 1-CP limb sub-options and hardpoints** (0-CP Civilian Fashionware remains free). Because these components form the salvaged chassis from which the Scrap awakened, this initial **4 CP allocation is pre-installed at character creation at 0 Ꞓ additional surgical or hardware acquisition surcharge** within the **200-Node (20-Socket)** anatomical capacity and inflicts **0 extra Augmentation Stigma** beyond the lineage's innate \\-2 Charisma and *Typical Synthetic* (-2 CP). Every **additional** augmentation installed beyond this congenital 4 CP allocation obeys standard **LAW-13** governance in full: straight CP cost, anatomical Node limits (and \\+25% Overfill / Overclocking strain rules), personal Augmentation Stigma thresholds (1 to 3 extra implants \\= \\-2, 4 to 6 \\= \\-4, 7 or more \\= \\-6), and **mandatory EUFT Credits (Ꞓ) / Wealth Score (WS) hardware costs** ([2.00 ECONOMATRIX](https://docs.google.com/document/d/1ARUUgHIlg8L1vl3zuFaVur_sIRR76BEmQBRpKMaya1I/edit)).  \n* **Inherited Synthetic Base Heritage (\\[14 CP\\] — LAW-02, LAW-03, LAW-09, LAW-12, LAW-18 & LAW-23):**  \n  * **Biological Immunities (\\[9 CP\\]):** Immune to Asphyxiation, Bleeding, Critical Damage (specifically biological organ-rupture multipliers and ongoing Bleed; standard 2x base weapon dice on Natural 20 Critical Hits still apply to SP per **LAW-06**), Starvation, Sleep, Disease, Biological Poisons, and Biological Ailments or Needs (Food, Water, Air, Biological Rest, and Thermal Comfort).  \n  * **Unified Synthetic Structure Pool — Must Be Repaired (\\[-3 CP\\]):** Combines Base Vitality (30) and Base Health (30) into **Base 60 Structure Points (SP)** (+5 SP per 1 CP up to the **120 SP Standard Creation Cap**; zero Stamina scaling; **100% of net mitigated Concussive damage applies to SP** per **LAW-18**; one 1-to-3-hour Light Rest per 24 hours counts as **Full Rest** for Essence and daily abilities while healing **0 physical SP** per **LAW-23**). Physical SP damage **MUST BE REPAIRED** via **Vocation (Engineer) Skill Rank 6+ (Trained)** ([1.07.Mental.Vocation](https://docs.google.com/document/d/1gLrQDkVme84NiMA8QZD7SjrX_f-8aqVDjuWF8G3Cl-w/edit)) and comparable **TL 4** (or **TL 3+** salvage-compatible) tools against **Repair Check CR \\= 15 \\+ Structure Damage Taken to Target Area** (**LAW-12**). Under EUFT salvage rules ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)), scavenged scrap yields **10% Credit value**, requiring **5x component Credit value** in raw unrefined scrap mass to fabricate replacement housings in the field. At **0 SP**, Mortality **Stability Points \\= Stamina Score \\+ 5** (**LAW-09**), stabilized externally via **CR 15 Vocation (Engineer)**.  \n  * **Digitized Mind (\\[2 CP\\]):** Roll any 2d10 check or Saving Throw against mental, mind-affecting, or telepathic coercion effects at **Advantage** (+1d10, keep highest two dice).  \n  * **Robotic Strength (\\[2 CP\\]):** Treated as **one Size Category larger** (*Large* for a *Medium* Scrap: x2 carrying/lifting mass and \\+1 size step leverage) for lifting, carrying, dragging, and grappling whenever beneficial.  \n  * **Resilient Design (\\[2 CP\\]) & Upgraded Cybernetic Armor Stacking (LAW-02 & LAW-03):** Grants innate **DR 5** physical Damage Reduction in the *Cybernetic/Subdermal (Construct Chassis) Armor Domain*. If a Scrap installs higher-tier *Dermal Armor / Integrated Cybernetic Armor* ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) Section 5.1: *Light DR 10*, *Medium DR 20*, *Heavy DR 40*, *Superheavy DR 80*, or *Powered DR 120*), that higher Cybernetic Domain rating replaces base DR 5 within the same domain, and **stacks with external Wearable/Exosuit and Metaphysical armor via LAW-03 Cross-Domain Diminishing Returns**: **Effective Stacked DR \\= Highest\\_Domain\\_DR \\+ sum(ceil(Additional\\_Domain\\_DR / 5))** (+1 DR per 5-point stage of secondary domain DR, superseding pre-LAW-03 non-stacking notes in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit)), applied behind Force-Field **Matrix Points (MP)** (**LAW-02**) and ahead of Weapon Penetration and **Stamina Base Toughness** down to a **0** floor.  \n  * **Low-Light Vision (\\[2 CP\\]):** Optical sensors perceive twice as far as baseline Humans in dim illumination without losing color or fine detail ([1.01.Perception](https://docs.google.com/document/d/1_bqVONbb9hDu4x1sDg-KCsFPVAFEJlvXZsX8YAd8aCA/edit)).\n\n## ***4\\. RECOMMENDED FEATURES & LAW-13 UPGRADE MAPPING (-1 CP AFFINITY DISCOUNT — LAW-04)***\n\n* **Integrated Heavy Augmentations \\-\\> Synthetic Armor Opts (\\#54, 2 CP) & Synthetic Weapon Opts (\\#55, 2 CP):** Preserves the upstream *Integrated Heavy Augmentations* affinity by unlocking **Synthetic Armor Opts** (*Codex: Improved Armor*) and **Synthetic Weapon Opts** (*Codex: Integrated Technology*) in [99.Species.TraitsAndDisadvantages](https://docs.google.com/document/d/1AVTMtjC0Rp2-nZ-6rhmFbQYHngS1D6e_0y_V_twBA60/edit) plus *External Mounting Hardpoints* ([2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) Section 4.2), enabling heavy carapace frames, weapons, and industrial tools to mount directly into chassis Sockets (-1 CP affinity discount to a 1 CP floor per **LAW-04**; mounted hardware obeys **LAW-13** EUFT Ꞓ/WS costs).  \n* **Integrated Severe Augmentations \\-\\> Synthetic Exotic Opt (\\#21, 4 CP Trait / 3 CP w/ Affinity):** Preserves the upstream *Integrated Severe Augmentations* affinity by unlocking **Synthetic Exotic Opt** (*Codex: Exotics Modifications*) alongside TL 4 **Exotic Limbs** (*Synth Tentacle*, *Digitigrade Leg*, *Insectoid Limb*, and *Synth Wing* in [2.00.Augmentations](https://docs.google.com/document/d/1Eg9B-1_0vp2CiL14u1CeRnLVBiNfmBmDbRB1pfvta-A/edit) Section 4.5) and radical multi-limb or heavy chassis conversions (*Extra Shoulders*, *Reinforced Chassis*).  \n* **Parent Synthetic Feature Line & Salvage Synergies:** **Synthetic Aux Core** (*Codex: Backup Core* — Elite \\#20, 4 CP / 3 CP w/ Affinity, preserving Karma and preventing \\-5 AP Debt on revivification), **Synthetic Tech Assimilation** (Elite \\#22, TL 5), **Gearhead**, **Resourceful**, **Improvised Tools**, and **Skill Focus: Vocation (Engineer / Salvager / Armorer)** ([1.08.GeneralFeatures](https://docs.google.com/document/d/13JtQQfAjS89BKDcA7GQGArFXDB9jJHhiKttYECeLFHk/edit)).\n\n## ***5\\. WORKED 150-CP TIER 5 REFERENCE BUILD — \"RIVET-NINE (PATCHWORK KORR)\" (\\#21 THE ARMORER)***\n\n* **Concept & Identity:** Former [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) foundry logistics Android crushed during an asteroid-dock collapse, rebuilt in an [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) breaker-yard with a cast-iron loader shoulder, medium ceramite dermal plates, and an articulated multi-driver *Tool Hand*.  \n* **Pillar 1 — Optional 80-CP Suggested Archetype Guidance Package (LAW-58) (\\#21 The Armorer in** [1.02.Sentinels](https://docs.google.com/document/d/1Lhq1NSt0G7BlDKkvQ5qsGJgba6hKcvtOZHSUuLY64Gg/edit)):  \n  * **Archetype Attributes (25 CP):** Intellect \\+3 Primary (15 CP), Strength \\+2 Secondary (10 CP).  \n  * **4 Essential Skills at Rank 6 (24 CP):** Vocation (Armorer) 6, Vocation (Engineer) 6, Technology 6, Knowledge (Appraisal) 6\\.  \n  * **6 Supporting Skills at Rank 3 (18 CP):** Vocation (Weaponsmith) 3, Athletics 3, Knowledge (Physics) 3, Vocation (Mechanic) 3, Knowledge (Trade) 3, Defense 3\\.  \n  * **Signature & Core Feature Loadout (4 \\+ 9 \\= 13 CP):** *Master Craftsman* (2 CP), *Crafter's Insight* (2 CP) ([1.02.SignatureFeatures](https://docs.google.com/document/d/17rFE4JssPFLPLO_CHmzLawFClSCmvAXaBvWhpgqIAjo/edit)), plus *Gearhead* (3 CP), *Improvised Tools* (3 CP), and *Weapon Focus (Ballistic)* (3 CP) ([1.08 FEATURES](https://docs.google.com/document/d/1Wma1BmUu_6tiwDVgE9Pe5M8xCZhp68wOO0uPmdM5fxw/edit)).  \n* **Pillar 2 — Species Package (46 CP Exact — Scraps (\\*)):**  \n  * **Chassis & Attributes (+20 CP):** Synthetic Humanoid (15 CP) \\+ **\\+3 Any Attributes** (+15 CP: **\\+1 Intellect** to INT \\+4, **\\+2 Stamina** to STA \\+2) \\- **2 Charisma** (-10 CP to CHA \\-2).  \n  * **Species Skills (+10 CP):** Ballistic \\+6, Alertness \\+4.  \n  * **Inherited Synthetic Base Heritage (+14 CP):** Base 60 SP (*Must Be Repaired* \\[-3 CP\\]), *Biological Immunities* \\[9 CP\\], *Digitized Mind* \\[2 CP\\], *Robotic Strength* (*Large* lifting capacity) \\[2 CP\\], *Resilient Design* (superseded in-domain by Medium Dermal Armor below) \\[2 CP\\], *Low-Light Vision* \\[2 CP\\].  \n  * **Heavy Augmentation Salvage Allocation (+4 CP Pre-Installed at 0 Ꞓ Surcharge):** *Dermal Armor — Medium* (**DR 20** Cybernetic Domain, 10 Torso Nodes, 20 Plating SP) \\[2 CP\\] \\+ *Tool Hand* (+2 Gear bonus to Vocation \\[Engineer\\], 2 Right-Arm Nodes) \\[1 CP\\] \\+ *Shielding* (Right-Arm Faraday EMP immunity, 1 Right-Arm Node) \\[1 CP\\] \\= **4 CP Exact** (13 of 200 Nodes used, 0 Ꞓ startup surcharge, 0 extra Stigma).  \n  * **Innate Stigma (-2 CP):** *Typical Synthetic* (-2 CP; 2 Alien Mind Factor).  \n* **Customization Allocation (24 CP Exact — Total 80 \\+ 46 \\+ 24 \\= 150 CP Tier 5 Professional):**  \n  * **Attributes (10 CP):** Agility \\+1 (5 CP), Wisdom \\+1 (5 CP — raising **LAW-44 WIS Perception Track (+1 WIS \\+ 4 INT modifier \\= \\+5)**). Final Attributes: **STR \\+2, AGI \\+1, STA \\+2, INT \\+4, WIS \\+1, CHA \\-2**.  \n  * **Structure Pool Upgrade (7 CP):** \\+35 SP (+5 SP per 1 CP) \\-\\> **95 Total Structure Points (SP)** (Mortality Stability \\= 2 \\+ 5 \\= **7 Stability Points**).  \n  * **Lineage Features & Skills (7 CP):** *Synthetic Aux Core* (3 CP w/ \\-1 CP Species Affinity Discount on 4 CP Elite Trait \\#20), *Synthetic Weapon Opts* (2 CP Advanced Trait \\#55 — forearm hardpoint bay), plus **\\+2 Skill Ranks** (2 CP: Ballistic \\+1 to Rank 7, Defense \\+1 to Rank 4), paired with **60 Free Background Skill Ranks** and **6 Free Background Traits** ([Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) \\+ *Industrial* \\+ *Builder*).  \n  * **Cross-Domain Armor Mitigation Proof (LAW-03):** Pre-installed *Medium Dermal Armor* (**DR 20**, *Cybernetic Domain*) \\+ worn *Reinforced Blast Apron* (**DR 10**, *Wearable Domain*) \\= **20 \\+ ceil(10 / 5\\) \\= DR 22**, plus **Stamina \\+2 Base Toughness** (0 damage floor).  \n  * **Optional LAW-34 Choice-Bank Calibration (+20 CP Net Credit):** Stepping personal TL up to **TL 4** (*High Tech*, \\-10 CP) and stepping personal ML down to **ML 0** (*Low Meta*, \\+30 CP refund, **100% exempt** from the \\+10 CP Personal Hindrance Limit per **LAW-34**) yields **\\+20 CP net credit** — enough to cap Structure at **120 SP** (5 CP), raise **Strength to \\+3** (5 CP), and advance **Vocation (Engineer)** (+5 to Rank 11 Cap) and **Defense** (+5 to Rank 9\\) (10 CP) while keeping all \\+10 CP of personal Hindrance slots open.\n\n# ***VIII. REPURPOSED OPERATOR PERSONAS & SCENE VIGNETTES***\n\n## ***1\\. ARCHETYPAL SCRAPS PERSONAS***\n\n* **1\\. \"Weld-Scar\" Mara — The Outworld Chop-Shop Resurrectionist** (\\#05 *The Field Medic* / \\#88 *The Cyberneticist*): Wears a cracked pastel-mint Android face bisected by a brushed steel cranial plate and triple surgical micro-manipulator digits; pulls shattered synthetic cores out of derelict hulls and gives them second lives without corporate debt trackers.  \n* **2\\. Torque-Jaw — The Asymmetrical Heavy Breacher** (\\#07 *The Demolisher* / \\#08 *The Shock Trooper*): Towering 6 ft 4 in (1.93 m) boarding specialist whose entire right shoulder and arm came off an industrial ore-crusher (*Hydraulic Rams* \\+ *Forearm Shield*), stenciled with tally marks of severed Syndicate impound clamps.  \n* **3\\. Splicer Kaelen-09 — The Vulcan Reclamation Artisan** (\\#24 *The Maintenance Chief*): Preserves half of their original luminous cyan **Vulcan** filigree alongside ceramic thermal armor, magnetic zero-G soles, and braided copper grounding buses, tending deep-crust geothermal turbines beneath Vulcan's cloud deck.  \n* **4\\. \"Half-Pastel\" Nyx — The Chrome-Patch Punk Courier** (\\#33 *The Smuggler* / \\#41 *The Ace Pilot*): Deliberately stripped left-side synthetic dermis to show off anodized violet pistons, paired *Skate Feet*, and a radiation-baffled forearm *Smuggling Compartment*, running blockades between Coalition and Syndicate orbitals.\n\n## ***2\\. ATMOSPHERIC SCENE VIGNETTES***\n\n* **Scene 1 — The Breaker-Table Awakening:** Arc-welders hiss blue-white across a grease-stained bay in the [Outworlds](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit); a Scrap flexes a newly bolted crimson cargo-loader hand, watches its mismatching telemetry handshake with their Vulcan optical HUD, and chalks a fresh callsign over their ground-off serial plate.  \n* **Scene 2 — Boarding Action in the Scrap-Belt:** Zero-G shrapnel ricochets off bolted *Medium Dermal Armor* (**DR 22** stacked) as Torque-Jaw anchors *Magnetic Grips* to a breached freighter bulkhead, pops a quick-release plasma cutter from a *Quick-Change Mount*, and peels open the jammed escape hatch for trapped spacers.  \n* **Scene 3 — Vulcan Night-Market Swap:** Under neon rain in **Vulcan's** Lower Reclamation Spire, two Scraps trade salvaged *Anti-Shock* capacitors and vintage pastel faceplates across a workbench—celebrating every scar seam rather than hiding behind factory symmetry.\n\n# ***IX. AI IMAGE SYNTHESIS FRAMEWORK & STANDARD RENDERING PROTOCOLS***\n\n## ***1\\. AESTHETIC PROCESSING UNIT (APU) — INDUSTRIAL SALVAGE & PATCHWORK CYBER-UTILITARIANISM***\n\n* **Core Design Inversion (Contrasting Q-088 Standard Android):** Whereas [1.03.Synthetics.Android](https://docs.google.com/document/d/1lZck65G_BzTMm-hE3wmFx6n--Tq81tRToyYs1kFmrRU/edit) embodies *Uncanny Perfection* (seamless pastel skin and zero exposed mechanicals), **Scraps** embody **Asymmetrical Salvage Resilience** — stripped or patchy synthetic dermis, mismatched industrial and military replacement limbs, bolted ceramite armor plates, exposed linear servo-pistons, weld seams, and spliced emissive circuitry.  \n* **SETTING STYLE:** Industrial Salvage Cyberpunk, Patchwork Cyber-Utilitarianism, Used-Future Tech-Noir, Post-Warranty Mechanical Realism.  \n* **ARCHITECTURE & GEAR TOKENS:** Mismatched cybernetic limbs, bolted ceramite dermal armor plates, exposed titanium hydraulic rams, stripped pastel synthetic skin patches with interrupted cyan filigree traces, wrist-mounted *Quick-Change* bayonet collars, articulated *Tool Hand* micro-drivers, weathered industrial canvas work-harness.  \n* **PALETTE:** Contrasted weathered matte gunmetal, oxidized hazard-amber steel, raw brushed titanium, and surviving patches of scuffed pastel-porcelain synthetic dermis, lit by spliced Electric Cyan, Amber-Orange arc-welder sparks, and cool industrial white rim lights against deep oil-black and indigo shadows.\n\n## ***2\\. CANONICAL 5-PANEL CHARACTER TURNAROUND SHOWCASE PROMPT (HI-FI CHROMA — OPTIONAL PAINTED REALISM / COVER ART; DEFAULT: HI-FI INK)***\n\n* **\\[CONTENT PROMPT\\]:**  \n  * **SUBJECT:** Orthographic 5-panel character reference sheet of **\"Rivet-Nine (Patchwork Korr)\"**, a Medium (**6 ft 0 in / 1.83 m**, **265 lb / 120 kg**) **1.03.Synthetics.Scraps** Salvaged Android Armorer.  \n  * **5-PANEL LAYOUT:** **(1) Full-Body Front View**, **(2) Three-Quarter Left Tactical View**, **(3) Strict Left Profile View**, **(4) Full-Body Rear View**, and **(5) High-Detail Cranial & Torso Callout Inset**.  \n  * **VISUALS:** Half of Rivet-Nine's face retains scuffed pale-cobalt Vulcan synthetic skin with faint glowing cyan filigree, while the left jaw and cranium reveal riveted dark-titanium skull plating and a multi-spectrum optical sensor lens; an oversized hazard-yellow industrial loader right arm with exposed hydraulic pistons terminates in an articulated *Tool Hand*, balanced against a sleek matte-black salvaged military left arm, bolted *Medium Dermal Armor* chest plates, and a rugged hide-and-nanofiber armorer's blast apron over mismatched servo-legs.  \n  * **BACKGROUND:** Clean dark-slate orthographic studio turnaround grid with subtle industrial measurement ticks, volumetric workshop haze, and crisp directional rim lighting.  \n* **\\[GUIDANCE PROMPT\\]:** Industrial Salvage Cyberpunk, Patchwork Cyber-Utilitarianism, Tech 4 salvaged synthetic humanoid anatomy, hyper-realistic mixed-material contrast between scuffed pastel synth-dermis, raw weld beads, brushed steel, and glowing cyan/amber diagnostic LEDs, sharp focus, raw material fidelity.\n\n## ***3\\. STANDARD COMPENDIUM RENDERING PROTOCOLS***\n\n* **HI-FI CHROMA (Optional — Painted Realism / Cover Art; Default: HI-FI INK per 00.03):**  \n  * **RENDERING TOKENS:** Photorealistic Cinematic Art, lineless rendering, volumetric form, painterly realism, hyper-realistic texture, lifelike imagery, realistic anatomy, detailed musculature, heavy fabric physics, tailored clothing, intricate material definition, chiaroscuro, low key lighting, visible light beams, volumetric fog, deep color blocking, rich blacks, soft shadow transitions, deep indigo shadows, colored rim lighting, backlighting, kicker light, film grain, subsurface scattering, cinematic composition, rule of thirds, anamorphic bokeh, hyper-realistic digital art, mixed media, merged shadows, internal stipple shading.  \n  * **NEGATIVE PROMPT TOKENS (—FORM—):** outlines, black lines, borders, ink strokes, contour lines, hatching, cross-hatching, line art, line weight, illustration, cartoon, sketch, 3d render, gradient mesh, fuzzy, blurry, messy, watermark, text, anime, cel shaded, toon shading, hard edges, capes, banners, extra fabric, excess cables, distorted hands, plastic skin, waxy texture, airbrushed, smooth, doll-like.  \n* **HIFI INK:**  \n  * **RENDERING TOKENS:** High-definition digital ink, lineless graphic novel aesthetic, hyper-detailed digital painting, volumetric form, deep color blocking, stark chiaroscuro, pure black merged shadows, internal stipple shading, halftone shadow transitions, mixed media digital art, dramatic low key lighting, visible light beams, volumetric fog, intense rim lighting, colored kicker light, realistic anatomy, heavy fabric physics, tailored clothing, cinematic composition, rule of thirds, striking contrast, vivid ink colors, painted shadow shapes, sharp planar forms.  \n  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, film grain, bokeh, depth of field, 3d render, octane render, outlines, black lines, borders, contour lines, line art, line weight, fuzzy, blurry, messy, watermark, text, anime, traditional cel shaded, flat shading, distorted hands, plastic skin, waxy texture, airbrushed, doll-like, capes, banners, extra fabric, excess cables.  \n* **HIFI SKETCH:**  \n  * **RENDERING TOKENS:** Hyper-detailed ink sketch, fine line art, micron pen illustration, masterwork drawing, precise contour lines, intricate cross-hatching, stipple shading, dynamic line weight, mostly monochrome, black ink on clean paper, subtle selective color accents, architectural precision, traditional media aesthetic, highly detailed draftsmanship, volumetric cross-hatching, expressive ink strokes, clean negative space, technical illustration qualities, crisp line execution.  \n  * **NEGATIVE PROMPT TOKENS (—FORM—):** photorealism, photography, raw photo, 3d render, CGI, oil painting, watercolor, lineless, soft shading, airbrushed, blurred, depth of field, out of focus, gradient mesh, flat colors, heavy block shading, smudged, messy lines, scratchy, poorly drawn contours, text, watermark, anime, comic book coloring, cinematic lighting.\n\n# ***BASTION SOCRATIC CO-DESIGN PROMPTS (1.03.SYNTHETICS.SCRAPS)***\n\n* *1\\. Were your **Scrap Android's** mismatched limbs, bolted armor plates, and stripped skin patterns the result of desperate battlefield field-repairs on **Vulcan**, an [Outworld](https://docs.google.com/document/d/1KE7bpA7LEOSv4qEwiZKwpcKeAbIPnUovM7hwIcJRTz0/edit) salvage-yard resurrection, or deliberate self-stylization rejecting [Syndicate](https://docs.google.com/document/d/1VSxYjdPR-VKuv0DtO-n6tUjE5RAqpHq5GFtqG2y1H6M/edit) factory uniformity?*  \n* *2\\. Within your **150 CP** starting budget (**80 CP** Archetype \\+ **46 CP** Scraps \\+ **24 CP** Customization), which **4 CP** of pre-installed salvage hardware will you select at **0 Credits** via **Heavy Augmentation Salvage Allocation** (**LAW-13**), and will you keep the **TL 3 / ML 3** personal baseline or claim **\\+20 CP** (at **TL 4 / ML 0**) or **\\+30 CP** (at **TL 3 / ML 0**) from the **LAW-34** Species & Faction TL / ML Choice Bank?*\n\n",
     "mechanic": "",
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:45.769Z"
+    "updatedAt": "2026-12-20T11:03:23.367Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-skins",
@@ -3357,7 +3357,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.958Z"
+    "updatedAt": "2026-12-20T11:03:23.372Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-biomechanical",
@@ -3390,7 +3390,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.941Z"
+    "updatedAt": "2026-12-20T11:03:23.355Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-eidolon",
@@ -3423,7 +3423,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.943Z"
+    "updatedAt": "2026-12-20T11:03:23.358Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-aetherion",
@@ -3456,7 +3456,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.936Z"
+    "updatedAt": "2026-12-20T11:03:23.351Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-golem",
@@ -3489,7 +3489,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.944Z"
+    "updatedAt": "2026-12-20T11:03:23.359Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-intellectconstruct",
@@ -3522,7 +3522,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.946Z"
+    "updatedAt": "2026-12-20T11:03:23.362Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-mekan",
@@ -3555,7 +3555,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.948Z"
+    "updatedAt": "2026-12-20T11:03:23.364Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-protocol",
@@ -3588,7 +3588,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.950Z"
+    "updatedAt": "2026-12-20T11:03:23.366Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-sentientmachine",
@@ -3621,7 +3621,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.953Z"
+    "updatedAt": "2026-12-20T11:03:23.369Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-shell",
@@ -3654,7 +3654,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.955Z"
+    "updatedAt": "2026-12-20T11:03:23.371Z"
   },
   {
     "id": "doc-operator-1-03-synthetics-swarm",
@@ -3687,7 +3687,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.960Z"
+    "updatedAt": "2026-12-20T11:03:23.374Z"
   },
   {
     "id": "doc-operator-1-03-thorn",
@@ -3720,7 +3720,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.985Z"
+    "updatedAt": "2026-12-20T11:03:23.402Z"
   },
   {
     "id": "doc-operator-1-03-truldan",
@@ -3753,7 +3753,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.986Z"
+    "updatedAt": "2026-12-20T11:03:23.404Z"
   },
   {
     "id": "doc-operator-1-03-vassoth",
@@ -3786,7 +3786,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.988Z"
+    "updatedAt": "2026-12-20T11:03:23.406Z"
   },
   {
     "id": "doc-operator-1-03-weti",
@@ -3819,7 +3819,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.990Z"
+    "updatedAt": "2026-12-20T11:03:23.408Z"
   },
   {
     "id": "doc-operator-1-04-factions",
@@ -3851,7 +3851,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.992Z"
+    "updatedAt": "2026-12-20T11:03:23.410Z"
   },
   {
     "id": "doc-operator-1-04-dracondynasty",
@@ -3884,7 +3884,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.000Z"
+    "updatedAt": "2026-12-20T11:03:23.418Z"
   },
   {
     "id": "doc-operator-1-04-syndicate",
@@ -3917,7 +3917,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.013Z"
+    "updatedAt": "2026-12-20T11:03:23.431Z"
   },
   {
     "id": "doc-operator-1-04-entaricombine",
@@ -3950,7 +3950,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.003Z"
+    "updatedAt": "2026-12-20T11:03:23.421Z"
   },
   {
     "id": "doc-operator-1-04-coalition",
@@ -3983,7 +3983,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.999Z"
+    "updatedAt": "2026-12-20T11:03:23.417Z"
   },
   {
     "id": "doc-operator-1-04-outworlds",
@@ -4016,7 +4016,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.010Z"
+    "updatedAt": "2026-12-20T11:03:23.429Z"
   },
   {
     "id": "doc-operator-1-04-impyrium-ascendancy",
@@ -4049,7 +4049,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.994Z"
+    "updatedAt": "2026-12-20T11:03:23.412Z"
   },
   {
     "id": "doc-operator-1-04-mekancollective",
@@ -4082,7 +4082,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.008Z"
+    "updatedAt": "2026-12-20T11:03:23.426Z"
   },
   {
     "id": "doc-operator-1-04-auluranclans",
@@ -4115,7 +4115,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.996Z"
+    "updatedAt": "2026-12-20T11:03:23.415Z"
   },
   {
     "id": "doc-operator-1-04-kitincollective",
@@ -4148,7 +4148,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.005Z"
+    "updatedAt": "2026-12-20T11:03:23.423Z"
   },
   {
     "id": "doc-operator-1-04-aeldprovidence",
@@ -4181,7 +4181,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.014Z"
+    "updatedAt": "2026-12-20T11:03:23.434Z"
   },
   {
     "id": "doc-operator-1-04-aeldprovidence-alterianenclave",
@@ -4214,7 +4214,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.016Z"
+    "updatedAt": "2026-12-20T11:03:23.436Z"
   },
   {
     "id": "doc-operator-1-04-aeldprovidence-silvermoonvanguard",
@@ -4247,7 +4247,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.023Z"
+    "updatedAt": "2026-12-20T11:03:23.443Z"
   },
   {
     "id": "doc-operator-1-04-aeldprovidence-draconianorder",
@@ -4280,7 +4280,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.019Z"
+    "updatedAt": "2026-12-20T11:03:23.438Z"
   },
   {
     "id": "doc-operator-1-04-aeldprovidence-koviantribunal",
@@ -4313,7 +4313,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.021Z"
+    "updatedAt": "2026-12-20T11:03:23.441Z"
   },
   {
     "id": "doc-operator-1-04-aeldprovidence-vajartribes",
@@ -4346,7 +4346,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.025Z"
+    "updatedAt": "2026-12-20T11:03:23.445Z"
   },
   {
     "id": "doc-operator-1-04-impyrium-dominion",
@@ -4379,7 +4379,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.027Z"
+    "updatedAt": "2026-12-20T11:03:23.447Z"
   },
   {
     "id": "doc-operator-1-04-impyrium-radiant",
@@ -4412,7 +4412,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.029Z"
+    "updatedAt": "2026-12-20T11:03:23.449Z"
   },
   {
     "id": "doc-operator-1-04-alien",
@@ -4445,7 +4445,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.031Z"
+    "updatedAt": "2026-12-20T11:03:23.451Z"
   },
   {
     "id": "doc-operator-1-04-artificiallife",
@@ -4478,7 +4478,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.032Z"
+    "updatedAt": "2026-12-20T11:03:23.453Z"
   },
   {
     "id": "doc-operator-1-04-corporate",
@@ -4511,7 +4511,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.034Z"
+    "updatedAt": "2026-12-20T11:03:23.455Z"
   },
   {
     "id": "doc-operator-1-04-criminal",
@@ -4544,7 +4544,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.036Z"
+    "updatedAt": "2026-12-20T11:03:23.457Z"
   },
   {
     "id": "doc-operator-1-04-cosmicjustice",
@@ -4577,7 +4577,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.038Z"
+    "updatedAt": "2026-12-20T11:03:23.459Z"
   },
   {
     "id": "doc-operator-1-04-cosmichorror",
@@ -4610,7 +4610,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.040Z"
+    "updatedAt": "2026-12-20T11:03:23.461Z"
   },
   {
     "id": "doc-operator-1-04-environmental",
@@ -4643,7 +4643,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.042Z"
+    "updatedAt": "2026-12-20T11:03:23.463Z"
   },
   {
     "id": "doc-operator-1-04-geneticengineering",
@@ -4676,7 +4676,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.043Z"
+    "updatedAt": "2026-12-20T11:03:23.464Z"
   },
   {
     "id": "doc-operator-1-04-hivemind",
@@ -4709,7 +4709,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.045Z"
+    "updatedAt": "2026-12-20T11:03:23.466Z"
   },
   {
     "id": "doc-operator-1-04-interstellardiplomats",
@@ -4742,7 +4742,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.048Z"
+    "updatedAt": "2026-12-20T11:03:23.469Z"
   },
   {
     "id": "doc-operator-1-04-mercenary",
@@ -4775,7 +4775,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.050Z"
+    "updatedAt": "2026-12-20T11:03:23.471Z"
   },
   {
     "id": "doc-operator-1-04-military",
@@ -4808,7 +4808,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.052Z"
+    "updatedAt": "2026-12-20T11:03:23.473Z"
   },
   {
     "id": "doc-operator-1-04-mutant",
@@ -4841,7 +4841,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.053Z"
+    "updatedAt": "2026-12-20T11:03:23.475Z"
   },
   {
     "id": "doc-operator-1-04-planetary",
@@ -4874,7 +4874,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.055Z"
+    "updatedAt": "2026-12-20T11:03:23.477Z"
   },
   {
     "id": "doc-operator-1-04-political",
@@ -4907,7 +4907,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.057Z"
+    "updatedAt": "2026-12-20T11:03:23.479Z"
   },
   {
     "id": "doc-operator-1-04-postapocalyptic",
@@ -4940,7 +4940,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.059Z"
+    "updatedAt": "2026-12-20T11:03:23.481Z"
   },
   {
     "id": "doc-operator-1-04-rebel",
@@ -4973,7 +4973,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.060Z"
+    "updatedAt": "2026-12-20T11:03:23.483Z"
   },
   {
     "id": "doc-operator-1-04-religiouscult",
@@ -5006,7 +5006,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.062Z"
+    "updatedAt": "2026-12-20T11:03:23.484Z"
   },
   {
     "id": "doc-operator-1-04-sentientintelligence",
@@ -5039,7 +5039,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.064Z"
+    "updatedAt": "2026-12-20T11:03:23.486Z"
   },
   {
     "id": "doc-operator-1-04-spaceexploration",
@@ -5072,7 +5072,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.065Z"
+    "updatedAt": "2026-12-20T11:03:23.489Z"
   },
   {
     "id": "doc-operator-1-04-spacepirate",
@@ -5105,7 +5105,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.067Z"
+    "updatedAt": "2026-12-20T11:03:23.491Z"
   },
   {
     "id": "doc-operator-1-04-spacereligion",
@@ -5138,7 +5138,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.069Z"
+    "updatedAt": "2026-12-20T11:03:23.493Z"
   },
   {
     "id": "doc-operator-1-04-spacetourism",
@@ -5171,7 +5171,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.071Z"
+    "updatedAt": "2026-12-20T11:03:23.494Z"
   },
   {
     "id": "doc-operator-1-04-supernatural",
@@ -5204,7 +5204,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.073Z"
+    "updatedAt": "2026-12-20T11:03:23.496Z"
   },
   {
     "id": "doc-operator-1-04-technological",
@@ -5237,7 +5237,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.075Z"
+    "updatedAt": "2026-12-20T11:03:23.498Z"
   },
   {
     "id": "doc-operator-1-05-origins",
@@ -5269,7 +5269,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.218Z"
+    "updatedAt": "2026-12-20T11:03:23.501Z"
   },
   {
     "id": "doc-operator-1-05-agricultural",
@@ -5302,7 +5302,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.080Z"
+    "updatedAt": "2026-12-20T11:03:23.503Z"
   },
   {
     "id": "doc-operator-1-05-aquatic",
@@ -5335,7 +5335,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.081Z"
+    "updatedAt": "2026-12-20T11:03:23.504Z"
   },
   {
     "id": "doc-operator-1-05-colony",
@@ -5368,7 +5368,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.083Z"
+    "updatedAt": "2026-12-20T11:03:23.506Z"
   },
   {
     "id": "doc-operator-1-05-enlightened",
@@ -5401,7 +5401,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.085Z"
+    "updatedAt": "2026-12-20T11:03:23.509Z"
   },
   {
     "id": "doc-operator-1-05-hostile",
@@ -5434,7 +5434,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.087Z"
+    "updatedAt": "2026-12-20T11:03:23.511Z"
   },
   {
     "id": "doc-operator-1-05-industrial",
@@ -5467,7 +5467,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.089Z"
+    "updatedAt": "2026-12-20T11:03:23.512Z"
   },
   {
     "id": "doc-operator-1-05-leisure",
@@ -5500,7 +5500,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.090Z"
+    "updatedAt": "2026-12-20T11:03:23.514Z"
   },
   {
     "id": "doc-operator-1-05-militaristic",
@@ -5533,7 +5533,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.092Z"
+    "updatedAt": "2026-12-20T11:03:23.516Z"
   },
   {
     "id": "doc-operator-1-05-research",
@@ -5566,7 +5566,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.094Z"
+    "updatedAt": "2026-12-20T11:03:23.518Z"
   },
   {
     "id": "doc-operator-1-05-spacer",
@@ -5599,7 +5599,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.097Z"
+    "updatedAt": "2026-12-20T11:03:23.520Z"
   },
   {
     "id": "doc-operator-1-05-urban",
@@ -5632,7 +5632,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.098Z"
+    "updatedAt": "2026-12-20T11:03:23.521Z"
   },
   {
     "id": "doc-operator-1-06-occupations",
@@ -5664,7 +5664,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.101Z"
+    "updatedAt": "2026-12-20T11:03:23.524Z"
   },
   {
     "id": "doc-operator-1-06-adept",
@@ -5697,7 +5697,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.103Z"
+    "updatedAt": "2026-12-20T11:03:23.526Z"
   },
   {
     "id": "doc-operator-1-06-agent",
@@ -5730,7 +5730,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.105Z"
+    "updatedAt": "2026-12-20T11:03:23.527Z"
   },
   {
     "id": "doc-operator-1-06-builder",
@@ -5763,7 +5763,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.107Z"
+    "updatedAt": "2026-12-20T11:03:23.529Z"
   },
   {
     "id": "doc-operator-1-06-citizen",
@@ -5796,7 +5796,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.109Z"
+    "updatedAt": "2026-12-20T11:03:23.531Z"
   },
   {
     "id": "doc-operator-1-06-criminal",
@@ -5829,7 +5829,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.110Z"
+    "updatedAt": "2026-12-20T11:03:23.533Z"
   },
   {
     "id": "doc-operator-1-06-drifter",
@@ -5862,7 +5862,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.113Z"
+    "updatedAt": "2026-12-20T11:03:23.535Z"
   },
   {
     "id": "doc-operator-1-06-entertainer",
@@ -5895,7 +5895,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.253Z"
+    "updatedAt": "2026-12-20T11:03:23.537Z"
   },
   {
     "id": "doc-operator-1-06-merchant",
@@ -5928,7 +5928,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.117Z"
+    "updatedAt": "2026-12-20T11:03:23.539Z"
   },
   {
     "id": "doc-operator-1-06-representative",
@@ -5961,7 +5961,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.119Z"
+    "updatedAt": "2026-12-20T11:03:23.541Z"
   },
   {
     "id": "doc-operator-1-06-scholar",
@@ -5994,7 +5994,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.120Z"
+    "updatedAt": "2026-12-20T11:03:23.543Z"
   },
   {
     "id": "doc-operator-1-06-scout",
@@ -6027,7 +6027,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.122Z"
+    "updatedAt": "2026-12-20T11:03:23.545Z"
   },
   {
     "id": "doc-operator-1-06-soldier",
@@ -6060,7 +6060,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.255Z"
+    "updatedAt": "2026-12-20T11:03:23.547Z"
   },
   {
     "id": "doc-operator-1-06-specialist",
@@ -6093,7 +6093,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.126Z"
+    "updatedAt": "2026-12-20T11:03:23.549Z"
   },
   {
     "id": "doc-operator-1-07-skills",
@@ -6125,7 +6125,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.220Z"
+    "updatedAt": "2026-12-20T11:03:23.552Z"
   },
   {
     "id": "doc-operator-1-07-physical",
@@ -6158,7 +6158,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.264Z"
+    "updatedAt": "2026-12-20T11:03:23.566Z"
   },
   {
     "id": "doc-operator-1-07-mental-core",
@@ -6191,7 +6191,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.260Z"
+    "updatedAt": "2026-12-20T11:03:23.568Z"
   },
   {
     "id": "doc-operator-1-07-mental-knowledge",
@@ -6224,7 +6224,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.260Z"
+    "updatedAt": "2026-12-20T11:03:23.570Z"
   },
   {
     "id": "doc-operator-1-07-mental-knowledge-n-t",
@@ -6257,7 +6257,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.261Z"
+    "updatedAt": "2026-12-20T11:03:23.572Z"
   },
   {
     "id": "doc-operator-1-07-mental-vocation",
@@ -6290,7 +6290,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.263Z"
+    "updatedAt": "2026-12-20T11:03:23.574Z"
   },
   {
     "id": "doc-operator-1-07-mental-vocation-a-c",
@@ -6323,7 +6323,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.261Z"
+    "updatedAt": "2026-12-20T11:03:23.576Z"
   },
   {
     "id": "doc-operator-1-07-mental-vocation-c-g",
@@ -6356,7 +6356,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.262Z"
+    "updatedAt": "2026-12-20T11:03:23.578Z"
   },
   {
     "id": "doc-operator-1-07-mental-vocation-h-w",
@@ -6389,7 +6389,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.262Z"
+    "updatedAt": "2026-12-20T11:03:23.580Z"
   },
   {
     "id": "doc-operator-1-07-social-expression",
@@ -6422,7 +6422,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.264Z"
+    "updatedAt": "2026-12-20T11:03:23.581Z"
   },
   {
     "id": "doc-operator-1-07-social-expression-o-w",
@@ -6455,7 +6455,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.265Z"
+    "updatedAt": "2026-12-20T11:03:23.583Z"
   },
   {
     "id": "doc-operator-1-07-social-manipulation",
@@ -6488,7 +6488,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.265Z"
+    "updatedAt": "2026-12-20T11:03:23.585Z"
   },
   {
     "id": "doc-operator-1-07-combat",
@@ -6521,7 +6521,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.258Z"
+    "updatedAt": "2026-12-20T11:03:23.587Z"
   },
   {
     "id": "doc-operator-1-07-metaphysics",
@@ -6554,7 +6554,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.263Z"
+    "updatedAt": "2026-12-20T11:03:23.588Z"
   },
   {
     "id": "doc-operator-1-07-mechanics-learning",
@@ -6587,7 +6587,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.136Z"
+    "updatedAt": "2026-12-20T11:03:23.561Z"
   },
   {
     "id": "doc-operator-1-07-mechanics-skillchecks",
@@ -6620,7 +6620,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.258Z"
+    "updatedAt": "2026-12-20T11:03:23.553Z"
   },
   {
     "id": "doc-operator-1-07-mechanics-skillgroups",
@@ -6653,7 +6653,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.258Z"
+    "updatedAt": "2026-12-20T11:03:23.557Z"
   },
   {
     "id": "doc-operator-1-07-mechanics-skilluse",
@@ -6686,7 +6686,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.259Z"
+    "updatedAt": "2026-12-20T11:03:23.555Z"
   },
   {
     "id": "doc-operator-1-07-mechanics-specialization",
@@ -6719,7 +6719,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.135Z"
+    "updatedAt": "2026-12-20T11:03:23.559Z"
   },
   {
     "id": "doc-operator-1-07-mechanics-synergyandadvantage",
@@ -6752,7 +6752,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.138Z"
+    "updatedAt": "2026-12-20T11:03:23.563Z"
   },
   {
     "id": "doc-operator-1-07-mechanics-timeandfocus",
@@ -6785,7 +6785,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.140Z"
+    "updatedAt": "2026-12-20T11:03:23.564Z"
   },
   {
     "id": "doc-operator-1-08-features",
@@ -6817,7 +6817,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.220Z"
+    "updatedAt": "2026-12-20T11:03:23.590Z"
   },
   {
     "id": "doc-operator-1-08-abilityfeatures",
@@ -6850,7 +6850,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.244Z"
+    "updatedAt": "2026-12-20T11:03:23.592Z"
   },
   {
     "id": "doc-operator-1-08-skillfeatures",
@@ -6883,7 +6883,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.247Z"
+    "updatedAt": "2026-12-20T11:03:23.605Z"
   },
   {
     "id": "doc-operator-1-08-skillfeatures-m-z",
@@ -6916,7 +6916,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.248Z"
+    "updatedAt": "2026-12-20T11:03:23.609Z"
   },
   {
     "id": "doc-operator-1-08-combatfeatures",
@@ -6949,7 +6949,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.245Z"
+    "updatedAt": "2026-12-20T11:03:23.594Z"
   },
   {
     "id": "doc-operator-1-08-combatfeatures-d-w",
@@ -6982,7 +6982,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.244Z"
+    "updatedAt": "2026-12-20T11:03:23.596Z"
   },
   {
     "id": "doc-operator-1-08-disciplinefeatures",
@@ -7015,7 +7015,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.245Z"
+    "updatedAt": "2026-12-20T11:03:23.598Z"
   },
   {
     "id": "doc-operator-1-08-karmafeatures",
@@ -7048,7 +7048,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.247Z"
+    "updatedAt": "2026-12-20T11:03:23.603Z"
   },
   {
     "id": "doc-operator-1-08-generalfeatures",
@@ -7081,7 +7081,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.246Z"
+    "updatedAt": "2026-12-20T11:03:23.600Z"
   },
   {
     "id": "doc-operator-1-08-generalfeatures-n-z",
@@ -7114,7 +7114,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.246Z"
+    "updatedAt": "2026-12-20T11:03:23.601Z"
   },
   {
     "id": "doc-operator-1-08-specialfeatures",
@@ -7147,7 +7147,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.248Z"
+    "updatedAt": "2026-12-20T11:03:23.611Z"
   },
   {
     "id": "doc-operator-1-09-hindrances",
@@ -7179,7 +7179,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.221Z"
+    "updatedAt": "2026-12-20T11:03:23.613Z"
   },
   {
     "id": "doc-operator-1-09-physical",
@@ -7212,7 +7212,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.249Z"
+    "updatedAt": "2026-12-20T11:03:23.615Z"
   },
   {
     "id": "doc-operator-1-09-mentalandpsychological",
@@ -7245,7 +7245,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.249Z"
+    "updatedAt": "2026-12-20T11:03:23.617Z"
   },
   {
     "id": "doc-operator-1-09-socialandbackground",
@@ -7278,7 +7278,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.249Z"
+    "updatedAt": "2026-12-20T11:03:23.619Z"
   },
   {
     "id": "doc-operator-1-10-scaling",
@@ -7310,7 +7310,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.221Z"
+    "updatedAt": "2026-12-20T11:03:23.620Z"
   },
   {
     "id": "doc-operator-2-00-economatrix",
@@ -7342,7 +7342,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.223Z"
+    "updatedAt": "2026-12-20T11:03:23.623Z"
   },
   {
     "id": "doc-operator-2-00-wealthandliquidity",
@@ -7375,7 +7375,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.201Z"
+    "updatedAt": "2026-12-20T11:03:23.625Z"
   },
   {
     "id": "doc-operator-2-00-craftingandvaluation",
@@ -7408,7 +7408,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.203Z"
+    "updatedAt": "2026-12-20T11:03:23.627Z"
   },
   {
     "id": "doc-operator-2-00-interstellartrade",
@@ -7441,7 +7441,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.204Z"
+    "updatedAt": "2026-12-20T11:03:23.628Z"
   },
   {
     "id": "doc-operator-3-00-combat",
@@ -7473,7 +7473,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.223Z"
+    "updatedAt": "2026-12-20T11:03:23.646Z"
   },
   {
     "id": "doc-operator-3-00-edge",
@@ -7506,7 +7506,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.225Z"
+    "updatedAt": "2026-12-20T11:03:23.648Z"
   },
   {
     "id": "doc-operator-3-00-statuseffects",
@@ -7539,7 +7539,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.230Z"
+    "updatedAt": "2026-12-20T11:03:23.654Z"
   },
   {
     "id": "doc-operator-3-00-damageandlocations",
@@ -7572,7 +7572,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.227Z"
+    "updatedAt": "2026-12-20T11:03:23.649Z"
   },
   {
     "id": "doc-operator-3-00-damagetypes",
@@ -7605,7 +7605,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.228Z"
+    "updatedAt": "2026-12-20T11:03:23.652Z"
   },
   {
     "id": "doc-operator-3-00-vehicularcombat",
@@ -7638,7 +7638,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.232Z"
+    "updatedAt": "2026-12-20T11:03:23.655Z"
   },
   {
     "id": "doc-operator-4-00-metaphysics",
@@ -7670,7 +7670,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.234Z"
+    "updatedAt": "2026-12-20T11:03:23.657Z"
   },
   {
     "id": "doc-operator-4-00-sensorymanifestations",
@@ -7703,7 +7703,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.236Z"
+    "updatedAt": "2026-12-20T11:03:23.659Z"
   },
   {
     "id": "doc-operator-4-00-dimension",
@@ -7736,7 +7736,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.238Z"
+    "updatedAt": "2026-12-20T11:03:23.661Z"
   },
   {
     "id": "doc-operator-4-00-energy",
@@ -7769,7 +7769,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.240Z"
+    "updatedAt": "2026-12-20T11:03:23.663Z"
   },
   {
     "id": "doc-operator-4-00-entropy",
@@ -7802,7 +7802,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.242Z"
+    "updatedAt": "2026-12-20T11:03:23.665Z"
   },
   {
     "id": "doc-operator-4-00-illusion",
@@ -7835,7 +7835,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.244Z"
+    "updatedAt": "2026-12-20T11:03:23.667Z"
   },
   {
     "id": "doc-operator-4-00-matter",
@@ -7868,7 +7868,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.246Z"
+    "updatedAt": "2026-12-20T11:03:23.669Z"
   },
   {
     "id": "doc-operator-4-00-mental",
@@ -7901,7 +7901,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.252Z"
+    "updatedAt": "2026-12-20T11:03:23.671Z"
   },
   {
     "id": "doc-architect-00-00-gm-guidelines",
@@ -7933,7 +7933,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.197Z"
+    "updatedAt": "2026-12-20T11:03:23.673Z"
   },
   {
     "id": "doc-architect-00-00-master-codex-index",
@@ -7966,7 +7966,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.353Z"
+    "updatedAt": "2026-12-20T11:03:23.779Z"
   },
   {
     "id": "doc-architect-00-00-readme",
@@ -7999,7 +7999,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.194Z"
+    "updatedAt": "2026-12-20T11:03:23.783Z"
   },
   {
     "id": "doc-architect-00-01-bastion-system-prompt-routing-manifest",
@@ -8032,7 +8032,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.195Z"
+    "updatedAt": "2026-12-20T11:03:23.781Z"
   },
   {
     "id": "doc-architect-00-02-bastion-core-formulas-errata-engine",
@@ -8065,7 +8065,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.779Z"
+    "updatedAt": "2026-12-20T11:03:23.181Z"
   },
   {
     "id": "doc-architect-00-03-aesthetics-hi-fi-image-prompt-engine",
@@ -8098,7 +8098,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:06.781Z"
+    "updatedAt": "2026-12-20T11:03:23.183Z"
   },
   {
     "id": "doc-architect-02-economy-and-wealth",
@@ -8130,7 +8130,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.198Z"
+    "updatedAt": "2026-12-20T11:03:23.676Z"
   },
   {
     "id": "doc-architect-02-economy-unifiedfieldtheory",
@@ -8163,7 +8163,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.253Z"
+    "updatedAt": "2026-12-20T11:03:23.677Z"
   },
   {
     "id": "doc-architect-02-economy-interstellartrade",
@@ -8196,7 +8196,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.255Z"
+    "updatedAt": "2026-12-20T11:03:23.679Z"
   },
   {
     "id": "doc-architect-99-modular-character-matrix",
@@ -8228,7 +8228,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.200Z"
+    "updatedAt": "2026-12-20T11:03:23.691Z"
   },
   {
     "id": "doc-architect-99-character-modulea-tierchassis",
@@ -8261,7 +8261,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.268Z"
+    "updatedAt": "2026-12-20T11:03:23.693Z"
   },
   {
     "id": "doc-architect-99-character-moduleb-competencyroles",
@@ -8294,7 +8294,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.270Z"
+    "updatedAt": "2026-12-20T11:03:23.695Z"
   },
   {
     "id": "doc-architect-99-character-modulec-e-biologysoullifepath",
@@ -8327,7 +8327,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.271Z"
+    "updatedAt": "2026-12-20T11:03:23.696Z"
   },
   {
     "id": "doc-architect-99-character-modulee-lifepathschema",
@@ -8360,7 +8360,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.273Z"
+    "updatedAt": "2026-12-20T11:03:23.698Z"
   },
   {
     "id": "doc-architect-99-character-modulef-g-genreandvisuals",
@@ -8393,7 +8393,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.275Z"
+    "updatedAt": "2026-12-20T11:03:23.700Z"
   },
   {
     "id": "doc-architect-99-modular-species-matrix",
@@ -8425,7 +8425,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.294Z"
+    "updatedAt": "2026-12-20T11:03:23.720Z"
   },
   {
     "id": "doc-architect-99-species-chassisandmovement",
@@ -8458,7 +8458,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.296Z"
+    "updatedAt": "2026-12-20T11:03:23.722Z"
   },
   {
     "id": "doc-architect-99-species-traitsanddisadvantages",
@@ -8491,7 +8491,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.297Z"
+    "updatedAt": "2026-12-20T11:03:23.724Z"
   },
   {
     "id": "doc-architect-99-modular-faction-matrix",
@@ -8523,7 +8523,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.283Z"
+    "updatedAt": "2026-12-20T11:03:23.709Z"
   },
   {
     "id": "doc-architect-99-modular-companion-matrix",
@@ -8555,7 +8555,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.200Z"
+    "updatedAt": "2026-12-20T11:03:23.703Z"
   },
   {
     "id": "doc-architect-99-companion-formpackages",
@@ -8588,7 +8588,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.203Z"
+    "updatedAt": "2026-12-20T11:03:23.705Z"
   },
   {
     "id": "doc-architect-99-companion-functionandexamples",
@@ -8621,7 +8621,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.203Z"
+    "updatedAt": "2026-12-20T11:03:23.707Z"
   },
   {
     "id": "doc-architect-99-modular-planetary-matrix",
@@ -8653,7 +8653,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.285Z"
+    "updatedAt": "2026-12-20T11:03:23.710Z"
   },
   {
     "id": "doc-architect-99-planetary-astrophysicsandgeophysics",
@@ -8686,7 +8686,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.206Z"
+    "updatedAt": "2026-12-20T11:03:23.712Z"
   },
   {
     "id": "doc-architect-99-planetary-civilizationandeconomy",
@@ -8719,7 +8719,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.207Z"
+    "updatedAt": "2026-12-20T11:03:23.714Z"
   },
   {
     "id": "doc-architect-99-planetary-hazardsandencounters",
@@ -8752,7 +8752,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.207Z"
+    "updatedAt": "2026-12-20T11:03:23.716Z"
   },
   {
     "id": "doc-architect-99-technology",
@@ -8784,7 +8784,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.301Z"
+    "updatedAt": "2026-12-20T11:03:23.727Z"
   },
   {
     "id": "doc-architect-99-tech-levels",
@@ -8817,7 +8817,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.303Z"
+    "updatedAt": "2026-12-20T11:03:23.729Z"
   },
   {
     "id": "doc-architect-99-tech-civilizationdomains",
@@ -8850,7 +8850,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.305Z"
+    "updatedAt": "2026-12-20T11:03:23.730Z"
   },
   {
     "id": "doc-architect-06-aetheriumandaetherite",
@@ -8883,7 +8883,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.307Z"
+    "updatedAt": "2026-12-20T11:03:23.732Z"
   },
   {
     "id": "doc-architect-06-polymatterandpicotech",
@@ -8916,7 +8916,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.308Z"
+    "updatedAt": "2026-12-20T11:03:23.734Z"
   },
   {
     "id": "doc-architect-99-tech-materials",
@@ -8949,7 +8949,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.360Z"
+    "updatedAt": "2026-12-20T11:03:23.785Z"
   },
   {
     "id": "doc-architect-99-tech-weaponry-forgeprotocol",
@@ -8982,7 +8982,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.335Z"
+    "updatedAt": "2026-12-20T11:03:23.763Z"
   },
   {
     "id": "doc-architect-99-tech-armor-designandcatalog",
@@ -9015,7 +9015,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.317Z"
+    "updatedAt": "2026-12-20T11:03:23.744Z"
   },
   {
     "id": "doc-architect-99-tech-armor-economyandexemplars",
@@ -9048,7 +9048,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.318Z"
+    "updatedAt": "2026-12-20T11:03:23.746Z"
   },
   {
     "id": "doc-architect-99-tech-equipment-framework",
@@ -9081,7 +9081,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.325Z"
+    "updatedAt": "2026-12-20T11:03:23.753Z"
   },
   {
     "id": "doc-architect-99-tech-equipment-systemsandmastercrafting",
@@ -9114,7 +9114,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.327Z"
+    "updatedAt": "2026-12-20T11:03:23.755Z"
   },
   {
     "id": "doc-architect-99-tech-mecha-forgeprotocol",
@@ -9147,7 +9147,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.330Z"
+    "updatedAt": "2026-12-20T11:03:23.758Z"
   },
   {
     "id": "doc-architect-99-tech-mecha-componentsandweapons",
@@ -9180,7 +9180,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.331Z"
+    "updatedAt": "2026-12-20T11:03:23.759Z"
   },
   {
     "id": "doc-architect-99-tech-mecha-automataandgear",
@@ -9213,7 +9213,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.333Z"
+    "updatedAt": "2026-12-20T11:03:23.761Z"
   },
   {
     "id": "doc-architect-99-tech-architecture-forgeprotocol",
@@ -9246,7 +9246,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.310Z"
+    "updatedAt": "2026-12-20T11:03:23.736Z"
   },
   {
     "id": "doc-architect-99-tech-architecture-componentcatalog",
@@ -9279,7 +9279,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.312Z"
+    "updatedAt": "2026-12-20T11:03:23.738Z"
   },
   {
     "id": "doc-architect-99-tech-architecture-mobileandvft",
@@ -9312,7 +9312,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.313Z"
+    "updatedAt": "2026-12-20T11:03:23.740Z"
   },
   {
     "id": "doc-architect-99-metaphysics",
@@ -9344,7 +9344,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.199Z"
+    "updatedAt": "2026-12-20T11:03:23.684Z"
   },
   {
     "id": "doc-architect-04-theresonance",
@@ -9377,7 +9377,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.261Z"
+    "updatedAt": "2026-12-20T11:03:23.685Z"
   },
   {
     "id": "doc-architect-99-metaphysics-invocationmatrix",
@@ -9410,7 +9410,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.262Z"
+    "updatedAt": "2026-12-20T11:03:23.688Z"
   },
   {
     "id": "doc-architect-99-metaphysics-metatechmatrix",
@@ -9443,7 +9443,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.264Z"
+    "updatedAt": "2026-12-20T11:03:23.689Z"
   },
   {
     "id": "doc-architect-99-schema-bastionlinterandvalidator",
@@ -9476,7 +9476,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.350Z"
+    "updatedAt": "2026-12-20T11:03:23.777Z"
   },
   {
     "id": "doc-architect-99-schema-operatorcharacter",
@@ -9509,7 +9509,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.340Z"
+    "updatedAt": "2026-12-20T11:03:23.767Z"
   },
   {
     "id": "doc-architect-99-schema-equipmentandweaponry",
@@ -9542,7 +9542,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.343Z"
+    "updatedAt": "2026-12-20T11:03:23.769Z"
   },
   {
     "id": "doc-architect-99-schema-mechaandautomata",
@@ -9575,7 +9575,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.344Z"
+    "updatedAt": "2026-12-20T11:03:23.770Z"
   },
   {
     "id": "doc-architect-99-schema-architectureandbase",
@@ -9608,7 +9608,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.347Z"
+    "updatedAt": "2026-12-20T11:03:23.772Z"
   },
   {
     "id": "doc-architect-99-schema-planetarysystem",
@@ -9641,7 +9641,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.348Z"
+    "updatedAt": "2026-12-20T11:03:23.775Z"
   },
   {
     "id": "doc-architect-04-00-staratlasandgazetteer",
@@ -9675,7 +9675,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.205Z"
+    "updatedAt": "2026-12-20T11:03:23.718Z"
   },
   {
     "id": "doc-architect-04-03-bestiaryandxenofauna",
@@ -9709,7 +9709,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.277Z"
+    "updatedAt": "2026-12-20T11:03:23.702Z"
   },
   {
     "id": "doc-architect-04-03-01-dragonscodex",
@@ -9743,7 +9743,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.299Z"
+    "updatedAt": "2026-12-20T11:03:23.725Z"
   },
   {
     "id": "doc-architect-05-00-cosmicentities",
@@ -9777,7 +9777,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:55:49.198Z"
+    "updatedAt": "2026-12-20T11:03:23.681Z"
   },
   {
     "id": "doc-operator-2-00-augmentations",
@@ -9811,7 +9811,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.212Z"
+    "updatedAt": "2026-12-20T11:03:23.636Z"
   },
   {
     "id": "doc-operator-2-00-augmentations-advancedandfbc",
@@ -9845,7 +9845,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.214Z"
+    "updatedAt": "2026-12-20T11:03:23.638Z"
   },
   {
     "id": "doc-architect-99-tech-augmentations-cybernetic",
@@ -9879,7 +9879,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.320Z"
+    "updatedAt": "2026-12-20T11:03:23.748Z"
   },
   {
     "id": "doc-architect-99-tech-augmentations-biological",
@@ -9913,7 +9913,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.322Z"
+    "updatedAt": "2026-12-20T11:03:23.750Z"
   },
   {
     "id": "doc-architect-99-tech-augmentations-metaphysical",
@@ -9947,7 +9947,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.324Z"
+    "updatedAt": "2026-12-20T11:03:23.751Z"
   },
   {
     "id": "doc-operator-2-00-equipment",
@@ -9981,7 +9981,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.206Z"
+    "updatedAt": "2026-12-20T11:03:23.630Z"
   },
   {
     "id": "doc-architect-99-tech-weaponry-catalog",
@@ -10015,7 +10015,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.338Z"
+    "updatedAt": "2026-12-20T11:03:23.765Z"
   },
   {
     "id": "doc-operator-2-00-weaponmodifications",
@@ -10049,7 +10049,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.208Z"
+    "updatedAt": "2026-12-20T11:03:23.631Z"
   },
   {
     "id": "doc-operator-2-00-armor",
@@ -10083,7 +10083,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.210Z"
+    "updatedAt": "2026-12-20T11:03:23.634Z"
   },
   {
     "id": "doc-operator-2-00-mecha",
@@ -10117,7 +10117,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.215Z"
+    "updatedAt": "2026-12-20T11:03:23.639Z"
   },
   {
     "id": "doc-operator-2-00-mecha-militaryandaerospace",
@@ -10151,7 +10151,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.217Z"
+    "updatedAt": "2026-12-20T11:03:23.641Z"
   },
   {
     "id": "doc-operator-2-00-mecha-nauticalandwalkers",
@@ -10185,7 +10185,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.219Z"
+    "updatedAt": "2026-12-20T11:03:23.643Z"
   },
   {
     "id": "doc-operator-2-00-architecture",
@@ -10219,7 +10219,7 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.221Z"
+    "updatedAt": "2026-12-20T11:03:23.644Z"
   },
   {
     "id": "doc-architect-99-tech-architecture-examplesandskins",
@@ -10253,6 +10253,6 @@
     "guide": "",
     "note": "",
     "ssot_version": "6.310",
-    "updatedAt": "2026-12-20T10:35:07.315Z"
+    "updatedAt": "2026-12-20T11:03:23.742Z"
   }
 ]

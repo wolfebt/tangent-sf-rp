@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","99. metaphysics","matrix"]
-updatedAt: "2026-12-20T10:55:49.199Z"
+updatedAt: "2026-12-20T11:03:23.684Z"
 costs:
   bp: 0
   credits: 0

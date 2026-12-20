@@ -34,7 +34,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.280Z"
+    "updatedAt": "2026-12-20T11:03:48.544Z"
   },
   {
     "id": "mech-combat-actions-by-skill-tier",
@@ -68,7 +68,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-combat-initiative",
@@ -92,7 +92,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-combat-edge-system",
@@ -125,7 +125,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-combat-damage-calculation",
@@ -157,7 +157,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-combat-called-shots-locations",
@@ -190,7 +190,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-combat-disabled-destroyed-thresholds",
@@ -218,7 +218,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-combat-mortality-state",
@@ -246,7 +246,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-scaling-14-tiers",
@@ -273,7 +273,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-economatrix-standard-curve",
@@ -299,7 +299,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-metaphysics-triad-casting",
@@ -331,7 +331,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-character-150cp-creation",
@@ -361,7 +361,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-companion-40cp-formula",
@@ -390,7 +390,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-vitals-30-30-60",
@@ -421,7 +421,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-karma-spending-actions",
@@ -452,7 +452,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-augmentations-body-alteration-tiers",
@@ -482,7 +482,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-mecha-vehicles-all-sorts",
@@ -514,7 +514,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-euft-micro-modifiers-productivity",
@@ -544,7 +544,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-law60-cross-forge-guardrails",
@@ -574,7 +574,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-udu-hierarchy-compression-garaging",
@@ -603,7 +603,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-archetype-80cp-chassis-and-cosmic-entities",
@@ -633,7 +633,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-law61-linear-scale-envelopes",
@@ -663,7 +663,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   },
   {
     "id": "mech-law62-special-materials-rha",
@@ -694,7 +694,7 @@ export const BASTION_MECHANICS_DATASET = [
       "bastion"
     ],
     "status": "approved",
-    "updatedAt": "2026-12-20T10:56:14.281Z"
+    "updatedAt": "2026-12-20T11:03:48.545Z"
   }
 ];
 

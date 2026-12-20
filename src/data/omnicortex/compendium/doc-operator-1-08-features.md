@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.08 features","mechanics"]
-updatedAt: "2026-12-20T10:55:49.220Z"
+updatedAt: "2026-12-20T11:03:23.590Z"
 costs:
   bp: 0
   credits: 0

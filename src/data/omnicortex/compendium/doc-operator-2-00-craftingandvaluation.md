@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","economatrix","2.00.craftingandvaluation","mechanics"]
-updatedAt: "2026-12-20T10:35:07.203Z"
+updatedAt: "2026-12-20T11:03:23.627Z"
 costs:
   bp: 0
   credits: 0

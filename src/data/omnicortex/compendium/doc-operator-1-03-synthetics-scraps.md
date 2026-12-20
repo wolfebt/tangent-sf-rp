@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","species","1.03.synthetics.scraps","mechanics"]
-updatedAt: "2026-12-20T10:55:45.769Z"
+updatedAt: "2026-12-20T11:03:23.367Z"
 costs:
   bp: 0
   credits: 0
@@ -219,7 +219,7 @@ Every Scrap begins life on the **Medium 200-Node (20-Socket) Humanoid Synthetic 
 * **\[CONTENT PROMPT\]:**  
   * **SUBJECT:** Orthographic 5-panel character reference sheet of **"Rivet-Nine (Patchwork Korr)"**, a Medium (**6 ft 0 in / 1.83 m**, **265 lb / 120 kg**) **1.03.Synthetics.Scraps** Salvaged Android Armorer.  
   * **5-PANEL LAYOUT:** **(1) Full-Body Front View**, **(2) Three-Quarter Left Tactical View**, **(3) Strict Left Profile View**, **(4) Full-Body Rear View**, and **(5) High-Detail Cranial & Torso Callout Inset**.  
-  * **VISUALS:** Half of Rivet-Nine's face retains scuffed pale-cobalt Vulcan synthetic skin with faint glowing cyan filigree, while the left jaw and cranium reveal riveted dark-titanium skull plating and a multi-spectrum optical sensor lens; an oversized hazard-yellow industrial loader right arm with exposed hydraulic pistons terminates in an articulated *Tool Hand*, balanced against a sleek matte-black salvaged military left arm, bolted *Medium Dermal Armor* chest plates, and a rugged hide-and-nanofiber armorer's blast apron (micro-hexagon overlapping scale weave) over mismatched servo-legs.  
+  * **VISUALS:** Half of Rivet-Nine's face retains scuffed pale-cobalt Vulcan synthetic skin with faint glowing cyan filigree, while the left jaw and cranium reveal riveted dark-titanium skull plating and a multi-spectrum optical sensor lens; an oversized hazard-yellow industrial loader right arm with exposed hydraulic pistons terminates in an articulated *Tool Hand*, balanced against a sleek matte-black salvaged military left arm, bolted *Medium Dermal Armor* chest plates, and a rugged hide-and-nanofiber armorer's blast apron over mismatched servo-legs.  
   * **BACKGROUND:** Clean dark-slate orthographic studio turnaround grid with subtle industrial measurement ticks, volumetric workshop haze, and crisp directional rim lighting.  
 * **\[GUIDANCE PROMPT\]:** Industrial Salvage Cyberpunk, Patchwork Cyber-Utilitarianism, Tech 4 salvaged synthetic humanoid anatomy, hyper-realistic mixed-material contrast between scuffed pastel synth-dermis, raw weld beads, brushed steel, and glowing cyan/amber diagnostic LEDs, sharp focus, raw material fidelity.
 

@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","99. modular faction matrix","matrix"]
-updatedAt: "2026-12-20T10:35:07.283Z"
+updatedAt: "2026-12-20T11:03:23.709Z"
 costs:
   bp: 0
   credits: 0

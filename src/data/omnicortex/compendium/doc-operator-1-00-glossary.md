@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","introduction","1.00.glossary","mechanics"]
-updatedAt: "2026-12-20T10:55:49.250Z"
+updatedAt: "2026-12-20T11:03:23.187Z"
 costs:
   bp: 0
   credits: 0

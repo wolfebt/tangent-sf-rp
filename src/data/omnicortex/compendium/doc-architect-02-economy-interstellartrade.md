@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","economy","02.economy.interstellartrade","matrix"]
-updatedAt: "2026-12-20T10:35:07.255Z"
+updatedAt: "2026-12-20T11:03:23.679Z"
 costs:
   bp: 0
   credits: 0

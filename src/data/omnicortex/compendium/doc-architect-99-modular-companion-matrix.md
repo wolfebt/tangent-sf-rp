@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","99. modular companion matrix","matrix"]
-updatedAt: "2026-12-20T10:55:49.200Z"
+updatedAt: "2026-12-20T11:03:23.703Z"
 costs:
   bp: 0
   credits: 0

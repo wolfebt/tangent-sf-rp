@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","technology","99.tech.weaponry.forgeprotocol","matrix"]
-updatedAt: "2026-12-20T10:35:07.335Z"
+updatedAt: "2026-12-20T11:03:23.763Z"
 costs:
   bp: 0
   credits: 0

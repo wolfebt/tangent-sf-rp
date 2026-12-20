@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","occupations","1.06.specialist","mechanics"]
-updatedAt: "2026-12-20T10:35:07.126Z"
+updatedAt: "2026-12-20T11:03:23.549Z"
 costs:
   bp: 0
   credits: 0

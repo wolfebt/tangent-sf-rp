@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","character_creation","1.01.karma","mechanics"]
-updatedAt: "2026-12-20T10:55:49.225Z"
+updatedAt: "2026-12-20T11:03:23.203Z"
 costs:
   bp: 0
   credits: 0

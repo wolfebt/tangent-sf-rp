@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","core-engine","00.01 bastion system prompt & routing manifest","matrix"]
-updatedAt: "2026-12-20T10:55:49.195Z"
+updatedAt: "2026-12-20T11:03:23.781Z"
 costs:
   bp: 0
   credits: 0

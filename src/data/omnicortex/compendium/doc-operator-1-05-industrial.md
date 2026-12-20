@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","origins","1.05.industrial","mechanics"]
-updatedAt: "2026-12-20T10:35:07.089Z"
+updatedAt: "2026-12-20T11:03:23.512Z"
 costs:
   bp: 0
   credits: 0

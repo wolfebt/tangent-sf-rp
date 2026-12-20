@@ -16,7 +16,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["gazetteer","core-rules","source-of-truth","atlas","04.00.staratlasandgazetteer","mechanics"]
-updatedAt: "2026-12-20T10:55:49.205Z"
+updatedAt: "2026-12-20T11:03:23.718Z"
 costs:
   bp: 0
   credits: 0

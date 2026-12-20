@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","core-engine","00.02 bastion core formulas & errata engine","matrix"]
-updatedAt: "2026-12-20T10:35:06.779Z"
+updatedAt: "2026-12-20T11:03:23.181Z"
 costs:
   bp: 0
   credits: 0

@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","source-of-truth","1.10 scaling","mechanics"]
-updatedAt: "2026-12-20T10:55:49.221Z"
+updatedAt: "2026-12-20T11:03:23.620Z"
 costs:
   bp: 0
   credits: 0

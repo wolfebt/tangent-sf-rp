@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","source-of-truth","core-engine","00.00 master codex index","matrix"]
-updatedAt: "2026-12-20T10:35:07.353Z"
+updatedAt: "2026-12-20T11:03:23.779Z"
 costs:
   bp: 0
   credits: 0

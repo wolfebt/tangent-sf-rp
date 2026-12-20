@@ -16,7 +16,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["gear","core-rules","source-of-truth","weapons","2.00.weaponmodifications","mechanics"]
-updatedAt: "2026-12-20T10:35:07.208Z"
+updatedAt: "2026-12-20T11:03:23.631Z"
 costs:
   bp: 0
   credits: 0

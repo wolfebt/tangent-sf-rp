@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","occupations","1.06.merchant","mechanics"]
-updatedAt: "2026-12-20T10:35:07.117Z"
+updatedAt: "2026-12-20T11:03:23.539Z"
 costs:
   bp: 0
   credits: 0

@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["operator","core-rules","modular-rule","skills","1.07.mechanics.learning","mechanics"]
-updatedAt: "2026-12-20T10:35:07.136Z"
+updatedAt: "2026-12-20T11:03:23.561Z"
 costs:
   bp: 0
   credits: 0

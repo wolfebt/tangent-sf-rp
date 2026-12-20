@@ -15,7 +15,7 @@ tl: 3
 ml: 0
 cost: 0
 tags: ["architect","core-rules","modular-rule","companions","99.companion.functionandexamples","matrix"]
-updatedAt: "2026-12-20T10:55:49.203Z"
+updatedAt: "2026-12-20T11:03:23.707Z"
 costs:
   bp: 0
   credits: 0
