@@ -19,7 +19,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/env_armory_module.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_armory_module.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:07Z"
+      "updatedAtUtc": "2026-12-20T14:51:07Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:architecture:forward-operating-base",
@@ -37,7 +38,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/env_forward_operating_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_forward_operating_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:07Z"
+      "updatedAtUtc": "2026-12-20T14:51:07Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:architecture:med-bay-module",
@@ -55,7 +57,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/env_med_bay_module.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_med_bay_module.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:07Z"
+      "updatedAtUtc": "2026-12-20T14:51:07Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:architecture:orbital-habitat",
@@ -73,7 +76,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/env_orbital_habitat.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_orbital_habitat.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z"
+      "updatedAtUtc": "2026-12-20T14:51:08Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:architecture:orbital-research-station",
@@ -91,7 +95,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/env_orbital_research_station.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_orbital_research_station.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z"
+      "updatedAtUtc": "2026-12-20T14:51:08Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:architecture:planetary-shield-generator",
@@ -109,7 +114,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/env_planetary_shield_generator.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_planetary_shield_generator.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z"
+      "updatedAtUtc": "2026-12-20T14:51:08Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:armoring:armored-jacket-heavy",
@@ -127,7 +133,8 @@
       "lod0Triangles": 88,
       "webGlbUrl": "/models-3d/armor_armored_jacket_heavy.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_armored_jacket_heavy.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:05Z"
+      "updatedAtUtc": "2026-12-20T14:51:05Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:armoring:battle-suit-bulwark",
@@ -145,7 +152,8 @@
       "lod0Triangles": 88,
       "webGlbUrl": "/models-3d/armor_battle_suit_bulwark.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_battle_suit_bulwark.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:05Z"
+      "updatedAtUtc": "2026-12-20T14:51:05Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:armoring:battle-suit-standard-pa",
@@ -163,7 +171,8 @@
       "lod0Triangles": 88,
       "webGlbUrl": "/models-3d/armor_battle_suit_standard_pa.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_battle_suit_standard_pa.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z"
+      "updatedAtUtc": "2026-12-20T14:51:06Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:armoring:heavy-force-field",
@@ -181,7 +190,8 @@
       "lod0Triangles": 132,
       "webGlbUrl": "/models-3d/armor_heavy_force_field.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_heavy_force_field.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z"
+      "updatedAtUtc": "2026-12-20T14:51:06Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:armoring:heavy-tactical-helmet",
@@ -199,7 +209,8 @@
       "lod0Triangles": 176,
       "webGlbUrl": "/models-3d/headgear_heavy_tactical_helmet.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/headgear_heavy_tactical_helmet.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z"
+      "updatedAtUtc": "2026-12-20T14:51:08Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:armoring:projected-riot-shield",
@@ -217,7 +228,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/prop_projected_riot_shield.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_projected_riot_shield.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:10Z"
+      "updatedAtUtc": "2026-12-20T14:51:10Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:augmentations:blade-fist-claws",
@@ -235,7 +247,8 @@
       "lod0Triangles": 88,
       "webGlbUrl": "/models-3d/aug_blade_fist_claws.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_blade_fist_claws.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z"
+      "updatedAtUtc": "2026-12-20T14:51:06Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:augmentations:dermal-armor",
@@ -253,7 +266,8 @@
       "lod0Triangles": 88,
       "webGlbUrl": "/models-3d/aug_dermal_armor.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_dermal_armor.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z"
+      "updatedAtUtc": "2026-12-20T14:51:06Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:augmentations:full-arm-assembly",
@@ -271,7 +285,8 @@
       "lod0Triangles": 88,
       "webGlbUrl": "/models-3d/aug_full_arm_assembly.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_full_arm_assembly.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z"
+      "updatedAtUtc": "2026-12-20T14:51:06Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:augmentations:kinetic-shield",
@@ -289,7 +304,8 @@
       "lod0Triangles": 132,
       "webGlbUrl": "/models-3d/aug_kinetic_shield.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_kinetic_shield.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z"
+      "updatedAtUtc": "2026-12-20T14:51:06Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:augmentations:micro-optics",
@@ -307,7 +323,8 @@
       "lod0Triangles": 88,
       "webGlbUrl": "/models-3d/aug_micro_optics.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_micro_optics.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:07Z"
+      "updatedAtUtc": "2026-12-20T14:51:07Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:augmentations:neural-processor",
@@ -325,7 +342,8 @@
       "lod0Triangles": 88,
       "webGlbUrl": "/models-3d/aug_neural_processor.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_neural_processor.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:07Z"
+      "updatedAtUtc": "2026-12-20T14:51:07Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:factions:faction-coalition",
@@ -343,7 +361,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/prop_faction_coalition.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_coalition.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z"
+      "updatedAtUtc": "2026-12-20T14:51:09Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:factions:faction-dracon-dynasty",
@@ -361,7 +380,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/prop_faction_dracon_dynasty.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_dracon_dynasty.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z"
+      "updatedAtUtc": "2026-12-20T14:51:09Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:factions:faction-impyrium",
@@ -379,7 +399,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/prop_faction_impyrium.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_impyrium.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z"
+      "updatedAtUtc": "2026-12-20T14:51:09Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:factions:faction-kitin-collective",
@@ -397,7 +418,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/prop_faction_kitin_collective.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_kitin_collective.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:10Z"
+      "updatedAtUtc": "2026-12-20T14:51:10Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:factions:faction-mekan",
@@ -415,7 +437,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/prop_faction_mekan.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_mekan.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:10Z"
+      "updatedAtUtc": "2026-12-20T14:51:10Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:factions:faction-syndicate",
@@ -433,7 +456,8 @@
       "lod0Triangles": 220,
       "webGlbUrl": "/models-3d/prop_faction_syndicate.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_syndicate.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:10Z"
+      "updatedAtUtc": "2026-12-20T14:51:10Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:mecha:armored-grav-gunship",
@@ -451,7 +475,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/mecha_armored_grav_gunship.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_armored_grav_gunship.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z"
+      "updatedAtUtc": "2026-12-20T14:51:08Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:mecha:bipedal-recon-walker",
@@ -469,7 +494,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/mecha_bipedal_recon_walker.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_bipedal_recon_walker.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z"
+      "updatedAtUtc": "2026-12-20T14:51:08Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:mecha:general-purpose-light-mecha",
@@ -487,7 +513,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/mecha_general_purpose_light_mecha.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_general_purpose_light_mecha.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z"
+      "updatedAtUtc": "2026-12-20T14:51:09Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:mecha:heavy-railgun-platform",
@@ -505,7 +532,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/mecha_heavy_railgun_platform.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_heavy_railgun_platform.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z"
+      "updatedAtUtc": "2026-12-20T14:51:09Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:mecha:modular-heavy-battle-walker",
@@ -523,7 +551,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/mecha_modular_heavy_battle_walker.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_modular_heavy_battle_walker.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z"
+      "updatedAtUtc": "2026-12-20T14:51:09Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:species:species-aeld-alterian",
@@ -541,7 +570,8 @@
       "lod0Triangles": 3528,
       "webGlbUrl": "/models-3d/sp_species_aeld_alterian.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_aeld_alterian.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:11Z"
+      "updatedAtUtc": "2026-12-20T14:51:11Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:species:species-auluran-koda",
@@ -559,7 +589,8 @@
       "lod0Triangles": 3528,
       "webGlbUrl": "/models-3d/sp_species_auluran_koda.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_auluran_koda.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:11Z"
+      "updatedAtUtc": "2026-12-20T14:51:11Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:species:species-human-base",
@@ -577,7 +608,8 @@
       "lod0Triangles": 3528,
       "webGlbUrl": "/models-3d/sp_species_human_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_human_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:12Z"
+      "updatedAtUtc": "2026-12-20T14:51:12Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:species:species-human-cyberform",
@@ -595,7 +627,8 @@
       "lod0Triangles": 3528,
       "webGlbUrl": "/models-3d/sp_species_human_cyberform.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_human_cyberform.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:12Z"
+      "updatedAtUtc": "2026-12-20T14:51:12Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:species:species-kitin-rakne",
@@ -613,7 +646,8 @@
       "lod0Triangles": 3528,
       "webGlbUrl": "/models-3d/sp_species_kitin_rakne.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_kitin_rakne.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:13Z"
+      "updatedAtUtc": "2026-12-20T14:51:13Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:species:species-shanor-base",
@@ -631,7 +665,8 @@
       "lod0Triangles": 3528,
       "webGlbUrl": "/models-3d/sp_species_shanor_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_shanor_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:13Z"
+      "updatedAtUtc": "2026-12-20T14:51:13Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:species:species-synthetic-android",
@@ -649,7 +684,8 @@
       "lod0Triangles": 3564,
       "webGlbUrl": "/models-3d/sp_species_synthetic_android.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_android.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:14Z"
+      "updatedAtUtc": "2026-12-20T14:51:14Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:species:species-synthetic-mekan",
@@ -667,7 +703,8 @@
       "lod0Triangles": 3564,
       "webGlbUrl": "/models-3d/sp_species_synthetic_mekan.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_mekan.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:14Z"
+      "updatedAtUtc": "2026-12-20T14:51:14Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:disrupter-pistol",
@@ -685,7 +722,8 @@
       "lod0Triangles": 264,
       "webGlbUrl": "/models-3d/wpn_disrupter_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_disrupter_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:14Z"
+      "updatedAtUtc": "2026-12-20T14:51:14Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:disruptor",
@@ -703,7 +741,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/wpn_disruptor.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_disruptor.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z"
+      "updatedAtUtc": "2026-12-20T14:51:15Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:grav-pulse-pistol",
@@ -721,7 +760,8 @@
       "lod0Triangles": 264,
       "webGlbUrl": "/models-3d/wpn_grav_pulse_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_grav_pulse_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z"
+      "updatedAtUtc": "2026-12-20T14:51:15Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:grav-pulse-rifle",
@@ -739,7 +779,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/wpn_grav_pulse_rifle.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_grav_pulse_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z"
+      "updatedAtUtc": "2026-12-20T14:51:15Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:great-sword",
@@ -757,7 +798,8 @@
       "lod0Triangles": 124,
       "webGlbUrl": "/models-3d/wpn_great_sword.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_great_sword.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z"
+      "updatedAtUtc": "2026-12-20T14:51:15Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:heavy-laser-rifle",
@@ -775,7 +817,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/wpn_heavy_laser_rifle.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_heavy_laser_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z"
+      "updatedAtUtc": "2026-12-20T14:51:15Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:plasma-pistol",
@@ -793,7 +836,8 @@
       "lod0Triangles": 264,
       "webGlbUrl": "/models-3d/wpn_plasma_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_plasma_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z"
+      "updatedAtUtc": "2026-12-20T14:51:15Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:plasma-rifle",
@@ -811,7 +855,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/wpn_plasma_rifle.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_plasma_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:16Z"
+      "updatedAtUtc": "2026-12-20T14:51:16Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:scattergun-shot",
@@ -829,7 +874,8 @@
       "lod0Triangles": 308,
       "webGlbUrl": "/models-3d/wpn_scattergun_shot.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_scattergun_shot.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:16Z"
+      "updatedAtUtc": "2026-12-20T14:51:16Z",
+      "assetQualityTier": "proxy_blockout"
     },
     {
       "canonicalId": "omnicortex:weaponry:sword",
@@ -847,7 +893,8 @@
       "lod0Triangles": 124,
       "webGlbUrl": "/models-3d/wpn_sword.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_sword.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:16Z"
+      "updatedAtUtc": "2026-12-20T14:51:16Z",
+      "assetQualityTier": "proxy_blockout"
     }
   ]
 }
