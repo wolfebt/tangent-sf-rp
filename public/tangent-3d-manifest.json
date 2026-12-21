@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-20T14:51:16Z",
+  "updatedAtUtc": "2026-12-21T13:49:18Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -770,17 +770,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 1228,
       "webGlbUrl": "/models-3d/wpn_grav_pulse_rifle.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_grav_pulse_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T13:49:17Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:great-sword",
@@ -789,17 +789,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD2.fbx"
       ],
-      "lod0Triangles": 124,
+      "lod0Triangles": 1248,
       "webGlbUrl": "/models-3d/wpn_great_sword.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_great_sword.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T13:49:18Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:heavy-laser-rifle",
@@ -808,17 +808,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 1068,
       "webGlbUrl": "/models-3d/wpn_heavy_laser_rifle.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_heavy_laser_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T13:49:18Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:plasma-pistol",
@@ -846,17 +846,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 1104,
       "webGlbUrl": "/models-3d/wpn_plasma_rifle.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_plasma_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:16Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T13:49:18Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:scattergun-shot",
@@ -865,17 +865,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 884,
       "webGlbUrl": "/models-3d/wpn_scattergun_shot.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_scattergun_shot.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:16Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T13:49:18Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:sword",
