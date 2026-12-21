@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-21T13:49:18Z",
+  "updatedAtUtc": "2026-12-21T14:12:35Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -124,17 +124,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD2.fbx"
       ],
-      "lod0Triangles": 88,
+      "lod0Triangles": 724,
       "webGlbUrl": "/models-3d/armor_armored_jacket_heavy.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_armored_jacket_heavy.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:05Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:34Z"
     },
     {
       "canonicalId": "omnicortex:armoring:battle-suit-bulwark",
@@ -143,17 +143,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD2.fbx"
       ],
-      "lod0Triangles": 88,
+      "lod0Triangles": 720,
       "webGlbUrl": "/models-3d/armor_battle_suit_bulwark.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_battle_suit_bulwark.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:05Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:34Z"
     },
     {
       "canonicalId": "omnicortex:armoring:battle-suit-standard-pa",
@@ -162,17 +162,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD2.fbx"
       ],
-      "lod0Triangles": 88,
+      "lod0Triangles": 904,
       "webGlbUrl": "/models-3d/armor_battle_suit_standard_pa.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_battle_suit_standard_pa.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:34Z"
     },
     {
       "canonicalId": "omnicortex:armoring:heavy-force-field",
@@ -181,17 +181,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD2.fbx"
       ],
-      "lod0Triangles": 132,
+      "lod0Triangles": 1384,
       "webGlbUrl": "/models-3d/armor_heavy_force_field.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_heavy_force_field.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:34Z"
     },
     {
       "canonicalId": "omnicortex:armoring:heavy-tactical-helmet",
@@ -200,17 +200,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "CharacterAttachments",
       "recommendedPipeline": "Blender Direct",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD2.fbx"
       ],
-      "lod0Triangles": 176,
+      "lod0Triangles": 860,
       "webGlbUrl": "/models-3d/headgear_heavy_tactical_helmet.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/headgear_heavy_tactical_helmet.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:35Z"
     },
     {
       "canonicalId": "omnicortex:armoring:projected-riot-shield",
@@ -219,17 +219,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD2.fbx"
       ],
-      "lod0Triangles": 220,
+      "lod0Triangles": 748,
       "webGlbUrl": "/models-3d/prop_projected_riot_shield.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_projected_riot_shield.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:10Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:35Z"
     },
     {
       "canonicalId": "omnicortex:augmentations:blade-fist-claws",
@@ -295,17 +295,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD2.fbx"
       ],
-      "lod0Triangles": 132,
+      "lod0Triangles": 864,
       "webGlbUrl": "/models-3d/aug_kinetic_shield.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_kinetic_shield.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:06Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:35Z"
     },
     {
       "canonicalId": "omnicortex:augmentations:micro-optics",
@@ -466,17 +466,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 2320,
       "webGlbUrl": "/models-3d/mecha_armored_grav_gunship.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_armored_grav_gunship.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:32Z"
     },
     {
       "canonicalId": "omnicortex:mecha:bipedal-recon-walker",
@@ -485,17 +485,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 2172,
       "webGlbUrl": "/models-3d/mecha_bipedal_recon_walker.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_bipedal_recon_walker.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:08Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:32Z"
     },
     {
       "canonicalId": "omnicortex:mecha:general-purpose-light-mecha",
@@ -504,17 +504,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 1608,
       "webGlbUrl": "/models-3d/mecha_general_purpose_light_mecha.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_general_purpose_light_mecha.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:32Z"
     },
     {
       "canonicalId": "omnicortex:mecha:heavy-railgun-platform",
@@ -523,17 +523,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 1976,
       "webGlbUrl": "/models-3d/mecha_heavy_railgun_platform.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_heavy_railgun_platform.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:33Z"
     },
     {
       "canonicalId": "omnicortex:mecha:modular-heavy-battle-walker",
@@ -542,17 +542,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 2796,
       "webGlbUrl": "/models-3d/mecha_modular_heavy_battle_walker.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_modular_heavy_battle_walker.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:09Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:33Z"
     },
     {
       "canonicalId": "omnicortex:species:species-aeld-alterian",
@@ -561,17 +561,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD2.fbx"
       ],
-      "lod0Triangles": 3528,
+      "lod0Triangles": 3764,
       "webGlbUrl": "/models-3d/sp_species_aeld_alterian.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_aeld_alterian.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:11Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:12:32Z"
     },
     {
       "canonicalId": "omnicortex:species:species-auluran-koda",
@@ -580,17 +580,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD2.fbx"
       ],
-      "lod0Triangles": 3528,
+      "lod0Triangles": 3560,
       "webGlbUrl": "/models-3d/sp_species_auluran_koda.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_auluran_koda.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:11Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:12:32Z"
     },
     {
       "canonicalId": "omnicortex:species:species-human-base",
@@ -599,17 +599,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_human_base_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD2.fbx"
       ],
-      "lod0Triangles": 3528,
+      "lod0Triangles": 3608,
       "webGlbUrl": "/models-3d/sp_species_human_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_human_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:12Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:12:33Z"
     },
     {
       "canonicalId": "omnicortex:species:species-human-cyberform",
@@ -618,17 +618,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD2.fbx"
       ],
-      "lod0Triangles": 3528,
+      "lod0Triangles": 3428,
       "webGlbUrl": "/models-3d/sp_species_human_cyberform.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_human_cyberform.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:12Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:12:33Z"
     },
     {
       "canonicalId": "omnicortex:species:species-kitin-rakne",
@@ -637,17 +637,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Tripo -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD2.fbx"
       ],
-      "lod0Triangles": 3528,
+      "lod0Triangles": 3632,
       "webGlbUrl": "/models-3d/sp_species_kitin_rakne.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_kitin_rakne.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:13Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:12:35Z"
     },
     {
       "canonicalId": "omnicortex:species:species-shanor-base",
@@ -656,17 +656,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Tripo -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD2.fbx"
       ],
-      "lod0Triangles": 3528,
+      "lod0Triangles": 3652,
       "webGlbUrl": "/models-3d/sp_species_shanor_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_shanor_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:13Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:12:35Z"
     },
     {
       "canonicalId": "omnicortex:species:species-synthetic-android",
@@ -675,17 +675,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD2.fbx"
       ],
-      "lod0Triangles": 3564,
+      "lod0Triangles": 3444,
       "webGlbUrl": "/models-3d/sp_species_synthetic_android.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_android.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:14Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:12:34Z"
     },
     {
       "canonicalId": "omnicortex:species:species-synthetic-mekan",
@@ -694,17 +694,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD2.fbx"
       ],
-      "lod0Triangles": 3564,
+      "lod0Triangles": 3316,
       "webGlbUrl": "/models-3d/sp_species_synthetic_mekan.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_mekan.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:14Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:12:34Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:disrupter-pistol",
@@ -713,17 +713,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD2.fbx"
       ],
-      "lod0Triangles": 264,
+      "lod0Triangles": 1260,
       "webGlbUrl": "/models-3d/wpn_disrupter_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_disrupter_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:14Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:30Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:disruptor",
@@ -732,17 +732,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD2.fbx"
       ],
-      "lod0Triangles": 308,
+      "lod0Triangles": 1436,
       "webGlbUrl": "/models-3d/wpn_disruptor.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_disruptor.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:31Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:grav-pulse-pistol",
@@ -751,17 +751,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD2.fbx"
       ],
-      "lod0Triangles": 264,
+      "lod0Triangles": 952,
       "webGlbUrl": "/models-3d/wpn_grav_pulse_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_grav_pulse_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:31Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:grav-pulse-rifle",
@@ -827,17 +827,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD2.fbx"
       ],
-      "lod0Triangles": 264,
+      "lod0Triangles": 1124,
       "webGlbUrl": "/models-3d/wpn_plasma_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_plasma_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:15Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:31Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:plasma-rifle",
@@ -884,17 +884,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD2.fbx"
       ],
-      "lod0Triangles": 124,
+      "lod0Triangles": 1322,
       "webGlbUrl": "/models-3d/wpn_sword.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_sword.3d-brief.json",
-      "updatedAtUtc": "2026-12-20T14:51:16Z",
-      "assetQualityTier": "proxy_blockout"
+      "updatedAtUtc": "2026-12-21T14:10:31Z"
     }
   ]
 }
