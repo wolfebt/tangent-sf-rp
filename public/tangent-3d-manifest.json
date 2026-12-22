@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-22T16:54:23Z",
+  "updatedAtUtc": "2026-12-22T17:01:01Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -124,17 +124,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD2.fbx"
       ],
-      "lod0Triangles": 724,
+      "lod0Triangles": 760,
       "webGlbUrl": "/models-3d/armor_armored_jacket_heavy.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_armored_jacket_heavy.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:34Z"
+      "updatedAtUtc": "2026-12-22T17:00:48Z"
     },
     {
       "canonicalId": "omnicortex:armoring:battle-suit-bulwark",
@@ -162,17 +162,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD2.fbx"
       ],
-      "lod0Triangles": 904,
+      "lod0Triangles": 508,
       "webGlbUrl": "/models-3d/armor_battle_suit_standard_pa.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_battle_suit_standard_pa.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:34Z"
+      "updatedAtUtc": "2026-12-22T17:00:12Z"
     },
     {
       "canonicalId": "omnicortex:armoring:heavy-force-field",
@@ -295,17 +295,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_dermal_armor_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_dermal_armor_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_dermal_armor_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_dermal_armor_LOD2.fbx"
       ],
-      "lod0Triangles": 792,
+      "lod0Triangles": 424,
       "webGlbUrl": "/models-3d/aug_dermal_armor.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_dermal_armor.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:44Z"
+      "updatedAtUtc": "2026-12-22T17:01:01Z"
     },
     {
       "canonicalId": "omnicortex:augmentations:exo-harness",
@@ -371,17 +371,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD2.fbx"
       ],
-      "lod0Triangles": 864,
+      "lod0Triangles": 520,
       "webGlbUrl": "/models-3d/aug_kinetic_shield.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_kinetic_shield.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:35Z"
+      "updatedAtUtc": "2026-12-22T17:00:23Z"
     },
     {
       "canonicalId": "omnicortex:augmentations:micro-optics",
@@ -409,17 +409,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_neural_processor_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_neural_processor_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_neural_processor_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_neural_processor_LOD2.fbx"
       ],
-      "lod0Triangles": 936,
+      "lod0Triangles": 744,
       "webGlbUrl": "/models-3d/aug_neural_processor.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_neural_processor.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:45Z"
+      "updatedAtUtc": "2026-12-22T17:00:36Z"
     },
     {
       "canonicalId": "omnicortex:augmentations:shoulder-mount",
@@ -675,17 +675,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD2.fbx"
       ],
-      "lod0Triangles": 1608,
+      "lod0Triangles": 1300,
       "webGlbUrl": "/models-3d/mecha_general_purpose_light_mecha.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_general_purpose_light_mecha.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:32Z"
+      "updatedAtUtc": "2026-12-22T16:59:50Z"
     },
     {
       "canonicalId": "omnicortex:mecha:heavy-railgun-platform",
@@ -694,17 +694,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD2.fbx"
       ],
-      "lod0Triangles": 1976,
+      "lod0Triangles": 412,
       "webGlbUrl": "/models-3d/mecha_heavy_railgun_platform.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_heavy_railgun_platform.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:33Z"
+      "updatedAtUtc": "2026-12-22T17:00:00Z"
     },
     {
       "canonicalId": "omnicortex:mecha:modular-heavy-battle-walker",
