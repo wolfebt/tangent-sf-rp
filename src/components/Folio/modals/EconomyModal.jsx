@@ -818,7 +818,7 @@ const EconomyModal = ({ isOpen, onClose, characterData, updateField, economyBrea
                           </div>
                         ) : (
                           <div className="text-[11px] text-slate-500 italic py-2">
-                            Not selected. Choose a {card.title.toLowerCase()} in the Identity Tab.
+                            Not selected. Choose {/^[aeiou]/i.test(card.title) ? 'an' : 'a'} {card.title.toLowerCase()} in the Identity Tab.
                           </div>
                         )}
                       </div>
@@ -903,7 +903,7 @@ const EconomyModal = ({ isOpen, onClose, characterData, updateField, economyBrea
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     <SkillPoolRankPulldown
                       title="Additional Skill Ranks (1 CP / Rank)"
                       categoryLabel="General Skill"

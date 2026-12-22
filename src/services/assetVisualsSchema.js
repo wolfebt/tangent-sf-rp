@@ -619,12 +619,18 @@ export function resolve3dAssetForAnyEntity({
   ).trim().toLowerCase();
   if (rawSpecies && (isFolio || catLower === 'persona' || catLower === 'species')) {
     const tokens = rawSpecies.replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter((t) => t.length >= 3);
+    const stem = (t) => (t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t);
     const bySpecies = entries.find((e) => {
       const cid = String(e?.canonicalId || '').toLowerCase();
       if (!cid.startsWith('omnicortex:species:')) return false;
       const dName = String(e?.displayName || '').toLowerCase();
+      const aid = String(e?.assetId || '').toLowerCase();
       if (cid.includes(rawSpecies.replace(/[^a-z0-9]+/g, '-')) || dName === rawSpecies) return true;
-      return tokens.length > 0 && tokens.every((t) => cid.includes(t) || dName.includes(t));
+      return tokens.length > 0 && tokens.every((t) => {
+        const s = stem(t);
+        return cid.includes(t) || dName.includes(t) || aid.includes(t) ||
+          cid.includes(s) || dName.includes(s) || aid.includes(s);
+      });
     });
     if (bySpecies && bySpecies.webGlbUrl) {
       return { matched: true, matchType: 'species', entry: bySpecies, glbUrl: bySpecies.webGlbUrl };

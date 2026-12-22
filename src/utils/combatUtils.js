@@ -599,7 +599,7 @@ export const resolveAllTacticalAttacks = (characterData = {}, getAttrTotal = nul
     return invWeapons.find(w => {
       if (!w) return false;
       const wId = typeof w === 'object' ? w.id : null;
-      const wName = (typeof w === 'object' ? (w.name || w.title) : String(w)).trim().toLowerCase();
+      const wName = String(typeof w === 'object' ? (w.name || w.title || '') : (w ?? '')).trim().toLowerCase();
       return (atkWId && wId && String(atkWId) === String(wId)) || (atkName && wName === atkName);
     }) || null;
   };
@@ -611,7 +611,7 @@ export const resolveAllTacticalAttacks = (characterData = {}, getAttrTotal = nul
     return metaSources.find(m => {
       if (!m) return false;
       const mId = typeof m === 'object' ? m.id : null;
-      const mName = (typeof m === 'object' ? (m.name || m.title) : String(m)).trim().toLowerCase();
+      const mName = String(typeof m === 'object' ? (m.name || m.title || '') : (m ?? '')).trim().toLowerCase();
       return (atkSId && mId && String(atkSId) === String(mId)) || (atkName && mName === atkName);
     }) || null;
   };
@@ -619,7 +619,7 @@ export const resolveAllTacticalAttacks = (characterData = {}, getAttrTotal = nul
   const isAlreadyPresent = (candidate) => {
     if (!candidate) return true;
     const cId = typeof candidate === 'object' ? (candidate.id || candidate.weaponId || candidate.sourceId || candidate.uid) : null;
-    const cName = (typeof candidate === 'object' ? (candidate.name || candidate.title) : String(candidate || '')).trim().toLowerCase();
+    const cName = String(typeof candidate === 'object' ? (candidate.name || candidate.title || '') : (candidate ?? '')).trim().toLowerCase();
     if (!cName) return true;
 
     return list.some(existing => {
@@ -630,7 +630,7 @@ export const resolveAllTacticalAttacks = (characterData = {}, getAttrTotal = nul
           return true;
         }
       }
-      const eName = (existing.name || existing.title || '').trim().toLowerCase();
+      const eName = String(existing.name || existing.title || '').trim().toLowerCase();
       return eName === cName;
     });
   };

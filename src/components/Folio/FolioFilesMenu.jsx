@@ -454,8 +454,8 @@ export const FolioFilesMenu = ({
         className="px-2 sm:px-2.5 py-1 bg-[#161b22] hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 rounded-lg text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer shrink-0 transition-colors active:scale-95"
         title="Folio System Tools & File Actions Menu"
       >
-        <span className="hidden xs:inline">Files</span>
-        <span className="xs:hidden">☰</span>
+        <span className="hidden sm:inline">Files</span>
+        <span className="sm:hidden">☰</span>
         <ChevronDown size={11} className="text-cyan-400" />
       </button>
       {dropdown}

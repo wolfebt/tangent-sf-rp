@@ -408,7 +408,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
           >
             <div className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500/40 flex flex-col justify-between transition-colors">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                <span>Melee Defense</span>
+                <span>Melee Defense CR</span>
                 <Crosshair className="w-3.5 h-3.5 text-cyan-400" />
               </span>
               <div className="flex items-baseline justify-between mt-1">
@@ -428,7 +428,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
           >
             <div className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500/40 flex flex-col justify-between transition-colors">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                <span>Ranged Defense</span>
+                <span>Ranged Defense CR</span>
                 <Shield className="w-3.5 h-3.5 text-emerald-400" />
               </span>
               <div className="flex items-baseline justify-between mt-1">
@@ -577,18 +577,18 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
             <div className="hidden sm:grid grid-cols-12 gap-2 px-2.5 text-[10px] font-mono uppercase font-bold text-slate-400 border-b border-slate-800/80 pb-1">
               <span className="col-span-3">Weapon / Attack</span>
               <div className="col-span-2 text-center">
-                <FolioTooltip title="Attack Check Score" badge="Hit Check" badgeColor="cyan" description="Attack modifier score added to 2d10 to contest target Defense." asWrapper={false}>
+                <FolioTooltip title="Attack Check Score" badge="Hit Check" badgeColor="cyan" description="Attack modifier score added to 2d10 to contest target Defense.">
                   <span className="text-cyan-400 cursor-help hover:underline">Check Score ⓘ</span>
                 </FolioTooltip>
               </div>
               <div className="col-span-2 text-center">
-                <FolioTooltip title="Damage Formula" badge="Dice Roll" badgeColor="amber" description="Base damage dice expression (e.g. 2d6+2, 1d10, 3d8) rolled on successful strike." asWrapper={false}>
+                <FolioTooltip title="Damage Formula" badge="Dice Roll" badgeColor="amber" description="Base damage dice expression (e.g. 2d6+2, 1d10, 3d8) rolled on successful strike.">
                   <span className="text-amber-400 cursor-help hover:underline">Damage ⓘ</span>
                 </FolioTooltip>
               </div>
-              <span className="col-span-2">Dmg Type</span>
-              <span className="col-span-1">Notes</span>
-              <span className="col-span-2 text-right">Actions</span>
+              <span className="col-span-1 truncate">Dmg Type</span>
+              <span className="col-span-1 truncate">Notes</span>
+              <span className="col-span-3 text-right">Actions</span>
             </div>
           )}
 
@@ -720,16 +720,16 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                 </div>
 
                 {isSheetLocked ? (
-                  <span className="col-span-2 text-slate-300 text-xs truncate">
+                  <span className="col-span-1 text-slate-300 text-xs truncate">
                     {att.type || '-'}
                   </span>
                 ) : (
                   <input
                     type="text"
-                    placeholder="Damage Type"
+                    placeholder="Type"
                     value={att.type || ''}
                     onChange={(e) => updateAttack(idx, 'type', e.target.value)}
-                    className="col-span-2 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2 py-1.5 text-slate-300 outline-none"
+                    className="col-span-1 min-w-0 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded px-2 py-1.5 text-slate-300 outline-none truncate"
                   />
                 )}
                 {isSheetLocked ? (
@@ -742,10 +742,10 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                     placeholder="Tactical Notes"
                     value={att.notes || ''}
                     onChange={(e) => updateAttack(idx, 'notes', e.target.value)}
-                    className="col-span-1 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded px-2 py-1.5 text-slate-400 outline-none truncate"
+                    className="col-span-1 min-w-0 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded px-2 py-1.5 text-slate-400 outline-none truncate"
                   />
                 )}
-                <div className="col-span-2 flex items-center justify-end gap-1">
+                <div className="col-span-3 flex flex-wrap items-center justify-end gap-1 min-w-0">
                   {!isSheetLocked ? (
                     <button
                       type="button"
@@ -905,21 +905,21 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
             <div className="hidden sm:grid grid-cols-12 gap-2 px-2.5 text-[10px] font-mono uppercase font-bold text-slate-400 border-b border-slate-800/80 pb-1">
               <span className="col-span-3">Armor / Shield</span>
               <div className="col-span-2 text-center">
-                <FolioTooltip title="Damage Resistance (DR)" badge="Absorption" badgeColor="emerald" description="Damage Reduction points subtracted directly from incoming damage before applying to Vitality or Health." asWrapper={false}>
+                <FolioTooltip title="Damage Resistance (DR)" badge="Absorption" badgeColor="emerald" description="Damage Reduction points subtracted directly from incoming damage before applying to Vitality or Health.">
                   <span className="text-emerald-400 cursor-help hover:underline">Resist / DR ⓘ</span>
                 </FolioTooltip>
               </div>
               <div className="col-span-2">
-                <FolioTooltip title="Defense & Armor Type" badge="Classification" badgeColor="cyan" description="Armor type: Rigid Plate, Ballistic Mesh, Powered Armor, Kinetic Screen, Energy Shield, or Natural Hide." asWrapper={false}>
+                <FolioTooltip title="Defense & Armor Type" badge="Classification" badgeColor="cyan" description="Armor type: Rigid Plate, Ballistic Mesh, Powered Armor, Kinetic Screen, Energy Shield, or Natural Hide.">
                   <span className="cursor-help hover:underline">Armor Type ⓘ</span>
                 </FolioTooltip>
               </div>
-              <div className="col-span-3">
-                <FolioTooltip title="Tactical Defense Notes" badge="Properties" badgeColor="slate" description="Specialized protections such as Environmental Seals, EMP Hardening, Thermal Insulators, or Stealth Coating." asWrapper={false}>
+              <div className="col-span-2">
+                <FolioTooltip title="Tactical Defense Notes" badge="Properties" badgeColor="slate" description="Specialized protections such as Environmental Seals, EMP Hardening, Thermal Insulators, or Stealth Coating.">
                   <span className="cursor-help hover:underline truncate">Notes ⓘ</span>
                 </FolioTooltip>
               </div>
-              <span className="col-span-2 text-right">Actions</span>
+              <span className="col-span-3 text-right">Actions</span>
             </div>
           )}
 
@@ -1001,7 +1001,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                   />
                 )}
                 {isSheetLocked ? (
-                  <span className="col-span-3 text-slate-400 text-xs truncate" title={arm.notes}>
+                  <span className="col-span-2 text-slate-400 text-xs truncate" title={arm.notes}>
                     {arm.notes || '-'}
                   </span>
                 ) : (
@@ -1010,10 +1010,10 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                     placeholder="Tactical Notes"
                     value={arm.notes || ''}
                     onChange={(e) => updateArmor(idx, 'notes', e.target.value)}
-                    className="col-span-3 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded px-2 py-1.5 text-slate-400 outline-none truncate"
+                    className="col-span-2 min-w-0 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded px-2 py-1.5 text-slate-400 outline-none truncate"
                   />
                 )}
-                <div className="col-span-2 flex items-center justify-end gap-1.5">
+                <div className="col-span-3 flex flex-wrap items-center justify-end gap-1 min-w-0">
                   {isSheetLocked ? (
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
                       arm.stowed

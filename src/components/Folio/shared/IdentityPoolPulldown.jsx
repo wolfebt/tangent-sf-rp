@@ -1542,14 +1542,14 @@ export const FeatureMultiselectPulldown = ({
   );
 
   return (
-    <div className="space-y-1.5" ref={dropdownRef}>
-      <div className="flex items-center justify-between gap-2">
+    <div className="space-y-1.5 min-w-0" ref={dropdownRef}>
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
           <Sparkles size={12} className={theme.text} />
           <span>{title}</span>
           {subtitle && <span className="text-slate-500 font-normal">({subtitle})</span>}
         </span>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {!shouldHideCounter && capacityBadge}
           <button
             type="button"
@@ -2091,14 +2091,14 @@ export const TraitMultiselectPulldown = ({
   );
 
   return (
-    <div className="space-y-1.5" ref={dropdownRef}>
-      <div className="flex items-center justify-between gap-2">
+    <div className="space-y-1.5 min-w-0" ref={dropdownRef}>
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
           <Sparkles size={12} className={theme.text} />
           <span>{title}</span>
           {subtitle && <span className="text-slate-500 font-normal">({subtitle})</span>}
         </span>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {!shouldHideCounter && capacityBadge}
           <button
             type="button"
@@ -2580,14 +2580,14 @@ export const SkillPoolRankPulldown = ({
   );
 
   return (
-    <div className="space-y-1.5" ref={dropdownRef}>
-      <div className="flex items-center justify-between gap-2">
+    <div className="space-y-1.5 min-w-0" ref={dropdownRef}>
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
           <BookOpen size={12} className={theme.text} />
           <span>{title}</span>
           {subtitle && <span className="text-slate-500 font-normal">({subtitle})</span>}
         </span>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {spBadge}
           <button
             type="button"

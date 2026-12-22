@@ -3,6 +3,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { FolioFilesMenu } from '../FolioFilesMenu';
 import Universal3dTurntable, { __resetManifestCacheForTests } from '../../Visuals/Universal3dTurntable';
+import { resolveAllTacticalAttacks } from '../../../utils/combatUtils';
+import { resolve3dAssetForAnyEntity } from '../../../services/assetVisualsSchema';
 
 vi.mock('../../../services/audioService', () => ({
   AudioService: {
@@ -177,5 +179,59 @@ describe('Track E: FolioFilesMenu & hero_sculpted 3D Manifest Parity', () => {
     expect(saved.unityFbxPath).toBe('Assets/_Tangent/Art/Characters/char_human_base_LOD0.fbx');
     expect(saved.lod0Triangles).toBe(22450);
     expect(saved.pipelineStatus).toBe('glb_linked');
+  });
+
+  it('resolveAllTacticalAttacks handles blank Quick Scratch Rows without throwing', () => {
+    const result = resolveAllTacticalAttacks({
+      attacks: [{ name: '', score: '+0', damage: '', type: '', notes: '' }]
+    });
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBeGreaterThanOrEqual(1);
+    expect(result[0].name).toMatch(/Unarmed Strike/i);
+  });
+
+  it('resolve3dAssetForAnyEntity matches plural species "Humans (Base)" to sp_species_human_base', () => {
+    const resolved = resolve3dAssetForAnyEntity({
+      sourceSystem: 'PersonaFolio',
+      record: { 'char-species': 'Humans (Base)' },
+      manifest: {
+        entries: [
+          {
+            canonicalId: 'omnicortex:species:species_human_base',
+            assetId: 'sp_species_human_base',
+            displayName: 'Human (Base)',
+            webGlbUrl: '/models-3d/sp_species_human_base.glb',
+            assetQualityTier: 'hero_sculpted'
+          }
+        ]
+      }
+    });
+    expect(resolved.matched).toBe(true);
+    expect(resolved.matchType).toBe('species');
+    expect(resolved.glbUrl).toBe('/models-3d/sp_species_human_base.glb');
+  });
+
+  it('FolioFilesMenu renders "Files" label with sm:inline breakpoint', () => {
+    render(
+      <FolioFilesMenu
+        characterData={{ 'character-doc-id': 'op_kestrel_01', 'char-name': 'Kestrel' }}
+        cloudSaveStatus="saved"
+        isLocked={false}
+        isPlayerOverride={false}
+        isInActiveGame={false}
+        allowPlayerOverride={true}
+        lockPersona={vi.fn()}
+        unlockPersona={vi.fn()}
+        clonePersonaVariant={vi.fn()}
+        handleSaveLocal={vi.fn()}
+        handleExportAsStoryElement={vi.fn()}
+        togglePersonaNetworkEngaged={vi.fn()}
+        handleOpenGuide={vi.fn()}
+        confirm={vi.fn()}
+      />
+    );
+    const filesSpan = screen.getByText('Files');
+    expect(filesSpan.className).toContain('sm:inline');
+    expect(filesSpan.className).not.toContain('xs:inline');
   });
 });

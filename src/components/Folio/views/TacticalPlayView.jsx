@@ -821,7 +821,7 @@ export const TacticalPlayView = ({
     const seenNames = new Set();
     const addUnique = (list, item) => {
       if (!item) return;
-      const key = normalizeTraitLookupKey(item.name) || item.name.toLowerCase().trim();
+      const key = normalizeTraitLookupKey(item.name) || String(item.name || '').toLowerCase().trim();
       if (key && !seenNames.has(key)) {
         seenNames.add(key);
         list.push(item);
@@ -893,7 +893,7 @@ export const TacticalPlayView = ({
       if (!isAwakened) {
         const norm = normalizeTrait(f, 'Purchased Feature', false);
         if (norm) {
-          const key = norm.name.toLowerCase().trim();
+          const key = String(norm.name || '').toLowerCase().trim();
           if (!seenNames.has(key)) {
             seenNames.add(key);
             generalList.push(norm);
@@ -904,7 +904,7 @@ export const TacticalPlayView = ({
     rawTraits.forEach(t => {
       const norm = normalizeTrait(t, 'General Trait', false);
       if (norm) {
-        const key = norm.name.toLowerCase().trim();
+        const key = String(norm.name || '').toLowerCase().trim();
         if (!seenNames.has(key)) {
           seenNames.add(key);
           generalList.push(norm);
@@ -3457,7 +3457,7 @@ export const TacticalPlayView = ({
 
                                   {weapon.baseDC && (
                                     <span className="text-[9px] font-mono text-amber-400 bg-amber-950/40 px-1 rounded border border-amber-800/50">
-                                      Target DC {weapon.baseDC}
+                                      Target CR {weapon.baseCR || weapon.baseDC}
                                     </span>
                                   )}
                                 </div>

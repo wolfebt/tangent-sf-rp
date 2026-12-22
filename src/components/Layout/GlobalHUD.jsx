@@ -475,10 +475,10 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
                 window.dispatchEvent(new CustomEvent('open-welcome-briefing'));
               }}
             >
-              <span className="text-2xl xs:text-3xl lg:text-[2.6rem] xl:text-[3.2rem] font-black leading-none tracking-tight">
+              <span className="text-2xl sm:text-3xl xl:text-[2.4rem] 2xl:text-[3rem] font-black leading-none tracking-tight">
                 TANGENT
               </span>
-              <div className="hidden lg:flex flex-col justify-center self-stretch py-[1px] text-[9.5px] xl:text-[10.5px] font-bold uppercase tracking-wider leading-tight">
+              <div className="hidden 2xl:flex flex-col justify-center self-stretch py-[1px] text-[9.5px] xl:text-[10.5px] font-bold uppercase tracking-wider leading-tight">
                 <span className="whitespace-nowrap leading-none text-cyan-300">Science-Fantasy</span>
                 <span className="whitespace-nowrap leading-none text-cyan-400/80">Role Playing Engine</span>
               </div>
@@ -486,7 +486,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
           </div>
 
           {/* Center Section: Dynamic Module Controls (Folio Build/Tactical & CP, or ADE Project/AIME) */}
-          <div className="hidden sm:flex flex-1 items-center justify-center min-w-0">
+          <div className="hidden sm:flex flex-1 items-center justify-center min-w-0 overflow-hidden">
             {hasDynamicTabs && (
               <div className="w-full flex items-center justify-center animate-in fade-in duration-150">
                 {renderDynamicTabs()}
