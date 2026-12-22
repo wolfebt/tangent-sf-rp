@@ -25,7 +25,9 @@
       "battle-suit-bulwark",
       "heavy-tactical-helmet",
       "projected-riot-shield",
-      "heavy-force-field"
+      "heavy-force-field",
+      "helmet-standard",
+      "helmet-heavy"
     ],
     "mecha": [
       "bipedal-recon-walker",
@@ -42,7 +44,13 @@
       "species-kitin-rakne",
       "species-auluran-koda",
       "species-aeld-alterian",
-      "species-shanor-base"
+      "species-shanor-base",
+      "species-aeld-draconian",
+      "species-orll-base",
+      "species-kannid",
+      "species-synthetic-aetherion",
+      "species-synthetic-protocol",
+      "species-shanor-tenen"
     ],
     "factions": [
       "faction-impyrium",
@@ -66,7 +74,14 @@
       "dermal-armor",
       "blade-fist-claws",
       "kinetic-shield",
-      "full-arm-assembly"
+      "full-arm-assembly",
+      "smart-goggles",
+      "synaptic-mask",
+      "exo-harness",
+      "synth-wing",
+      "shoulder-mount",
+      "weapon-servo-rig",
+      "forearm-shield"
     ]
   }
 }
