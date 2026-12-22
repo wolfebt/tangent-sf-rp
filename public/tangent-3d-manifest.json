@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-22T15:03:24Z",
+  "updatedAtUtc": "2026-12-22T15:40:19Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -143,17 +143,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD2.fbx"
       ],
-      "lod0Triangles": 720,
+      "lod0Triangles": 436,
       "webGlbUrl": "/models-3d/armor_battle_suit_bulwark.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/armor_battle_suit_bulwark.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:34Z"
+      "updatedAtUtc": "2026-12-22T15:39:50Z"
     },
     {
       "canonicalId": "omnicortex:armoring:battle-suit-standard-pa",
@@ -276,17 +276,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD2.fbx"
       ],
-      "lod0Triangles": 728,
+      "lod0Triangles": 1296,
       "webGlbUrl": "/models-3d/aug_full_arm_assembly.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/aug_full_arm_assembly.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:44Z"
+      "updatedAtUtc": "2026-12-22T15:40:01Z"
     },
     {
       "canonicalId": "omnicortex:augmentations:kinetic-shield",
@@ -542,17 +542,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD2.fbx"
       ],
-      "lod0Triangles": 2796,
+      "lod0Triangles": 2078,
       "webGlbUrl": "/models-3d/mecha_modular_heavy_battle_walker.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/mecha_modular_heavy_battle_walker.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:33Z"
+      "updatedAtUtc": "2026-12-22T15:39:40Z"
     },
     {
       "canonicalId": "omnicortex:species:species-aeld-alterian",
@@ -580,17 +580,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD2.fbx"
       ],
-      "lod0Triangles": 3560,
+      "lod0Triangles": 3012,
       "webGlbUrl": "/models-3d/sp_species_auluran_koda.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_auluran_koda.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:12:32Z"
+      "updatedAtUtc": "2026-12-22T15:40:19Z"
     },
     {
       "canonicalId": "omnicortex:species:species-human-base",
@@ -808,17 +808,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD2.fbx"
       ],
-      "lod0Triangles": 1068,
+      "lod0Triangles": 1574,
       "webGlbUrl": "/models-3d/wpn_heavy_laser_rifle.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_heavy_laser_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T13:49:18Z"
+      "updatedAtUtc": "2026-12-22T15:39:31Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:plasma-pistol",
