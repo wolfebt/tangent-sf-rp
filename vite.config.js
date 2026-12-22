@@ -65,6 +65,24 @@ function rulesCompendiumPlugin() {
 export default defineConfig(({ command, mode }) => {
   const isProdBuild = command === 'build' || mode === 'production'
   const env = loadEnv(mode, __dirname, '')
+  if (command === 'build' && process.env.ALLOW_MISSING_FIREBASE_ENV !== '1') {
+    const requiredFirebaseVars = [
+      'VITE_FIREBASE_API_KEY',
+      'VITE_FIREBASE_AUTH_DOMAIN',
+      'VITE_FIREBASE_PROJECT_ID',
+      'VITE_FIREBASE_STORAGE_BUCKET',
+      'VITE_FIREBASE_MESSAGING_SENDER_ID',
+      'VITE_FIREBASE_APP_ID',
+    ]
+    const missingFirebaseVars = requiredFirebaseVars.filter((key) => !String(env[key] || '').trim())
+    if (missingFirebaseVars.length > 0) {
+      throw new Error(
+        `[Build Guard] Missing required Firebase environment variables: ${missingFirebaseVars.join(', ')}. ` +
+        'Ensure .env exists (copy from .env.example) or set VITE_FIREBASE_* in the environment ' +
+        '(or set ALLOW_MISSING_FIREBASE_ENV=1 to bypass for offline/mock builds).'
+      )
+    }
+  }
   const resolvedGeminiKey = isProdBuild ? '' : (env.VITE_GEMINI_API_KEY || '')
 
   return {
