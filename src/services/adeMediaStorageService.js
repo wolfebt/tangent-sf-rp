@@ -6,7 +6,7 @@
  *   Firestore 1 MiB document overflows while supporting graceful offline fallbacks.
  */
 
-import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 import { storage as defaultStorage, auth as defaultAuth } from '../firebase.js';
 import {
   sanitizeAndOptimizeImageForUpload,
@@ -21,8 +21,12 @@ export const ALLOWED_ADE_MEDIA_CATEGORIES = new Set([
   'tokens',
   'handouts',
   'audio',
-  'video_maps'
+  'video_maps',
+  'models_3d'
 ]);
+
+export const MAX_MODEL_3D_BYTES = 25 * 1024 * 1024;
+export const GLB_STORAGE_PATH_PATTERN = /^users\/[A-Za-z0-9_-]+\/ade\/models_3d\/[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.glb$/;
 
 const AUDIO_MIME_EXT = {
   'audio/mpeg': 'mp3',
@@ -563,4 +567,191 @@ export async function uploadAdeMediaAsset(
     offloaded: false,
     ephemeralBlob: Boolean(fallbackUrl)
   };
+}
+
+/**
+ * Validates the 12-byte glTF 2.0 binary (.glb) header:
+ * - Bytes 0..3: ASCII 'glTF' (0x46546C67 little-endian)
+ * - Bytes 4..7: version === 2 (little-endian uint32)
+ * - Bytes 8..11: declared total length >= 12 and <= MAX_MODEL_3D_BYTES
+ *
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @returns {{ ok: true, version: number, declaredLength: number } | { ok: false, reason: string }}
+ */
+export function validateGlbBinaryHeader(input) {
+  let bytes;
+  if (input instanceof ArrayBuffer) {
+    bytes = new Uint8Array(input);
+  } else if (ArrayBuffer.isView(input)) {
+    bytes = new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+  } else {
+    return { ok: false, reason: 'Invalid binary buffer for .glb header check.' };
+  }
+
+  if (bytes.byteLength < 12) {
+    return { ok: false, reason: 'File is too small to be a valid binary .glb (minimum 12-byte header).' };
+  }
+
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const magic = view.getUint32(0, true);
+  if (magic !== 0x46546c67) {
+    return { ok: false, reason: 'Invalid .glb magic header (expected binary glTF signature).' };
+  }
+
+  const version = view.getUint32(4, true);
+  if (version !== 2) {
+    return { ok: false, reason: `Unsupported glTF binary version ${version} (expected version 2).` };
+  }
+
+  const declaredLength = view.getUint32(8, true);
+  if (declaredLength < 12 || declaredLength > MAX_MODEL_3D_BYTES) {
+    return {
+      ok: false,
+      reason: `Declared .glb byte length (${declaredLength}) is outside valid range (12 to ${MAX_MODEL_3D_BYTES}).`
+    };
+  }
+
+  return { ok: true, version, declaredLength };
+}
+
+/**
+ * Validates and uploads a binary glTF 2.0 (`.glb`) 3D model to owner-scoped
+ * Firebase Storage path `users/{userId}/ade/models_3d/{safeStem}_{ts}.glb`.
+ * Never falls back to inlining binary data URLs into Firestore.
+ *
+ * @param {File | Blob} file
+ * @param {Object} [options]
+ * @param {string | null} [options.userId]
+ * @param {string} [options.fileName]
+ * @param {any} [options.storage]
+ * @param {Function | null} [options.uploadFn]
+ */
+export async function uploadAdeModel3dAsset(
+  file,
+  {
+    userId = undefined,
+    fileName = undefined,
+    storage = defaultStorage,
+    uploadFn = null
+  } = {}
+) {
+  if (!file || typeof file.size !== 'number' || typeof file.arrayBuffer !== 'function') {
+    throw new Error('Expected a binary File or Blob for .glb 3D model upload.');
+  }
+
+  const rawName = String(fileName || file.name || '').trim();
+  if (/\.gltf$/i.test(rawName)) {
+    throw new Error(
+      'Loose .gltf files rely on external .bin/texture sidecars and cannot be cloud-hosted as a single file. Export as self-contained binary .glb for cloud upload, or use Test Local .glb for offline preview.'
+    );
+  }
+  const sourceFileName = String(file.name || '').trim();
+  if (/\.gltf$/i.test(sourceFileName)) {
+    throw new Error(
+      'Loose .gltf files rely on external .bin/texture sidecars and cannot be cloud-hosted as a single file. Export as self-contained binary .glb for cloud upload, or use Test Local .glb for offline preview.'
+    );
+  }
+  if (!/\.glb$/i.test(sourceFileName || rawName)) {
+    throw new Error('Only binary .glb (glTF 2.0) files can be uploaded to Cloud Storage.');
+  }
+
+  if (file.size <= 0) {
+    throw new Error('Selected .glb file is empty.');
+  }
+  if (file.size > MAX_MODEL_3D_BYTES) {
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+    const maxMb = Math.round(MAX_MODEL_3D_BYTES / (1024 * 1024));
+    throw new Error(`3D model (${sizeMb} MB) exceeds the ${maxMb} MB Cloud Storage limit.`);
+  }
+
+  const headerBuf = typeof file.slice === 'function'
+    ? await file.slice(0, 12).arrayBuffer()
+    : await file.arrayBuffer();
+  const headerCheck = validateGlbBinaryHeader(headerBuf);
+  if (!headerCheck.ok) {
+    throw new Error(headerCheck.reason);
+  }
+
+  const resolvedUid = userId || defaultAuth?.currentUser?.uid || null;
+  if (!resolvedUid && typeof uploadFn !== 'function') {
+    return {
+      url: '',
+      storagePath: null,
+      contentType: 'model/gltf-binary',
+      byteLength: file.size,
+      offloaded: false,
+      requiresAuth: true,
+      error: 'Sign in required to host .glb 3D models in Cloud Storage. You can still use Test Local .glb for offline preview.'
+    };
+  }
+
+  const cleanUid = String(resolvedUid || 'test_user').trim().replace(/[^A-Za-z0-9_-]/g, '') || 'test_user';
+  const rawBase = String(fileName || file.name || 'model_3d')
+    .replace(/\.[^.]+$/, '')
+    .replace(/\.\.+/g, '_')
+    .replace(/[^A-Za-z0-9_-]+/g, '_')
+    .replace(/^[^A-Za-z0-9]+/, '');
+  const safeStem = (rawBase || 'model_3d').slice(0, 48);
+  const finalName = `${safeStem}_${Date.now().toString(36)}.glb`;
+  const path = `users/${cleanUid}/ade/models_3d/${finalName}`;
+  const metadata = {
+    contentType: 'model/gltf-binary',
+    cacheControl: 'public, max-age=31536000'
+  };
+
+  let url;
+  if (typeof uploadFn === 'function') {
+    url = await uploadFn(path, file, metadata);
+  } else {
+    const refObj = storageRef(storage, path);
+    const snap = await uploadBytes(refObj, file, metadata);
+    url = await getDownloadURL(snap.ref);
+  }
+
+  if (!url) {
+    throw new Error('3D model upload completed without returning a download URL.');
+  }
+
+  return {
+    url,
+    storagePath: path,
+    contentType: 'model/gltf-binary',
+    byteLength: file.size,
+    offloaded: true
+  };
+}
+
+/**
+ * Deletes an owner-scoped cloud-hosted `.glb` model strictly under `users/{uid}/ade/models_3d/*.glb`.
+ *
+ * @param {string} storagePath
+ * @param {Object} [options]
+ * @param {any} [options.storage]
+ * @param {Function | null} [options.deleteFn]
+ */
+export async function deleteAdeModel3dAsset(
+  storagePath,
+  {
+    storage = defaultStorage,
+    deleteFn = null
+  } = {}
+) {
+  const cleanPath = String(storagePath || '').trim();
+  if (!cleanPath || !GLB_STORAGE_PATH_PATTERN.test(cleanPath)) {
+    return { ok: false, reason: 'invalid_path' };
+  }
+
+  try {
+    if (typeof deleteFn === 'function') {
+      await deleteFn(cleanPath);
+    } else {
+      await deleteObject(storageRef(storage, cleanPath));
+    }
+    return { ok: true };
+  } catch (err) {
+    if (err?.code === 'storage/object-not-found') {
+      return { ok: true, alreadyDeleted: true };
+    }
+    return { ok: false, reason: err?.message || 'delete_failed' };
+  }
 }

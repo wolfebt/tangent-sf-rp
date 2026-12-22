@@ -5,13 +5,16 @@ import {
   Box,
   CheckCircle2,
   Circle,
+  Cloud,
   Download,
   FileBox,
   Link2,
+  Loader2,
   Pause,
   Play,
   RotateCcw,
   Save,
+  Trash2,
   Upload,
   X
 } from 'lucide-react';
@@ -22,6 +25,8 @@ import {
   resolve3dAssetForAnyEntity
 } from '../../services/assetVisualsSchema';
 import { build3dForgeBrief, download3dForgeBrief } from '../../services/forge3dBriefService';
+import { uploadAdeModel3dAsset, deleteAdeModel3dAsset } from '../../services/adeMediaStorageService';
+import { showToast } from '../../context/ToastContext';
 
 // Cached manifest promise so multiple panels share one fetch per session.
 let cachedManifestPromise = null;
@@ -42,6 +47,8 @@ const DEFAULT_MODEL_3D = {
   pipelineStatus: 'not_started',
   assetId: '',
   glbUrl: '',
+  storagePath: '',
+  byteSize: 0,
   sourceBlendPath: '',
   unityFbxPath: '',
   unityPrefabPath: '',
@@ -50,6 +57,31 @@ const DEFAULT_MODEL_3D = {
   lod0Triangles: 0,
   pipelineNotes: ''
 };
+
+/**
+ * Sums total triangles across all mesh geometries in a loaded glTF scene graph.
+ */
+export function countGltfTriangles(root) {
+  if (!root || typeof root.traverse !== 'function') return 0;
+  let total = 0;
+  root.traverse((obj) => {
+    if (!obj?.isMesh || !obj.geometry) return;
+    const geom = obj.geometry;
+    if (geom.index && typeof geom.index.count === 'number') {
+      total += Math.floor(geom.index.count / 3);
+    } else if (geom.attributes?.position && typeof geom.attributes.position.count === 'number') {
+      total += Math.floor(geom.attributes.position.count / 3);
+    }
+  });
+  return total;
+}
+
+function formatByteSize(bytes) {
+  const n = Number(bytes || 0);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  return `${Math.max(1, Math.round(n / 1024))} KB`;
+}
 
 /**
  * Reusable interactive Three.js `.glb` turntable viewer, pipeline placeholder, and
@@ -74,15 +106,21 @@ export default function Universal3dTurntable({
   const autoSpinRef = useRef(true);
   const dragRef = useRef({ active: false, lastX: 0 });
   const localGlbInputRef = useRef(null);
+  const cloudGlbInputRef = useRef(null);
 
   const [manifest, setManifest] = useState(null);
   const [autoSpin, setAutoSpin] = useState(true);
   const [showLinker, setShowLinker] = useState(false);
   const [localPreviewUrl, setLocalPreviewUrl] = useState('');
   const [localPreviewName, setLocalPreviewName] = useState('');
+  const [localPreviewFile, setLocalPreviewFile] = useState(null);
   const [isDraggingGlb, setIsDraggingGlb] = useState(false);
   const [loadState, setLoadState] = useState('idle'); // idle | loading | ready | error
   const [errorText, setErrorText] = useState('');
+  const [detectedTriangles, setDetectedTriangles] = useState(0);
+  const [isUploadingCloud, setIsUploadingCloud] = useState(false);
+  const [isRemovingCloud, setIsRemovingCloud] = useState(false);
+  const [cloudError, setCloudError] = useState('');
 
   const incomingModel = useMemo(
     () => ({
@@ -102,6 +140,8 @@ export default function Universal3dTurntable({
     incomingModel.pipelineStatus,
     incomingModel.assetId,
     incomingModel.glbUrl,
+    incomingModel.storagePath,
+    incomingModel.byteSize,
     incomingModel.sourceBlendPath,
     incomingModel.unityFbxPath,
     incomingModel.unityPrefabPath,
@@ -176,6 +216,8 @@ export default function Universal3dTurntable({
       return objectUrl;
     });
     setLocalPreviewName(file.name || 'local_preview.glb');
+    setLocalPreviewFile(file);
+    setCloudError('');
   };
 
   const handleClearLocalGlb = () => {
@@ -188,6 +230,97 @@ export default function Universal3dTurntable({
       return '';
     });
     setLocalPreviewName('');
+    setLocalPreviewFile(null);
+    setDetectedTriangles(0);
+    setCloudError('');
+  };
+
+  const handleUploadCloudGlb = async (file) => {
+    if (!file || !canEditLink || isUploadingCloud) return;
+    setIsUploadingCloud(true);
+    setCloudError('');
+    try {
+      const preferredStem =
+        incomingModel.assetId ||
+        record?.['char-name'] ||
+        record?.name ||
+        file.name ||
+        'model_3d';
+      const res = await uploadAdeModel3dAsset(file, { fileName: preferredStem });
+      if (!res?.offloaded || !res?.url) {
+        const message =
+          res?.error || 'Sign in required to host .glb 3D models in Cloud Storage. You can still use Test Local .glb for offline preview.';
+        setCloudError(message);
+        showToast?.(message, 'warning');
+        return;
+      }
+
+      const previousStoragePath = incomingModel.storagePath;
+      const nextModel = {
+        ...incomingModel,
+        glbUrl: res.url,
+        storagePath: res.storagePath,
+        byteSize: res.byteLength,
+        pipelineStatus: incomingModel.pipelineStatus === 'in_unity' ? 'in_unity' : 'glb_linked',
+        lod0Triangles: Number(incomingModel.lod0Triangles || 0) || detectedTriangles || 0
+      };
+
+      if (onChangeModel3d) {
+        onChangeModel3d(nextModel);
+      } else if (onChangeCustomGlbUrl) {
+        onChangeCustomGlbUrl(res.url);
+      }
+
+      handleClearLocalGlb();
+      showToast?.('Uploaded 3D .glb to Cloud Storage', 'success');
+
+      if (previousStoragePath && previousStoragePath !== res.storagePath) {
+        deleteAdeModel3dAsset(previousStoragePath).catch(() => {});
+      }
+    } catch (err) {
+      const message = err?.message || 'Could not upload .glb model to Cloud Storage.';
+      setCloudError(message);
+      showToast?.(message, 'error');
+    } finally {
+      setIsUploadingCloud(false);
+    }
+  };
+
+  const handleRemoveCloudGlb = async () => {
+    if (!canEditLink || !incomingModel.storagePath || isRemovingCloud) return;
+    setIsRemovingCloud(true);
+    setCloudError('');
+    try {
+      const result = await deleteAdeModel3dAsset(incomingModel.storagePath);
+      if (!result?.ok) {
+        const message = result?.reason || 'Could not remove cloud-hosted .glb model.';
+        setCloudError(message);
+        showToast?.(message, 'error');
+        return;
+      }
+
+      const nextStatus = incomingModel.pipelineStatus === 'glb_linked' ? 'not_started' : incomingModel.pipelineStatus;
+      const nextModel = {
+        ...incomingModel,
+        glbUrl: '',
+        storagePath: '',
+        byteSize: 0,
+        pipelineStatus: nextStatus
+      };
+      if (onChangeModel3d) {
+        onChangeModel3d(nextModel);
+      } else if (onChangeCustomGlbUrl) {
+        onChangeCustomGlbUrl('');
+      }
+      setDetectedTriangles(0);
+      showToast?.('Removed cloud-hosted .glb model', 'success');
+    } catch (err) {
+      const message = err?.message || 'Could not remove cloud-hosted .glb model.';
+      setCloudError(message);
+      showToast?.(message, 'error');
+    } finally {
+      setIsRemovingCloud(false);
+    }
   };
 
   useEffect(() => {
@@ -203,6 +336,7 @@ export default function Universal3dTurntable({
     let pivot = null;
     setLoadState('loading');
     setErrorText('');
+    setDetectedTriangles(0);
 
     const width = Math.max(240, container.clientWidth || 360);
     const height = Math.max(compact ? 220 : 280, container.clientHeight || (compact ? 240 : 300));
@@ -250,6 +384,7 @@ export default function Universal3dTurntable({
           root.scale.setScalar(scale);
           root.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
           pivot.add(root);
+          setDetectedTriangles(countGltfTriangles(root));
           setLoadState('ready');
         },
         undefined,
@@ -316,10 +451,14 @@ export default function Universal3dTurntable({
   };
 
   const handleSaveLink = () => {
+    const nextGlbUrl = String(linkDraft.glbUrl || '').trim();
+    const glbChanged = nextGlbUrl !== String(incomingModel.glbUrl || '').trim();
     const sanitized = {
       ...linkDraft,
       assetId: String(linkDraft.assetId || '').trim(),
-      glbUrl: String(linkDraft.glbUrl || '').trim(),
+      glbUrl: nextGlbUrl,
+      storagePath: glbChanged ? '' : String(linkDraft.storagePath || '').trim(),
+      byteSize: glbChanged ? 0 : (Number(linkDraft.byteSize || 0) || 0),
       sourceBlendPath: String(linkDraft.sourceBlendPath || '').trim(),
       unityFbxPath: String(linkDraft.unityFbxPath || '').trim(),
       unityPrefabPath: String(linkDraft.unityPrefabPath || '').trim(),
@@ -343,6 +482,8 @@ export default function Universal3dTurntable({
       ...prev,
       assetId: hit.assetId || prev.assetId,
       glbUrl: hit.webGlbUrl || prev.glbUrl,
+      storagePath: hit.webGlbUrl ? '' : prev.storagePath,
+      byteSize: hit.webGlbUrl ? 0 : prev.byteSize,
       unityFbxPath: hit.primaryFbxPath || hit.unityFbxPath || prev.unityFbxPath,
       lod0Triangles: Number(hit.lod0Triangles || 0) || prev.lod0Triangles,
       pipelineStatus: hit.webGlbUrl && prev.pipelineStatus === 'not_started' ? 'glb_linked' : prev.pipelineStatus
@@ -389,8 +530,20 @@ export default function Universal3dTurntable({
     }));
   }, [manifestEntries, sourceSystem, categoryKey]);
 
+  const hasCloudGlb = Boolean(incomingModel.storagePath) && !localPreviewUrl;
+  const formattedCloudSize = hasCloudGlb ? formatByteSize(incomingModel.byteSize) : '';
+  const displayedTriangles = resolved.entry?.lod0Triangles || incomingModel.lod0Triangles || detectedTriangles;
+  const canPromoteLocalPreview = Boolean(
+    canEditLink &&
+    localPreviewUrl &&
+    localPreviewFile &&
+    /\.glb$/i.test(String(localPreviewFile.name || ''))
+  );
+
   const matchLabel = localPreviewUrl
     ? `Local Preview (${localPreviewName})`
+    : hasCloudGlb
+    ? 'Cloud GLB'
     : resolved.matchType === 'explicit'
     ? 'Custom GLB'
     : resolved.matchType === 'exact'
@@ -443,9 +596,8 @@ export default function Universal3dTurntable({
             }`}
           >
             {matchLabel}
-            {(resolved.entry?.lod0Triangles || incomingModel.lod0Triangles)
-              ? ` • ${resolved.entry?.lod0Triangles || incomingModel.lod0Triangles} tris`
-              : ''}
+            {formattedCloudSize ? ` • ${formattedCloudSize}` : ''}
+            {displayedTriangles ? ` • ${displayedTriangles} tris` : ''}
           </span>
         </div>
       </div>
@@ -461,6 +613,37 @@ export default function Universal3dTurntable({
           if (e.target) e.target.value = '';
         }}
       />
+
+      <input
+        ref={cloudGlbInputRef}
+        data-testid="cloud-glb-file-input"
+        type="file"
+        accept=".glb,model/gltf-binary"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) handleUploadCloudGlb(file);
+          if (e.target) e.target.value = '';
+        }}
+      />
+
+      {cloudError && (
+        <div
+          role="alert"
+          data-testid="cloud-glb-error"
+          className="rounded-lg border border-amber-500/40 bg-amber-950/50 px-3 py-2 text-[11px] font-mono text-amber-200 flex items-start justify-between gap-2"
+        >
+          <span>{cloudError}</span>
+          <button
+            type="button"
+            onClick={() => setCloudError('')}
+            className="text-amber-300 hover:text-white cursor-pointer shrink-0"
+            aria-label="Dismiss upload error"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {hasActivePreview ? (
         <>
@@ -569,6 +752,21 @@ export default function Universal3dTurntable({
               <Upload className="w-3.5 h-3.5" />
               <span>Test Local .glb</span>
             </button>
+            {canEditLink && (
+              <button
+                type="button"
+                disabled={isUploadingCloud}
+                onClick={() => cloudGlbInputRef.current?.click()}
+                className="px-3 py-1.5 bg-cyan-950/80 hover:bg-cyan-900 disabled:opacity-60 text-cyan-200 border border-cyan-500/50 rounded-lg text-[11px] font-mono font-bold flex items-center gap-1.5 cursor-pointer"
+              >
+                {isUploadingCloud ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Cloud className="w-3.5 h-3.5" />
+                )}
+                <span>{isUploadingCloud ? 'Uploading...' : 'Upload .glb'}</span>
+              </button>
+            )}
             {canEditLink && (
               <button
                 type="button"
@@ -811,6 +1009,51 @@ export default function Universal3dTurntable({
             >
               <X className="w-3.5 h-3.5" />
               <span>Clear Local Preview</span>
+            </button>
+          )}
+          {canPromoteLocalPreview && (
+            <button
+              type="button"
+              disabled={isUploadingCloud}
+              onClick={() => handleUploadCloudGlb(localPreviewFile)}
+              className="px-2.5 py-1.5 bg-cyan-950/85 hover:bg-cyan-900 disabled:opacity-60 text-cyan-200 border border-cyan-500/50 rounded-xl text-[11px] font-mono font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              {isUploadingCloud ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Cloud className="w-3.5 h-3.5" />
+              )}
+              <span>{isUploadingCloud ? 'Uploading...' : 'Upload Preview to Cloud'}</span>
+            </button>
+          )}
+          {canEditLink && (
+            <button
+              type="button"
+              disabled={isUploadingCloud}
+              onClick={() => cloudGlbInputRef.current?.click()}
+              className="px-2.5 py-1.5 bg-cyan-950/75 hover:bg-cyan-900 disabled:opacity-60 text-cyan-200 border border-cyan-500/40 rounded-xl text-[11px] font-mono font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              {isUploadingCloud ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Cloud className="w-3.5 h-3.5" />
+              )}
+              <span>{isUploadingCloud ? 'Uploading...' : 'Upload .glb'}</span>
+            </button>
+          )}
+          {canEditLink && hasCloudGlb && (
+            <button
+              type="button"
+              disabled={isRemovingCloud}
+              onClick={handleRemoveCloudGlb}
+              className="px-2.5 py-1.5 bg-red-950/70 hover:bg-red-900 disabled:opacity-60 text-red-200 border border-red-700/50 rounded-xl text-[11px] font-mono font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              {isRemovingCloud ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Trash2 className="w-3.5 h-3.5" />
+              )}
+              <span>{isRemovingCloud ? 'Removing...' : 'Remove Cloud .glb'}</span>
             </button>
           )}
           {canEditLink && (

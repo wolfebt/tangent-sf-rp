@@ -90,3 +90,82 @@ test('Storage Rules: Catch-All Default Deny', () => {
     'Must include explicit catch-all deny rule for any unspecified path'
   );
 });
+
+test('Storage Rules: 3D Models (models_3d) Path, Auth, Ownership & Delete Policy', () => {
+  const modelsBlockMatch = rulesText.match(
+    /match \/users\/\{userId\}\/ade\/models_3d\/\{fileName\} \{([\s\S]*?)\n    \}/
+  );
+  assert.ok(modelsBlockMatch, 'Must define owner-scoped models_3d match block');
+  const modelsBlock = modelsBlockMatch[1];
+
+  assert.ok(
+    modelsBlock.includes('allow get: if request.auth != null;'),
+    'Direct fetch must require authentication'
+  );
+  assert.ok(
+    modelsBlock.includes('allow list: if request.auth != null && request.auth.uid == userId;'),
+    'Listing must be restricted to directory owner'
+  );
+  assert.ok(
+    modelsBlock.includes('allow create, update: if request.auth != null') &&
+      modelsBlock.includes('request.auth.uid == userId') &&
+      modelsBlock.includes('request.resource != null'),
+    'Unified create/update rule must enforce ownership and non-null resource'
+  );
+  assert.ok(
+    modelsBlock.includes('allow delete: if request.auth != null && request.auth.uid == userId;'),
+    'Delete must be restricted to directory owner'
+  );
+});
+
+test('Storage Rules: 3D Models 25 MB Size Cap & MIME Whitelist', () => {
+  const modelsBlockMatch = rulesText.match(
+    /match \/users\/\{userId\}\/ade\/models_3d\/\{fileName\} \{([\s\S]*?)\n    \}/
+  );
+  assert.ok(modelsBlockMatch, 'Must find models_3d block');
+  const modelsBlock = modelsBlockMatch[1];
+
+  assert.ok(
+    modelsBlock.includes('request.resource.size <= 25 * 1024 * 1024'),
+    'Must enforce 25 MB max payload size for binary .glb uploads'
+  );
+
+  const mimeMatch = modelsBlock.match(/request\.resource\.contentType\.matches\('(.*?)'\)/);
+  assert.ok(mimeMatch, 'Must restrict contentType via regex');
+  const mimeRegex = new RegExp(`^(?:${mimeMatch[1]})$`);
+
+  assert.ok(mimeRegex.test('model/gltf-binary'), 'model/gltf-binary must be allowed');
+  assert.ok(mimeRegex.test('application/octet-stream'), 'application/octet-stream must be allowed');
+  assert.strictEqual(mimeRegex.test('text/html'), false, 'text/html must be rejected');
+  assert.strictEqual(mimeRegex.test('application/javascript'), false, 'application/javascript must be rejected');
+  assert.strictEqual(mimeRegex.test('image/svg+xml'), false, 'image/svg+xml must be rejected');
+});
+
+test('Storage Rules: 3D Models .glb Filename Regex & Traversal Rejection', () => {
+  const modelsBlockMatch = rulesText.match(
+    /match \/users\/\{userId\}\/ade\/models_3d\/\{fileName\} \{([\s\S]*?)\n    \}/
+  );
+  assert.ok(modelsBlockMatch, 'Must find models_3d block');
+  const modelsBlock = modelsBlockMatch[1];
+
+  assert.ok(
+    modelsBlock.includes("!fileName.matches('.*\\\\.\\\\..*')"),
+    'Must explicitly reject double-dot path traversal'
+  );
+  const filePatternMatch = modelsBlock.match(/fileName\.matches\('(\^.*?)'\)/);
+  assert.ok(filePatternMatch, 'Must validate fileName against strict anchored regex');
+  const regex = new RegExp(filePatternMatch[1]);
+  const traversalRegex = new RegExp('.*\\.\\..*');
+  const isAllowed = (name) => !traversalRegex.test(name) && regex.test(name);
+
+  assert.ok(isAllowed('op_kestrel_m2a1b.glb'), 'op_kestrel_m2a1b.glb must be allowed');
+  assert.ok(isAllowed('hero-v2.1.glb'), 'hero-v2.1.glb must be allowed');
+
+  assert.strictEqual(isAllowed('scene.gltf'), false, 'loose .gltf must be rejected');
+  assert.strictEqual(isAllowed('payload.exe'), false, 'executable must be rejected');
+  assert.strictEqual(isAllowed('script.js'), false, 'javascript must be rejected');
+  assert.strictEqual(isAllowed('../escape.glb'), false, 'path traversal must be rejected');
+  assert.strictEqual(isAllowed('a..b.glb'), false, 'double dot must be rejected');
+  assert.strictEqual(isAllowed('.hidden.glb'), false, 'leading dot must be rejected');
+  assert.strictEqual(isAllowed(`${'a'.repeat(122)}.glb`), false, 'overly long filename (>125 chars) must be rejected');
+});

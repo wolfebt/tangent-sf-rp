@@ -375,6 +375,8 @@ export function normalizeAssetVisuals(rawVisuals, categoryKey, record = null) {
       pipelineStatus,
       assetId: String(rawModel.assetId || '').trim(),
       glbUrl,
+      storagePath: String(rawModel.storagePath || '').trim(),
+      byteSize: Number(rawModel.byteSize || 0) || 0,
       sourceBlendPath: String(rawModel.sourceBlendPath || '').trim(),
       unityFbxPath: String(rawModel.unityFbxPath || '').trim(),
       unityPrefabPath: String(rawModel.unityPrefabPath || '').trim(),
