@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-22T16:42:20Z",
+  "updatedAtUtc": "2026-12-22T16:54:23Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -998,17 +998,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD2.fbx"
       ],
-      "lod0Triangles": 1260,
+      "lod0Triangles": 876,
       "webGlbUrl": "/models-3d/wpn_disrupter_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_disrupter_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:30Z"
+      "updatedAtUtc": "2026-12-22T16:53:12Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:disruptor",
@@ -1017,17 +1017,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD2.fbx"
       ],
-      "lod0Triangles": 1436,
+      "lod0Triangles": 1828,
       "webGlbUrl": "/models-3d/wpn_disruptor.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_disruptor.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:31Z"
+      "updatedAtUtc": "2026-12-22T16:53:24Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:grav-pulse-pistol",
@@ -1036,17 +1036,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD2.fbx"
       ],
-      "lod0Triangles": 952,
+      "lod0Triangles": 396,
       "webGlbUrl": "/models-3d/wpn_grav_pulse_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_grav_pulse_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:31Z"
+      "updatedAtUtc": "2026-12-22T16:53:37Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:grav-pulse-rifle",
@@ -1112,17 +1112,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD2.fbx"
       ],
-      "lod0Triangles": 1124,
+      "lod0Triangles": 1506,
       "webGlbUrl": "/models-3d/wpn_plasma_pistol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_plasma_pistol.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:31Z"
+      "updatedAtUtc": "2026-12-22T16:53:50Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:plasma-rifle",
@@ -1150,17 +1150,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD2.fbx"
       ],
-      "lod0Triangles": 884,
+      "lod0Triangles": 1038,
       "webGlbUrl": "/models-3d/wpn_scattergun_shot.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_scattergun_shot.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T13:49:18Z"
+      "updatedAtUtc": "2026-12-22T16:54:06Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:sword",
@@ -1169,17 +1169,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD2.fbx"
       ],
-      "lod0Triangles": 1322,
+      "lod0Triangles": 1108,
       "webGlbUrl": "/models-3d/wpn_sword.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_sword.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:10:31Z"
+      "updatedAtUtc": "2026-12-22T16:54:23Z"
     }
   ]
 }
