@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-22T17:36:33Z",
+  "updatedAtUtc": "2026-12-22T20:14:51Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -742,7 +742,7 @@
       "lod0Triangles": 2552,
       "webGlbUrl": "/models-3d/sp_species_aeld_alterian.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_aeld_alterian.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T15:55:17Z"
+      "updatedAtUtc": "2026-12-22T20:14:00Z"
     },
     {
       "canonicalId": "omnicortex:species:species-aeld-draconian",
@@ -758,10 +758,10 @@
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_draconian_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_draconian_LOD2.fbx"
       ],
-      "lod0Triangles": 1824,
+      "lod0Triangles": 1972,
       "webGlbUrl": "/models-3d/sp_species_aeld_draconian.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_aeld_draconian.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:39:27Z"
+      "updatedAtUtc": "2026-12-22T19:51:53Z"
     },
     {
       "canonicalId": "omnicortex:species:species-auluran-koda",
@@ -780,7 +780,7 @@
       "lod0Triangles": 3012,
       "webGlbUrl": "/models-3d/sp_species_auluran_koda.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_auluran_koda.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T15:40:19Z"
+      "updatedAtUtc": "2026-12-22T20:13:48Z"
     },
     {
       "canonicalId": "omnicortex:species:species-human-base",
@@ -796,10 +796,10 @@
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD2.fbx"
       ],
-      "lod0Triangles": 2144,
+      "lod0Triangles": 1876,
       "webGlbUrl": "/models-3d/sp_species_human_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_human_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:27:16Z"
+      "updatedAtUtc": "2026-12-22T19:51:34Z"
     },
     {
       "canonicalId": "omnicortex:species:species-human-cyberform",
@@ -815,10 +815,10 @@
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD2.fbx"
       ],
-      "lod0Triangles": 2340,
+      "lod0Triangles": 1540,
       "webGlbUrl": "/models-3d/sp_species_human_cyberform.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_human_cyberform.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:27:26Z"
+      "updatedAtUtc": "2026-12-22T19:51:43Z"
     },
     {
       "canonicalId": "omnicortex:species:species-kannid",
@@ -834,10 +834,10 @@
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kannid_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kannid_LOD2.fbx"
       ],
-      "lod0Triangles": 1616,
+      "lod0Triangles": 1896,
       "webGlbUrl": "/models-3d/sp_species_kannid.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_kannid.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:39:47Z"
+      "updatedAtUtc": "2026-12-22T19:52:12Z"
     },
     {
       "canonicalId": "omnicortex:species:species-kitin-rakne",
@@ -853,10 +853,10 @@
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD2.fbx"
       ],
-      "lod0Triangles": 3464,
+      "lod0Triangles": 1932,
       "webGlbUrl": "/models-3d/sp_species_kitin_rakne.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_kitin_rakne.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T11:35:43Z"
+      "updatedAtUtc": "2026-12-22T19:52:22Z"
     },
     {
       "canonicalId": "omnicortex:species:species-orll-base",
@@ -872,10 +872,10 @@
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_orll_base_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_orll_base_LOD2.fbx"
       ],
-      "lod0Triangles": 1532,
+      "lod0Triangles": 1536,
       "webGlbUrl": "/models-3d/sp_species_orll_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_orll_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:39:37Z"
+      "updatedAtUtc": "2026-12-22T19:52:03Z"
     },
     {
       "canonicalId": "omnicortex:species:species-shanor-base",
@@ -894,7 +894,7 @@
       "lod0Triangles": 2784,
       "webGlbUrl": "/models-3d/sp_species_shanor_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_shanor_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T15:03:12Z"
+      "updatedAtUtc": "2026-12-22T20:13:37Z"
     },
     {
       "canonicalId": "omnicortex:species:species-shanor-tenen",
@@ -913,7 +913,7 @@
       "lod0Triangles": 2424,
       "webGlbUrl": "/models-3d/sp_species_shanor_tenen.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_shanor_tenen.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:40:17Z"
+      "updatedAtUtc": "2026-12-22T20:14:51Z"
     },
     {
       "canonicalId": "omnicortex:species:species-synthetic-aetherion",
@@ -932,7 +932,7 @@
       "lod0Triangles": 1472,
       "webGlbUrl": "/models-3d/sp_species_synthetic_aetherion.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_aetherion.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:39:57Z"
+      "updatedAtUtc": "2026-12-22T20:14:30Z"
     },
     {
       "canonicalId": "omnicortex:species:species-synthetic-android",
@@ -951,7 +951,7 @@
       "lod0Triangles": 2324,
       "webGlbUrl": "/models-3d/sp_species_synthetic_android.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_android.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:27:36Z"
+      "updatedAtUtc": "2026-12-22T20:14:10Z"
     },
     {
       "canonicalId": "omnicortex:species:species-synthetic-mekan",
@@ -970,7 +970,7 @@
       "lod0Triangles": 1500,
       "webGlbUrl": "/models-3d/sp_species_synthetic_mekan.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_mekan.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:27:47Z"
+      "updatedAtUtc": "2026-12-22T20:14:20Z"
     },
     {
       "canonicalId": "omnicortex:species:species-synthetic-protocol",
@@ -989,7 +989,7 @@
       "lod0Triangles": 956,
       "webGlbUrl": "/models-3d/sp_species_synthetic_protocol.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_synthetic_protocol.3d-brief.json",
-      "updatedAtUtc": "2026-12-22T16:40:07Z"
+      "updatedAtUtc": "2026-12-22T20:14:41Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:disrupter-pistol",
