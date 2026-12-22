@@ -293,14 +293,31 @@ export async function createCircularTokenPog(source, tokenOptions = {}) {
   ctx.closePath();
   ctx.clip();
 
-  // 2. Draw square-cropped center of image into circle
-  const minDim = Math.min(img.width, img.height);
-  const sx = (img.width - minDim) / 2;
-  const sy = (img.height - minDim) / 2;
+  // 2. Draw user-cropped region (honoring zoom & pan) or square-cropped center of image into circle
+  const rect = tokenOptions.cropRect;
+  let sx, sy, sw, sh;
+  if (
+    rect &&
+    Number.isFinite(rect.width) &&
+    Number.isFinite(rect.height) &&
+    rect.width > 0 &&
+    rect.height > 0
+  ) {
+    sx = Math.max(0, Math.min(img.width - 1, Number(rect.x) || 0));
+    sy = Math.max(0, Math.min(img.height - 1, Number(rect.y) || 0));
+    sw = Math.max(1, Math.min(img.width - sx, Number(rect.width)));
+    sh = Math.max(1, Math.min(img.height - sy, Number(rect.height)));
+  } else {
+    const minDim = Math.min(img.width, img.height);
+    sx = (img.width - minDim) / 2;
+    sy = (img.height - minDim) / 2;
+    sw = minDim;
+    sh = minDim;
+  }
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, sx, sy, minDim, minDim, center - radius, center - radius, radius * 2, radius * 2);
+  ctx.drawImage(img, sx, sy, sw, sh, center - radius, center - radius, radius * 2, radius * 2);
   ctx.restore();
 
   // 3. Draw Tactical Outer Ring & Tech Accents

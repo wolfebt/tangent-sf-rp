@@ -178,6 +178,7 @@ export const TacticalPlayView = ({
   const unlockPersona = folio.unlockPersona;
   const lockPersona = folio.lockPersona;
   const isLocked = folio.isLocked;
+  const updateField = folio.updateField;
 
   const { openDiceRoller } = useDice();
 
@@ -199,6 +200,11 @@ export const TacticalPlayView = ({
   const [latestDamageResult, setLatestDamageResult] = useState(null);
   const [attackCategoryFilter, setAttackCategoryFilter] = useState('all'); // all | weapon | natural | metaphysics
   const [latestTacticalRoll, setLatestTacticalRoll] = useState(null);
+  // LAW-45 7-Action Successive Line state (1..7 -> 0 / -5 / -10 / -15 / -20 / -25 / -30)
+  const [successiveActionStep, setSuccessiveActionStep] = useState(1);
+  // LAW-54 Overchannel Burn input
+  const [burnEssenceAmount, setBurnEssenceAmount] = useState('1');
+  const [showFieldControls, setShowFieldControls] = useState(false);
 
   // Consolidated Aspects State
   const [aspectSearchQuery, setAspectSearchQuery] = useState('');
@@ -565,8 +571,66 @@ export const TacticalPlayView = ({
   const lightRestsToday = parseInt(characterData.light_rests_today || 0, 10);
   const maxLightRests = 4;
 
-  // Death Clock rounds (Stamina score, minimum 1)
-  const deathClockRounds = characterData.death_clock ?? Math.max(1, attrSta);
+  // Unified Mortality State: Stability Points = STA + 5 (canonical v6.310, falling back to death_clock)
+  const stabilityMax = derivedStats?.stabilityMax ?? Math.max(1, attrSta + 5);
+  const stabilityCurrent = characterData.stability_points ?? characterData.death_clock ?? stabilityMax;
+  const deathClockRounds = stabilityCurrent;
+
+  // LAW-51 Force Field Matrix Points (MP = 5 x Field DR)
+  const mitigationProfile = derivedStats?.mitigationProfile || {};
+  const forceFieldDR = Math.max(0, parseInt(characterData.force_field_dr ?? mitigationProfile.forceFieldDR ?? 0, 10) || 0);
+  const forceFieldMaxMP = mitigationProfile.forceFieldMaxMP > 0 ? mitigationProfile.forceFieldMaxMP : (forceFieldDR * 5);
+  const currentForceFieldMP = Math.max(0, parseInt(characterData.current_force_field_mp ?? forceFieldMaxMP, 10) || 0);
+
+  // LAW-45 7-Action Successive Penalty
+  const LAW45_ACTION_STEPS = [
+    { step: 1, pen: 0, label: '1st +0', gate: 'Open' },
+    { step: 2, pen: -5, label: '2nd -5', gate: 'Open' },
+    { step: 3, pen: -10, label: '3rd -10', gate: '10+' },
+    { step: 4, pen: -15, label: '4th -15', gate: '15+' },
+    { step: 5, pen: -20, label: '5th -20', gate: '20+' },
+    { step: 6, pen: -25, label: '6th -25', gate: '25+' },
+    { step: 7, pen: -30, label: '7th -30', gate: '30' }
+  ];
+  const activeActionPenalty = (successiveActionStep - 1) * -5;
+
+  const isAwakenedTactical = (
+    (Array.isArray(characterData.awakened) && characterData.awakened.length > 0) ||
+    (Array.isArray(characterData.invocations) && characterData.invocations.length > 0) ||
+    (parseInt(characterData['skill-meta-attune-rank'] ?? characterData['skill-attune-rank'] ?? 0, 10) > 0)
+  );
+  const maxEssenceTactical = derivedStats?.maxEssence ?? Math.max(0, attrStr + attrAgi + attrSta + attrInt + attrWis + attrCha + (parseInt(characterData['skill-meta-attune-rank'] ?? 0, 10) || 0));
+  const curEssenceTactical = Math.max(0, parseInt(characterData.current_essence ?? maxEssenceTactical, 10) || 0);
+
+  const handleAdjustForceFieldMP = (delta) => {
+    const next = Math.max(0, Math.min(forceFieldMaxMP || Math.max(0, currentForceFieldMP + delta), currentForceFieldMP + delta));
+    setLocalVitalsOverride(prev => ({ ...prev, current_force_field_mp: next }));
+    updateField?.('current_force_field_mp', next);
+    setTriageFeedback(`🛡️ Force Field MP: ${next} / ${forceFieldMaxMP} MP`);
+  };
+
+  const handleOverchannelBurn = () => {
+    const amt = Math.max(1, parseInt(burnEssenceAmount, 10) || 1);
+    const burnDamage = amt * 2; // LAW-54: 2 unmitigated Vitality (or SP) per 1 Essence past 0
+    if (isSynthetic) {
+      const nextStruct = Math.max(0, curStructure - burnDamage);
+      setLocalVitalsOverride(prev => ({ ...prev, current_structure: nextStruct, current_essence: 0 }));
+      updateCharacterStructure?.(characterData['character-doc-id'] || characterData.id, nextStruct);
+      setTriageFeedback(`🔥 LAW-54 Overchannel Burn: ${amt} Essence past 0 → -${burnDamage} unmitigated SP (${nextStruct}/${maxStructure} SP). LAW-20: 0 KP on Metaphysics.`);
+    } else {
+      const remVit = curVitality - burnDamage;
+      const nextVit = Math.max(0, remVit);
+      const overflowToHealth = remVit < 0 ? Math.abs(remVit) : 0;
+      const nextHealth = Math.max(0, curHealth - overflowToHealth);
+      setLocalVitalsOverride(prev => ({ ...prev, current_vitality: nextVit, current_health: nextHealth, current_essence: 0 }));
+      updateCharacterVitality?.(characterData['character-doc-id'] || characterData.id, nextVit);
+      if (overflowToHealth > 0) {
+        updateCharacterHealth?.(characterData['character-doc-id'] || characterData.id, nextHealth);
+      }
+      setTriageFeedback(`🔥 LAW-54 Overchannel Burn: ${amt} Essence past 0 → -${burnDamage} Vitality${overflowToHealth > 0 ? ` (${overflowToHealth} overflow → Health)` : ''}. LAW-20: 0 KP on Metaphysics.`);
+    }
+    updateField?.('current_essence', 0);
+  };
 
   // Reaction Saves (Saves are rolled using the sub-attributes Reflex, Fortitude, Willpower)
   const reflexSaveBonus = attributeCheckPairs.find(p => p.subKey === 'attr-reflex')?.subScore ?? (getAttrTotal ? getAttrTotal('attr-reflex') : resolveSubAttrScore('attr-reflex', characterData, attrAgi));
@@ -1555,13 +1619,16 @@ export const TacticalPlayView = ({
     AudioService.playCriticalChime(true);
   };
 
-  // Unified Interactive Dice Rolling Pipeline
+  // Unified Interactive Dice Rolling Pipeline (applies LAW-45 successive action penalty on checks)
   const handleExecuteTacticalRoll = useCallback((label, modifier, customExpression = null) => {
     const charName = characterData['char-name'] || characterData.name || 'Persona';
-    const modNum = parseInt(modifier, 10) || 0;
+    const isDamageRoll = label.includes('Damage');
+    const actionPen = (!isDamageRoll && !customExpression) ? activeActionPenalty : 0;
+    const modNum = (parseInt(modifier, 10) || 0) + actionPen;
     const expr = customExpression || `2d10${modNum !== 0 ? (modNum > 0 ? `+${modNum}` : `${modNum}`) : ''}`;
+    const effectiveLabel = actionPen < 0 ? `${label} [Action ${successiveActionStep} ${actionPen}]` : label;
 
-    const result = rollDice(expr, { characterName: charName, label: label });
+    const result = rollDice(expr, { characterName: charName, label: effectiveLabel });
 
     AudioService.playDiceRollSound();
     if (result.isCritSuccess) AudioService.playCriticalChime(true);
@@ -1617,7 +1684,7 @@ export const TacticalPlayView = ({
         isFumble: result.isCritFail
       }
     }));
-  }, [characterData, openDiceRoller]);
+  }, [characterData, openDiceRoller, activeActionPenalty, successiveActionStep]);
 
   const handleRollCheck = (label, modifier) => {
     handleExecuteTacticalRoll(label, modifier);
@@ -1667,7 +1734,7 @@ export const TacticalPlayView = ({
                 </span>
               ) : atDeathsDoor ? (
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-950 border border-amber-500 text-amber-300 flex items-center gap-1 animate-pulse">
-                  <AlertTriangle size={11} /> {isSynthetic ? 'CHASSIS FAILING' : `DEATH'S DOOR (${deathClockRounds} ROUNDS)`}
+                  <AlertTriangle size={11} /> {isSynthetic ? 'CHASSIS FAILING' : `DEATH'S DOOR (${stabilityCurrent}/${stabilityMax} STAB)`}
                 </span>
               ) : isStabilized ? (
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-950 border border-emerald-500 text-emerald-300 flex items-center gap-1">
@@ -1832,6 +1899,97 @@ export const TacticalPlayView = ({
         </div>
       )}
 
+      {/* 2B. v6.310 Tactical Action & Mitigation Bar (LAW-45 7-Action Line • LAW-51 Force Field MP • LAW-54 Overchannel Burn) */}
+      <div className="bg-slate-900/85 border border-slate-800 rounded-xl p-2.5 sm:p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-[10px] font-mono">
+        {/* LAW-45 7-Action Successive Line Stepper */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-cyan-400 font-bold uppercase tracking-wider mr-1">LAW-45 Actions:</span>
+          {LAW45_ACTION_STEPS.map(item => (
+            <button
+              key={item.step}
+              type="button"
+              onClick={() => setSuccessiveActionStep(item.step)}
+              title={`Action #${item.step} (${item.pen}): Requires Effective Rank ${item.gate}`}
+              className={`px-2 py-0.5 rounded border font-bold cursor-pointer transition-colors ${
+                successiveActionStep === item.step
+                  ? 'bg-cyan-950 border-cyan-400 text-cyan-200 ring-1 ring-cyan-400/60'
+                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              {item.label}{item.step >= 3 ? ` [${item.gate}]` : ''}
+            </button>
+          ))}
+          {successiveActionStep > 1 && (
+            <button
+              type="button"
+              onClick={() => setSuccessiveActionStep(1)}
+              className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold cursor-pointer"
+            >
+              Reset Round
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {/* LAW-51 Force Field MP Tracker */}
+          {(forceFieldDR > 0 || showFieldControls) ? (
+            <div className="flex items-center gap-1.5 bg-slate-950 border border-cyan-900/70 px-2 py-1 rounded-lg">
+              <Shield size={11} className="text-cyan-400" />
+              <span className="text-cyan-300 font-bold">Field DR {forceFieldDR}:</span>
+              <span className="text-slate-200 font-bold">{currentForceFieldMP}/{forceFieldMaxMP} MP</span>
+              <button
+                type="button"
+                onClick={() => handleAdjustForceFieldMP(-5)}
+                className="px-1.5 py-0.5 rounded bg-slate-900 hover:bg-rose-950 border border-slate-700 text-rose-300 cursor-pointer"
+                title="Spend 5 Matrix Points"
+              >
+                -5
+              </button>
+              <button
+                type="button"
+                onClick={() => handleAdjustForceFieldMP(5)}
+                className="px-1.5 py-0.5 rounded bg-slate-900 hover:bg-emerald-950 border border-slate-700 text-emerald-300 cursor-pointer"
+                title="Regenerate 5 Matrix Points (LAW-51)"
+              >
+                +5 MP
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowFieldControls(true)}
+              className="px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-cyan-300 cursor-pointer"
+            >
+              + Force Field MP
+            </button>
+          )}
+
+          {/* LAW-54 Essence Overchannel Burn */}
+          {isAwakenedTactical && (
+            <div className="flex items-center gap-1.5 bg-purple-950/50 border border-purple-700/60 px-2 py-1 rounded-lg" title="LAW-20: 0 KP may ever be spent on Metaphysics. Overchannel Burn inflicts 2 unmitigated Vitality (or SP) per 1 Essence past 0.">
+              <Sparkles size={11} className="text-purple-400" />
+              <span className="text-purple-200 font-bold">ESS {curEssenceTactical}/{maxEssenceTactical}</span>
+              <input
+                type="number"
+                min="1"
+                value={burnEssenceAmount}
+                onChange={(e) => setBurnEssenceAmount(e.target.value)}
+                aria-label="Overchannel Essence amount"
+                className="w-10 px-1 py-0.5 bg-slate-950 border border-purple-700/60 rounded text-center text-purple-200"
+              />
+              <button
+                type="button"
+                onClick={handleOverchannelBurn}
+                className="px-2 py-0.5 rounded bg-purple-800 hover:bg-purple-700 text-white font-bold cursor-pointer"
+              >
+                LAW-54 Burn
+              </button>
+              <span className="text-[9px] text-purple-300/80 hidden xl:inline">0 KP</span>
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* 3. Emergency Triage Banner (When at Death's Door, Dead, or Stabilized at 0 HP) */}
       {(atDeathsDoor || isDead || isStabilized) && (
         isStabilized && !isDead ? (
@@ -1865,7 +2023,7 @@ export const TacticalPlayView = ({
               <Skull size={28} className="text-red-400 shrink-0" />
               <div>
                 <div className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-red-300">
-                  CRITICAL LIFE STATUS: {isDead ? (isSynthetic ? 'CHASSIS DESTROYED' : 'PERSONA PERISHED') : (isSynthetic ? 'CATASTROPHIC STRUCTURAL FAILURE' : `DEATH CLOCK RUNNING (${deathClockRounds} ROUNDS)`)}
+                  CRITICAL LIFE STATUS: {isDead ? (isSynthetic ? 'CHASSIS DESTROYED' : 'PERSONA PERISHED') : (isSynthetic ? 'CATASTROPHIC STRUCTURAL FAILURE' : `MORTALITY STATE: ${stabilityCurrent} / ${stabilityMax} STABILITY (STA + 5)`)}
                 </div>
                 <p className="text-xs text-red-300/80">
                   {isDead 

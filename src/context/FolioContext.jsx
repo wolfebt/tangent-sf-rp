@@ -78,6 +78,8 @@ export const useFolio = () => {
   return context;
 };
 
+const EMPTY_ARRAY = Object.freeze([]);
+
 // Internal Facade Assembly Provider
 const FolioFacadeBridge = ({ children }) => {
   const identity = useFolioIdentity();
@@ -142,7 +144,7 @@ const FolioFacadeBridge = ({ children }) => {
     reviewTrackedModification: identity.reviewTrackedModification,
     revertTrackedModification: identity.revertTrackedModification,
     applyVTTStatusConditions: identity.applyVTTStatusConditions,
-    trackedModifications: identity.trackedModifications || identity.characterData?.tracked_modifications || [],
+    trackedModifications: identity.trackedModifications || identity.characterData?.tracked_modifications || EMPTY_ARRAY,
 
     // ═══════════════════════════════════════════════════════════
     // FOLIO STATS & ECONOMY SLICE
@@ -187,7 +189,7 @@ const FolioFacadeBridge = ({ children }) => {
     handleUpdateItem: inventory.handleUpdateItem,
     handleDeleteItem: inventory.handleDeleteItem,
     handleRemoveItem: inventory.handleRemoveItem,
-    companions: inventory.companions || identity.characterData?.companions || [],
+    companions: inventory.companions || identity.characterData?.companions || EMPTY_ARRAY,
     handleAddCompanion: inventory.handleAddCompanion,
     handleUpdateCompanion: inventory.handleUpdateCompanion,
     handleDeleteCompanion: inventory.handleDeleteCompanion,

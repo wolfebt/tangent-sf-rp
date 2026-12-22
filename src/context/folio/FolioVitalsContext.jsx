@@ -69,7 +69,7 @@ export const FolioVitalsSliceProvider = ({ children }) => {
   } = useFolioIdentity();
   const characterData = (rawCharacterData && typeof rawCharacterData === 'object') ? rawCharacterData : DEFAULT_CHARACTER;
 
-  const { derivedStats } = useFolioStats();
+  const { derivedStats, getAttrTotal } = useFolioStats();
 
   // Active Game Session & Tactical Integrity Lock State
   const [isGMConfirmed, setIsGMConfirmed] = useState(false);
@@ -367,6 +367,7 @@ export const FolioVitalsSliceProvider = ({ children }) => {
     characterData,
     setCharacterData,
     derivedStats: derivedStats || {},
+    getAttrTotal,
     updateCharacterStructure,
     updateCharacterVitality,
     updateCharacterHealth

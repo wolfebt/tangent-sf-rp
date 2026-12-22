@@ -28,7 +28,7 @@ import {
   X
 } from 'lucide-react';
 import { AudioService } from '../../services/audioService';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 
 /**
  * Navigation items configuration for Persona Folio
@@ -87,7 +87,7 @@ export const FolioSidebar = ({
   onClose,
   isMobileOpen = false
 }) => {
-  const { isLocked, isPlayerOverride } = useFolio() || {};
+  const { isLocked, isPlayerOverride } = useFolioIdentity() || {};
   
   // Hover & Pin States for Collapsible Rail Drawer Architecture
   const [isHovered, setIsHovered] = useState(false);

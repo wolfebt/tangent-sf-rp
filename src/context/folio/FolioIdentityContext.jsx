@@ -2,19 +2,25 @@ import React, { createContext, useContext, useState, useCallback, useEffect, use
 import { db, auth, isFirestoreQuotaExhausted, handleFirestoreQuotaError } from '../../firebase';
 import { collection, collectionGroup, doc, getDoc, getDocs, onSnapshot, query, setDoc, deleteDoc, arrayUnion, where } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
+
+const EMPTY_TRACKED_MODS = Object.freeze([]);
 import { useDBM } from '../DBMContext';
 import { attachCreatorTag } from '../../utils/creatorUtils';
 import { packPersonaForCloud, unpackPersonaFromCloud } from '../../utils/personaCloudPayload';
 import { StorageService } from '../../services/storageService';
 import { AudioService } from '../../services/audioService';
-import { 
-  isStoryElementData, 
+import {
+  isStoryElementData,
   isMcmCharacterData,
-  convertPersonaElementToFolio, 
+  convertPersonaElementToFolio,
   convertMcmToFolioPersona,
   convertFolioToMcmRecord,
-  exportStoryElementJSON 
+  exportStoryElementJSON
 } from '../../utils/personaBridge';
+import {
+  isCanonicalOperatorSchema,
+  importOperatorSchemaToFolio
+} from '../../utils/operatorSchemaBridge';
 import { 
   sanitizeSubAttributes 
 } from '../../utils/attributeUtils';
@@ -1489,7 +1495,9 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         throw new Error('Invalid persona JSON payload.');
       }
 
-      if (isStoryElementData(rawData)) {
+      if (isCanonicalOperatorSchema(rawData)) {
+        rawData = importOperatorSchemaToFolio(rawData);
+      } else if (isStoryElementData(rawData)) {
         rawData = convertPersonaElementToFolio(rawData);
       } else if (isMcmCharacterData(rawData)) {
         rawData = convertMcmToFolioPersona(rawData);
@@ -2161,7 +2169,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     reviewTrackedModification,
     revertTrackedModification,
     applyVTTStatusConditions,
-    trackedModifications: characterData?.tracked_modifications || []
+    trackedModifications: characterData?.tracked_modifications || EMPTY_TRACKED_MODS
   }), [
     characterData,
     setCharacterData,

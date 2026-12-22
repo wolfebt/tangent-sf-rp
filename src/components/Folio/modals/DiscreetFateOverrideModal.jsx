@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useFolio } from '../../../context/FolioContext';
 import { showToast } from '../../../context/ToastContext';
-import KarmaCodexModal from './KarmaCodexModal';
-import ExperienceCodexModal from './ExperienceCodexModal';
+import PerceptionEssenceMovementModal from './PerceptionEssenceMovementModal';
 
 const KARMA_ACTIONS = [
   {
@@ -87,8 +86,7 @@ export const DiscreetFateOverrideModal = ({
   const [overrideApInput, setOverrideApInput] = useState('');
   const [overridePlotPointsInput, setOverridePlotPointsInput] = useState('');
   const [lastActionSpent, setLastActionSpent] = useState(null);
-  const [isKarmaCodexOpen, setIsKarmaCodexOpen] = useState(false);
-  const [isExperienceCodexOpen, setIsExperienceCodexOpen] = useState(false);
+  const [codexTab, setCodexTab] = useState(null); // null | 'karma' | 'experience'
 
   const {
     updateCharacterKarma,
@@ -281,7 +279,7 @@ export const DiscreetFateOverrideModal = ({
               <span className="text-slate-400">Quickly spend, adjust, or override Karma for this persona.</span>
               <button
                 type="button"
-                onClick={() => setIsKarmaCodexOpen(true)}
+                onClick={() => setCodexTab('karma')}
                 className="px-2.5 py-1 rounded bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 text-[11px] font-bold transition-colors flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <span>📖</span> Complete Karma Codex
@@ -462,7 +460,7 @@ export const DiscreetFateOverrideModal = ({
               <span className="text-slate-400">View campaign award totals, manual AP adjustments, and debt.</span>
               <button
                 type="button"
-                onClick={() => setIsExperienceCodexOpen(true)}
+                onClick={() => setCodexTab('experience')}
                 className="px-2.5 py-1 rounded bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/50 text-[11px] font-bold transition-colors flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <span>📖</span> Complete AP Codex
@@ -560,7 +558,7 @@ export const DiscreetFateOverrideModal = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-2">
               <button
                 type="button"
-                onClick={() => setIsKarmaCodexOpen(true)}
+                onClick={() => setCodexTab('karma')}
                 className="p-3 rounded-xl bg-cyan-950/40 hover:bg-cyan-950/70 border border-cyan-500/50 hover:border-cyan-400 text-left transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
@@ -576,7 +574,7 @@ export const DiscreetFateOverrideModal = ({
 
               <button
                 type="button"
-                onClick={() => setIsExperienceCodexOpen(true)}
+                onClick={() => setCodexTab('experience')}
                 className="p-3 rounded-xl bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-500/50 hover:border-emerald-400 text-left transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
@@ -660,23 +658,11 @@ export const DiscreetFateOverrideModal = ({
           </div>
         )}
 
-        {/* Dedicated Karma Codex Modal */}
-        <KarmaCodexModal
-          isOpen={isKarmaCodexOpen}
-          onClose={() => setIsKarmaCodexOpen(false)}
-          charismaScore={charismaScore}
-          currentKarma={currentKarma}
-          maxKarma={maxKarma}
-          plotPoints={plotPoints}
-        />
-
-        {/* Dedicated Experience Codex Modal */}
-        <ExperienceCodexModal
-          isOpen={isExperienceCodexOpen}
-          onClose={() => setIsExperienceCodexOpen(false)}
-          earnedAP={earnedAP}
-          availableAP={availableAP}
-          experienceDebt={experienceDebt}
+        {/* Unified Core Rules Codex Modal (Karma / Experience) */}
+        <PerceptionEssenceMovementModal
+          isOpen={Boolean(codexTab)}
+          onClose={() => setCodexTab(null)}
+          initialTab={codexTab || 'karma'}
         />
 
       </div>

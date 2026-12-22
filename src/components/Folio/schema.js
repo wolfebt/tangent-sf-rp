@@ -82,8 +82,16 @@ export const companionSchema = z.object({
   formPackageId: z.string().optional().default('predator'),
   functionPackageId: z.string().optional().default('guardian'),
   rank: z.union([z.number(), z.string()]).transform(val => typeof val === 'string' ? parseInt(val, 10) || 1 : val).optional().default(1),
+  cpBudget: z.union([z.number(), z.string()]).transform(val => typeof val === 'string' ? parseInt(val, 10) || 40 : val).optional().default(40),
+  cpSpent: z.union([z.number(), z.string()]).transform(val => typeof val === 'string' ? parseInt(val, 10) || 40 : val).optional().default(40),
   bpBudget: z.union([z.number(), z.string()]).transform(val => typeof val === 'string' ? parseInt(val, 10) || 40 : val).optional().default(40),
   bpSpent: z.union([z.number(), z.string()]).transform(val => typeof val === 'string' ? parseInt(val, 10) || 40 : val).optional().default(40),
+  sourceMode: z.enum(['preset', 'bestiary']).optional().default('preset'),
+  bestiaryRefId: z.string().optional().default(''),
+  baseBuildCp: z.number().optional().default(16),
+  unionSurplusCp: z.number().optional().default(24),
+  unionAspects: z.string().optional().default(''),
+  bondSubFeatures: z.array(z.string()).optional().default([]),
   size: z.string().optional().default('Medium'),
   role: z.string().optional().default('Guardian'),
   commandMode: z.enum(['direct', 'linked', 'autonomous']).optional().default('direct'),
@@ -298,7 +306,16 @@ export const characterSchema = z.object({
       byteSize: z.number().optional(),
       updatedAt: z.string().optional()
     }).passthrough().nullable().optional(),
-    gallery: z.array(z.any()).optional().default([])
+    gallery: z.array(z.any()).optional().default([]),
+    model3dUrl: z.string().optional(),
+    visuals: z.object({
+      profile: z.string().optional(),
+      stylePreset: z.string().optional(),
+      descriptivePrompt: z.string().optional(),
+      conceptImages: z.record(z.string(), z.any()).optional(),
+      closeups: z.array(z.any()).optional(),
+      model3d: z.record(z.string(), z.any()).optional()
+    }).passthrough().optional()
   }).passthrough().optional().default({})
 }).catchall(z.any()); // Pass through any dynamically added keys (like skill-*-rank)
 

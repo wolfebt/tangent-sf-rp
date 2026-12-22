@@ -35,6 +35,7 @@ import {
 } from 'lucide-react';
 import FolioTooltip from '../shared/FolioTooltip';
 import SkillChoiceSelector from '../shared/SkillChoiceSelector';
+import { showToast } from '../../../context/ToastContext';
 import { checkPrerequisite, fulfillItemPrerequisites } from '../../../utils/prerequisiteEvaluator';
 import { enrichItemWithModifiers } from '../../../engines/tangentModifierEngine';
 import AugmentationsManager from '../augmentations/AugmentationsManager';
@@ -68,7 +69,6 @@ import {
 import { METAPHYSICAL_DISCIPLINES, SKILL_CATEGORY_SECTIONS } from '../../../data/skillsData';
 import { findCanonicalCatalogItem } from '../../../engines/tangentIdentityEngine';
 import { getCanonicalTraitCost, formatGrantedCost } from '../../../engines/tangentEntityEngines';
-import { determineAugmentationStage } from '../../../engines/tangentComplexEngines';
 import {
   extractPillarFeatureSets,
   getPillarFeatureRecommendations,
@@ -362,11 +362,6 @@ export const FeaturesTab = ({
   // Overview Manifest search filter & category filter
   const [overviewSearchQuery, setOverviewSearchQuery] = useState('');
   const [overviewManifestFilter, setOverviewManifestFilter] = useState('all');
-
-  // Augmentation Stage calculation
-  const augStageInfo = useMemo(() => {
-    return determineAugmentationStage(characterData);
-  }, [characterData]);
 
   // Synchronize internal subtab state when parent activeSection changes
   useEffect(() => {
@@ -1766,95 +1761,6 @@ export const FeaturesTab = ({
       {/* VIEW 0: CONSOLIDATED ASPECT HUB & OVERVIEW DASHBOARD               */}
       {/* ══════════════════════════════════════════════════════════════════ */}
       {selectedSubTab === 'overview' && (() => {
-        const featureSubsystems = [
-          {
-            id: 'features-standard',
-            subTab: 'features',
-            title: 'Standard Features',
-            tagline: '3 CP Base · Combat, Physical & Skill Features',
-            icon: Sparkles,
-            count: standardFeatures.length,
-            unit: standardFeatures.length === 1 ? 'Feature' : 'Features',
-            cpText: `${totalStandardFeaturesCP} CP`,
-            colorTheme: 'cyan',
-            borderColor: 'border-cyan-500/40 hover:border-cyan-400',
-            glowColor: 'hover:shadow-[0_0_24px_rgba(34,211,238,0.22)]',
-            iconBg: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-            badgeBg: 'bg-cyan-950/80 text-cyan-300 border-cyan-700/60',
-            accentColor: 'text-cyan-400',
-            description: "Special persona aptitudes and combat knacks costing 3 CP base, with -1 CP discounts for features recommended by your persona's identity pillars."
-          },
-          {
-            id: 'features-traits',
-            subTab: 'traits',
-            title: 'Traits',
-            tagline: '1 CP Each · Chosen from Identity Columns',
-            icon: Award,
-            count: characterTraits.length,
-            unit: characterTraits.length === 1 ? 'Trait' : 'Traits',
-            cpText: `${totalTraitsCP} CP`,
-            colorTheme: 'emerald',
-            borderColor: 'border-emerald-500/40 hover:border-emerald-400',
-            glowColor: 'hover:shadow-[0_0_24px_rgba(16,185,129,0.22)]',
-            iconBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-            badgeBg: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60',
-            accentColor: 'text-emerald-400',
-            description: 'Half-features (1 CP each) strictly selected from your chosen Species, Origin, Occupation, and Faction columns (including secondary choices). Traits are direct aspects of your column build.'
-          },
-          {
-            id: 'features-metaphysics',
-            subTab: 'metaphysics',
-            title: 'Metaphysics / Awakened',
-            tagline: 'Dimensional, Psionic & Void Disciplines',
-            icon: Zap,
-            count: awakenedList.length,
-            unit: awakenedList.length === 1 ? 'Discipline' : 'Disciplines',
-            extraCountText: (learnedInvocations.length + characterSpecialAbilities.length > 0) ? `· ${learnedInvocations.length + characterSpecialAbilities.length} Powers` : '',
-            cpText: `${totalMetaphysicsCP} CP`,
-            colorTheme: 'purple',
-            borderColor: 'border-purple-500/40 hover:border-purple-400',
-            glowColor: 'hover:shadow-[0_0_24px_rgba(168,85,247,0.22)]',
-            iconBg: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-            badgeBg: 'bg-purple-950/80 text-purple-300 border-purple-700/60',
-            accentColor: 'text-purple-400',
-            description: 'Awakened reality manipulation, psionic phenomena, metaphysical formulas, and psychic resonance across the 6 cosmic disciplines.'
-          },
-          {
-            id: 'features-augmentations',
-            subTab: 'augmentations',
-            title: 'Augmentations',
-            tagline: `Stage: ${augStageInfo?.stage?.name || 'Negligible'} (${augStageInfo?.stage?.cpCredit ?? 0} CP Credit)`,
-            icon: Cpu,
-            count: augmentationsList.length,
-            unit: 'Installed',
-            cpText: `${totalAugmentationsCP} CP`,
-            colorTheme: 'amber',
-            borderColor: 'border-amber-500/40 hover:border-amber-400',
-            glowColor: 'hover:shadow-[0_0_24px_rgba(245,158,11,0.22)]',
-            iconBg: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-            badgeBg: 'bg-amber-950/80 text-amber-300 border-amber-700/60',
-            accentColor: 'text-amber-400',
-            description: 'High-tech physical alterations, sub-dermal armor, neural coprocessors, and synthetic implants augmenting biological limits.'
-          },
-          {
-            id: 'features-hindrances',
-            subTab: 'hindrances',
-            title: 'Hindrances',
-            tagline: 'Flaws, Debts & Physical Vulnerabilities',
-            icon: AlertTriangle,
-            count: hindrancesList.length,
-            unit: hindrancesList.length === 1 ? 'Flaw' : 'Flaws',
-            cpText: totalHindrancesRefund > 0 ? `-${totalHindrancesRefund} CP Refund` : '0 CP',
-            colorTheme: 'rose',
-            borderColor: 'border-rose-500/40 hover:border-rose-400',
-            glowColor: 'hover:shadow-[0_0_24px_rgba(244,63,94,0.22)]',
-            iconBg: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-            badgeBg: 'bg-rose-950/80 text-rose-300 border-rose-700/60',
-            accentColor: 'text-rose-400',
-            description: 'Persona flaws, behavioral quirks, physical handicaps, and social debts providing vital CP refunds during persona creation.'
-          }
-        ];
-
         const totalAllCount = (
           characterTraits.length + 
           standardFeatures.length + 
@@ -2792,6 +2698,36 @@ export const FeaturesTab = ({
 
                             {/* Operator Skill Option Selector Row (When modifier_options enabled or group choice modifier exists) */}
                             <SkillChoiceSelector item={item} itemType="feature" compact />
+
+                            {/* Proactive 1-Click Prerequisite Resolution */}
+                            {isPrereqUnmet && (
+                              <div className="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1 rounded bg-rose-950/40 border border-rose-800/50 text-[10px] font-mono">
+                                <span
+                                  className="text-rose-300 flex items-center gap-1 min-w-0 truncate"
+                                  title={(prereqResult.unmetReasons || []).join('; ')}
+                                >
+                                  <Lock className="w-3 h-3 shrink-0 text-rose-400" />
+                                  <span className="truncate">Missing Prereq</span>
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const ok = fulfillItemPrerequisites(item, characterData, updateField, handleAddItem);
+                                    showToast?.({
+                                      type: ok ? 'success' : 'warn',
+                                      title: ok ? 'Prerequisites Fulfilled' : 'Manual Prerequisite Needed',
+                                      text: ok
+                                        ? `Applied required attributes/skills for ${name}.`
+                                        : `Could not auto-fulfill all prerequisites for ${name}. Review: ${(prereqResult.unmetReasons || []).join(', ')}`
+                                    });
+                                  }}
+                                  className="px-1.5 py-0.5 rounded bg-amber-950/80 hover:bg-amber-900 border border-amber-500/50 text-amber-200 font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                                >
+                                  <span>⚡ Auto-Fulfill</span>
+                                </button>
+                              </div>
+                            )}
 
                             {/* Line 2: Notes / Category & Controls */}
                             <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-900 text-xs">
@@ -3922,12 +3858,21 @@ export const FeaturesTab = ({
                                 isPrereqUnmet ? (
                                   <button
                                     type="button"
-                                    disabled
-                                    className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-500 bg-slate-900/60 border border-slate-800 flex items-center gap-1 cursor-not-allowed"
-                                    title={`Prerequisite unmet: ${prereqResult.unmetReasons?.join(', ')}`}
+                                    onClick={() => {
+                                      const ok = fulfillItemPrerequisites(trait, characterData, updateField, handleAddItem);
+                                      showToast?.({
+                                        type: ok ? 'success' : 'warn',
+                                        title: ok ? 'Prerequisites Fulfilled' : 'Manual Prerequisite Needed',
+                                        text: ok
+                                          ? `Applied required attributes/skills for ${trait.name}.`
+                                          : `Review unmet prerequisites: ${(prereqResult.unmetReasons || []).join(', ')}`
+                                      });
+                                    }}
+                                    className="px-2 py-0.5 rounded text-[10px] font-mono text-rose-300 bg-rose-950/40 hover:bg-amber-950/70 hover:text-amber-200 border border-rose-800/60 hover:border-amber-500/60 flex items-center gap-1 cursor-pointer transition-colors"
+                                    title={`Prerequisite unmet: ${prereqResult.unmetReasons?.join(', ')} — Click to Auto-Fulfill`}
                                   >
                                     <Lock className="w-3 h-3 text-rose-400" />
-                                    <span>Locked</span>
+                                    <span>Auto-Fulfill</span>
                                   </button>
                                 ) : (
                                   <button
@@ -4105,12 +4050,21 @@ export const FeaturesTab = ({
                                 isPrereqUnmet ? (
                                   <button
                                     type="button"
-                                    disabled
-                                    className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-500 bg-slate-900/60 border border-slate-800 flex items-center gap-1 cursor-not-allowed"
-                                    title={`Prerequisite unmet: ${prereqResult.unmetReasons?.join(', ')}`}
+                                    onClick={() => {
+                                      const ok = fulfillItemPrerequisites(trait, characterData, updateField, handleAddItem);
+                                      showToast?.({
+                                        type: ok ? 'success' : 'warn',
+                                        title: ok ? 'Prerequisites Fulfilled' : 'Manual Prerequisite Needed',
+                                        text: ok
+                                          ? `Applied required attributes/skills for ${trait.name}.`
+                                          : `Review unmet prerequisites: ${(prereqResult.unmetReasons || []).join(', ')}`
+                                      });
+                                    }}
+                                    className="px-2 py-0.5 rounded text-[10px] font-mono text-rose-300 bg-rose-950/40 hover:bg-amber-950/70 hover:text-amber-200 border border-rose-800/60 hover:border-amber-500/60 flex items-center gap-1 cursor-pointer transition-colors"
+                                    title={`Prerequisite unmet: ${prereqResult.unmetReasons?.join(', ')} — Click to Auto-Fulfill`}
                                   >
                                     <Lock className="w-3 h-3 text-rose-400" />
-                                    <span>Locked</span>
+                                    <span>Auto-Fulfill</span>
                                   </button>
                                 ) : (
                                   <button
@@ -4287,12 +4241,21 @@ export const FeaturesTab = ({
                                 isPrereqUnmet ? (
                                   <button
                                     type="button"
-                                    disabled
-                                    className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-500 bg-slate-900/60 border border-slate-800 flex items-center gap-1 cursor-not-allowed"
-                                    title={`Prerequisite unmet: ${prereqResult.unmetReasons?.join(', ')}`}
+                                    onClick={() => {
+                                      const ok = fulfillItemPrerequisites(trait, characterData, updateField, handleAddItem);
+                                      showToast?.({
+                                        type: ok ? 'success' : 'warn',
+                                        title: ok ? 'Prerequisites Fulfilled' : 'Manual Prerequisite Needed',
+                                        text: ok
+                                          ? `Applied required attributes/skills for ${trait.name}.`
+                                          : `Review unmet prerequisites: ${(prereqResult.unmetReasons || []).join(', ')}`
+                                      });
+                                    }}
+                                    className="px-2 py-0.5 rounded text-[10px] font-mono text-rose-300 bg-rose-950/40 hover:bg-amber-950/70 hover:text-amber-200 border border-rose-800/60 hover:border-amber-500/60 flex items-center gap-1 cursor-pointer transition-colors"
+                                    title={`Prerequisite unmet: ${prereqResult.unmetReasons?.join(', ')} — Click to Auto-Fulfill`}
                                   >
                                     <Lock className="w-3 h-3 text-rose-400" />
-                                    <span>Locked</span>
+                                    <span>Auto-Fulfill</span>
                                   </button>
                                 ) : (
                                   <button
@@ -4645,12 +4608,21 @@ export const FeaturesTab = ({
                                 isPrereqUnmet ? (
                                   <button
                                     type="button"
-                                    disabled
-                                    className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-500 bg-slate-900/60 border border-slate-800 flex items-center gap-1 cursor-not-allowed"
-                                    title={`Prerequisite unmet: ${prereqResult.unmetReasons?.join(', ')}`}
+                                    onClick={() => {
+                                      const ok = fulfillItemPrerequisites(trait, characterData, updateField, handleAddItem);
+                                      showToast?.({
+                                        type: ok ? 'success' : 'warn',
+                                        title: ok ? 'Prerequisites Fulfilled' : 'Manual Prerequisite Needed',
+                                        text: ok
+                                          ? `Applied required attributes/skills for ${trait.name}.`
+                                          : `Review unmet prerequisites: ${(prereqResult.unmetReasons || []).join(', ')}`
+                                      });
+                                    }}
+                                    className="px-2 py-0.5 rounded text-[10px] font-mono text-rose-300 bg-rose-950/40 hover:bg-amber-950/70 hover:text-amber-200 border border-rose-800/60 hover:border-amber-500/60 flex items-center gap-1 cursor-pointer transition-colors"
+                                    title={`Prerequisite unmet: ${prereqResult.unmetReasons?.join(', ')} — Click to Auto-Fulfill`}
                                   >
                                     <Lock className="w-3 h-3 text-rose-400" />
-                                    <span>Locked</span>
+                                    <span>Auto-Fulfill</span>
                                   </button>
                                 ) : (
                                   <button

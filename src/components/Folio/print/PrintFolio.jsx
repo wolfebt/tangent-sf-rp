@@ -8,6 +8,7 @@ import {
 } from '../../../engines/tangentMeasurementEngine';
 import { enrichItemWithModifiers } from '../../../engines/tangentModifierEngine';
 import { getEffectiveSkillBonus, calculateDefaultAttackScore, isConventionalWeaponItem } from '../../../utils/combatUtils';
+import PrintNarrativeSection from './PrintNarrativeSection';
 
 const DEFAULT_PHYSICAL_SKILLS = ['Acrobatics', 'Athletics', 'Piloting', 'Stealth'];
 const DEFAULT_MENTAL_SKILLS = ['Alertness', 'Academics', 'Medicine', 'Technology'];
@@ -136,8 +137,12 @@ const PrintFolio = ({ characterData, isScreenPreview = false }) => {
       (slug !== shortSkillId ? (computedMods?.skillMods?.[shortSkillId] || 0) : 0);
     const mod = breakdown ? (breakdown.mod || 0) : (getNum(`${fullId}-mod`, 0) + computedSkillMod);
     const attRaw = breakdown?.attrKey || getStr(`${fullId}-base`, getStr(`${fullId}-att`, ''));
+    const attKey = attRaw ? (String(attRaw).startsWith('attr-') ? String(attRaw) : `attr-${String(attRaw).toLowerCase()}`) : '';
     const att = String(attRaw).replace(/^attr-/, '').substring(0, 3).toUpperCase();
-    const ttl = breakdown ? (breakdown.score || 0) : (rank + mod);
+    const attrScore = attKey
+      ? (folioCtx?.getAttrTotal ? folioCtx.getAttrTotal(attKey) : getNum(attKey, 0))
+      : 0;
+    const ttl = breakdown ? (breakdown.score || 0) : (rank + attrScore + mod);
 
     return (
       <tr key={skillName}>
@@ -569,40 +574,82 @@ const PrintFolio = ({ characterData, isScreenPreview = false }) => {
                 <div className="border border-black p-1 bg-gray-50">
                   <div className="font-bold text-[8px] uppercase border-b border-black pb-0.5">SPECIES TRAITS</div>
                   <div className="text-[8px] mt-1 space-y-0.5">
-                    {features.filter(f => (typeof f === 'object' ? f.category : '').toLowerCase().includes('species')).map((rawF, i) => {
-                      const f = enrichItemWithModifiers(rawF);
-                      const modSummary = f.modifiers && f.modifiers.length > 0
-                        ? f.modifiers.map(m => m.description || `${m.value >= 0 ? '+' : ''}${m.value} ${m.target}`).join(', ')
-                        : '';
-                      const effectText = [modSummary, f.mechanic || f.description || ''].filter(Boolean).join(' — ');
-                      return (
-                        <div key={i} className="flex justify-between">
-                          <span className="font-semibold">{f.name || 'Trait'}</span>
-                          <span className="italic text-[7.5px] text-right truncate max-w-[65%]">{effectText}</span>
-                        </div>
-                      );
-                    })}
-                    {features.filter(f => (typeof f === 'object' ? f.category : '').toLowerCase().includes('species')).length === 0 && (
-                      <div className="text-gray-400 italic">No specific species traits recorded</div>
-                    )}
+                    {(() => {
+                      const traitList = getArray('traits');
+                      const seen = new Set();
+                      const speciesEntries = [
+                        ...traitList.filter((t) => {
+                          const cat = String(typeof t === 'object' ? (t.category || t.source || t.columnSource || '') : '').toLowerCase();
+                          return cat.includes('species');
+                        }),
+                        ...(Array.isArray(characterData?.speciesAllocations?.traits) ? characterData.speciesAllocations.traits : []),
+                        ...features.filter((f) => String(typeof f === 'object' ? (f.category || '') : '').toLowerCase().includes('species'))
+                      ].filter((entry) => {
+                        const key = String(typeof entry === 'object' ? (entry.name || entry.title || '') : entry).trim().toLowerCase();
+                        if (!key || seen.has(key)) return false;
+                        seen.add(key);
+                        return true;
+                      });
+
+                      if (speciesEntries.length === 0) {
+                        return <div className="text-gray-400 italic">No specific species traits recorded</div>;
+                      }
+                      return speciesEntries.map((rawF, i) => {
+                        const f = typeof rawF === 'object' ? enrichItemWithModifiers(rawF) : { name: String(rawF) };
+                        const modSummary = f.modifiers && f.modifiers.length > 0
+                          ? f.modifiers.map((m) => m.description || `${m.value >= 0 ? '+' : ''}${m.value} ${m.target}`).join(', ')
+                          : '';
+                        const effectText = [modSummary, f.mechanic || f.description || ''].filter(Boolean).join(' — ');
+                        return (
+                          <div key={i} className="flex justify-between">
+                            <span className="font-semibold">{f.name || 'Trait'}</span>
+                            <span className="italic text-[7.5px] text-right truncate max-w-[65%]">{effectText}</span>
+                          </div>
+                        );
+                      });
+                    })()}
                   </div>
                 </div>
 
                 <div className="border border-black p-1 bg-gray-50">
                   <div className="font-bold text-[8px] uppercase border-b border-black pb-0.5">ORIGIN TRAITS</div>
                   <div className="text-[8px] mt-1">
-                    {Array.isArray(characterData?.originAllocations?.traits) && characterData.originAllocations.traits.length > 0
-                      ? characterData.originAllocations.traits.map(t => typeof t === 'object' ? t.name : t).join(', ')
-                      : (getStr('char-origin') ? `Origin: ${getStr('char-origin')}` : 'No origin traits')}
+                    {(() => {
+                      const fromPool = Array.isArray(characterData?.originAllocations?.traits)
+                        ? characterData.originAllocations.traits.map((t) => (typeof t === 'object' ? (t.name || t.title) : t))
+                        : [];
+                      const fromTraits = getArray('traits')
+                        .filter((t) => {
+                          const src = String(typeof t === 'object' ? (t.category || t.source || t.columnSource || '') : '').toLowerCase();
+                          return src.includes('origin');
+                        })
+                        .map((t) => (typeof t === 'object' ? (t.name || t.title) : t));
+                      const merged = Array.from(new Set([...fromPool, ...fromTraits].filter(Boolean)));
+                      return merged.length > 0
+                        ? merged.join(', ')
+                        : (getStr('char-origin') ? `Origin: ${getStr('char-origin')}` : 'No origin traits');
+                    })()}
                   </div>
                 </div>
 
                 <div className="border border-black p-1 bg-gray-50">
                   <div className="font-bold text-[8px] uppercase border-b border-black pb-0.5">OCCUPATION PERKS</div>
                   <div className="text-[8px] mt-1">
-                    {Array.isArray(characterData?.occuAllocations?.traits) && characterData.occuAllocations.traits.length > 0
-                      ? characterData.occuAllocations.traits.map(t => typeof t === 'object' ? t.name : t).join(', ')
-                      : (getStr('char-occu') ? `Occupation: ${getStr('char-occu')}` : 'No occupation perks')}
+                    {(() => {
+                      const fromPool = Array.isArray(characterData?.occuAllocations?.traits)
+                        ? characterData.occuAllocations.traits.map((t) => (typeof t === 'object' ? (t.name || t.title) : t))
+                        : [];
+                      const fromTraits = getArray('traits')
+                        .filter((t) => {
+                          const src = String(typeof t === 'object' ? (t.category || t.source || t.columnSource || '') : '').toLowerCase();
+                          return src.includes('occupation') || src.includes('occu');
+                        })
+                        .map((t) => (typeof t === 'object' ? (t.name || t.title) : t));
+                      const merged = Array.from(new Set([...fromPool, ...fromTraits].filter(Boolean)));
+                      return merged.length > 0
+                        ? merged.join(', ')
+                        : (getStr('char-occu') ? `Occupation: ${getStr('char-occu')}` : 'No occupation perks');
+                    })()}
                   </div>
                 </div>
 
@@ -831,7 +878,7 @@ const PrintFolio = ({ characterData, isScreenPreview = false }) => {
           <div className="col-span-6 folio-box p-1 flex flex-col">
             <div className="folio-section-banner mb-1">GEAR & INVENTORY</div>
             <div className="flex-1 space-y-0.5">
-              {[...gear, ...weapons, ...armoring, ...mecha, ...(getArray('architecture')), ...otherItems].map((g, i) => (
+              {[...gear, ...weapons, ...armoring, ...augmentations, ...mecha, ...(getArray('architecture')), ...otherItems].map((g, i) => (
                 <div key={i} className="folio-line-row flex justify-between items-center px-1">
                   <span className="font-bold text-[8px]">{typeof g === 'object' ? g.name : g}</span>
                   <div className="text-[7.5px] font-mono space-x-2">
@@ -840,7 +887,7 @@ const PrintFolio = ({ characterData, isScreenPreview = false }) => {
                   </div>
                 </div>
               ))}
-              {Array.from({ length: Math.max(0, 34 - (gear.length + weapons.length + armoring.length + mecha.length + getArray('architecture').length + otherItems.length)) }).map((_, idx) => (
+              {Array.from({ length: Math.max(0, 34 - (gear.length + weapons.length + armoring.length + augmentations.length + mecha.length + getArray('architecture').length + otherItems.length)) }).map((_, idx) => (
                 <div key={idx} className="folio-line-row h-4"></div>
               ))}
             </div>
@@ -860,22 +907,7 @@ const PrintFolio = ({ characterData, isScreenPreview = false }) => {
           <div className="text-xs font-bold tracking-wider">PERSONA FOLIO 4</div>
         </div>
 
-        <div className="folio-box p-2 flex-1 flex flex-col">
-          <div className="folio-section-banner mb-2 text-center text-xs">PERSONA NOTES, BACKSTORY & SESSION JOURNAL</div>
-          
-          <div className="flex-1 space-y-1">
-            {notes.map((n, i) => (
-              <div key={i} className="mb-2 p-1.5 border border-black bg-gray-50 text-[8.5px]">
-                <div className="font-bold uppercase text-[7.5px] border-b border-black pb-0.5 mb-1">NOTE ENTRY #{i + 1}</div>
-                <div className="whitespace-pre-wrap leading-relaxed">{typeof n === 'object' ? n.text : n}</div>
-              </div>
-            ))}
-
-            {Array.from({ length: Math.max(0, 36 - (notes.length * 4)) }).map((_, idx) => (
-              <div key={idx} className="folio-line-row h-4"></div>
-            ))}
-          </div>
-        </div>
+        <PrintNarrativeSection characterData={characterData} notes={notes} />
       </div>
 
     </div>

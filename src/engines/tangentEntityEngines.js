@@ -71,6 +71,10 @@ import {
   syncIdentitySettingLevels
 } from './tangentIdentityEngine.js';
 
+import {
+  resolveAugmentationV6Item
+} from './tangentComplexEngines.js';
+
 export {
   parseSettingLevel,
   resolveIdentityPillarsSettingLevels,
@@ -3766,19 +3770,27 @@ export function computeEconomyBreakdown(characterData = {}, options = {}) {
     });
   });
 
-  // 11. Augmentations (Per rules: 1 BP base per augmentation unless granted or overridden)
+  // 11. Augmentations (v6.310 Straight CP: 0 civilian/pseudo, 1 sub-option/TL5, 2 standard, 10 FBC / 5 TL5; zero bundle credits)
   let augmentationsCost = 0;
   const augmentationsList = Array.isArray(characterData.augmentations) ? characterData.augmentations : [];
+  const defaultAugTL = parseInt(characterData['tech-level'] ?? characterData['campaign-tl'] ?? characterData['char-tl'] ?? 3, 10) || 3;
   augmentationsList.forEach((aug) => {
-    const name = typeof aug === 'object' ? (aug.name || 'Unnamed Augmentation') : aug;
-    const isGranted = typeof aug === 'object' && (aug.isGranted === true || aug.source === 'species' || aug.source === 'archetype');
-    const defaultCost = isGranted ? 0 : 1;
-    const cost = getItemCP(aug, defaultCost);
+    const resolved = resolveAugmentationV6Item(aug, defaultAugTL);
+    const name = resolved.name;
+    const isGranted = resolved.isGranted;
+    const cost = resolved.cpCost;
     augmentationsCost += cost;
+    const labelSuffix = isGranted
+      ? 'Granted Chassis/Species Augmentation (0 CP)'
+      : resolved.isFBC
+      ? `Full Body Conversion (TL ${resolved.tl} — ${cost} CP)`
+      : resolved.isCivilian
+      ? 'Civilian / Utility Implant (0 CP, 0 Stigma)'
+      : `${(typeof aug === 'object' && aug.type) ? aug.type : 'Invasive Augmentation'} (${cost} CP)`;
     itemizedList.push({
-      category: isGranted ? 'Granted Augmentation' : 'Augmentation',
+      category: isGranted ? 'Granted Augmentation' : (resolved.isCivilian ? 'Civilian Augmentation' : 'Augmentation'),
       item: name,
-      val: isGranted ? 'Granted Chassis/Archetype Augmentation (0 CP)' : ((typeof aug === 'object' && aug.type) ? aug.type : 'Cyberware (1 CP Base)'),
+      val: labelSuffix,
       costVal: cost,
       cost: `${cost} CP`
     });

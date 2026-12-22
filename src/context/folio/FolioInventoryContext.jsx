@@ -10,6 +10,8 @@ import { sanitizeFirestoreData } from '../../utils/firestoreUtils';
 import { unpackPersonaFromCloud } from '../../utils/personaCloudPayload';
 import { showToast } from '../ToastContext';
 
+const EMPTY_COMPANIONS = Object.freeze([]);
+
 export const DEFAULT_INVENTORY_FALLBACK = {
   handleAddItem: () => {},
   addItemToInventory: () => {},
@@ -700,7 +702,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
     handleUpdateItem,
     handleDeleteItem,
     handleRemoveItem: handleDeleteItem,
-    companions: characterData?.companions || [],
+    companions: characterData?.companions || EMPTY_COMPANIONS,
     handleAddCompanion,
     handleUpdateCompanion,
     handleDeleteCompanion,

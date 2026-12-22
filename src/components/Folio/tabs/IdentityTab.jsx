@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import FolioInput from '../shared/FolioInput';
+import Folio3dPreviewCard from '../Folio3dPreviewCard';
 import { useFolio } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
 import { useDBM } from '../../../context/DBMContext';
@@ -62,115 +63,15 @@ import {
   getWeightConversion
 } from '../../../engines/tangentMeasurementEngine';
 import { findCanonicalCatalogItem } from '../../../engines/tangentIdentityEngine';
-
-const normalizeTraitName = (trait) => {
-  if (!trait) return '';
-  const raw = typeof trait === 'object' ? (trait.name || trait.title || trait.id || '') : String(trait);
-  const cleaned = raw.replace(/^(trait|feature)-/i, '').replace(/[-_]/g, ' ').trim();
-  return cleaned.replace(/\b\w/g, c => c.toUpperCase());
-};
-
-const extractNameList = (raw) => {
-  if (!raw) return [];
-  const list = Array.isArray(raw) ? raw : [raw];
-  return list.map(item => {
-    if (typeof item === 'object' && item !== null) {
-      return item.name || item.title || item.skill || item.id || '';
-    }
-    return String(item);
-  }).filter(Boolean);
-};
-
-const formatList = (items) => {
-  if (!items) return '—';
-  if (Array.isArray(items)) {
-    if (items.length === 0) return '—';
-    return items.map(i => typeof i === 'object' ? (i.name || i.title || i.id || '') : String(i)).join(', ');
-  }
-  return String(items);
-};
-
-const formatTraitsList = (items) => {
-  if (!items) return '—';
-  const list = Array.isArray(items) ? items : [items];
-  if (list.length === 0) return '—';
-  return list.map(normalizeTraitName).join(', ');
-};
-
-// Check if a skill name is trained on characterData and return rank
-const getSkillTrainingStatus = (skillName, characterData) => {
-  if (!skillName) return { isTrained: false, rank: 0 };
-  const cleanTarget = skillName.toLowerCase().replace(/[^a-z0-9]/g, '');
-
-  if (Array.isArray(characterData.skills)) {
-    const match = characterData.skills.find(s => {
-      const n = (typeof s === 'object' ? (s.name || s.id) : String(s)).toLowerCase().replace(/[^a-z0-9]/g, '');
-      return n === cleanTarget;
-    });
-    if (match) {
-      const r = typeof match === 'object' ? (match.rank || match.value || 1) : 1;
-      return { isTrained: true, rank: r };
-    }
-  } else if (characterData.skills && typeof characterData.skills === 'object') {
-    for (const [k, v] of Object.entries(characterData.skills)) {
-      if (k.toLowerCase().replace(/[^a-z0-9]/g, '') === cleanTarget) {
-        const r = typeof v === 'object' ? (v.rank || v.value || 1) : Number(v) || 1;
-        return { isTrained: true, rank: r };
-      }
-    }
-  }
-
-  for (const key of Object.keys(characterData)) {
-    if (key.startsWith('skill-') && key.endsWith('-rank')) {
-      const rawId = key.replace('skill-', '').replace('-rank', '');
-      const cleanId = rawId.replace(/[^a-z0-9]/g, '');
-      const storedName = characterData[`skill-${rawId}-name`];
-      if (storedName && storedName.toLowerCase().replace(/[^a-z0-9]/g, '') === cleanTarget) {
-        const r = parseInt(characterData[key], 10);
-        if (!isNaN(r) && r > 0) return { isTrained: true, rank: r };
-      }
-      if (cleanId === cleanTarget || cleanId.includes(cleanTarget) || cleanTarget.includes(cleanId)) {
-        const r = parseInt(characterData[key], 10);
-        if (!isNaN(r) && r > 0) return { isTrained: true, rank: r };
-      }
-    }
-  }
-
-  return { isTrained: false, rank: 0 };
-};
-
-// Check if a trait or feature is acquired on characterData
-const getFeatureAcquiredStatus = (featRef, characterData) => {
-  if (!featRef) return false;
-  const targetNorm = normalizeTraitName(featRef).toLowerCase();
-  const targetRaw = (typeof featRef === 'object' ? (featRef.name || featRef.id || '') : String(featRef)).toLowerCase();
-
-  const items = [
-    ...(Array.isArray(characterData.features) ? characterData.features : []),
-    ...(Array.isArray(characterData.traits) ? characterData.traits : [])
-  ];
-  return items.some(f => {
-    const fName = typeof f === 'object' ? (f.name || f.title || f.id || '') : String(f);
-    const norm = normalizeTraitName(fName).toLowerCase();
-    const raw = fName.toLowerCase();
-    return norm === targetNorm || raw === targetRaw || (targetNorm.length > 3 && (norm.includes(targetNorm) || targetNorm.includes(norm)));
-  });
-};
-
-// Check if a disadvantage is active on characterData
-const getDisadvantageActiveStatus = (disRef, characterData) => {
-  if (!disRef) return false;
-  const targetNorm = normalizeTraitName(disRef).toLowerCase();
-  const targetRaw = (typeof disRef === 'object' ? (disRef.name || disRef.id || '') : String(disRef)).toLowerCase();
-
-  const disList = Array.isArray(characterData.disadvantages) ? characterData.disadvantages : [];
-  return disList.some(d => {
-    const dName = typeof d === 'object' ? (d.name || d.title || d.id || '') : String(d);
-    const norm = normalizeTraitName(dName).toLowerCase();
-    const raw = dName.toLowerCase();
-    return norm === targetNorm || raw === targetRaw || (targetNorm.length > 3 && (norm.includes(targetNorm) || targetNorm.includes(norm)));
-  });
-};
+import {
+  normalizeTraitName,
+  extractNameList,
+  formatList,
+  formatTraitsList,
+  getSkillTrainingStatus,
+  getFeatureAcquiredStatus,
+  getDisadvantageActiveStatus
+} from '../utils/identityStatusHelpers';
 
 const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog }) => {
   const navigate = useNavigate();
@@ -250,8 +151,20 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
   });
   const [inspectItem, setInspectItem] = useState(null);
   const [activePillarModal, setActivePillarModal] = useState(null); // 'archetype' | 'species' | 'occupation' | 'origin' | 'faction'
+  const [pillarViewOverride, setPillarViewOverride] = useState(null); // null (auto) | 'compact' | 'expanded'
   const [isPillarDropdownOpen, setIsPillarDropdownOpen] = useState(false);
   const pillarDropdownRef = useRef(null);
+
+  // Listen for deep links (e.g. from EconomyModal "Edit in Identity")
+  useEffect(() => {
+    const handleOpenPillar = (e) => {
+      if (e?.detail) {
+        setActivePillarModal(e.detail);
+      }
+    };
+    window.addEventListener('open-identity-pillar', handleOpenPillar);
+    return () => window.removeEventListener('open-identity-pillar', handleOpenPillar);
+  }, []);
 
   // Close pillar switcher dropdown on outside click or Escape key
   useEffect(() => {
@@ -4274,6 +4187,12 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             @{ownerHandle.replace(/^@/, '')}
           </span>
         </div>
+
+        {/* Compact Visuals & 3D Pipeline Status Bar (lazy turntable preview) */}
+        <Folio3dPreviewCard
+          characterData={characterData}
+          onOpenMediaStudio={() => setActiveTab?.('media')}
+        />
       </div>
     );
   };
@@ -4321,18 +4240,40 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
       characterData['char-faction'] && !factionAllocationMetrics?.isComplete ? { id: 'faction', label: 'Faction', color: 'border-purple-500/60 bg-purple-950/60 text-purple-200 hover:bg-purple-900' } : null
     ].filter(Boolean);
 
+    const areCorePillarsComplete = Boolean(
+      characterData['char-species'] &&
+      characterData['char-occu'] &&
+      characterData['char-origin'] &&
+      pendingPillars.length === 0
+    );
+    const isPillarCompact =
+      pillarViewOverride === 'compact' ||
+      (pillarViewOverride === null && areCorePillarsComplete);
+
+    const compactPillars = [
+      { id: 'archetype', icon: '🛡️', label: 'Archetype', value: characterData['char-archetype'] || 'Optional', ready: Boolean(characterData['char-archetype']), color: 'border-amber-500/40 text-amber-300 bg-amber-950/25 hover:border-amber-400' },
+      { id: 'species', icon: '🧬', label: 'Species', value: characterData['char-species'] || 'Required', ready: Boolean(speciesAllocationMetrics?.isComplete), color: 'border-cyan-500/40 text-cyan-300 bg-cyan-950/25 hover:border-cyan-400' },
+      { id: 'occupation', icon: '🛠️', label: 'Occupation', value: characterData['char-occu'] || 'Required', ready: Boolean(occuAllocationMetrics?.isComplete), color: 'border-sky-500/40 text-sky-300 bg-sky-950/25 hover:border-sky-400' },
+      { id: 'origin', icon: '🌍', label: 'Origin', value: characterData['char-origin'] || 'Required', ready: Boolean(originAllocationMetrics?.isComplete), color: 'border-emerald-500/40 text-emerald-300 bg-emerald-950/25 hover:border-emerald-400' },
+      { id: 'faction', icon: '🏛️', label: 'Faction', value: characterData['char-faction'] || 'Optional', ready: Boolean(factionAllocationMetrics?.isComplete), color: 'border-purple-500/40 text-purple-300 bg-purple-950/25 hover:border-purple-400' }
+    ];
+
     return (
       <div className="space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+        <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-cyan-400" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200">
               Identity Pillars Matrix
             </span>
           </div>
-          <span className="text-[10px] font-mono text-slate-400">
-            Click any pillar to configure
-          </span>
+          <button
+            type="button"
+            onClick={() => setPillarViewOverride(isPillarCompact ? 'expanded' : 'compact')}
+            className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer transition-colors"
+          >
+            {isPillarCompact ? 'Expand Cards' : 'Compact View'}
+          </button>
         </div>
 
         {/* Proactive Unspent Identity Pool Prompt (Auto-hides once all selected pillars are allocated) */}
@@ -4358,7 +4299,34 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
           </div>
         )}
 
-        {/* 5 Pillar Summary Cards */}
+        {/* 5 Pillar Summary Strip (Compact when core pillars complete, or Detailed Cards) */}
+        {isPillarCompact ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {compactPillars.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => openPillarModal(p.id)}
+                className={`p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-all cursor-pointer ${p.color}`}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-sm shrink-0">{p.icon}</span>
+                  <div className="min-w-0">
+                    <span className="block text-[9px] font-mono uppercase tracking-wider text-slate-400">{p.label}</span>
+                    <span className="block text-xs font-mono font-bold truncate">{p.value}</span>
+                  </div>
+                </div>
+                {p.ready ? (
+                  <span className="px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 text-[9.5px] font-mono flex items-center gap-0.5 shrink-0">
+                    <Check className="w-2.5 h-2.5" /> Ready
+                  </span>
+                ) : (
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                )}
+              </button>
+            ))}
+          </div>
+        ) : (
         <div className="grid grid-cols-1 gap-3">
           {/* Archetype Summary Card */}
           <div 
@@ -4589,6 +4557,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
             )}
           </div>
         </div>
+        )}
       </div>
     );
   };

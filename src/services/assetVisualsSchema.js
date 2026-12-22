@@ -12,6 +12,48 @@ import { resolveSynthesisDescriptorsForAsset } from '../utils/cortex/cortexSynth
 import { ARTIST_STYLE_OPTIONS, getArtistStyleById } from './artistHubFramework.js';
 
 export const VISUAL_SLOT_IDS = Object.freeze(['front', 'back', 'side', 'detail']);
+export const CHARACTER_VISUAL_SLOT_IDS = Object.freeze(['front', 'back', 'side_left', 'side_right', 'detail']);
+
+export const PIPELINE_3D_STATUS_OPTIONS = Object.freeze([
+  { id: 'not_started', label: 'Not Started' },
+  { id: 'concept_ready', label: 'Concept Ready' },
+  { id: 'in_modeling', label: 'In Modeling' },
+  { id: 'rigged', label: 'Rigged' },
+  { id: 'glb_linked', label: 'GLB Linked' },
+  { id: 'unity_ready', label: 'Unity Ready' }
+]);
+
+const VALID_PIPELINE_3D_STATUSES = new Set(PIPELINE_3D_STATUS_OPTIONS.map((o) => o.id));
+const VALID_STYLE_PRESETS = new Set(['hifi_ink', 'hifi_sketch', 'hifi_chroma']);
+
+export const RIG_PROFILE_OPTIONS = Object.freeze([
+  'Humanoid',
+  'Non-Humanoid',
+  'Synthetic',
+  'Mecha / Vehicle',
+  'Prop / Static'
+]);
+
+export const DEFAULT_CLOSEUP_PRESETS = Object.freeze({
+  character_species: Object.freeze([
+    'Face & Optics',
+    'Outfit / Armor & Insignia',
+    'Cybernetics / Augmentations',
+    'Signature Weapon / Prop'
+  ]),
+  equipment_gear: Object.freeze([
+    'Material / Surface Macro',
+    'Mechanism / Emblem Close-Up'
+  ]),
+  vehicle_mecha: Object.freeze([
+    'Material / Surface Macro',
+    'Mechanism / Emblem Close-Up'
+  ]),
+  architecture_area: Object.freeze([
+    'Material / Surface Macro',
+    'Mechanism / Emblem Close-Up'
+  ])
+});
 
 export const VISUAL_SLOT_PROFILES = Object.freeze({
   character_species: {
@@ -33,16 +75,23 @@ export const VISUAL_SLOT_PROFILES = Object.freeze({
         guidance: 'Full-body orthographic rear view showing spine, armor straps, packs, and silhouette.'
       },
       {
-        id: 'side',
-        label: 'Side Profile',
-        shortLabel: 'SIDE',
+        id: 'side_left',
+        label: 'Left Side Profile',
+        shortLabel: 'SIDE L',
         aspectHint: '3:4',
-        guidance: 'Full-body orthographic side profile capturing depth, posture, limbs, and headgear clearance.'
+        guidance: 'Full-body orthographic left side profile capturing depth, posture, limbs, and headgear clearance.'
+      },
+      {
+        id: 'side_right',
+        label: 'Right Side Profile',
+        shortLabel: 'SIDE R',
+        aspectHint: '3:4',
+        guidance: 'Full-body orthographic right side profile showing asymmetric gear, cybernetics, holsters, and silhouette.'
       },
       {
         id: 'detail',
-        label: 'Face / Close Detail',
-        shortLabel: 'DETAIL',
+        label: 'Face / Primary Close-Up',
+        shortLabel: 'FACE',
         aspectHint: '1:1',
         guidance: 'Macro portrait or close-up detail shot emphasizing face, optics, cybernetics, skin/plating texture.'
       }
@@ -275,7 +324,14 @@ export function normalizeAssetVisuals(rawVisuals, categoryKey, record = null) {
   const conceptImages = {};
 
   for (const slot of profile.slots) {
-    const incoming = rawConcepts[slot.id];
+    let incoming = rawConcepts[slot.id];
+    // Backward-compatible legacy migration: character `side` -> `side_left` when `side_left` is empty
+    const incomingUrl = typeof incoming === 'string'
+      ? incoming
+      : (incoming && typeof incoming === 'object' ? String(incoming.url || '') : '');
+    if (slot.id === 'side_left' && !incomingUrl.trim() && rawConcepts.side) {
+      incoming = rawConcepts.side;
+    }
     const url = typeof incoming === 'string'
       ? incoming
       : (incoming && typeof incoming === 'object' ? String(incoming.url || '') : '');
@@ -285,20 +341,47 @@ export function normalizeAssetVisuals(rawVisuals, categoryKey, record = null) {
     const prompt = incoming && typeof incoming === 'object' && incoming.prompt
       ? sanitizeLaw62(incoming.prompt)
       : '';
-    conceptImages[slot.id] = { url: url.trim(), label, prompt };
+    const byteSize = incoming && typeof incoming === 'object' ? (Number(incoming.byteSize || 0) || 0) : 0;
+    const storagePath = incoming && typeof incoming === 'object' ? String(incoming.storagePath || '').trim() : '';
+    conceptImages[slot.id] = { url: url.trim(), label, prompt, byteSize, storagePath };
   }
 
+  const rawCloseups = Array.isArray(src.closeups) ? src.closeups : [];
+  const closeups = rawCloseups
+    .filter((item) => item && typeof item === 'object')
+    .map((item, idx) => ({
+      id: String(item.id || `closeup_${idx + 1}`).trim(),
+      label: String(item.label || `Close-Up #${idx + 1}`).trim(),
+      url: String(item.url || '').trim(),
+      prompt: sanitizeLaw62(item.prompt || ''),
+      byteSize: Number(item.byteSize || 0) || 0,
+      storagePath: String(item.storagePath || '').trim()
+    }));
+
   const rawModel = src.model3d && typeof src.model3d === 'object' ? src.model3d : {};
+  const glbUrl = String(rawModel.glbUrl || '').trim();
+  const resolvedProfileId = src.profile && VISUAL_SLOT_PROFILES[src.profile] ? src.profile : profile.id;
+  const pipelineStatus = VALID_PIPELINE_3D_STATUSES.has(rawModel.pipelineStatus)
+    ? rawModel.pipelineStatus
+    : (glbUrl ? 'glb_linked' : 'not_started');
+
   return {
-    profile: src.profile && VISUAL_SLOT_PROFILES[src.profile] ? src.profile : profile.id,
-    stylePreset: src.stylePreset === 'hifi_sketch' ? 'hifi_sketch' : 'hifi_chroma',
+    profile: resolvedProfileId,
+    stylePreset: VALID_STYLE_PRESETS.has(src.stylePreset) ? src.stylePreset : 'hifi_ink',
     descriptivePrompt: sanitizeLaw62(src.descriptivePrompt || record?.image_prompt || ''),
     conceptImages,
+    closeups,
     model3d: {
+      pipelineStatus,
       assetId: String(rawModel.assetId || '').trim(),
-      glbUrl: String(rawModel.glbUrl || '').trim(),
+      glbUrl,
+      sourceBlendPath: String(rawModel.sourceBlendPath || '').trim(),
       unityFbxPath: String(rawModel.unityFbxPath || '').trim(),
-      lod0Triangles: Number(rawModel.lod0Triangles || 0) || 0
+      unityPrefabPath: String(rawModel.unityPrefabPath || '').trim(),
+      rigProfile: String(rawModel.rigProfile || (resolvedProfileId === 'character_species' ? 'Humanoid' : 'Prop / Static')).trim(),
+      scaleMeters: Number(rawModel.scaleMeters || 0) || 0,
+      lod0Triangles: Number(rawModel.lod0Triangles || 0) || 0,
+      pipelineNotes: sanitizeLaw62(rawModel.pipelineNotes || '')
     }
   };
 }
@@ -311,7 +394,7 @@ export function buildAssetVisualPrompt({
   sourceSystem = 'OmniCortex',
   categoryKey = '',
   record = {},
-  styleId = 'hifi_chroma'
+  styleId = 'hifi_ink'
 } = {}) {
   const safe = record && typeof record === 'object' ? record : {};
   const profile = getVisualSlotsForAsset(categoryKey, safe);
@@ -350,8 +433,10 @@ export function buildAssetVisualPrompt({
   if (safe.propulsion) traits.push(`Propulsion: ${safe.propulsion}`);
   if (safe['char-species']) traits.push(`Species: ${safe['char-species']}`);
   if (safe.clothing || safe['char-style']) traits.push(`Attire: ${safe.clothing || safe['char-style']}`);
-  if (safe.tech_level || safe.tl) traits.push(`TL ${safe.tech_level || safe.tl}`);
-  if (safe.meta_level || safe.ml) traits.push(`ML ${safe.meta_level || safe.ml}`);
+  const techLevel = safe.tech_level ?? safe['tech-level'] ?? safe.tl;
+  if (techLevel !== undefined && techLevel !== null && techLevel !== '') traits.push(`TL ${techLevel}`);
+  const metaLevel = safe.meta_level ?? safe['meta-level'] ?? safe['magic-level'] ?? safe.ml;
+  if (metaLevel !== undefined && metaLevel !== null && metaLevel !== '') traits.push(`ML ${metaLevel}`);
 
   const synthBits = [
     synthesis?.summaryText,
@@ -378,16 +463,76 @@ export function buildSlotConceptPrompt({
   slotId = 'front',
   categoryKey = '',
   record = {},
-  styleId = 'hifi_chroma'
+  styleId = 'hifi_ink'
 } = {}) {
   const profile = getVisualSlotsForAsset(categoryKey, record);
-  const slot = profile.slots.find((s) => s.id === slotId) || profile.slots[0];
+  const lookupId = slotId === 'side' && profile.id === 'character_species' ? 'side_left' : slotId;
+  const slot = profile.slots.find((s) => s.id === lookupId) || profile.slots[0];
   const styleObj = getArtistStyleById(styleId) || ARTIST_STYLE_OPTIONS[0];
   const core = sanitizeLaw62(
     String(basePrompt || '').trim() || buildAssetVisualPrompt({ categoryKey, record, styleId })
   );
   const framing = `View: ${slot.label} (${slot.aspectHint}). ${slot.guidance}`;
   return sanitizeLaw62(`${core} ${framing} Rendering: ${styleObj.renderingTokens}`.replace(/\s+/g, ' ').trim());
+}
+
+/**
+ * Generates a focused macro/close-up concept-art prompt for an expandable close-up card.
+ */
+export function buildCloseupConceptPrompt({
+  basePrompt = '',
+  closeupLabel = 'Close-Up Detail',
+  categoryKey = '',
+  record = {},
+  styleId = 'hifi_ink'
+} = {}) {
+  const styleObj = getArtistStyleById(styleId) || ARTIST_STYLE_OPTIONS[0];
+  const core = sanitizeLaw62(
+    String(basePrompt || '').trim() || buildAssetVisualPrompt({ categoryKey, record, styleId })
+  );
+  const safeLabel = sanitizeLaw62(String(closeupLabel || 'Close-Up Detail').trim());
+  const framing = `View: Macro Close-Up — ${safeLabel} (1:1). Crisp orthographic detail reference highlighting surface texture, seams, optics, insignia, and construction materials for 3D texturing & sculpting.`;
+  return sanitizeLaw62(`${core} ${framing} Rendering: ${styleObj.renderingTokens}`.replace(/\s+/g, ' ').trim());
+}
+
+/**
+ * Computes turnaround & 3D pipeline readiness metrics for concept sheet UI & placeholders.
+ */
+export function computeConceptReadiness(rawVisuals, categoryKey, record = null) {
+  const profile = getVisualSlotsForAsset(categoryKey, record);
+  const normalized = normalizeAssetVisuals(rawVisuals, categoryKey, record);
+  const slotsStatus = profile.slots.map((slot) => {
+    const filled = Boolean(normalized.conceptImages?.[slot.id]?.url);
+    return {
+      id: slot.id,
+      label: slot.label,
+      shortLabel: slot.shortLabel,
+      filled
+    };
+  });
+  const filledTurnaroundCount = slotsStatus.filter((s) => s.filled).length;
+  const totalTurnaroundCount = slotsStatus.length;
+  const closeupCount = (normalized.closeups || []).filter((c) => Boolean(c?.url)).length;
+  const missingLabels = slotsStatus.filter((s) => !s.filled).map((s) => s.shortLabel);
+  const m = normalized.model3d || {};
+  const hasGlb = Boolean(
+    m.glbUrl || record?.media?.model3dUrl || record?.model3dUrl
+  );
+  const hasPipelinePaths = Boolean(m.sourceBlendPath || m.unityFbxPath || m.unityPrefabPath);
+  const percent = totalTurnaroundCount > 0
+    ? Math.round((filledTurnaroundCount / totalTurnaroundCount) * 100)
+    : 0;
+
+  return {
+    filledTurnaroundCount,
+    totalTurnaroundCount,
+    closeupCount,
+    hasGlb,
+    hasPipelinePaths,
+    percent,
+    slotsStatus,
+    missingLabels
+  };
 }
 
 /**
@@ -405,6 +550,7 @@ export function resolve3dAssetForAnyEntity({
   const explicitUrl = String(
     safe?.visuals?.model3d?.glbUrl ||
     safe?.fields?.visuals?.model3d?.glbUrl ||
+    safe?.media?.visuals?.model3d?.glbUrl ||
     safe?.media?.model3dUrl ||
     safe?.model3dUrl ||
     ''
@@ -449,7 +595,12 @@ export function resolve3dAssetForAnyEntity({
 
   // Asset ID match (supports explicit model3d.assetId or slugged prefixes)
   const candidateAssetIds = new Set();
-  const explicitAssetId = String(safe?.visuals?.model3d?.assetId || safe?.fields?.visuals?.model3d?.assetId || '').trim().toLowerCase();
+  const explicitAssetId = String(
+    safe?.visuals?.model3d?.assetId ||
+    safe?.fields?.visuals?.model3d?.assetId ||
+    safe?.media?.visuals?.model3d?.assetId ||
+    ''
+  ).trim().toLowerCase();
   if (explicitAssetId) candidateAssetIds.add(explicitAssetId);
   const slugBase = rawId || rawName;
   if (slugBase) {

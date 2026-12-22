@@ -22,6 +22,7 @@ import {
   getVisualSlotsForAsset,
   normalizeAssetVisuals,
   buildAssetVisualPrompt,
+  buildCloseupConceptPrompt,
   buildSlotConceptPrompt,
   resolve3dAssetForAnyEntity
 } from './assetVisualsSchema.js';
@@ -171,6 +172,40 @@ function inferWeaponDimensions(record) {
 }
 
 /**
+ * Parses a character height string (`6'2"`, `6 ft 2 in`, `5'10`, `1.85 m`, `185 cm`)
+ * into a clamped metric height in meters (0.3m - 20m), or null if unparseable.
+ */
+export function parseHeightToMeters(rawHeight) {
+  if (rawHeight === null || rawHeight === undefined) return null;
+  const text = String(rawHeight).trim();
+  if (!text) return null;
+
+  // Prefer metric bracketed conversion if present, e.g. 6'2" [1.88 m]
+  const metricMatch = text.match(/(\d+(?:\.\d+)?)\s*(cm|m)\b/i);
+  if (metricMatch) {
+    const val = parseFloat(metricMatch[1]);
+    const unit = metricMatch[2].toLowerCase();
+    const meters = unit === 'cm' ? val / 100 : val;
+    if (Number.isFinite(meters) && meters >= 0.3 && meters <= 20) {
+      return Number(meters.toFixed(2));
+    }
+  }
+
+  // Imperial feet/inches: 6'2", 6 ft 2 in, 5'10
+  const impMatch = text.match(/(\d+)\s*(?:'|ft\.?|feet)\s*(\d+(?:\.\d+)?)?\s*(?:"|in\.?|inches)?/i);
+  if (impMatch) {
+    const feet = parseFloat(impMatch[1]);
+    const inches = impMatch[2] ? parseFloat(impMatch[2]) : 0;
+    const meters = (feet * 12 + inches) * 0.0254;
+    if (Number.isFinite(meters) && meters >= 0.3 && meters <= 20) {
+      return Number(meters.toFixed(2));
+    }
+  }
+
+  return null;
+}
+
+/**
  * Resolves Unity Art folder category, DCC pipeline route, metric bounding dimensions,
  * triangle budgets, and Tangent HiFi shader style for any record.
  */
@@ -187,10 +222,11 @@ export function resolveUnityRouting(sourceType, record = {}) {
   if (cat === 'personafolio' || cat === 'persona' || cat === 'character' || cat === 'characters' || cat === 'npc') {
     unityCategory = 'Characters';
     recommendedPipeline = 'Blender Direct';
+    const parsedHeight = parseHeightToMeters(record?.['char-height'] || record?.height);
     dimensionsMeters = {
       width: Number((0.75 * scale).toFixed(2)),
       depth: Number((0.45 * scale).toFixed(2)),
-      height: Number((1.75 * scale).toFixed(2)),
+      height: parsedHeight !== null ? parsedHeight : Number((1.75 * scale).toFixed(2)),
       plateThicknessInches: 0
     };
   } else if (cat === 'species') {
@@ -523,13 +559,14 @@ export function build3dForgeBrief({
   );
   const visualProfile = resolveVisualProfileId(sourceCategory, safeRecord);
   const profileDef = getVisualSlotsForAsset(sourceCategory, safeRecord);
+  const activeStyleId = normalizedVisuals.stylePreset || 'hifi_ink';
   const descriptivePrompt = sanitizeForUnityLaw62(
     normalizedVisuals.descriptivePrompt ||
     buildAssetVisualPrompt({
       sourceSystem: normalizedSystem,
       categoryKey: sourceCategory,
       record: safeRecord,
-      styleId: normalizedVisuals.stylePreset || 'hifi_chroma'
+      styleId: activeStyleId
     })
   );
   const conceptSlots = {};
@@ -545,11 +582,26 @@ export function build3dForgeBrief({
           slotId: slotDef.id,
           categoryKey: sourceCategory,
           record: safeRecord,
-          styleId: normalizedVisuals.stylePreset || 'hifi_chroma'
+          styleId: activeStyleId
         })
       )
     };
   }
+  const closeups = (normalizedVisuals.closeups || []).map((item) => ({
+    id: item.id,
+    label: item.label,
+    url: String(item.url || ''),
+    prompt: sanitizeForUnityLaw62(
+      item.prompt ||
+      buildCloseupConceptPrompt({
+        basePrompt: descriptivePrompt,
+        closeupLabel: item.label,
+        categoryKey: sourceCategory,
+        record: safeRecord,
+        styleId: activeStyleId
+      })
+    )
+  }));
 
   const brief = {
     schemaVersion: FORGE_3D_SCHEMA_VERSION,
@@ -562,8 +614,8 @@ export function build3dForgeBrief({
     displayName,
     summary,
     factionTags: extractFactionTags(safeRecord),
-    techLevel: Number(safeRecord.tech_level ?? safeRecord.techLevel ?? safeRecord.tl ?? 0) || 0,
-    metaLevel: Number(safeRecord.meta_level ?? safeRecord.metaLevel ?? safeRecord.ml ?? 0) || 0,
+    techLevel: Number(safeRecord.tech_level ?? safeRecord['tech-level'] ?? safeRecord.techLevel ?? safeRecord.tl ?? 0) || 0,
+    metaLevel: Number(safeRecord.meta_level ?? safeRecord['meta-level'] ?? safeRecord['magic-level'] ?? safeRecord.metaLevel ?? safeRecord.ml ?? 0) || 0,
     scaleMultiplier: routing.scaleMultiplier,
     unityCategory: routing.unityCategory,
     unityArtFolder: routing.unityArtFolder,
@@ -573,13 +625,24 @@ export function build3dForgeBrief({
     hifiStyle: routing.hifiStyle,
     visualSpec: {
       visualProfile,
+      stylePreset: activeStyleId,
       descriptivePrompt,
       conceptSlots,
+      closeups,
+      pipelineLink: normalizedVisuals.model3d,
       silhouetteKeywords,
       materialsPalette,
       crispSynthesisSummary: sanitizeForUnityLaw62(synthesis?.summaryText || ''),
       attireText: sanitizeForUnityLaw62(synthesis?.attireText || ''),
       architectureText: sanitizeForUnityLaw62(synthesis?.architectureText || ''),
+      turnaroundPromptHiFiInk: extractTurnaroundPrompt(
+        'hifi_ink',
+        templateId,
+        displayName,
+        summary,
+        silhouetteKeywords,
+        materialsPalette
+      ),
       turnaroundPromptHiFiChroma: extractTurnaroundPrompt(
         'hifi_chroma',
         templateId,

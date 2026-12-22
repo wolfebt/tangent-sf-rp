@@ -879,6 +879,220 @@ export function calculateBodyCapacityBreakdown(characterData) {
   };
 }
 
+/**
+ * Classifies an augmentation item under canonical v6.310 straight-CP rules (zero bundle credits).
+ * - Civilian / Fashionware / Pseudo / Prosthetic Utility (TL 3+): 0 CP, 0 Nodes (unless explicit pseudo nodes), 0 Stigma.
+ * - Full Body Conversion (FBC): 10 CP (5 CP at TL 5+), Severe Stigma (-6).
+ * - Invasive Sub-option / Limb Upgrade / TL 5 non-high-tier: 1 CP (2 CP floor for high-tier active TL 5 per LAW-60).
+ * - Invasive Standard (body_mod, sensory, brain, bioware, exotic_limb, meta_aug): 2 CP.
+ */
+export function resolveAugmentationV6Item(aug, defaultTL = 3) {
+  const itemObj = typeof aug === 'object' && aug !== null ? aug : { name: String(aug || 'Augmentation') };
+  const name = String(itemObj.name || itemObj.title || 'Unnamed Augmentation');
+  const lowerName = name.toLowerCase();
+  const cat = String(itemObj.category || itemObj.augmentation_type || itemObj.type || '').toLowerCase();
+  const augId = String(itemObj.id || '').toLowerCase();
+  const stage = getAugmentationStage(itemObj);
+  const tl = Number(itemObj.tech_level ?? itemObj.tl ?? defaultTL ?? 3) || 3;
+  const location = getAugmentationLocation(itemObj);
+
+  const isGranted = itemObj.isGranted === true || itemObj.source === 'species' || itemObj.source === 'archetype';
+  const isFBC = Boolean(
+    itemObj.is_fbc ||
+    itemObj.isFBC ||
+    cat === 'fbc' ||
+    cat.includes('full body conversion') ||
+    lowerName.includes('full body conversion') ||
+    /\bfbc\b/.test(lowerName)
+  );
+  const isPseudo = Boolean(
+    itemObj.is_pseudo ||
+    itemObj.isPseudo ||
+    cat === 'pseudo' ||
+    cat.includes('pseudo')
+  );
+  const isCivilian = !isFBC && Boolean(
+    itemObj.isCivilian ||
+    itemObj.is_civilian ||
+    isPseudo ||
+    cat === 'fashionware' ||
+    cat === 'synth_limb' ||
+    stage === 'Negligible' ||
+    CANONICAL_NEGLIGIBLE_AUGMENTATIONS.has(augId)
+  );
+
+  const isHighTierActiveTl5 = Boolean(
+    itemObj.isHighTierActiveTl5 ||
+    itemObj.is_high_tier_active_tl5 ||
+    (tl >= 5 && /stealth|cloak|gravity|dimension|phase|tele|quantum|time|void/.test(`${lowerName} ${cat}`))
+  );
+
+  // Determine explicit CP override if provided
+  const rawExplicitCP = itemObj.costs?.cp ?? itemObj.cp ?? itemObj.cp_cost ?? itemObj.cpCost ?? itemObj.costs?.bp ?? itemObj.bp ?? itemObj.bp_cost ?? itemObj.bpCost;
+  const hasExplicitCP = rawExplicitCP !== undefined && rawExplicitCP !== null && rawExplicitCP !== '' && !isNaN(Number(rawExplicitCP));
+
+  let cpCost = 0;
+  if (isGranted) {
+    cpCost = 0;
+  } else if (hasExplicitCP) {
+    cpCost = Math.max(0, Number(rawExplicitCP));
+  } else if (isFBC) {
+    cpCost = tl >= 5 ? 5 : 10;
+  } else if (isCivilian) {
+    cpCost = 0;
+  } else if (cat === 'hand_foot' || cat === 'limb_upgrade' || cat.includes('sub-option') || cat.includes('sub_option')) {
+    cpCost = isHighTierActiveTl5 ? 2 : 1;
+  } else if (tl >= 5 || cat === 'tl5_nanotech') {
+    cpCost = isHighTierActiveTl5 ? 2 : 1;
+  } else {
+    cpCost = calculateAugmentationCP({
+      category: AUGMENTATION_CATEGORIES[cat] ? cat : 'body_mod',
+      tl,
+      isFBC,
+      fbcPackage: itemObj.fbc_package || itemObj.fbcPackage || 'Civilian',
+      isHighTierActiveTl5
+    });
+  }
+
+  // Nodes: civilian utility baseline = 0 Nodes unless explicitly assigned on wearable/prosthetic hardware
+  const hasExplicitNodes = (
+    (itemObj.costs?.nodes !== undefined && !isNaN(Number(itemObj.costs.nodes))) ||
+    (itemObj.nodes !== undefined && !isNaN(Number(itemObj.nodes))) ||
+    (itemObj.node_cost !== undefined && !isNaN(Number(itemObj.node_cost))) ||
+    (itemObj.nodeCost !== undefined && !isNaN(Number(itemObj.nodeCost)))
+  );
+  const nodes = isFBC
+    ? (hasExplicitNodes ? Number(itemObj.costs?.nodes ?? itemObj.nodes ?? itemObj.node_cost ?? itemObj.nodeCost) : 200)
+    : (isCivilian && !isPseudo && !hasExplicitNodes ? 0 : getAugmentationNodes(itemObj));
+
+  // Mandatory EUFT Credit / CR hardware cost (LAW-13)
+  const rawCredits = itemObj.cost ?? itemObj.credit_value ?? itemObj.costs?.credits ?? itemObj.price ?? 0;
+  const parsedCredits = typeof rawCredits === 'number'
+    ? rawCredits
+    : parseInt(String(rawCredits).replace(/[^0-9-]/g, ''), 10) || 0;
+  const rawCR = itemObj.craft_cr ?? itemObj.final_cr ?? itemObj.craft_dc ?? itemObj.purchase_dc ?? itemObj.cr ?? itemObj.dc ?? 0;
+  const itemCR = parseInt(rawCR, 10) || 0;
+  const credits = parsedCredits > 0 ? parsedCredits : (itemCR > 0 ? calculateCreditValue(itemCR) : 0);
+
+  return {
+    ...itemObj,
+    name,
+    location,
+    resolvedLocation: location,
+    tl,
+    stage,
+    isGranted,
+    isFBC,
+    isPseudo,
+    isCivilian,
+    stigmaCounted: !isCivilian && !isGranted,
+    cpCost,
+    calculatedCP: cpCost,
+    calculatedBP: cpCost,
+    nodes,
+    calculatedNodes: nodes,
+    credits,
+    itemCR,
+    classification: isFBC ? 'FBC' : (isCivilian ? 'Civilian' : 'Invasive')
+  };
+}
+
+/**
+ * Computes the canonical v6.310 Augmentation Ledger for a character:
+ * Straight CP (0/1/2/5/10, zero stage bundle discounts), 200-Node anatomical chassis,
+ * Stigma thresholds (None 0 / Minor -2 / Moderate -4 / Severe -6), and mandatory EUFT Credits/CR.
+ */
+export function calculateAugmentationV6Ledger(characterData = {}) {
+  const defaultTL = parseInt(characterData?.['tech-level'] ?? characterData?.['campaign-tl'] ?? characterData?.['char-tl'] ?? 3, 10) || 3;
+  const rawList = Array.isArray(characterData?.augmentations) ? characterData.augmentations : [];
+
+  const items = rawList.map((aug, idx) => ({
+    ...resolveAugmentationV6Item(aug, defaultTL),
+    sourceIndex: idx
+  }));
+
+  let totalCP = 0;
+  let civilianCount = 0;
+  let invasiveCount = 0;
+  let hasFBC = false;
+  let totalCredits = 0;
+  let highestItemCR = 0;
+  let totalNodes = 0;
+
+  // Build v6 200-node body breakdown using resolved node counts (civilian = 0 nodes unless explicit)
+  const SLOTS_CONFIG = {
+    Head: { id: 'Head', name: 'Head', maxNodes: 10, label: 'Head (Cranium & Sensory)' },
+    Torso: { id: 'Torso', name: 'Torso', maxNodes: 50, label: 'Torso (Core & Life Support)' },
+    LeftArm: { id: 'LeftArm', name: 'Left Arm', maxNodes: 30, label: 'Left Arm (Mounts & Servos)' },
+    RightArm: { id: 'RightArm', name: 'Right Arm', maxNodes: 30, label: 'Right Arm (Mounts & Servos)' },
+    LeftLeg: { id: 'LeftLeg', name: 'Left Leg', maxNodes: 40, label: 'Left Leg (Locomotion & Dampers)' },
+    RightLeg: { id: 'RightLeg', name: 'Right Leg', maxNodes: 40, label: 'Right Leg (Locomotion & Dampers)' }
+  };
+
+  const slots = {};
+  Object.keys(SLOTS_CONFIG).forEach(key => {
+    slots[key] = { ...SLOTS_CONFIG[key], usedNodes: 0, items: [] };
+  });
+
+  items.forEach(item => {
+    totalCP += item.cpCost;
+    totalCredits += item.credits;
+    totalNodes += item.nodes;
+    if (item.itemCR > highestItemCR) highestItemCR = item.itemCR;
+    if (item.isFBC) hasFBC = true;
+    if (item.isCivilian) civilianCount += 1;
+    else if (item.stigmaCounted) invasiveCount += 1;
+
+    const slot = slots[item.resolvedLocation] || slots.Torso;
+    slot.usedNodes += item.nodes;
+    slot.items.push({
+      aug: item,
+      index: item.sourceIndex,
+      nodes: item.nodes,
+      calculatedNodes: item.nodes,
+      cp: item.cpCost,
+      bp: item.cpCost,
+      name: item.name
+    });
+  });
+
+  let hasAnyOverCapacity = false;
+  Object.keys(slots).forEach(key => {
+    const slot = slots[key];
+    slot.remainingNodes = Math.max(0, slot.maxNodes - slot.usedNodes);
+    slot.overflowNodes = Math.max(0, slot.usedNodes - slot.maxNodes);
+    slot.percentage = Math.round((slot.usedNodes / slot.maxNodes) * 100);
+    slot.isOverCapacity = slot.usedNodes > slot.maxNodes;
+    if (slot.isOverCapacity) hasAnyOverCapacity = true;
+  });
+
+  const bodyBreakdown = {
+    slots,
+    totalUsedNodes: totalNodes,
+    totalMaxCapacity: 200,
+    totalRemainingNodes: Math.max(0, 200 - totalNodes),
+    totalOverflowNodes: Math.max(0, totalNodes - 200),
+    isTotalOverCapacity: totalNodes > 200,
+    hasAnyOverCapacity
+  };
+
+  const stigma = calculateStigmaLevel(invasiveCount, hasFBC);
+
+  return {
+    items,
+    totalCP,
+    civilianCount,
+    invasiveCount,
+    hasFBC,
+    totalCredits,
+    highestItemCR,
+    totalNodes,
+    maxNodes: 200,
+    stigma,
+    bodyBreakdown
+  };
+}
+
 // ═══════════════════════════════════════════════════════════
 // 2. MECHA & VEHICLES FORGE ENGINE (PLAN 21)
 // ═══════════════════════════════════════════════════════════

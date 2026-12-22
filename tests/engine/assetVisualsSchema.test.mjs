@@ -51,10 +51,10 @@ test('isVisualizableCategory hides pure abstract mechanics and keeps all asset c
   assert.equal(isVisualizableCategory('conditions'), false);
 });
 
-test('getVisualSlotsForAsset returns 4 tailored slots per asset class', () => {
+test('getVisualSlotsForAsset returns tailored turnaround slots per asset class', () => {
   const charSlots = getVisualSlotsForAsset('species').slots;
-  assert.deepEqual(charSlots.map((s) => s.id), ['front', 'back', 'side', 'detail']);
-  assert.match(charSlots[3].label, /Face/i);
+  assert.deepEqual(charSlots.map((s) => s.id), ['front', 'back', 'side_left', 'side_right', 'detail']);
+  assert.match(charSlots[4].label, /Face/i);
 
   const mechSlots = getVisualSlotsForAsset('mecha').slots;
   assert.match(mechSlots[1].label, /Thrusters/i);

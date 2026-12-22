@@ -5,7 +5,7 @@ import { useDBM } from '../../context/DBMContext';
 import { useFolio } from '../../context/FolioContext';
 import { resolveCanonicalOrCortexSkill } from '../../data/skillsData';
 import { useDice } from '../../context/DiceContext';
-import { Lock, Unlock, Copy, AlertTriangle, ShieldCheck, FileText, CheckCircle2, Save, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
+import { Lock, Unlock, Copy, AlertTriangle, ShieldCheck, CheckCircle2, Save, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
 import { Toast } from '../UI/Toast';
 import { useToast, showToast } from '../../context/ToastContext';
 import { useConfirm } from '../../context/ConfirmContext';
@@ -20,7 +20,7 @@ import { getEnrichedAugmentationData } from '../../data/augmentationsData';
 import { getEnrichedHindranceData } from '../../data/speciesDisadvantagesData';
 import { enrichItemWithModifiers } from '../../engines/tangentModifierEngine';
 import { AudioService } from '../../services/audioService';
-import { build3dForgeBrief, download3dForgeBrief } from '../../services/forge3dBriefService';
+import { exportFolioToOperatorSchema } from '../../utils/operatorSchemaBridge';
 import { getFolioTombstones, isFolioPersonaDeleted, isPersonaEmptyTemplate } from '../../utils/personaValidationUtils';
 import RosterCatalogView from './views/RosterCatalogView';
 import { BreadcrumbNav } from '../UI/BreadcrumbNav';
@@ -108,6 +108,8 @@ const FolioContainer = () => {
     handleLoadCloud,
     computeSpentCP,
     economyBreakdown,
+    derivedStats,
+    computedModifiers,
     personaRoster,
     saveCurrentToRoster,
     switchRosterCharacter,
@@ -936,10 +938,50 @@ const FolioContainer = () => {
 
     const handleTriggerSave = () => handleManualSave();
 
+    const handleExportCanonicalSchema = () => {
+      try {
+        const schemaPayload = exportFolioToOperatorSchema(characterData, {
+          derivedStats,
+          economyBreakdown,
+          computedModifiers
+        });
+        const cleanName = String(characterData?.['char-name'] || 'operator')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9_-]/g, '_') || 'operator';
+        const blob = new Blob([JSON.stringify(schemaPayload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${cleanName}.operator-schema.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast?.({ type: 'success', title: 'Canonical Schema Exported', text: `Saved ${cleanName}.operator-schema.json (v6.310).` });
+      } catch (err) {
+        showToast?.({ type: 'error', title: 'Schema Export Failed', text: err?.message || 'Could not export schema JSON.' });
+      }
+    };
+
     const handleOpenAssetEvent = (e) => {
       const { key = 'skills', title = 'Asset Matrix', mode = 'edit', itemIndex = null, initialData = null } = e.detail || {};
       setIsSelectorOpen(false);
       handleOpenAssetModal(key, title, mode, itemIndex, initialData);
+    };
+
+    const handleNavigateFolioTab = (e) => {
+      const detail = e?.detail;
+      const targetTab = typeof detail === 'string' ? detail : detail?.tab;
+      const pillar = typeof detail === 'object' && detail ? detail.pillar : null;
+      if (targetTab) {
+        handleSelectTab(targetTab);
+      }
+      if (pillar) {
+        setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('open-identity-pillar', { detail: pillar }));
+        }, 50);
+      }
     };
 
     window.addEventListener('open-folio-economy', handleOpenEconomy);
@@ -954,7 +996,9 @@ const FolioContainer = () => {
     window.addEventListener('open-folio-preview', handleOpenPreview);
     window.addEventListener('trigger-folio-load-local', handleTriggerLoadLocal);
     window.addEventListener('trigger-folio-save', handleTriggerSave);
+    window.addEventListener('trigger-folio-export-schema', handleExportCanonicalSchema);
     window.addEventListener('open-folio-asset', handleOpenAssetEvent);
+    window.addEventListener('navigate-folio-tab', handleNavigateFolioTab);
 
     return () => {
       window.removeEventListener('open-folio-economy', handleOpenEconomy);
@@ -969,9 +1013,11 @@ const FolioContainer = () => {
       window.removeEventListener('open-folio-preview', handleOpenPreview);
       window.removeEventListener('trigger-folio-load-local', handleTriggerLoadLocal);
       window.removeEventListener('trigger-folio-save', handleTriggerSave);
+      window.removeEventListener('trigger-folio-export-schema', handleExportCanonicalSchema);
       window.removeEventListener('open-folio-asset', handleOpenAssetEvent);
+      window.removeEventListener('navigate-folio-tab', handleNavigateFolioTab);
     };
-  }, [handleManualSave, handleOpenAssetModal, handleReturnToCatalog]);
+  }, [handleManualSave, handleOpenAssetModal, handleReturnToCatalog, handleSelectTab, characterData, derivedStats, economyBreakdown, computedModifiers]);
 
   return (
     <div className="flex flex-col h-full w-full tangent-grid-bg text-slate-100 overflow-hidden font-sans relative">
@@ -1027,50 +1073,27 @@ const FolioContainer = () => {
               <button
                 type="button"
                 onClick={() => {
-                  const brief = build3dForgeBrief({
-                    sourceSystem: 'PersonaFolio',
-                    categoryKey: 'Persona',
-                    record: characterData
-                  });
-                  const res = download3dForgeBrief(brief);
-                  if (res.ok) {
-                    AudioService.playTerminalBeep(1380, 0.04);
-                    showToast({
-                      type: 'success',
-                      title: '3D Forge Brief Exported',
-                      text: `Saved ${res.filename}. Drop into C:\\3D_Unity_Inbox\\Briefs\\ for Blender 5.3 / Unity.`
-                    });
+                  if (cloudSaveStatus === 'error') {
+                    AudioService.playTerminalBeep(1200, 0.03);
+                    handleManualSave();
                   }
                 }}
-                className="min-h-[26px] px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer border select-none bg-emerald-950/60 hover:bg-emerald-900/70 border-emerald-500/40 text-emerald-300"
-                title="Export Persona Folio character as .3d-brief.json for Blender 5.3 / Unity"
-                aria-label="Export to 3D Forge"
-              >
-                <FileText size={11} className="text-emerald-400" />
-                <span>3D Forge</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  AudioService.playTerminalBeep(1200, 0.03);
-                  handleManualSave();
-                }}
                 disabled={cloudSaveStatus === 'saving'}
-                className={`min-h-[26px] px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer border select-none ${
+                className={`min-h-[26px] px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all border select-none ${
                   cloudSaveStatus === 'saving'
-                    ? 'bg-amber-950/50 border-amber-500/40 text-amber-300 animate-pulse'
+                    ? 'bg-amber-950/50 border-amber-500/40 text-amber-300 animate-pulse cursor-default'
                     : cloudSaveStatus === 'error'
-                    ? 'bg-red-950/70 border-red-500/60 text-red-300 hover:bg-red-900/60'
-                    : 'bg-slate-900/80 border-slate-700/70 text-slate-400 hover:text-emerald-300 hover:border-emerald-500/40'
+                    ? 'bg-red-950/70 border-red-500/60 text-red-300 hover:bg-red-900/60 cursor-pointer'
+                    : 'bg-slate-900/80 border-slate-700/70 text-slate-400 cursor-default'
                 }`}
                 title={
                   cloudSaveStatus === 'saving'
                     ? 'Auto-syncing Persona to Cloud Vault...'
                     : cloudSaveStatus === 'saved'
-                    ? `Auto-Synced (${lastSavedTime ? new Date(lastSavedTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'Synced'}) — Click to force sync`
+                    ? `Auto-Synced (${lastSavedTime ? new Date(lastSavedTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'Synced'})`
                     : cloudSaveStatus === 'error'
                     ? 'Cloud Sync Error — Click to retry'
-                    : 'Auto-Saved to Local Roster (Click to force sync)'
+                    : 'Auto-Saved to Local Roster'
                 }
                 aria-label="Cloud Sync Status"
               >

@@ -592,7 +592,7 @@ describe('Tangent SF RP — Folio CP Economy & Species Package Asset Accounting'
   });
 
   describe('Augmentation Base Cost Accounting', () => {
-    it('charges 1 CP per augmentation by default per rulebook', () => {
+    it('charges 2 CP per standard invasive augmentation by default per v6.310 rulebook', () => {
       const char = {
         'starting-cp': 150,
         'augmentations': [
@@ -601,14 +601,14 @@ describe('Tangent SF RP — Folio CP Economy & Species Package Asset Accounting'
         ]
       };
       const breakdown = computeEconomyBreakdown(char);
-      assert.strictEqual(breakdown.augmentationsCost, 2);
-      assert.strictEqual(breakdown.spentCP, 2);
-      assert.strictEqual(breakdown.remainingCP, 148);
+      assert.strictEqual(breakdown.augmentationsCost, 4);
+      assert.strictEqual(breakdown.spentCP, 4);
+      assert.strictEqual(breakdown.remainingCP, 146);
 
       const item1 = breakdown.itemizedList.find(i => i.item === 'Subdermal Plating');
       assert.ok(item1);
-      assert.strictEqual(item1.costVal, 1);
-      assert.strictEqual(item1.cost, '1 CP');
+      assert.strictEqual(item1.costVal, 2);
+      assert.strictEqual(item1.cost, '2 CP');
     });
 
     it('respects explicit cp cost or granted flag on augmentations', () => {

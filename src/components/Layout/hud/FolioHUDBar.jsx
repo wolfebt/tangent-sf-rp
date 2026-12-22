@@ -439,6 +439,17 @@ export const FolioHUDBar = ({
               <span>Save to File (.json)</span>
             </button>
             <button
+              onClick={() => window.dispatchEvent(new CustomEvent('trigger-folio-export-schema'))}
+              className="w-full text-left px-3 py-1.5 hover:bg-emerald-950/80 text-emerald-300 uppercase font-bold rounded flex items-center justify-between cursor-pointer"
+              title="Export canonical v6.310 operatorCharacter.schema.json with LAW-25 Dual Units"
+            >
+              <span className="flex items-center gap-1.5">
+                <Download size={13} className="text-emerald-400" />
+                <span>Export Canonical Schema</span>
+              </span>
+              <span className="text-[9px] text-emerald-400 font-mono">v6.310</span>
+            </button>
+            <button
               onClick={() => window.dispatchEvent(new CustomEvent('trigger-folio-load-local'))}
               className="w-full text-left px-3 py-1.5 hover:bg-cyan-950/80 text-amber-300 uppercase font-bold rounded flex items-center gap-1.5 cursor-pointer"
             >

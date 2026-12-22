@@ -1,10 +1,18 @@
-import React, { useState, useMemo } from 'react';
+import React, { Suspense, useState, useMemo } from 'react';
 import { useFolio } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
 import { auth } from '../../../firebase';
 import { AudioService } from '../../../services/audioService';
 import FolioImageCropModal from '../modals/FolioImageCropModal';
 import UniversalVisualsPanel from '../../Visuals/UniversalVisualsPanel';
+import { normalizeAssetVisuals } from '../../../services/assetVisualsSchema';
+import { showToast } from '../../../context/ToastContext';
+
+const ArtistHubModal = React.lazy(() =>
+  import('../../StoryFoundry/ArtistHubModal').then((m) => ({
+    default: m.ArtistHubModal || m.default
+  }))
+);
 import {
   uploadFolioSlotImage,
   deleteFolioSlotImage,
@@ -42,6 +50,7 @@ export default function MediaTab() {
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
   const [previewModalImage, setPreviewModalImage] = useState(null);
+  const [isArtistHubOpen, setIsArtistHubOpen] = useState(false);
 
   const charName = characterData?.['char-name'] || 'Operator';
   const media = characterData?.media || {};
@@ -58,19 +67,81 @@ export default function MediaTab() {
     return [];
   }, [media.gallery]);
 
-  // Compute total byte footprint
+  // Compute total byte footprint (including concept turnaround & close-up images)
   const totalBytes = useMemo(() => {
+    const estimateItemBytes = (item) => {
+      if (!item) return 0;
+      if (item.byteSize) return Number(item.byteSize) || 0;
+      if (typeof item.url === 'string' && item.url.startsWith('data:')) {
+        return Math.round((item.url.length * 3) / 4);
+      }
+      return 0;
+    };
     let sum = 0;
-    if (media.portrait?.byteSize) sum += media.portrait.byteSize;
-    if (media.token?.byteSize) sum += media.token.byteSize;
-    if (media.standee?.byteSize) sum += media.standee.byteSize;
+    sum += estimateItemBytes(media.portrait);
+    sum += estimateItemBytes(media.token);
+    sum += estimateItemBytes(media.standee);
     if (Array.isArray(media.gallery)) {
-      media.gallery.forEach(item => {
-        if (item?.byteSize) sum += item.byteSize;
+      media.gallery.forEach((item) => {
+        sum += estimateItemBytes(item);
+      });
+    }
+    const conceptMap = media.visuals?.conceptImages;
+    if (conceptMap && typeof conceptMap === 'object') {
+      Object.values(conceptMap).forEach((item) => {
+        sum += estimateItemBytes(item);
+      });
+    }
+    if (Array.isArray(media.visuals?.closeups)) {
+      media.visuals.closeups.forEach((item) => {
+        sum += estimateItemBytes(item);
       });
     }
     return sum;
   }, [media]);
+
+  const handleApplyArtistHubAsset = (payload) => {
+    if (!payload) return;
+    const current = normalizeAssetVisuals(media.visuals, 'Persona', characterData);
+    const nextConceptImages = { ...current.conceptImages };
+    const nextCloseups = [...(current.closeups || [])];
+    const resolvedUrl = String(payload.url || payload.imageUrl || '').trim();
+
+    if (resolvedUrl) {
+      if (!nextConceptImages.front?.url) {
+        nextConceptImages.front = {
+          ...(nextConceptImages.front || { label: 'Front View', prompt: '', byteSize: 0, storagePath: '' }),
+          url: resolvedUrl,
+          prompt: payload.prompt || ''
+        };
+      } else {
+        nextCloseups.push({
+          id: `closeup_hub_${Date.now().toString(36)}`,
+          label: String(payload.template || 'Artist Hub Concept').trim(),
+          url: resolvedUrl,
+          prompt: payload.prompt || '',
+          byteSize: resolvedUrl.startsWith('data:') ? Math.round((resolvedUrl.length * 3) / 4) : 0,
+          storagePath: ''
+        });
+      }
+    }
+
+    const nextVisuals = {
+      ...current,
+      stylePreset: payload.styleId || current.stylePreset || 'hifi_ink',
+      descriptivePrompt: payload.prompt || current.descriptivePrompt,
+      conceptImages: nextConceptImages,
+      closeups: nextCloseups
+    };
+
+    updateField('media', { ...media, visuals: nextVisuals });
+    if (triggerSave) triggerSave();
+    showToast?.({
+      type: 'success',
+      title: 'Artist Hub Applied',
+      text: resolvedUrl ? 'Updated prompt & attached concept art to your Persona sheet.' : 'Updated descriptive prompt & HI-FI style.'
+    });
+  };
 
   const totalKB = Math.round(totalBytes / 1024);
 
@@ -490,6 +561,7 @@ export default function MediaTab() {
         record={characterData}
         visuals={media.visuals}
         readOnly={isSheetLocked}
+        onOpenArtistHub={isSheetLocked ? null : () => setIsArtistHubOpen(true)}
         onChangeVisuals={(nextVisuals) => {
           updateField('media', { ...media, visuals: nextVisuals });
           if (triggerSave) triggerSave();
@@ -598,6 +670,25 @@ export default function MediaTab() {
           </p>
         </div>
       </div>
+
+      {/* Lazy-loaded Artist Hub Modal */}
+      {isArtistHubOpen && (
+        <Suspense fallback={null}>
+          <ArtistHubModal
+            isOpen={isArtistHubOpen}
+            onClose={() => setIsArtistHubOpen(false)}
+            onApplyAsset={handleApplyArtistHubAsset}
+            initialPrompt={media.visuals?.descriptivePrompt || ''}
+            initialStyle={media.visuals?.stylePreset || 'hifi_ink'}
+            initialTemplate="character_concept"
+            elementContext={{
+              type: 'Persona',
+              title: charName,
+              description: characterData?.appearance || characterData?.['char-style'] || characterData?.['char-concept'] || ''
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Folio Image Crop Studio Modal */}
       <FolioImageCropModal

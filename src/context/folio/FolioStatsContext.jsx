@@ -1376,7 +1376,8 @@ export const FolioStatsSliceProvider = ({ children }) => {
       purchasedStructure = currentStructure - baseStructure;
     }
 
-    // Canonical Max Essence (4.00 METAPHYSICS.md): (Sum of All 6 Primary Attributes) + Attune Rank + Sum of All Metafocus Discipline Ranks
+    // Canonical v6.310 Max Essence (00.02 / 99.Schema.OperatorCharacter):
+    // Essence = (STR + AGI + STA + INT + WIS + CHA) + Permanent Attune Rank + Purchased Essence (+5 per 1 CP)
     const attuneRank = Math.max(
       0,
       parseInt(characterData['skill-meta-attune-rank'] ?? characterData['skill-attune-rank'] ?? 0, 10) || 0
@@ -1397,13 +1398,14 @@ export const FolioStatsSliceProvider = ({ children }) => {
       }
     });
     const sixPrimaryAttrSum = strength + agility + stamina + intellect + wisdom + charisma;
-    const calculatedMaxEssence = Math.max(0, sixPrimaryAttrSum + attuneRank + totalDisciplineRanks);
+    const purchasedEssence = Math.max(0, parseInt(characterData.purchased_essence || 0, 10) || 0);
+    const calculatedMaxEssence = Math.max(0, sixPrimaryAttrSum + attuneRank + purchasedEssence);
     const explicitMaxEssence = parseInt(characterData.max_essence ?? characterData.essence, 10);
     const maxEssence = !isNaN(explicitMaxEssence) && explicitMaxEssence > 0 ? explicitMaxEssence : calculatedMaxEssence;
 
-    // Canonical Cross-Domain Diminishing Returns Armor Stacking (3.00 COMBAT.md & 00.02):
-    // Within each domain (Bio, Cybernetic, Wearable), take the highest single item DR;
-    // across distinct domains, use Highest Domain DR + ceil(Additional Domain DR / 5) (+1 DR per stage of 5 DR).
+    // Canonical LAW-53 6-Layer Post-Hit Damage Mitigation Cascade:
+    // 1. Aura -> 2. Outer Force Fields (MP = 5 x Field DR per LAW-51) -> 3. Barrier ->
+    // 4. Cross-Domain Diminishing Returns Armor DR (Bio, Cyber, Meta, Wearable) -> 5. Corpus -> 6. STA Base Toughness (0 floor)
     const parseItemDR = (entry) => {
       if (!entry || typeof entry !== 'object') return 0;
       if (entry.equipped === false) return 0;
@@ -1411,6 +1413,15 @@ export const FolioStatsSliceProvider = ({ children }) => {
       if (direct !== undefined && direct !== null && !isNaN(Number(direct))) return Math.max(0, Number(direct));
       const text = String(entry.armor ?? entry.defense ?? entry.mechanic ?? entry.description ?? '');
       const m = text.match(/\b(?:DR|AV|Armor(?:\s+DR)?)\s*[:+-]?\s*(\d+)/i);
+      return m ? Math.max(0, parseInt(m[1], 10) || 0) : 0;
+    };
+    const parseFieldDR = (entry) => {
+      if (!entry || typeof entry !== 'object' || entry.equipped === false) return 0;
+      const direct = entry.field_dr ?? entry.fieldDR ?? entry.force_field_dr;
+      if (direct !== undefined && direct !== null && !isNaN(Number(direct))) return Math.max(0, Number(direct));
+      const text = `${entry.name || ''} ${entry.type || ''} ${entry.armor || ''} ${entry.mechanic || ''} ${entry.description || ''}`;
+      if (!/force\s*field|energy\s*shield|deflector|shield\s*belt|aegis/i.test(text)) return 0;
+      const m = text.match(/\b(?:Field\s*DR|Shield\s*DR|DR)\s*[:+-]?\s*(\d+)/i);
       return m ? Math.max(0, parseInt(m[1], 10) || 0) : 0;
     };
     const wearableItems = [
@@ -1425,13 +1436,31 @@ export const FolioStatsSliceProvider = ({ children }) => {
       ...featuresList
     ];
     const bioDR = bioItems.reduce((mx, it) => Math.max(mx, parseItemDR(it)), 0);
+    const metaItems = [
+      ...(Array.isArray(characterData.invocations) ? characterData.invocations : []),
+      ...(Array.isArray(characterData.special_abilities) ? characterData.special_abilities : [])
+    ];
+    const metaDR = metaItems.reduce((mx, it) => {
+      const txt = `${typeof it === 'object' ? `${it.name || ''} ${it.effect || ''} ${it.description || ''}` : String(it)}`;
+      if (!/force\s*armor|ward|barrier|stoneskin|carapace|armor/i.test(txt)) return mx;
+      return Math.max(mx, parseItemDR(it));
+    }, 0);
     const explicitArmorDR = Math.max(0, parseInt(characterData.armor_dr ?? characterData['armor-rating'] ?? 0, 10) || 0);
-    const activeDomainDRs = [bioDR, cyberDR, wearableDR].filter((v) => v > 0).sort((a, b) => b - a);
+    const activeDomainDRs = [bioDR, cyberDR, metaDR, wearableDR].filter((v) => v > 0).sort((a, b) => b - a);
     const stackedCrossDomainDR = activeDomainDRs.length === 0
       ? 0
       : activeDomainDRs[0] + activeDomainDRs.slice(1).reduce((sum, v) => sum + Math.ceil(v / 5), 0);
     const effectiveArmorRating = Math.max(stackedCrossDomainDR, explicitArmorDR);
-    const armorDomains = { bioDR, cyberDR, wearableDR, stackedCrossDomainDR };
+    const armorDomains = { bioDR, cyberDR, metaDR, wearableDR, stackedCrossDomainDR };
+
+    const gearItems = Array.isArray(characterData.gear) ? characterData.gear : [];
+    const detectedFieldDR = [...wearableItems, ...gearItems, ...metaItems].reduce((mx, it) => Math.max(mx, parseFieldDR(it)), 0);
+    const forceFieldDR = Math.max(0, parseInt(characterData.force_field_dr ?? detectedFieldDR, 10) || 0);
+    const explicitFieldMaxMP = parseInt(characterData.force_field_max_mp ?? characterData.force_field_mp, 10);
+    const forceFieldMaxMP = !isNaN(explicitFieldMaxMP) && explicitFieldMaxMP > 0 ? explicitFieldMaxMP : (forceFieldDR * 5);
+    const auraDR = Math.max(0, parseInt(characterData.aura_dr ?? 0, 10) || 0);
+    const barrierDR = Math.max(0, parseInt(characterData.barrier_dr ?? 0, 10) || 0);
+    const corpusDR = Math.max(0, parseInt(characterData.corpus_dr ?? 0, 10) || 0);
 
     // Structure is calculated by combining Vitality and Health for non-typical anatomies
     const speciesStr = String(characterData?.['char-species'] || '').toLowerCase();
@@ -1487,6 +1516,18 @@ export const FolioStatsSliceProvider = ({ children }) => {
       armorRating: effectiveArmorRating,
       effectiveArmorRating,
       armorDomains,
+      mitigationProfile: {
+        auraDR,
+        forceFieldDR,
+        forceFieldMaxMP,
+        barrierDR,
+        armorDomains,
+        effectiveArmorDR: effectiveArmorRating,
+        corpusDR,
+        baseToughness: Math.max(0, stamina)
+      },
+      stabilityMax: Math.max(1, stamina + 5),
+      purchasedEssence,
       karma: maxKarma,
       maxKarma,
       maxKarmaDebt,
@@ -1544,8 +1585,20 @@ export const FolioStatsSliceProvider = ({ children }) => {
     characterData?.['structure'],
     characterData?.max_essence,
     characterData?.essence,
+    characterData?.purchased_essence,
+    characterData?.['skill-meta-attune-rank'],
+    characterData?.['skill-attune-rank'],
+    characterData?.force_field_dr,
+    characterData?.force_field_mp,
+    characterData?.force_field_max_mp,
+    characterData?.aura_dr,
+    characterData?.barrier_dr,
+    characterData?.corpus_dr,
     characterData?.armor,
     characterData?.armoring,
+    characterData?.gear,
+    characterData?.invocations,
+    characterData?.special_abilities,
     characterData?.augmentations,
     characterData?.armor_dr,
     characterData?.['armor-rating'],

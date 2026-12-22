@@ -277,7 +277,12 @@ const CoreStatsTab = () => {
     metaSkillsTotal += getEffectiveSkillBonus(id, characterData, computedModifiers);
   });
 
-  const essenceTotal = primaryAttrsTotal + metaSkillsTotal;
+  const attuneRankVal = Math.max(
+    0,
+    parseInt(characterData?.['skill-meta-attune-rank'] ?? characterData?.['skill-attune-rank'] ?? 0, 10) || 0
+  );
+  const purchasedEssenceVal = Math.max(0, parseInt(characterData?.purchased_essence || 0, 10) || 0);
+  const essenceTotal = derivedStats?.maxEssence ?? Math.max(0, primaryAttrsTotal + attuneRankVal + purchasedEssenceVal);
 
   const getGrantedPoolPts = (attrId) => (
     (parseInt(characterData?.speciesAllocations?.attributes?.[attrId] || 0, 10) || 0) +
@@ -1000,8 +1005,8 @@ const CoreStatsTab = () => {
                   title="Essence Capacity"
                   badge="Metaphysical Energy"
                   badgeColor="purple"
-                  description="The total etheric energy a persona can safely channel without suffering physical or psychological burn."
-                  formula="Essence = 6 Primary Attributes + Meta Skills Total"
+                  description="The total etheric energy a persona can safely channel without suffering LAW-54 Vitality Overchannel Burn (2 unmitigated Vitality per 1 Essence past 0)."
+                  formula="Essence = STR + AGI + STA + INT + WIS + CHA + Permanent Attune Rank (+5 per 1 CP)"
                   tags={['Metaphysics', 'Mana', 'Energy']}
                   showInfoIcon={true}
                 >
@@ -1038,8 +1043,8 @@ const CoreStatsTab = () => {
                   title="Total Essence Capacity"
                   badge="Total Pool"
                   badgeColor="purple"
-                  description="Total metaphysical energy reserve of the persona."
-                  formula="Essence = Primary Attributes + Meta Skills Total"
+                  description="Total metaphysical energy reserve of the persona (v6.310 canonical: 6 Primary Attributes + Permanent Attune Rank + Purchased Essence)."
+                  formula="Essence = 6 Primary Attrs + Permanent Attune Rank (+5 per 1 CP)"
                 >
                   <div className="flex flex-col bg-slate-800/50 p-1.5 py-1 rounded border border-purple-700/60 text-center w-full hover:border-purple-400 transition-colors">
                     <span className="text-[9.5px] uppercase font-bold text-purple-300 leading-tight">Total Essence</span>
@@ -1077,16 +1082,16 @@ const CoreStatsTab = () => {
                 </FolioTooltip>
 
                 <FolioTooltip
-                  title="The Breadth (Disciplines)"
-                  badge="Disciplines Total"
+                  title="Discipline Breadth (Info)"
+                  badge="Not Added to Essence"
                   badgeColor="purple"
-                  description="Total ranks and modifiers across Dimension, Energy, Entropy, Illusion, Matter, and Mental skills."
-                  formula="Breadth = Sum of all Discipline Skills"
+                  description="Informational sum of your Dimension, Energy, Entropy, Illusion, Matter, and Mental discipline skill ranks. Per v6.310 rules, only Permanent Attune Rank adds to Essence Capacity."
+                  formula="Breadth = Sum of Discipline Skill Ranks (Info Only)"
                 >
                   <div className="flex flex-col bg-slate-800/50 p-1.5 py-1 rounded border border-slate-700 text-center w-full hover:border-purple-400 transition-colors">
-                    <span className="text-[9.5px] uppercase font-bold text-slate-400 leading-tight">Disciplines</span>
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 leading-tight">Disciplines (Info)</span>
                     <span className="text-sm font-bold font-mono text-cyan-300 leading-tight my-0.5">+{Math.max(0, metaSkillsTotal - attuneBonus)}</span>
-                    <span className="text-[8px] text-slate-500 font-mono leading-tight">Meta Skills</span>
+                    <span className="text-[8px] text-slate-500 font-mono leading-tight">Not in Pool</span>
                   </div>
                 </FolioTooltip>
               </div>
@@ -1183,10 +1188,10 @@ const CoreStatsTab = () => {
                     title="Structure Points (Synthetic Physiology)"
                     badge="Chassis Integrity"
                     badgeColor="amber"
-                    description="Synthetic and construct physiology uses Structure Points instead of separate Vitality and Health. Starting pool is 60 SP. Additional points cost 1 CP per 2 pt increase. Synthetics are immune to non-lethal damage, fatigue, and biological hazards."
-                    formula={`Base: 60 + Purchased: ${derivedStats?.purchasedStructure || 0}`}
-                    cost="1 CP = +2 Structure (Starting Pool: 60 SP)"
-                    tags={['Synthetic', 'Structure 60 SP', '1 CP / 2 pts']}
+                    description="Synthetic and construct physiology uses Structure Points instead of separate Vitality and Health. Starting pool is 60 SP (320 SP for FBC). Additional points cost 1 CP per +5 SP (Suggested Starting Max: 120 SP; zero Stamina pool scaling). Synthetics are immune to non-lethal damage, fatigue, and biological hazards."
+                    formula={`Base: 60 + Purchased: ${derivedStats?.purchasedStructure || 0} (Suggested Max: 120 SP)`}
+                    cost="1 CP = +5 Structure (Base: 60 SP, Suggested Max: 120 SP)"
+                    tags={['Synthetic', 'Structure 60 SP', '1 CP / 5 pts']}
                     className="w-full block"
                   >
                     <div className="p-2.5 rounded bg-amber-950/40 border border-amber-500/40 flex flex-col justify-between gap-2 text-xs font-mono min-h-[74px]">
@@ -1227,10 +1232,10 @@ const CoreStatsTab = () => {
                       title="Vitality (Non-Lethal)"
                       badge="Non-Lethal Capacity"
                       badgeColor="cyan"
-                      description="Combat poise, dodging stamina, and non-lethal stress buffer. Absorbs non-lethal damage directly. When non-lethal damage exceeds Vitality, excess spills into Health as lethal damage. Starting pool is 30 points; additional points cost 1 CP per 2 pt increase."
-                      formula={`Base: 30 + Purchased: ${derivedStats?.purchasedVitality || 0} (Max Increase: ${derivedStats?.maxStatIncrease ?? ((derivedStats?.stamina || 0) * 5)})`}
-                      cost="1 CP = +2 Vitality (Base: 30, Max: 5 × STA)"
-                      tags={['Non-Lethal', 'Vitality Buffer', 'Base 30', '1 CP / 2 pts']}
+                      description="Combat poise, dodging stamina, and non-lethal stress buffer. Absorbs non-lethal damage, exhaustion, and LAW-54 Overchannel Burn. Overflows into Health only at 0 Vitality. Starting pool is 30 points; additional points cost 1 CP per +5 points (Suggested Starting Max: 60; zero Stamina pool scaling)."
+                      formula={`Base: 30 + Purchased: ${derivedStats?.purchasedVitality || 0} (Suggested Max: 60)`}
+                      cost="1 CP = +5 Vitality (Base: 30, Suggested Max: 60)"
+                      tags={['Non-Lethal', 'Vitality Buffer', 'Base 30', '1 CP / 5 pts']}
                       className="w-full block"
                     >
                       <div className="flex flex-col relative group w-full">
@@ -1256,10 +1261,10 @@ const CoreStatsTab = () => {
                       title="Health (Lethal)"
                       badge="Physical Integrity"
                       badgeColor="rose"
-                      description="Core bodily tissue and organ integrity. Depleted directly by lethal strikes or when non-lethal damage overflows depleted Vitality. Falling to 0 results in Incapacitation or Dying. Starting pool is 30 points; additional points cost 1 CP per 2 pt increase."
-                      formula={`Base: 30 + Purchased: ${derivedStats?.purchasedHealth || 0} (Max Increase: ${derivedStats?.maxStatIncrease ?? ((derivedStats?.stamina || 0) * 5)})`}
-                      cost="1 CP = +2 Health (Base: 30, Max: 5 × STA)"
-                      tags={['Lethal', 'Physical Integrity', 'Base 30', '1 CP / 2 pts']}
+                      description="Core bodily tissue and organ integrity. Depleted directly by lethal strikes or when non-lethal damage overflows depleted Vitality. Falling to 0 triggers Mortality State (Stability Points = STA + 5). Starting pool is 30 points; additional points cost 1 CP per +5 points (Suggested Starting Max: 60; zero Stamina pool scaling)."
+                      formula={`Base: 30 + Purchased: ${derivedStats?.purchasedHealth || 0} (Suggested Max: 60)`}
+                      cost="1 CP = +5 Health (Base: 30, Suggested Max: 60)"
+                      tags={['Lethal', 'Physical Integrity', 'Base 30', '1 CP / 5 pts']}
                       className="w-full block"
                     >
                       <div className="flex flex-col relative group w-full">
@@ -1293,7 +1298,7 @@ const CoreStatsTab = () => {
               const atDeathsDoor = !isDead && (characterData?.is_at_deaths_door || (curH <= 0 && curV <= 0));
               const isIncapacitated = !isDead && !atDeathsDoor && curH <= 0;
               const isStabilized = characterData?.is_stabilized || false;
-              const deathClock = characterData?.death_clock ?? Math.max(1, getAttrTotal('attr-stamina') || 1);
+              const deathClock = characterData?.stability_points ?? characterData?.death_clock ?? (derivedStats?.stabilityMax ?? Math.max(1, (getAttrTotal('attr-stamina') || 0) + 5));
 
               if (isDead) {
                 return (

@@ -37,6 +37,7 @@ export const useFolioDeathDying = ({
   characterData,
   setCharacterData,
   derivedStats,
+  getAttrTotal,
   updateCharacterStructure,
   updateCharacterVitality,
   updateCharacterHealth
@@ -71,7 +72,8 @@ export const useFolioDeathDying = ({
 
     const staBase = target['attr-stamina'] ? parseInt(target['attr-stamina'], 10) : 0;
     const staMod = target['attr-stamina-mod'] ? parseInt(target['attr-stamina-mod'], 10) : 0;
-    const staTotal = Math.max(0, staBase + staMod);
+    const isActiveTarget = target === characterData || (target?.['character-doc-id'] && target['character-doc-id'] === characterData?.['character-doc-id']);
+    const staTotal = Math.max(0, (isActiveTarget && getAttrTotal) ? getAttrTotal('attr-stamina') : (staBase + staMod));
     const toughness = derivedStats?.toughness ?? staTotal; // Stamina determines base Toughness
 
     const isSynthetic = derivedStats?.isSynthetic || 
@@ -285,7 +287,8 @@ export const useFolioDeathDying = ({
 
     const staBase = target['attr-stamina'] ? parseInt(target['attr-stamina'], 10) : 0;
     const staMod = target['attr-stamina-mod'] ? parseInt(target['attr-stamina-mod'], 10) : 0;
-    const staScore = Math.max(0, staBase + staMod);
+    const isActiveTarget = target === characterData || (target?.['character-doc-id'] && target['character-doc-id'] === characterData?.['character-doc-id']);
+    const staScore = Math.max(0, (isActiveTarget && getAttrTotal) ? getAttrTotal('attr-stamina') : (staBase + staMod));
     const currentClock = target.stability_points !== undefined && target.stability_points !== null
       ? Number(target.stability_points)
       : (target.death_clock !== undefined && target.death_clock !== null

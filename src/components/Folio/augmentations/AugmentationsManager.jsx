@@ -6,32 +6,17 @@ import {
   Trash2,
   AlertTriangle,
   CheckCircle2,
-  Info,
   Shield,
   Zap,
   Activity,
-  UserCheck,
-  ChevronDown,
-  ChevronUp,
   Layers,
-  Sparkles,
   Search,
   Filter,
-  RefreshCw
+  Coins
 } from 'lucide-react';
 import { useFolio } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
-import { AUGMENTATION_STAGES, ANATOMICAL_BODY_SLOTS } from '../../../engines/tangentConstants';
-import {
-  determineAugmentationStage,
-  calculateAugmentationStageBP,
-  calculateBodyCapacityBreakdown,
-  getAugmentationNodes,
-  getAugmentationBP,
-  getAugmentationLocation,
-  getAugmentationStage,
-  checkAugmentationStageCompatibility
-} from '../../../engines/tangentComplexEngines';
+import { calculateAugmentationV6Ledger } from '../../../engines/tangentComplexEngines';
 import { getEnrichedAugmentationData } from '../../../data/augmentationsData';
 import { resolveAugmentationTypeDisplayName, resolveBodyLocationShortName } from '../../../utils/omnicortexDisplayResolvers';
 import FolioTooltip from '../shared/FolioTooltip';
@@ -55,8 +40,7 @@ export const AugmentationsManager = ({
   const {
     characterData,
     updateField,
-    handleAddItem,
-    getAttrTotal
+    derivedStats
   } = useFolio();
   const { isAdmin } = useAuth() || {};
 
@@ -78,148 +62,43 @@ export const AugmentationsManager = ({
   }, [onOpenAssetModal]);
 
   const [activeSlotFilter, setActiveSlotFilter] = useState('all');
-  const [activeStageFilter, setActiveStageFilter] = useState('all');
+  const [activeClassFilter, setActiveClassFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isRulesExpanded, setIsRulesExpanded] = useState(false);
   const [isDiagnosticsOpen, setIsDiagnosticsOpen] = useState(false);
 
-  // Derived character attributes
-  const staminaScore = useMemo(() => {
-    return getAttrTotal ? getAttrTotal('attr-stamina') : parseInt(characterData?.['attr-stamina'] || 0, 10);
-  }, [getAttrTotal, characterData]);
-
   const campaignTL = useMemo(() => {
-    return parseInt(characterData?.['campaign-tl'] || characterData?.['char-tl'] || 3, 10);
+    return parseInt(characterData?.['tech-level'] ?? characterData?.['campaign-tl'] ?? characterData?.['char-tl'] ?? 3, 10) || 3;
   }, [characterData]);
 
-  // Stage evaluation
-  const stageInfo = useMemo(() => {
-    return determineAugmentationStage(characterData, { staminaScore, tl: campaignTL });
-  }, [characterData, staminaScore, campaignTL]);
+  const wealthScore = useMemo(() => {
+    return Number(derivedStats?.wealthScore ?? characterData?.['wealth-score'] ?? characterData?.wealthScore ?? 0) || 0;
+  }, [derivedStats?.wealthScore, characterData]);
 
-  // BP credit calculations
-  const bpStats = useMemo(() => {
-    return calculateAugmentationStageBP(characterData, stageInfo);
-  }, [characterData, stageInfo]);
-
-  // Body capacity breakdown
-  const bodyBreakdown = useMemo(() => {
-    return calculateBodyCapacityBreakdown(characterData);
-  }, [characterData]);
-
-  // Installed augmentations list with stage & compatibility evaluation
-  const augmentationsList = useMemo(() => {
-    const raw = Array.isArray(characterData?.augmentations) ? characterData.augmentations : [];
-    return raw.map((aug, idx) => {
-      const itemObj = typeof aug === 'object' && aug !== null ? aug : { name: String(aug) };
-      const stage = getAugmentationStage(itemObj);
-      const compatibility = checkAugmentationStageCompatibility(characterData, itemObj);
-      return {
-        ...itemObj,
-        sourceIndex: idx,
-        stage,
-        compatibility,
-        calculatedNodes: getAugmentationNodes(itemObj),
-        calculatedBP: getAugmentationBP(itemObj),
-        resolvedLocation: getAugmentationLocation(itemObj)
-      };
-    });
-  }, [characterData]);
-
-  // Incompatible augmentations across the character
-  const incompatibleAugs = useMemo(() => {
-    return augmentationsList.filter(aug => !aug.compatibility.isCompatible);
-  }, [augmentationsList]);
+  // Canonical v6.310 Augmentation Ledger: Straight CP, 200-Node Chassis, Stigma, EUFT Hardware Cost
+  const ledger = useMemo(() => calculateAugmentationV6Ledger(characterData || {}), [characterData]);
+  const { items: augmentationsList, bodyBreakdown, stigma } = ledger;
 
   // Filtered augmentations
   const filteredAugmentations = useMemo(() => {
     return augmentationsList.filter(aug => {
       const matchesSlot = activeSlotFilter === 'all' || aug.resolvedLocation === activeSlotFilter;
       if (!matchesSlot) return false;
-      const matchesStage = activeStageFilter === 'all' || aug.stage.toLowerCase() === activeStageFilter.toLowerCase();
-      if (!matchesStage) return false;
+      const matchesClass =
+        activeClassFilter === 'all' ||
+        (activeClassFilter === 'Civilian' && aug.isCivilian) ||
+        (activeClassFilter === 'Invasive' && !aug.isCivilian && !aug.isFBC) ||
+        (activeClassFilter === 'FBC' && aug.isFBC);
+      if (!matchesClass) return false;
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase();
       const name = (aug.name || aug.title || '').toLowerCase();
       const desc = (aug.description || aug.summary || '').toLowerCase();
       const rawType = aug.type || aug.augmentation_type || '';
       const type = `${rawType} ${resolveAugmentationTypeDisplayName(rawType)} ${aug.augmentation_type_detail || ''}`.toLowerCase();
-      const locLabel = `${location} ${resolveBodyLocationShortName(aug.location || aug.body_location || '')}`.toLowerCase();
+      const locLabel = `${aug.resolvedLocation} ${resolveBodyLocationShortName(aug.location || aug.body_location || '')}`.toLowerCase();
       return name.includes(q) || desc.includes(q) || type.includes(q) || locLabel.includes(q);
     });
-  }, [augmentationsList, activeSlotFilter, activeStageFilter, searchQuery]);
-
-  // Handle stage change / feature acquisition
-  const handleSelectStage = useCallback((targetStageId) => {
-    const rawFeatures = Array.isArray(characterData?.features) ? [...characterData.features] : [];
-    
-    // Feature template definitions
-    const featureTemplates = {
-      augmented: {
-        id: 'special-augmented',
-        name: 'Augmented',
-        category: 'features',
-        feature_category: 'Special',
-        cost_bp: 3,
-        cost_cp: 3,
-        cp: 3,
-        description: 'The persona has undergone invasive surgery to replace or enhance biological systems with cybernetics, biotechnology, or magical prosthetics.',
-        benefit: 'You are compatible with Standard Augmentations.',
-        special: 'Upon taking this feature, you gain a "credit" of 6 Creation Points (CP) worth of Augmentations effectively for free (representing the initial suite of upgrades). Any cost beyond this must be paid with CP or Credits.'
-      },
-      heavy: {
-        id: 'special-heavy-augmentations',
-        name: 'Heavy Augmentations',
-        category: 'features',
-        feature_category: 'Special',
-        cost_bp: 3,
-        cost_cp: 3,
-        cp: 3,
-        prerequisites: 'Augmented, Stamina 2',
-        description: 'The persona has replaced significant portions of their body with industrial or military-grade hardware. These modifications are often bulky, obvious, and not designed for social integration.',
-        benefit: 'You may install Heavy class Augmentations (which often have higher DR or Strength bonuses but may impose social penalties). You gain an additional 6 CP worth of Augmentations.',
-        special: 'Grants an additional 6 CP worth of Augmentations for free (+12 CP cumulative credit). Unlocks compatibility with Heavy class cybernetic and biomechanical hardware.'
-      },
-      extreme: {
-        id: 'special-extreme-augmentations',
-        name: 'Extreme Augmentations',
-        category: 'features',
-        feature_category: 'Special',
-        cost_bp: 3,
-        cost_cp: 3,
-        cp: 3,
-        prerequisites: 'Heavy Augmentations, Stamina 4',
-        description: 'The persona is more machine (or bio-construct) than original being. They have replaced the majority of biological functions.',
-        benefit: 'You may undergo Full Body Conversion. You may install systems that alter your Size category or basic physiology (e.g., tank treads instead of legs). You gain an additional 6 CP worth of Augmentations.',
-        special: 'Grants an additional 6 CP worth of Augmentations for free (+18 CP cumulative credit). Permits Full Body Conversion (FBC) chassis and radical physiological structural alterations.'
-      }
-    };
-
-    // Filter out existing augmentation stage features
-    const stageFeatureIds = ['special-augmented', 'special-heavy-augmentations', 'special-extreme-augmentations'];
-    const cleanedFeatures = rawFeatures.filter(f => {
-      if (!f) return false;
-      const id = typeof f === 'object' ? (f.id || '') : '';
-      const name = typeof f === 'object' ? (f.name || '') : String(f);
-      if (stageFeatureIds.includes(id)) return false;
-      if (['augmented', 'heavy augmentations', 'extreme augmentations'].includes(name.trim().toLowerCase())) return false;
-      return true;
-    });
-
-    if (targetStageId === 'augmented') {
-      cleanedFeatures.push(featureTemplates.augmented);
-    } else if (targetStageId === 'heavy') {
-      cleanedFeatures.push(featureTemplates.augmented);
-      cleanedFeatures.push(featureTemplates.heavy);
-    } else if (targetStageId === 'extreme') {
-      cleanedFeatures.push(featureTemplates.augmented);
-      cleanedFeatures.push(featureTemplates.heavy);
-      cleanedFeatures.push(featureTemplates.extreme);
-    }
-
-    updateField('features', cleanedFeatures);
-    updateField('augmentation-stage', targetStageId);
-  }, [characterData?.features, updateField]);
+  }, [augmentationsList, activeSlotFilter, activeClassFilter, searchQuery]);
 
   // Handle location shift for an installed augmentation
   const handleUpdateLocation = useCallback((augIndex, newLocation) => {
@@ -243,60 +122,160 @@ export const AugmentationsManager = ({
     }
   }, [characterData?.augmentations, updateField]);
 
+  const exceedsWsAutoBuy = ledger.highestItemCR > 0 && wealthScore < ledger.highestItemCR;
+
   return (
-    <div className="space-y-6">
-      {/* Diagnostics & Stage Progression Modal */}
+    <div className="space-y-4">
+      {/* Diagnostics Modal */}
       {isDiagnosticsOpen && (
         <React.Suspense fallback={null}>
           <AugmentationDiagnosticsModal
             isOpen={isDiagnosticsOpen}
             onClose={() => setIsDiagnosticsOpen(false)}
             characterData={characterData}
-            stageInfo={stageInfo}
-            bpStats={bpStats}
+            ledger={ledger}
             bodyBreakdown={bodyBreakdown}
             campaignTL={campaignTL}
-            staminaScore={staminaScore}
-            handleSelectStage={handleSelectStage}
-            incompatibleAugs={incompatibleAugs}
+            wealthScore={wealthScore}
           />
         </React.Suspense>
       )}
 
       {/* ══════════════════════════════════════════════════════════════════ */}
-      {/* STAGE PREREQUISITE COMPATIBILITY WARNING BANNER */}
+      {/* v6.310 4-CARD TELEMETRY HEADER                                     */}
       {/* ══════════════════════════════════════════════════════════════════ */}
-      {incompatibleAugs.length > 0 && (
-        <div className="p-4 bg-rose-950/70 border border-rose-600/90 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-[0_0_15px_rgba(244,63,94,0.15)]">
-          <div className="flex items-start sm:items-center gap-3 text-rose-200">
-            <AlertTriangle className="w-5 h-5 shrink-0 text-rose-400 animate-pulse mt-0.5 sm:mt-0" />
-            <div>
-              <p className="font-bold tracking-wide text-rose-100">
-                Stage Prerequisite Warning: {incompatibleAugs.length} installed {incompatibleAugs.length === 1 ? 'augmentation requires' : 'augmentations require'} a higher stage!
-              </p>
-              <p className="text-[11px] text-rose-300/90 mt-0.5">
-                Your persona stage is <strong className="text-white">{stageInfo.stage.name}</strong>. Hardware beyond your stage causes structural rejection or system malfunctions until the prerequisite feature is acquired.
-              </p>
-            </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* Card 1: Straight CP Cost */}
+        <div className="bg-slate-900/90 border border-amber-800/60 rounded-xl p-3.5 space-y-1">
+          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <span>Straight CP Cost</span>
+            <Cpu className="w-3.5 h-3.5 text-amber-400" />
           </div>
-          {stageInfo.stageId !== 'extreme' && (
-            <button
-              type="button"
-              onClick={() => {
-                const hasExtreme = incompatibleAugs.some(a => a.stage === 'Extreme');
-                const hasHeavy = incompatibleAugs.some(a => a.stage === 'Heavy');
-                handleSelectStage(hasExtreme ? 'extreme' : (hasHeavy ? 'heavy' : 'augmented'));
-              }}
-              className="px-3 py-1.5 rounded-lg bg-rose-900 hover:bg-rose-800 border border-rose-500 text-rose-100 text-xs font-mono font-bold transition-all cursor-pointer shrink-0"
-            >
-              Resolve Stage Feature
-            </button>
-          )}
+          <div className="flex items-baseline gap-2">
+            <span className="text-xl font-bold font-mono text-amber-300">{ledger.totalCP} CP</span>
+            <span className="text-[10px] font-mono text-slate-400">Zero Bundle Credits</span>
+          </div>
+          <p className="text-[10px] font-mono text-slate-400">
+            {ledger.civilianCount} Civilian (0 CP) &bull; {ledger.invasiveCount} Invasive{ledger.hasFBC ? ' &bull; FBC' : ''}
+          </p>
+        </div>
+
+        {/* Card 2: Anatomical 200-Node Chassis */}
+        <div className={`bg-slate-900/90 border rounded-xl p-3.5 space-y-1.5 ${
+          bodyBreakdown.hasAnyOverCapacity || bodyBreakdown.isTotalOverCapacity
+            ? 'border-rose-600/80 shadow-[0_0_12px_rgba(244,63,94,0.15)]'
+            : 'border-cyan-900/60'
+        }`}>
+          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <span>Anatomical Node Chassis</span>
+            <Activity className="w-3.5 h-3.5 text-cyan-400" />
+          </div>
+          <div className="flex items-baseline justify-between">
+            <span className={`text-xl font-bold font-mono ${
+              bodyBreakdown.isTotalOverCapacity ? 'text-rose-300' : 'text-cyan-300'
+            }`}>
+              {bodyBreakdown.totalUsedNodes} <span className="text-xs font-normal text-slate-400">/ {bodyBreakdown.totalMaxCapacity} Nodes</span>
+            </span>
+          </div>
+          {/* Compact 6-slot mini bars */}
+          <div className="grid grid-cols-6 gap-1 pt-0.5">
+            {BODY_SLOT_KEYS.map(slot => {
+              const s = bodyBreakdown.slots[slot.id] || { usedNodes: 0, maxNodes: slot.max, isOverCapacity: false };
+              const pct = Math.min(100, Math.round((s.usedNodes / s.maxNodes) * 100));
+              const isSelected = activeSlotFilter === slot.id;
+              return (
+                <button
+                  key={slot.id}
+                  type="button"
+                  onClick={() => setActiveSlotFilter(prev => prev === slot.id ? 'all' : slot.id)}
+                  title={`${slot.label}: ${s.usedNodes}/${s.maxNodes} Nodes (click to filter)`}
+                  className={`flex flex-col gap-0.5 cursor-pointer rounded p-0.5 transition-colors ${isSelected ? 'bg-cyan-950 ring-1 ring-cyan-400' : 'hover:bg-slate-800'}`}
+                >
+                  <div className="w-full h-1.5 rounded-full bg-slate-950 overflow-hidden">
+                    <div
+                      className={`h-full ${s.isOverCapacity ? 'bg-rose-500' : 'bg-cyan-400'}`}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <span className="text-[8px] font-mono text-slate-400 truncate text-center">
+                    {slot.id === 'LeftArm' ? 'LA' : slot.id === 'RightArm' ? 'RA' : slot.id === 'LeftLeg' ? 'LL' : slot.id === 'RightLeg' ? 'RL' : slot.label.slice(0, 2).toUpperCase()}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Card 3: Augmentation Stigma */}
+        <div className={`bg-slate-900/90 border rounded-xl p-3.5 space-y-1 ${
+          stigma.level === 'Severe'
+            ? 'border-rose-700/80'
+            : stigma.level === 'Moderate'
+            ? 'border-amber-700/80'
+            : stigma.level === 'Minor'
+            ? 'border-cyan-700/60'
+            : 'border-emerald-900/60'
+        }`}>
+          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <span>Augmentation Stigma</span>
+            <AlertTriangle className={`w-3.5 h-3.5 ${
+              stigma.level === 'Severe' ? 'text-rose-400' :
+              stigma.level === 'Moderate' ? 'text-amber-400' :
+              stigma.level === 'Minor' ? 'text-cyan-400' : 'text-emerald-400'
+            }`} />
+          </div>
+          <div className="flex items-baseline gap-2">
+            <span className={`text-xl font-bold font-mono ${
+              stigma.level === 'Severe' ? 'text-rose-300' :
+              stigma.level === 'Moderate' ? 'text-amber-300' :
+              stigma.level === 'Minor' ? 'text-cyan-300' : 'text-emerald-300'
+            }`}>
+              {stigma.level} ({stigma.penalty})
+            </span>
+          </div>
+          <p className="text-[10px] font-mono text-slate-400 truncate" title={stigma.description}>
+            1-3: -2 &bull; 4-6: -4 &bull; 7+/FBC: -6 Social
+          </p>
+        </div>
+
+        {/* Card 4: Mandatory EUFT Hardware Cost (LAW-13) */}
+        <div className={`bg-slate-900/90 border rounded-xl p-3.5 space-y-1 ${
+          exceedsWsAutoBuy ? 'border-amber-600/70' : 'border-emerald-900/60'
+        }`}>
+          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <span>EUFT Hardware (LAW-13)</span>
+            <Coins className="w-3.5 h-3.5 text-emerald-400" />
+          </div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-xl font-bold font-mono text-emerald-300">
+              {ledger.totalCredits.toLocaleString()} Ꞓ
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-[10px] font-mono">
+            <span className="text-slate-400">
+              Peak CR: <strong className="text-slate-200">{ledger.highestItemCR || 0}</strong> / WS {wealthScore}
+            </span>
+            {ledger.highestItemCR > 0 && (
+              <span className={`inline-flex items-center gap-0.5 font-bold ${exceedsWsAutoBuy ? 'text-amber-300' : 'text-emerald-400'}`}>
+                {exceedsWsAutoBuy ? 'Gap/Debt' : <><CheckCircle2 className="w-3 h-3" /> Auto-Buy</>}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Over-capacity banner */}
+      {(bodyBreakdown.hasAnyOverCapacity || bodyBreakdown.isTotalOverCapacity) && (
+        <div className="p-3 bg-rose-950/70 border border-rose-600/80 rounded-xl flex items-center gap-2.5 text-xs text-rose-200">
+          <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
+          <span>
+            <strong>Anatomical Node Limit Exceeded:</strong> Reallocate hardware slots or reduce installed nodes to stay within the 200-Node humanoid chassis cap.
+          </span>
         </div>
       )}
 
       {/* ══════════════════════════════════════════════════════════════════ */}
-      {/* SECTION 5: INSTALLED AUGMENTATIONS LIST & CONTROLS */}
+      {/* INSTALLED AUGMENTATIONS LIST & CONTROLS                            */}
       {/* ══════════════════════════════════════════════════════════════════ */}
       <div className="bg-slate-900/90 border border-amber-900/50 rounded-xl p-5 shadow-xl space-y-4">
         {/* Controls Toolbar */}
@@ -311,9 +290,9 @@ export const AugmentationsManager = ({
                 Slot: {activeSlotFilter}
               </span>
             )}
-            {activeStageFilter !== 'all' && (
+            {activeClassFilter !== 'all' && (
               <span className="px-2 py-0.5 rounded bg-amber-950 border border-amber-800 text-amber-300 text-[11px] font-mono">
-                Stage: {activeStageFilter}
+                Class: {activeClassFilter}
               </span>
             )}
           </div>
@@ -354,51 +333,48 @@ export const AugmentationsManager = ({
           </div>
         </div>
 
-        {/* Stage Filter Buttons Bar */}
+        {/* v6.310 Classification Filter Pills */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="text-[10px] font-mono uppercase text-slate-500 mr-1 flex items-center gap-1">
-              <Filter className="w-3 h-3 text-slate-400" /> Stage Filter:
+              <Filter className="w-3 h-3 text-slate-400" /> Filter:
             </span>
             {[
-              { id: 'all', label: 'All Stages' },
-              { id: 'Negligible', label: 'Negligible' },
-              { id: 'Standard', label: 'Standard' },
-              { id: 'Heavy', label: 'Heavy' },
-              { id: 'Extreme', label: 'Extreme' }
-            ].map(stageBtn => {
-              const isSelected = activeStageFilter === stageBtn.id;
+              { id: 'all', label: 'All' },
+              { id: 'Civilian', label: 'Civilian (0 CP)' },
+              { id: 'Invasive', label: 'Invasive' },
+              { id: 'FBC', label: 'FBC' }
+            ].map(clsBtn => {
+              const isSelected = activeClassFilter === clsBtn.id;
               return (
                 <button
-                  key={stageBtn.id}
+                  key={clsBtn.id}
                   type="button"
-                  onClick={() => setActiveStageFilter(stageBtn.id)}
+                  onClick={() => setActiveClassFilter(clsBtn.id)}
                   className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer ${
                     isSelected
-                      ? stageBtn.id === 'Negligible'
-                        ? 'bg-slate-800 text-slate-100 border border-slate-600 ring-1 ring-slate-500'
-                        : stageBtn.id === 'Standard'
+                      ? clsBtn.id === 'Civilian'
+                        ? 'bg-emerald-950 text-emerald-300 border border-emerald-500 ring-1 ring-emerald-400'
+                        : clsBtn.id === 'Invasive'
                         ? 'bg-cyan-950 text-cyan-300 border border-cyan-500 ring-1 ring-cyan-400'
-                        : stageBtn.id === 'Heavy'
-                        ? 'bg-amber-950 text-amber-300 border border-amber-500 ring-1 ring-amber-400'
-                        : stageBtn.id === 'Extreme'
+                        : clsBtn.id === 'FBC'
                         ? 'bg-rose-950 text-rose-300 border border-rose-500 ring-1 ring-rose-400'
                         : 'bg-amber-500/20 text-amber-300 border border-amber-500 ring-1 ring-amber-400'
                       : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
                   }`}
                 >
-                  {stageBtn.label}
+                  {clsBtn.label}
                 </button>
               );
             })}
           </div>
 
-          {(activeSlotFilter !== 'all' || activeStageFilter !== 'all' || searchQuery.trim()) && (
+          {(activeSlotFilter !== 'all' || activeClassFilter !== 'all' || searchQuery.trim()) && (
             <button
               type="button"
               onClick={() => {
                 setActiveSlotFilter('all');
-                setActiveStageFilter('all');
+                setActiveClassFilter('all');
                 setSearchQuery('');
               }}
               className="text-[10px] font-mono text-amber-400 hover:text-amber-300 underline cursor-pointer"
@@ -432,11 +408,12 @@ export const AugmentationsManager = ({
             {filteredAugmentations.map(aug => {
               const name = aug.name || aug.title || 'Augmentation';
               const desc = aug.description || aug.summary || '';
-              const nodes = aug.calculatedNodes;
-              const bp = aug.calculatedBP;
+              const nodes = aug.nodes;
+              const cp = aug.cpCost;
               const location = aug.resolvedLocation;
-              const stage = aug.stage;
-              const isCompatible = aug.compatibility?.isCompatible ?? true;
+              const cls = aug.classification;
+              const credits = aug.credits || 0;
+              const itemCR = aug.itemCR || 0;
 
               return (
                 <div
@@ -448,11 +425,7 @@ export const AugmentationsManager = ({
                   data-context-entity-type="augmentation"
                   data-context-entity-title={name}
                   data-context-entity-data={JSON.stringify(getEnrichedAugmentationData(aug))}
-                  className={`bg-slate-950/80 border rounded-xl p-3.5 flex flex-col justify-between transition-all group relative ${
-                    !isCompatible
-                      ? 'border-rose-700/80 shadow-[0_0_12px_rgba(244,63,94,0.15)] ring-1 ring-rose-600/30'
-                      : 'border-amber-900/40 hover:border-amber-700/70'
-                  }`}
+                  className="bg-slate-950/80 border border-amber-900/40 hover:border-amber-700/70 rounded-xl p-3.5 flex flex-col justify-between transition-all group relative"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-1.5 mb-1.5">
@@ -461,8 +434,8 @@ export const AugmentationsManager = ({
                         badge={location}
                         badgeColor="amber"
                         description={desc || 'Prosthetic hardware, neural cyberware, or biological graft.'}
-                        cost={`${nodes} Nodes | ${bp} CP | Stage: ${stage}`}
-                        tags={['Augmentation', location, stage]}
+                        cost={`${cp} CP | ${nodes} Nodes | ${credits.toLocaleString()} Ꞓ${itemCR ? ` (CR ${itemCR})` : ''}`}
+                        tags={['Augmentation', location, cls, `TL ${aug.tl}`]}
                         showInfoIcon={true}
                         adminAction={isAdmin ? {
                           label: 'View / Edit Dataset',
@@ -475,34 +448,31 @@ export const AugmentationsManager = ({
                       </FolioTooltip>
 
                       <div className="flex items-center gap-1 shrink-0 flex-wrap justify-end">
-                        {/* Stage Pill */}
                         <span className={`px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase rounded border ${
-                          stage === 'Extreme'
+                          cls === 'FBC'
                             ? 'bg-rose-950/80 border-rose-700/80 text-rose-300'
-                            : stage === 'Heavy'
-                            ? 'bg-amber-950/80 border-amber-700/80 text-amber-300'
-                            : stage === 'Standard'
+                            : cls === 'Invasive'
                             ? 'bg-cyan-950/80 border-cyan-700/80 text-cyan-300'
-                            : 'bg-slate-900 border-slate-700 text-slate-400'
+                            : 'bg-emerald-950/70 border-emerald-700/60 text-emerald-300'
                         }`}>
-                          {stage}
+                          {cls}
                         </span>
                         <span className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-cyan-300 bg-cyan-950/80 border border-cyan-800/80 rounded">
                           {nodes} N
                         </span>
                         <span className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-amber-300 bg-amber-950/80 border border-amber-800/80 rounded">
-                          {bp} CP
+                          {cp} CP
                         </span>
                       </div>
                     </div>
 
-                    {/* Stage Incompatibility Alert on Card */}
-                    {!isCompatible && (
-                      <div className="flex items-center gap-1.5 text-[10px] font-mono text-rose-400 bg-rose-950/70 border border-rose-800/90 px-2 py-1 rounded my-1.5 animate-pulse">
-                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-rose-400" />
-                        <span>Requires {aug.compatibility?.requiredFeatureName || stage}</span>
-                      </div>
-                    )}
+                    {/* Mandatory EUFT Cost Line */}
+                    <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300/90 bg-slate-900/70 border border-slate-800/80 px-2 py-1 rounded mb-2">
+                      <span>{credits > 0 ? `${credits.toLocaleString()} Ꞓ` : '0 Ꞓ (Unpriced)'}</span>
+                      <span className="text-slate-400">
+                        {itemCR > 0 ? `CR ${itemCR}` : `TL ${aug.tl}`}
+                      </span>
+                    </div>
 
                     {/* Location Selector */}
                     <div className="flex items-center gap-1.5 my-2">

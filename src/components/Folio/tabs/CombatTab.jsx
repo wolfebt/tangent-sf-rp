@@ -351,7 +351,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                 if (onSwitchToTactical) {
                   onSwitchToTactical();
                 } else if (typeof window !== 'undefined') {
-                  window.dispatchEvent(new CustomEvent('folio-view-mode-change', { detail: 'play' }));
+                  window.dispatchEvent(new CustomEvent('set-folio-view-mode', { detail: 'play' }));
                 }
               }}
               className="px-3 py-1 rounded-lg bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/80 text-cyan-200 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-[0_0_12px_rgba(6,182,212,0.25)] hover:border-cyan-400 cursor-pointer"
@@ -401,7 +401,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
           {/* 2. Melee Defense (Parry) */}
           <FolioTooltip
             title="Melee Defense (Parry)"
-            badge="CQC Target DC"
+            badge="Melee Defense CR"
             badgeColor="cyan"
             description="Target number opponents must meet or exceed on a 2d10 melee attack check to strike you in close combat."
             formula="10 + max(AGI, STR) + max(Melee, Unarmed, Defense) + Mod"
@@ -421,7 +421,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
           {/* 3. Ranged Defense (Evasion) */}
           <FolioTooltip
             title="Ranged Defense (Evasion)"
-            badge="Ranged Target DC"
+            badge="Ranged Defense CR"
             badgeColor="emerald"
             description="Target number opponents must meet or exceed on a 2d10 ranged attack check to hit you at distance."
             formula="10 + AGI + max(Defense, Acrobatics) + Mod"
@@ -458,6 +458,54 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
             </div>
           </FolioTooltip>
         </div>
+
+        {/* LAW-53 6-Layer Post-Hit Damage Mitigation Strip */}
+        {(() => {
+          const mp = derivedStats?.mitigationProfile || {};
+          const ad = mp.armorDomains || derivedStats?.armorDomains || {};
+          const fieldDR = mp.forceFieldDR || 0;
+          const fieldMaxMP = mp.forceFieldMaxMP || (fieldDR * 5);
+          const curMP = Math.max(0, parseInt(characterData?.current_force_field_mp ?? fieldMaxMP, 10) || 0);
+          const stackedDR = mp.effectiveArmorDR ?? derivedStats?.effectiveArmorRating ?? 0;
+          const baseTough = mp.baseToughness ?? Math.max(0, derivedStats?.stamina ?? 0);
+          return (
+            <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
+              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                <span>LAW-53 6-Layer Damage Mitigation Cascade</span>
+                <span className="text-slate-500">Sequential soak &rarr; 0 floor</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 text-[10px] font-mono">
+                <div className="px-2 py-1 rounded bg-slate-950/70 border border-slate-800 flex items-center justify-between">
+                  <span className="text-slate-400">1. Aura</span>
+                  <span className="font-bold text-sky-300">{mp.auraDR || 0} DR</span>
+                </div>
+                <div className="px-2 py-1 rounded bg-slate-950/70 border border-cyan-900/60 flex items-center justify-between">
+                  <span className="text-slate-400">2. Field</span>
+                  <span className="font-bold text-cyan-300">{fieldDR} DR / {curMP}/{fieldMaxMP} MP</span>
+                </div>
+                <div className="px-2 py-1 rounded bg-slate-950/70 border border-slate-800 flex items-center justify-between">
+                  <span className="text-slate-400">3. Barrier</span>
+                  <span className="font-bold text-purple-300">{mp.barrierDR || 0} DR</span>
+                </div>
+                <div
+                  className="px-2 py-1 rounded bg-slate-950/70 border border-emerald-900/60 flex items-center justify-between"
+                  title={`Bio ${ad.bioDR || 0} | Cyber ${ad.cyberDR || 0} | Meta ${ad.metaDR || 0} | Wear ${ad.wearableDR || 0} -> Highest + sum(ceil(Other/5))`}
+                >
+                  <span className="text-slate-400">4. Armor</span>
+                  <span className="font-bold text-emerald-300">{stackedDR} DR</span>
+                </div>
+                <div className="px-2 py-1 rounded bg-slate-950/70 border border-slate-800 flex items-center justify-between">
+                  <span className="text-slate-400">5. Corpus</span>
+                  <span className="font-bold text-amber-300">{mp.corpusDR || 0} DR</span>
+                </div>
+                <div className="px-2 py-1 rounded bg-slate-950/70 border border-rose-900/60 flex items-center justify-between">
+                  <span className="text-slate-400">6. STA</span>
+                  <span className="font-bold text-rose-300">{baseTough}</span>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       {/* 1. OFFENSIVE CAPABILITIES BLOCK */}
@@ -586,7 +634,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                   ? calculateDefaultAttackScore({ ...att, isManualScore: false }, characterData, getAttrTotal, computedModifiers)
                   : (att.score || '+0');
                 return (
-              <div key={idx} className="grid grid-cols-12 gap-2 items-center bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 text-xs hover:border-amber-900/60 transition-colors">
+              <div key={idx} className={`grid grid-cols-12 gap-2 items-center bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 text-xs hover:border-amber-900/60 transition-colors ${att.stowed ? 'opacity-55' : ''}`}>
                 {isSheetLocked ? (
                   <span className="col-span-3 text-slate-100 font-medium truncate py-1">
                     {att.name || <span className="text-slate-600 italic">Unnamed Attack</span>}
@@ -698,6 +746,28 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                   />
                 )}
                 <div className="col-span-2 flex items-center justify-end gap-1">
+                  {!isSheetLocked ? (
+                    <button
+                      type="button"
+                      onClick={() => updateAttack(idx, 'stowed', !att.stowed)}
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border transition-colors cursor-pointer shrink-0 ${
+                        att.stowed
+                          ? 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+                          : 'bg-emerald-950/70 border-emerald-600/50 text-emerald-300 hover:bg-emerald-900/70'
+                      }`}
+                      title={att.stowed ? 'Mark Equipped' : 'Mark Stowed'}
+                    >
+                      {att.stowed ? 'Stowed' : 'Equipped'}
+                    </button>
+                  ) : (
+                    <span className={`px-1.5 py-0.5 rounded text-[9px] font-mono border shrink-0 ${
+                      att.stowed
+                        ? 'bg-slate-900 border-slate-700 text-slate-400'
+                        : 'bg-emerald-950/60 border-emerald-800/40 text-emerald-400'
+                    }`}>
+                      {att.stowed ? 'Stowed' : 'Equipped'}
+                    </span>
+                  )}
                   <button
                     type="button"
                     onClick={(e) => {
@@ -890,7 +960,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
               </div>
             ) : (
             armors.map((arm, idx) => (
-              <div key={idx} className="grid grid-cols-12 gap-2 items-center bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 text-xs hover:border-emerald-900/60 transition-colors">
+              <div key={idx} className={`grid grid-cols-12 gap-2 items-center bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 text-xs hover:border-emerald-900/60 transition-colors ${arm.stowed ? 'opacity-55' : ''}`}>
                 {isSheetLocked ? (
                   <span className="col-span-3 text-slate-100 font-medium truncate py-1">
                     {arm.name || <span className="text-slate-600 italic">Unnamed Armor</span>}
@@ -945,11 +1015,27 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                 )}
                 <div className="col-span-2 flex items-center justify-end gap-1.5">
                   {isSheetLocked ? (
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/40">
-                      Equipped
+                    <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                      arm.stowed
+                        ? 'text-slate-400 bg-slate-900 border-slate-700'
+                        : 'text-emerald-400 bg-emerald-950/60 border-emerald-800/40'
+                    }`}>
+                      {arm.stowed ? 'Stowed' : 'Equipped'}
                     </span>
                   ) : (
                     <>
+                      <button
+                        type="button"
+                        onClick={() => updateArmor(idx, 'stowed', !arm.stowed)}
+                        className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border transition-colors cursor-pointer shrink-0 ${
+                          arm.stowed
+                            ? 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+                            : 'bg-emerald-950/70 border-emerald-600/50 text-emerald-300 hover:bg-emerald-900/70'
+                        }`}
+                        title={arm.stowed ? 'Mark Equipped' : 'Mark Stowed'}
+                      >
+                        {arm.stowed ? 'Stowed' : 'Equipped'}
+                      </button>
                       {onOpenAssetModal && (
                         <button
                           type="button"

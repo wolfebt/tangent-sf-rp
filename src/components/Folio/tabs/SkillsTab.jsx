@@ -185,7 +185,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
   }, [onOpenAssetModal]);
   const [activePane, setActivePane] = useState('skills'); // 'skills' | 'granted' | 'modifiers'
   const [expandedCategories, setExpandedCategories] = useState({}); // ALL CATEGORIES COLLAPSED BY DEFAULT
-  const searchQuery = '';
+  const [searchQuery, setSearchQuery] = useState('');
   const [activeCategoryTab, setActiveCategoryTab] = useState('all');
   const [showTrainedOnly, setShowTrainedOnly] = useState(false);
   const [showIdentitySummary, setShowIdentitySummary] = useState(true);
@@ -1571,7 +1571,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                         : `Focused specialized niche of ${skill.name}. Adds +${specRank} bonus directly to the base skill roll.`
                       }
                       formula={isSpecAbility
-                        ? `Special Ability Total (${specTotal}) = Attribute Foundation (${specAttrTotal}) + Rank (${specRank}) + Mod (${specMod}) vs DC ${spec.baseDC || 15}`
+                        ? `Special Ability Total (${specTotal}) = Attribute Foundation (${specAttrTotal}) + Rank (${specRank}) + Mod (${specMod}) vs CR ${spec.baseDC || 15}`
                         : isInvocation
                         ? `Invocation Total (${specTotal}) = Base Skill (${baseSkillTotal}) + Rank (${specRank}) + Mod (${specMod}) vs CR ${spec.baseDC || 15}`
                         : `Spec Total (${specTotal}) = Base Skill (${baseSkillTotal}) + Rank (${specRank}) + Mod (${specMod})`
@@ -1746,7 +1746,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                         : `Focused specialized niche of ${skill.name}. Adds +${specRank} bonus directly to the base skill roll.`
                       }
                       formula={isSpecAbility
-                        ? `Special Ability Total (${specTotal}) = Attribute Foundation (${specAttrTotal}) + Rank (${specRank}) + Mod (${specMod}) vs DC ${spec.baseDC || 15}`
+                        ? `Special Ability Total (${specTotal}) = Attribute Foundation (${specAttrTotal}) + Rank (${specRank}) + Mod (${specMod}) vs CR ${spec.baseDC || 15}`
                         : isInvocation
                         ? `Invocation Total (${specTotal}) = Base Skill (${baseSkillTotal}) + Rank (${specRank}) + Mod (${specMod}) vs CR ${spec.baseDC || 15}`
                         : `Spec Total (${specTotal}) = Base Skill (${baseSkillTotal}) + Rank (${specRank}) + Mod (${specMod})`
@@ -1754,7 +1754,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                       prerequisites={prereqResult.prerequisiteText || (isSpecAbility ? 'Stand-Alone Trait (No Awakened Discipline Required)' : isInvocation ? `Awakened (${spec.discipline || skill.name})` : `Trained ${skill.name} (Rank >= 1)`)}
                       prerequisiteMet={!isPrereqUnmet}
                       prerequisiteUnmetReasons={prereqResult.unmetReasons}
-                      tags={isSpecAbility ? ['Special Ability', `Foundation: ${specAttrKey.replace('attr-', '').toUpperCase()}`, `DC: ${spec.baseDC || 15}`] : isInvocation ? ['1 CP', 'Invocation', `Base: ${skill.name}`] : ['Max Rank: 10', `Base: ${skill.name}`]}
+                      tags={isSpecAbility ? ['Special Ability', `Foundation: ${specAttrKey.replace('attr-', '').toUpperCase()}`, `CR: ${spec.baseDC || 15}`] : isInvocation ? ['1 CP', 'Invocation', `Base: ${skill.name}`] : ['Max Rank: 10', `Base: ${skill.name}`]}
                       showInfoIcon={true}
                       adminAction={isAdmin ? {
                         label: isInvocation ? 'View / Edit Invocation Dataset' : 'View / Edit Skill Dataset',
@@ -2094,13 +2094,22 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
                         <span className="text-slate-400">
                           🔒 <strong className="text-purple-300">{lockedGroups.length} Unawakened Discipline{lockedGroups.length === 1 ? '' : 's'}</strong> ({lockedGroups.map(g => g.title).join(', ')}) {showLockedDisciplines ? 'shown below' : 'auto-folded while dormant'}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => setShowLockedDisciplines(prev => !prev)}
-                          className="px-2.5 py-1 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-500/50 text-purple-300 font-bold text-[10.5px] uppercase tracking-wider transition-colors cursor-pointer"
-                        >
-                          {showLockedDisciplines ? 'Hide Dormant Disciplines' : `Show All Disciplines (${lockedGroups.length})`}
-                        </button>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => window.dispatchEvent(new CustomEvent('navigate-folio-tab', { detail: 'features-metaphysics' }))}
+                            className="px-2.5 py-1 rounded bg-purple-600/20 hover:bg-purple-600/35 border border-purple-400/60 text-purple-200 font-bold text-[10.5px] uppercase tracking-wider transition-colors cursor-pointer"
+                          >
+                            ⚡ Awaken Discipline &rarr;
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setShowLockedDisciplines(prev => !prev)}
+                            className="px-2.5 py-1 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-500/50 text-purple-300 font-bold text-[10.5px] uppercase tracking-wider transition-colors cursor-pointer"
+                          >
+                            {showLockedDisciplines ? 'Hide Dormant Disciplines' : `Show All Disciplines (${lockedGroups.length})`}
+                          </button>
+                        </div>
                       </div>
                     )}
                   </div>
@@ -2418,6 +2427,28 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
             </h3>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {/* Inline Skill Search */}
+              <div className="relative">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search skills..."
+                  aria-label="Search skills"
+                  className="w-40 sm:w-48 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded px-2.5 py-1.5 pr-6 text-xs text-slate-200 placeholder-slate-500 outline-none font-mono"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear skill search"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs cursor-pointer"
+                  >
+                    &times;
+                  </button>
+                )}
+              </div>
+
               {/* Trained Only Filter Toggle */}
               <button
                 type="button"
