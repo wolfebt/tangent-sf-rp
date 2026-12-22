@@ -34,6 +34,10 @@ function fetchManifestOnce() {
   return cachedManifestPromise;
 }
 
+export function __resetManifestCacheForTests() {
+  cachedManifestPromise = null;
+}
+
 const DEFAULT_MODEL_3D = {
   pipelineStatus: 'not_started',
   assetId: '',
@@ -339,7 +343,7 @@ export default function Universal3dTurntable({
       ...prev,
       assetId: hit.assetId || prev.assetId,
       glbUrl: hit.webGlbUrl || prev.glbUrl,
-      unityFbxPath: hit.unityFbxPath || prev.unityFbxPath,
+      unityFbxPath: hit.primaryFbxPath || hit.unityFbxPath || prev.unityFbxPath,
       lod0Triangles: Number(hit.lod0Triangles || 0) || prev.lod0Triangles,
       pipelineStatus: hit.webGlbUrl && prev.pipelineStatus === 'not_started' ? 'glb_linked' : prev.pipelineStatus
     }));
@@ -348,6 +352,41 @@ export default function Universal3dTurntable({
   const canEditLink = !readOnly && (typeof onChangeModel3d === 'function' || typeof onChangeCustomGlbUrl === 'function');
   const statusObj = PIPELINE_3D_STATUS_OPTIONS.find((s) => s.id === incomingModel.pipelineStatus) || PIPELINE_3D_STATUS_OPTIONS[0];
   const manifestEntries = Array.isArray(manifest?.entries) ? manifest.entries : [];
+
+  const matchedManifestEntry = useMemo(() => {
+    if (resolved.entry) return resolved.entry;
+    return manifestEntries.find((e) => (
+      (incomingModel.assetId && String(e?.assetId || '') === String(incomingModel.assetId)) ||
+      (incomingModel.glbUrl && String(e?.webGlbUrl || '') === String(incomingModel.glbUrl))
+    )) || null;
+  }, [resolved.entry, manifestEntries, incomingModel.assetId, incomingModel.glbUrl]);
+
+  const isHeroSculpted = matchedManifestEntry?.assetQualityTier === 'hero_sculpted';
+
+  const manifestGroups = useMemo(() => {
+    const grouped = new Map();
+    for (const entry of manifestEntries) {
+      const category = String(entry?.unityCategory || 'Other');
+      if (!grouped.has(category)) grouped.set(category, []);
+      grouped.get(category).push(entry);
+    }
+    const prioritizeCharacters = sourceSystem === 'PersonaFolio' || categoryKey === 'character_species';
+    const categories = Array.from(grouped.keys()).sort((a, b) => {
+      if (prioritizeCharacters) {
+        if (a === 'Characters' && b !== 'Characters') return -1;
+        if (b === 'Characters' && a !== 'Characters') return 1;
+      }
+      return a.localeCompare(b);
+    });
+    return categories.map((category) => ({
+      category,
+      entries: grouped.get(category).slice().sort((a, b) => {
+        const labelA = String(a?.displayName || a?.assetId || '');
+        const labelB = String(b?.displayName || b?.assetId || '');
+        return labelA.localeCompare(labelB);
+      })
+    }));
+  }, [manifestEntries, sourceSystem, categoryKey]);
 
   const matchLabel = localPreviewUrl
     ? `Local Preview (${localPreviewName})`
@@ -379,6 +418,14 @@ export default function Universal3dTurntable({
           </p>
         </div>
         <div className="flex items-center gap-1.5">
+          {isHeroSculpted && (
+            <span
+              data-testid="turntable-quality-badge"
+              className="text-[10px] font-mono font-bold uppercase px-2 py-1 rounded-lg border bg-cyan-950/70 text-cyan-300 border-cyan-500/40"
+            >
+              Hero Sculpted
+            </span>
+          )}
           <span
             className={`text-[10px] font-mono px-2.5 py-1 rounded-lg border ${
               hasActivePreview
@@ -606,10 +653,16 @@ export default function Universal3dTurntable({
                 className="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-cyan-400"
               >
                 <option value="">Select a manifest entry to autofill...</option>
-                {manifestEntries.map((entry) => (
-                  <option key={entry.assetId || entry.canonicalId} value={entry.assetId}>
-                    {entry.displayName || entry.assetId} ({entry.assetId})
-                  </option>
+                {manifestGroups.map((group) => (
+                  <optgroup key={group.category} label={group.category}>
+                    {group.entries.map((entry) => (
+                      <option key={entry.assetId || entry.canonicalId} value={entry.assetId}>
+                        {entry.displayName || entry.assetId} ({entry.assetId})
+                        {entry.assetQualityTier === 'hero_sculpted' ? ' [hero_sculpted]' : ''}
+                        {entry.lod0Triangles ? ` · ${entry.lod0Triangles} tris` : ''}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </label>

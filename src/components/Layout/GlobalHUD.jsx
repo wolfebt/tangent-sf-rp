@@ -39,6 +39,7 @@ import { ComprehensiveUserGuideModal } from '../UI/ComprehensiveUserGuideModal';
 import { GameGroupModal } from '../Squads/SquadModal';
 import { TwoD10Icon } from '../UI/TwoD10Icon';
 import { BastionStarburstIcon } from '../UI/BastionStarburstIcon';
+import { FolioFilesMenu } from '../Folio/FolioFilesMenu';
 
 const formatSavedTime = (val) => {
   if (!val) return '';
@@ -402,6 +403,23 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
               </button>
             );
           })()}
+
+          <FolioFilesMenu
+            characterData={folio.characterData}
+            cloudSaveStatus={cloudSaveStatus}
+            isLocked={folio.isLocked}
+            isPlayerOverride={folio.isPlayerOverride}
+            isInActiveGame={folio.isInActiveGame}
+            allowPlayerOverride={folio.allowPlayerOverride}
+            lockPersona={folio.lockPersona}
+            unlockPersona={folio.unlockPersona}
+            clonePersonaVariant={folio.clonePersonaVariant}
+            handleSaveLocal={folio.handleSaveLocal}
+            handleExportAsStoryElement={folio.handleExportAsStoryElement}
+            togglePersonaNetworkEngaged={folio.togglePersonaNetworkEngaged}
+            handleOpenGuide={handleOpenGuide}
+            confirm={confirm}
+          />
         </div>
       );
     }
