@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-22T17:01:01Z",
+  "updatedAtUtc": "2026-12-22T17:25:07Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -10,17 +10,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_armory_module_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_armory_module_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_armory_module_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_armory_module_LOD2.fbx"
       ],
-      "lod0Triangles": 1824,
+      "lod0Triangles": 272,
       "webGlbUrl": "/models-3d/env_armory_module.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_armory_module.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:42Z"
+      "updatedAtUtc": "2026-12-22T17:24:15Z"
     },
     {
       "canonicalId": "omnicortex:architecture:forward-operating-base",
@@ -29,17 +29,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD2.fbx"
       ],
-      "lod0Triangles": 1480,
+      "lod0Triangles": 1276,
       "webGlbUrl": "/models-3d/env_forward_operating_base.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_forward_operating_base.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:42Z"
+      "updatedAtUtc": "2026-12-22T17:24:29Z"
     },
     {
       "canonicalId": "omnicortex:architecture:med-bay-module",
@@ -48,17 +48,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_med_bay_module_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_med_bay_module_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_med_bay_module_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_med_bay_module_LOD2.fbx"
       ],
-      "lod0Triangles": 1264,
+      "lod0Triangles": 244,
       "webGlbUrl": "/models-3d/env_med_bay_module.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_med_bay_module.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:42Z"
+      "updatedAtUtc": "2026-12-22T17:24:44Z"
     },
     {
       "canonicalId": "omnicortex:architecture:orbital-habitat",
@@ -86,17 +86,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD2.fbx"
       ],
-      "lod0Triangles": 1688,
+      "lod0Triangles": 868,
       "webGlbUrl": "/models-3d/env_orbital_research_station.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_orbital_research_station.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:43Z"
+      "updatedAtUtc": "2026-12-22T17:24:56Z"
     },
     {
       "canonicalId": "omnicortex:architecture:planetary-shield-generator",
@@ -105,17 +105,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD2.fbx"
       ],
-      "lod0Triangles": 1576,
+      "lod0Triangles": 1890,
       "webGlbUrl": "/models-3d/env_planetary_shield_generator.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/env_planetary_shield_generator.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:43Z"
+      "updatedAtUtc": "2026-12-22T17:25:07Z"
     },
     {
       "canonicalId": "omnicortex:armoring:armored-jacket-heavy",
