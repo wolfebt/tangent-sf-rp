@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-21T15:06:46Z",
+  "updatedAtUtc": "2026-12-22T11:35:43Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -10,7 +10,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_armory_module_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_armory_module_LOD0.fbx",
@@ -29,7 +29,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_forward_operating_base_LOD0.fbx",
@@ -48,7 +48,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_med_bay_module_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_med_bay_module_LOD0.fbx",
@@ -67,7 +67,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_orbital_habitat_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_habitat_LOD0.fbx",
@@ -86,7 +86,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_orbital_research_station_LOD0.fbx",
@@ -105,7 +105,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Environment",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Environment/env_planetary_shield_generator_LOD0.fbx",
@@ -124,7 +124,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_armored_jacket_heavy_LOD0.fbx",
@@ -143,7 +143,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_bulwark_LOD0.fbx",
@@ -162,7 +162,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_battle_suit_standard_pa_LOD0.fbx",
@@ -181,7 +181,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/armor_heavy_force_field_LOD0.fbx",
@@ -200,7 +200,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "CharacterAttachments",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/CharacterAttachments/headgear_heavy_tactical_helmet_LOD0.fbx",
@@ -219,7 +219,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_projected_riot_shield_LOD0.fbx",
@@ -238,7 +238,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_blade_fist_claws_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_blade_fist_claws_LOD0.fbx",
@@ -257,7 +257,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_dermal_armor_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_dermal_armor_LOD0.fbx",
@@ -276,7 +276,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_full_arm_assembly_LOD0.fbx",
@@ -295,7 +295,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_kinetic_shield_LOD0.fbx",
@@ -314,7 +314,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_micro_optics_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_micro_optics_LOD0.fbx",
@@ -333,7 +333,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/aug_neural_processor_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/aug_neural_processor_LOD0.fbx",
@@ -352,7 +352,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_coalition_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_coalition_LOD0.fbx",
@@ -371,7 +371,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD0.fbx",
@@ -390,7 +390,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD0.fbx",
@@ -409,7 +409,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD0.fbx",
@@ -428,7 +428,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD0.fbx",
@@ -447,7 +447,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD0.fbx",
@@ -466,7 +466,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_armored_grav_gunship_LOD0.fbx",
@@ -485,7 +485,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_bipedal_recon_walker_LOD0.fbx",
@@ -504,7 +504,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_general_purpose_light_mecha_LOD0.fbx",
@@ -523,7 +523,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_heavy_railgun_platform_LOD0.fbx",
@@ -542,7 +542,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Props",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/mecha_modular_heavy_battle_walker_LOD0.fbx",
@@ -561,7 +561,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_aeld_alterian_LOD0.fbx",
@@ -580,7 +580,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_auluran_koda_LOD0.fbx",
@@ -599,7 +599,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_human_base_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_base_LOD0.fbx",
@@ -618,7 +618,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_human_cyberform_LOD0.fbx",
@@ -644,10 +644,10 @@
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_kitin_rakne_LOD2.fbx"
       ],
-      "lod0Triangles": 3632,
+      "lod0Triangles": 3464,
       "webGlbUrl": "/models-3d/sp_species_kitin_rakne.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/sp_species_kitin_rakne.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T14:12:35Z"
+      "updatedAtUtc": "2026-12-22T11:35:43Z"
     },
     {
       "canonicalId": "omnicortex:species:species-shanor-base",
@@ -656,7 +656,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Tripo -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_shanor_base_LOD0.fbx",
@@ -675,7 +675,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_android_LOD0.fbx",
@@ -694,7 +694,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Characters",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Characters/sp_species_synthetic_mekan_LOD0.fbx",
@@ -713,7 +713,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disrupter_pistol_LOD0.fbx",
@@ -732,7 +732,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_disruptor_LOD0.fbx",
@@ -751,7 +751,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_pistol_LOD0.fbx",
@@ -770,17 +770,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "cad_precision",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_grav_pulse_rifle_LOD2.fbx"
       ],
-      "lod0Triangles": 1228,
+      "lod0Triangles": 1172,
       "webGlbUrl": "/models-3d/wpn_grav_pulse_rifle.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/wpn_grav_pulse_rifle.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T13:49:17Z"
+      "updatedAtUtc": "2026-12-22T11:35:21Z"
     },
     {
       "canonicalId": "omnicortex:weaponry:great-sword",
@@ -789,7 +789,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_great_sword_LOD0.fbx",
@@ -808,7 +808,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_heavy_laser_rifle_LOD0.fbx",
@@ -827,7 +827,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_pistol_LOD0.fbx",
@@ -846,7 +846,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_plasma_rifle_LOD0.fbx",
@@ -865,7 +865,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_scattergun_shot_LOD0.fbx",
@@ -884,7 +884,7 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "Weapons",
       "recommendedPipeline": "FreeCAD -> Blender",
-      "assetQualityTier": "hero_sculpted",
+      "assetQualityTier": "procedural_kitbash",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/Weapons/wpn_sword_LOD0.fbx",
