@@ -19,6 +19,7 @@ import {
   buildSlotConceptPrompt,
   computeConceptReadiness,
   getVisualSlotsForAsset,
+  isBaselineHumanSpecies,
   normalizeAssetVisuals
 } from '../../services/assetVisualsSchema';
 import { build3dForgeBrief, download3dForgeBrief } from '../../services/forge3dBriefService';
@@ -304,14 +305,68 @@ export default function UniversalVisualsPanel({
           </div>
         </div>
 
+        {profileDef.id === 'character_species' && (() => {
+          const rawSpecies = String(record?.['char-species'] || record?.species || record?.fields?.species || '').trim();
+          const hasSpecies = Boolean(rawSpecies && !/^not\s*selected$|^none$/i.test(rawSpecies));
+          const isHuman = isBaselineHumanSpecies(rawSpecies);
+          const hasAttire = Boolean(String(record?.clothing || record?.['char-style'] || '').trim());
+          const equippedArmor = [
+            ...(Array.isArray(record?.armors) ? record.armors : []),
+            ...(Array.isArray(record?.armoring) ? record.armoring : []),
+            ...(Array.isArray(record?.['property-armoring']) ? record['property-armoring'] : [])
+          ].filter((a) => a && (typeof a !== 'object' || !a.stowed));
+          const augCount = Array.isArray(record?.augmentations) ? record.augmentations.filter(Boolean).length : 0;
+          const hasAppearance = Boolean(String(record?.appearance || '').trim());
+
+          return (
+            <div
+              data-testid="subject-grounding-strip"
+              className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono bg-slate-950/60 border border-slate-800 rounded-xl px-2.5 py-2"
+            >
+              <span className={`px-2 py-0.5 rounded-full border ${
+                hasSpecies
+                  ? 'bg-emerald-950/60 border-emerald-700/50 text-emerald-300'
+                  : 'bg-amber-950/60 border-amber-700/50 text-amber-300'
+              }`}>
+                Species: {hasSpecies ? rawSpecies : 'Unset (Defaulting to Baseline Human)'}
+                {isHuman ? ' · Human Anatomy Guard' : ''}
+              </span>
+              <span className="px-2 py-0.5 rounded-full border bg-slate-900 border-slate-700 text-slate-300">
+                Attire/Armor: {hasAttire ? 'Custom' : equippedArmor.length > 0 ? `${equippedArmor.length} Armor` : 'Baseline Field Clothing'}
+              </span>
+              <span className="px-2 py-0.5 rounded-full border bg-slate-900 border-slate-700 text-slate-300">
+                Augs: {augCount > 0 ? `${augCount} Installed` : 'Organic / Unaugmented'}
+              </span>
+              <span className={`px-2 py-0.5 rounded-full border ${
+                hasAppearance
+                  ? 'bg-cyan-950/60 border-cyan-700/50 text-cyan-300'
+                  : 'bg-slate-900 border-slate-700 text-slate-400'
+              }`}>
+                Appearance: {hasAppearance ? 'Custom' : 'Add in Identity/Narrative for sharper art'}
+              </span>
+            </div>
+          );
+        })()}
+
         <textarea
           rows={4}
           readOnly={readOnly}
           value={normalized.descriptivePrompt}
           onChange={(e) => emitChange({ descriptivePrompt: e.target.value })}
-          placeholder="Click 'Auto-Synthesize' to build a canonical prompt from this asset's specs & CRISP descriptors, or write your custom art direction here..."
+          placeholder="Click 'Auto-Synthesize' to build a grounded prompt from this asset's species, attire, and gear — or write your custom art direction here..."
           className="w-full p-3 bg-slate-950/85 border border-slate-700/80 rounded-xl text-xs font-mono text-slate-100 leading-relaxed focus:outline-none focus:border-cyan-400"
         />
+
+        {!normalized.descriptivePrompt && effectivePrompt && (
+          <div className="p-2.5 bg-slate-950/60 border border-slate-800/90 rounded-xl space-y-1">
+            <span className="text-[10px] font-mono uppercase font-bold text-slate-400 block">
+              Live Synthesized Prompt Preview (used by Copy Prompt until customized above):
+            </span>
+            <p className="text-[11px] font-mono text-slate-300 leading-relaxed">
+              {effectivePrompt}
+            </p>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           {!readOnly && (

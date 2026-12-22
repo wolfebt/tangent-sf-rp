@@ -12,6 +12,8 @@ import {
   PIPELINE_3D_STATUS_OPTIONS,
   getVisualSlotsForAsset,
   normalizeAssetVisuals,
+  buildAssetVisualPrompt,
+  buildSlotConceptPrompt,
   buildCloseupConceptPrompt,
   computeConceptReadiness,
   resolve3dAssetForAnyEntity
@@ -212,4 +214,109 @@ test('parseHeightToMeters and build3dForgeBrief read Persona Folio hyphenated fi
   assert.equal(brief.visualSpec.pipelineLink.pipelineStatus, 'rigged');
   assert.equal(brief.visualSpec.pipelineLink.sourceBlendPath, 'assets/3d/op_kestrel.blend');
   assertClean(brief);
+});
+
+test('character turnaround prompt grounds baseline humans and strips LLM meta-guidance', () => {
+  const qaRecord = {
+    'char-name': 'QA Test Operator',
+    'char-species': 'Humans (Base)',
+    'tech-level': 3,
+    'meta-level': 3
+  };
+  const basePrompt = buildAssetVisualPrompt({
+    sourceSystem: 'PersonaFolio',
+    categoryKey: 'Persona',
+    record: qaRecord,
+    styleId: 'hifi_ink'
+  });
+  const backPrompt = buildSlotConceptPrompt({
+    basePrompt,
+    slotId: 'back',
+    categoryKey: 'Persona',
+    record: qaRecord,
+    styleId: 'hifi_ink'
+  });
+
+  // Positive grounding
+  assert.match(backPrompt, /anatomically baseline human/i);
+  assert.match(backPrompt, /two arms, two legs/i);
+  assert.match(backPrompt, /normal human face/i);
+  assert.match(backPrompt, /even neutral studio lighting/i);
+  assert.match(backPrompt, /clean flat light-neutral turnaround backdrop/i);
+
+  // Forbidden hallucinations & LLM meta-instruction leaks
+  for (const banned of [
+    'Character / Species Turnaround',
+    'lowercase void black',
+    'zero Earth/brand',
+    'showing spine',
+    'volumetric fog',
+    'TL 3 | ML 3',
+    'pure black merged shadows'
+  ]) {
+    assert.equal(
+      backPrompt.toLowerCase().includes(banned.toLowerCase()),
+      false,
+      `Prompt should not contain "${banned}": ${backPrompt}`
+    );
+  }
+
+  // Negative/avoid guardrails
+  assert.match(backPrompt, /Avoid:/i);
+  assert.match(backPrompt, /alien features/i);
+  assert.match(backPrompt, /extra arms/i);
+  assert.match(backPrompt, /tail/i);
+  assert.match(backPrompt, /respirator mask/i);
+  assert.match(backPrompt, /unrequested cybernetics/i);
+  assertClean(backPrompt);
+});
+
+test('character prompt incorporates appearance, attire, equipped gear (skipping stowed), and augmentations', () => {
+  const richRecord = {
+    'char-name': 'Kestrel',
+    'char-species': 'Humans (Base)',
+    'char-gender': 'Female',
+    'char-age': '29',
+    'char-occu': 'Recon Specialist',
+    appearance: 'Short dark cropped hair, angular jaw, light scar over left brow',
+    clothing: 'Weathered olive utility jacket over charcoal knit shirt and cargo trousers',
+    armors: [
+      { name: 'Light Ballistic Vest', stowed: false },
+      { name: 'Heavy Space Suit', stowed: true }
+    ],
+    weapons: [
+      { name: 'Compact Sidearm', stowed: false },
+      { name: 'Stored Sniper Rifle', stowed: true }
+    ],
+    augmentations: [{ name: 'Subdermal Comm Link' }],
+    'tech-level': 3
+  };
+  const prompt = buildAssetVisualPrompt({
+    sourceSystem: 'PersonaFolio',
+    categoryKey: 'Persona',
+    record: richRecord,
+    styleId: 'hifi_ink'
+  });
+  const backPrompt = buildSlotConceptPrompt({
+    basePrompt: prompt,
+    slotId: 'back',
+    categoryKey: 'Persona',
+    record: richRecord,
+    styleId: 'hifi_ink'
+  });
+
+  assert.match(prompt, /Female/);
+  assert.match(prompt, /age 29/);
+  assert.match(prompt, /Recon Specialist/);
+  assert.match(prompt, /Short dark cropped hair/);
+  assert.match(prompt, /Weathered olive utility jacket/);
+  assert.match(prompt, /Light Ballistic Vest/);
+  assert.equal(prompt.includes('Heavy Space Suit'), false);
+  assert.match(prompt, /Compact Sidearm/);
+  assert.equal(prompt.includes('Stored Sniper Rifle'), false);
+  assert.match(prompt, /Subdermal Comm Link/);
+  // Since augs + armor are present, should NOT block cybernetics or helmets
+  assert.equal(backPrompt.includes('unrequested cybernetics'), false);
+  assert.equal(backPrompt.includes('respirator mask'), false);
+  assertClean(backPrompt);
 });

@@ -65,35 +65,35 @@ export const VISUAL_SLOT_PROFILES = Object.freeze({
         label: 'Front View',
         shortLabel: 'FRONT',
         aspectHint: '3:4',
-        guidance: 'Full-body orthographic front view, neutral A-pose/T-pose, clean background for modeling & rigging.'
+        guidance: 'Full-body orthographic front view, standing upright in a neutral A-pose, centered on a clean solid light-neutral background, head-to-toe proportions clear for 3D modeling and rigging.'
       },
       {
         id: 'back',
         label: 'Back View',
         shortLabel: 'BACK',
         aspectHint: '3:4',
-        guidance: 'Full-body orthographic rear view showing spine, armor straps, packs, and silhouette.'
+        guidance: 'Full-body orthographic rear view, standing upright in the same neutral A-pose, showing back of head, hair/collar, attire, carried gear, and clean head-to-toe silhouette.'
       },
       {
         id: 'side_left',
         label: 'Left Side Profile',
         shortLabel: 'SIDE L',
         aspectHint: '3:4',
-        guidance: 'Full-body orthographic left side profile capturing depth, posture, limbs, and headgear clearance.'
+        guidance: 'Full-body orthographic left side profile in neutral upright posture, capturing head profile, torso depth, attire layers, and footwear clearance.'
       },
       {
         id: 'side_right',
         label: 'Right Side Profile',
         shortLabel: 'SIDE R',
         aspectHint: '3:4',
-        guidance: 'Full-body orthographic right side profile showing asymmetric gear, cybernetics, holsters, and silhouette.'
+        guidance: 'Full-body orthographic right side profile in neutral upright posture, showing asymmetric attire, gear, holsters, or equipment.'
       },
       {
         id: 'detail',
         label: 'Face / Primary Close-Up',
         shortLabel: 'FACE',
         aspectHint: '1:1',
-        guidance: 'Macro portrait or close-up detail shot emphasizing face, optics, cybernetics, skin/plating texture.'
+        guidance: 'Close-up head-and-shoulders portrait emphasizing facial features, expression, eyes, hair, collar, and surface material details.'
       }
     ]
   },
@@ -386,9 +386,91 @@ export function normalizeAssetVisuals(rawVisuals, categoryKey, record = null) {
   };
 }
 
+export function describeTechEra(tl) {
+  const n = Number(tl);
+  if (tl === undefined || tl === null || tl === '' || Number.isNaN(n)) return '';
+  if (n <= 0) return 'primitive natural hide, stone, and bone construction';
+  if (n === 1) return 'forged bronze and iron with woven cloth';
+  if (n === 2) return 'tailored leather, wool, and brass fittings';
+  if (n === 3) return 'modern-to-near-future practical woven textiles, tailored outerwear, polymer, and brushed metal';
+  if (n === 4) return 'sleek interplanetary technical textiles and matte composite trim';
+  return 'refined ultra-advanced sculpted alloy and seamless fabrics';
+}
+
+export function isBaselineHumanSpecies(rawSpecies) {
+  const s = String(rawSpecies || '').trim();
+  if (!s || /^not\s*selected$|^none$/i.test(s)) return true;
+  if (/\bhumans?\b/i.test(s) && !/synth|android|cyber|mutant|hybrid|aelar|alien|reptil|insect/i.test(s)) {
+    return true;
+  }
+  return false;
+}
+
+function extractEquippedNames(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of list) {
+    if (!item || (typeof item === 'object' && item.stowed)) continue;
+    const raw = typeof item === 'object' ? (item.name || item.title || '') : String(item);
+    const clean = sanitizeLaw62(String(raw || '').trim());
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(clean);
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+function getTurnaroundRenderingTokens(styleObj, isTurnaround = true) {
+  const base = String(styleObj?.renderingTokens || '').trim().replace(/\.+$/, '');
+  if (!isTurnaround) return base;
+  const stripClauses = [
+    'cinematic composition',
+    'rule of thirds',
+    'dramatic low key lighting',
+    'visible light beams',
+    'volumetric fog',
+    'pure black merged shadows',
+    'intense rim lighting',
+    'colored kicker light'
+  ];
+  const parts = base
+    .split(',')
+    .map((p) => p.trim())
+    .filter((p) => p && !stripClauses.includes(p.toLowerCase()));
+  parts.push(
+    'even neutral studio lighting',
+    'clean flat light-neutral turnaround backdrop',
+    'unobstructed full silhouette',
+    'consistent proportions for 3D modeling reference'
+  );
+  return parts.join(', ');
+}
+
+function buildSubjectAvoidClause(profileId, record = {}) {
+  const safe = record && typeof record === 'object' ? record : {};
+  if (profileId === 'character_species') {
+    const rawSpecies = String(safe['char-species'] || safe.species || safe.fields?.species || '').trim();
+    if (isBaselineHumanSpecies(rawSpecies)) {
+      const hasAugs = Array.isArray(safe.augmentations) && safe.augmentations.length > 0;
+      const armorNames = extractEquippedNames([
+        ...(Array.isArray(safe.armors) ? safe.armors : []),
+        ...(Array.isArray(safe.armoring) ? safe.armoring : []),
+        ...(Array.isArray(safe['property-armoring']) ? safe['property-armoring'] : [])
+      ]);
+      const hasArmor = armorNames.length > 0;
+      return `Avoid: alien features, reptilian or insectoid anatomy, extra arms, extra limbs, tail, claws, horns, monster face${hasAugs ? '' : ', unrequested cybernetics, chest monitors, breathing tubes'}${hasArmor ? '' : ', full-face helmet or respirator mask'}, dramatic fog, heavy black shadow obscuring details, background clutter, text, watermark.`;
+    }
+  }
+  return 'Avoid: extra limbs, distorted proportions, dramatic fog obscuring silhouette, background clutter, text, watermark.';
+}
+
 /**
  * Deterministically synthesizes a rich, LAW-62-sanitized descriptive visual prompt for any asset,
- * grounded in CRISP synthesis descriptors and Artist Hub rendering style tokens.
+ * grounded in species anatomy, actual equipped gear, and plain visual era language.
  */
 export function buildAssetVisualPrompt({
   sourceSystem = 'OmniCortex',
@@ -398,9 +480,109 @@ export function buildAssetVisualPrompt({
 } = {}) {
   const safe = record && typeof record === 'object' ? record : {};
   const profile = getVisualSlotsForAsset(categoryKey, safe);
-  const styleObj = getArtistStyleById(styleId) || ARTIST_STYLE_OPTIONS[0];
   const name = sanitizeLaw62(safe.name || safe.title || safe['char-name'] || safe.id || 'Unnamed Asset');
 
+  const cleanText = (val, maxLen = 260) =>
+    sanitizeLaw62(String(val || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, maxLen);
+
+  const ignoreSentinel = (val, pattern) => {
+    const s = String(val || '').trim();
+    if (!s || (pattern && pattern.test(s))) return '';
+    return s;
+  };
+
+  if (profile.id === 'character_species') {
+    const rawSpecies = ignoreSentinel(safe['char-species'] || safe.species || safe.fields?.species, /^not\s*selected$|^none$/i);
+    const isHuman = isBaselineHumanSpecies(rawSpecies);
+    const gender = ignoreSentinel(safe['char-gender'] || safe.gender, /^unspecified$|^none$|^not\s*selected$/i);
+    const age = cleanText(safe['char-age'] || safe.age, 40);
+    const height = cleanText(safe['char-height'] || safe.height, 40);
+    const weight = cleanText(safe['char-weight'] || safe.weight, 40);
+    const concept = cleanText(safe['char-concept'], 120);
+    const archetype = ignoreSentinel(safe['char-archetype'], /^custom$|^not\s*selected$|^none$/i);
+    const occupation = ignoreSentinel(safe['char-occu'], /^not\s*selected$|^none$/i);
+    const origin = ignoreSentinel(safe['char-origin'], /^not\s*selected$|^none$/i);
+    const faction = ignoreSentinel(safe['char-faction'], /^independent$|^not\s*selected$|^none$/i);
+    const appearance = cleanText(safe.appearance, 280);
+    const attire = cleanText(safe.clothing || safe['char-style'], 220);
+    const summary = cleanText(safe.description || safe.summary || safe.fields?.description || safe.content, 260);
+    const techLevel = safe.tech_level ?? safe['tech-level'] ?? safe.tl;
+    const eraText = describeTechEra(techLevel);
+
+    const armorNames = extractEquippedNames([
+      ...(Array.isArray(safe.armors) ? safe.armors : []),
+      ...(Array.isArray(safe.armoring) ? safe.armoring : []),
+      ...(Array.isArray(safe['property-armoring']) ? safe['property-armoring'] : [])
+    ]);
+    const weaponNames = extractEquippedNames([
+      ...(Array.isArray(safe.weapons) ? safe.weapons : []),
+      ...(Array.isArray(safe.weaponry) ? safe.weaponry : []),
+      ...(Array.isArray(safe['property-weaponry']) ? safe['property-weaponry'] : []),
+      ...(Array.isArray(safe.attacks) ? safe.attacks : [])
+    ]);
+    const augNames = extractEquippedNames(safe.augmentations);
+
+    const demographics = [
+      gender ? `(${gender})` : '',
+      age ? `, age ${age}` : ''
+    ].join('');
+
+    const lead = isHuman
+      ? `Character design of ${name}, an anatomically baseline human${demographics ? ` ${demographics.trim()}` : ''}: normal human face and head, natural human skin and proportions, two arms, two legs, bareheaded unless wearing headgear.`
+      : `Character design of ${name}, a ${sanitizeLaw62(rawSpecies)}${demographics ? ` ${demographics.trim()}` : ''}.`;
+
+    const roleBits = [
+      height ? `Height: ${height}` : '',
+      weight ? `Weight: ${weight}` : '',
+      concept ? `Concept: ${concept}` : '',
+      occupation ? `Role: ${sanitizeLaw62(occupation)}` : '',
+      archetype ? `Archetype: ${sanitizeLaw62(archetype)}` : '',
+      origin ? `Origin: ${sanitizeLaw62(origin)}` : '',
+      faction ? `Faction: ${sanitizeLaw62(faction)}` : ''
+    ].filter(Boolean);
+
+    const appearanceBits = [];
+    if (appearance) appearanceBits.push(`Appearance: ${appearance}`);
+    if (attire) appearanceBits.push(`Attire: ${attire}`);
+    if (armorNames.length > 0) appearanceBits.push(`Equipped Armor: ${armorNames.join(', ')}`);
+    if (weaponNames.length > 0) appearanceBits.push(`Carried Weapons: ${weaponNames.join(', ')}`);
+    if (augNames.length > 0) appearanceBits.push(`Visible Augmentations: ${augNames.join(', ')}`);
+    if (!attire && armorNames.length === 0) {
+      appearanceBits.push(
+        `Wearing practical tailored everyday field clothing (${eraText || 'modern utilitarian fabrics and leather'}), no heavy battle armor, bareheaded with clearly visible face and hair`
+      );
+    }
+
+    let synthBits = [];
+    if (faction) {
+      try {
+        const colKey = String(sourceSystem).toLowerCase() === 'personafolio'
+          ? 'factions'
+          : String(categoryKey || safe.category || '').toLowerCase();
+        const synthesis = resolveSynthesisDescriptorsForAsset(safe, colKey);
+        synthBits = [
+          synthesis?.summaryText,
+          synthesis?.attireText,
+          synthesis?.architectureText
+        ].filter(Boolean).map((s) => sanitizeLaw62(s));
+      } catch {
+        synthBits = [];
+      }
+    }
+
+    const segments = [
+      lead,
+      roleBits.length ? `${roleBits.join(' | ')}.` : '',
+      appearanceBits.length ? `${appearanceBits.join('. ')}.` : '',
+      summary && summary !== appearance ? `${summary}` : '',
+      eraText ? `Visual era: ${eraText}.` : '',
+      synthBits.length ? synthBits.join(' ') : ''
+    ].filter(Boolean);
+
+    return sanitizeLaw62(segments.join(' ').replace(/\s+/g, ' ').trim());
+  }
+
+  // Non-character assets (equipment_gear, vehicle_mecha, architecture_area)
   const rawDesc =
     safe.description ||
     safe.summary ||
@@ -409,15 +591,11 @@ export function buildAssetVisualPrompt({
     safe.content ||
     safe.mechanic ||
     '';
-  const cleanDesc = sanitizeLaw62(
-    String(rawDesc).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-  ).slice(0, 320);
+  const cleanDesc = cleanText(rawDesc, 320);
 
   let synthesis = null;
   try {
-    const colKey = String(sourceSystem).toLowerCase() === 'personafolio'
-      ? 'factions'
-      : String(categoryKey || safe.category || '').toLowerCase();
+    const colKey = String(categoryKey || safe.category || '').toLowerCase();
     synthesis = resolveSynthesisDescriptorsForAsset(safe, colKey);
   } catch {
     synthesis = null;
@@ -431,12 +609,10 @@ export function buildAssetVisualPrompt({
   if (safe.style) traits.push(`Architectural Style: ${safe.style}`);
   if (safe.domain) traits.push(`Domain: ${safe.domain}`);
   if (safe.propulsion) traits.push(`Propulsion: ${safe.propulsion}`);
-  if (safe['char-species']) traits.push(`Species: ${safe['char-species']}`);
   if (safe.clothing || safe['char-style']) traits.push(`Attire: ${safe.clothing || safe['char-style']}`);
   const techLevel = safe.tech_level ?? safe['tech-level'] ?? safe.tl;
-  if (techLevel !== undefined && techLevel !== null && techLevel !== '') traits.push(`TL ${techLevel}`);
-  const metaLevel = safe.meta_level ?? safe['meta-level'] ?? safe['magic-level'] ?? safe.ml;
-  if (metaLevel !== undefined && metaLevel !== null && metaLevel !== '') traits.push(`ML ${metaLevel}`);
+  const eraText = describeTechEra(techLevel);
+  if (eraText) traits.push(`Visual era: ${eraText}`);
 
   const synthBits = [
     synthesis?.summaryText,
@@ -448,8 +624,7 @@ export function buildAssetVisualPrompt({
     `${name} — ${profile.label}.`,
     cleanDesc,
     traits.length ? `${traits.join(' | ')}.` : '',
-    synthBits.length ? synthBits.join(' ') : '',
-    `Style (${styleObj.name}): ${styleObj.aiStyleGuidance || styleObj.renderingTokens}`
+    synthBits.length ? synthBits.join(' ') : ''
   ].filter(Boolean);
 
   return sanitizeLaw62(segments.join(' ').replace(/\s+/g, ' ').trim());
@@ -472,8 +647,14 @@ export function buildSlotConceptPrompt({
   const core = sanitizeLaw62(
     String(basePrompt || '').trim() || buildAssetVisualPrompt({ categoryKey, record, styleId })
   );
-  const framing = `View: ${slot.label} (${slot.aspectHint}). ${slot.guidance}`;
-  return sanitizeLaw62(`${core} ${framing} Rendering: ${styleObj.renderingTokens}`.replace(/\s+/g, ' ').trim());
+  const isTurnaround = slot.id !== 'detail';
+  const rendering = getTurnaroundRenderingTokens(styleObj, isTurnaround);
+  const avoidClause = buildSubjectAvoidClause(profile.id, record);
+  return sanitizeLaw62(
+    `${core} View: ${slot.label} (${slot.aspectHint}). ${slot.guidance} Style (${styleObj.name}): ${rendering}. ${avoidClause}`
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 /**
@@ -486,13 +667,20 @@ export function buildCloseupConceptPrompt({
   record = {},
   styleId = 'hifi_ink'
 } = {}) {
+  const profile = getVisualSlotsForAsset(categoryKey, record);
   const styleObj = getArtistStyleById(styleId) || ARTIST_STYLE_OPTIONS[0];
   const core = sanitizeLaw62(
     String(basePrompt || '').trim() || buildAssetVisualPrompt({ categoryKey, record, styleId })
   );
   const safeLabel = sanitizeLaw62(String(closeupLabel || 'Close-Up Detail').trim());
+  const rendering = getTurnaroundRenderingTokens(styleObj, false);
+  const avoidClause = buildSubjectAvoidClause(profile.id, record);
   const framing = `View: Macro Close-Up — ${safeLabel} (1:1). Crisp orthographic detail reference highlighting surface texture, seams, optics, insignia, and construction materials for 3D texturing & sculpting.`;
-  return sanitizeLaw62(`${core} ${framing} Rendering: ${styleObj.renderingTokens}`.replace(/\s+/g, ' ').trim());
+  return sanitizeLaw62(
+    `${core} ${framing} Style (${styleObj.name}): ${rendering}. ${avoidClause}`
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 /**
