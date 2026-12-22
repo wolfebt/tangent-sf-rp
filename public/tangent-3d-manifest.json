@@ -1,7 +1,7 @@
 {
   "schemaVersion": "tangent-3d-bridge-v1",
   "compendiumVersion": "v1.1-LAW-62",
-  "updatedAtUtc": "2026-12-22T17:25:07Z",
+  "updatedAtUtc": "2026-12-22T17:36:33Z",
   "entries": [
     {
       "canonicalId": "omnicortex:architecture:armory-module",
@@ -542,17 +542,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_dracon_dynasty_LOD2.fbx"
       ],
-      "lod0Triangles": 480,
+      "lod0Triangles": 436,
       "webGlbUrl": "/models-3d/prop_faction_dracon_dynasty.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_dracon_dynasty.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:45Z"
+      "updatedAtUtc": "2026-12-22T17:35:27Z"
     },
     {
       "canonicalId": "omnicortex:factions:faction-impyrium",
@@ -561,17 +561,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_impyrium_LOD2.fbx"
       ],
-      "lod0Triangles": 628,
+      "lod0Triangles": 500,
       "webGlbUrl": "/models-3d/prop_faction_impyrium.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_impyrium.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:45Z"
+      "updatedAtUtc": "2026-12-22T17:35:43Z"
     },
     {
       "canonicalId": "omnicortex:factions:faction-kitin-collective",
@@ -580,17 +580,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_kitin_collective_LOD2.fbx"
       ],
-      "lod0Triangles": 796,
+      "lod0Triangles": 404,
       "webGlbUrl": "/models-3d/prop_faction_kitin_collective.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_kitin_collective.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:45Z"
+      "updatedAtUtc": "2026-12-22T17:35:58Z"
     },
     {
       "canonicalId": "omnicortex:factions:faction-mekan",
@@ -599,17 +599,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_mekan_LOD2.fbx"
       ],
-      "lod0Triangles": 688,
+      "lod0Triangles": 304,
       "webGlbUrl": "/models-3d/prop_faction_mekan.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_mekan.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:46Z"
+      "updatedAtUtc": "2026-12-22T17:36:17Z"
     },
     {
       "canonicalId": "omnicortex:factions:faction-syndicate",
@@ -618,17 +618,17 @@
       "sourceSystem": "OmniCortex",
       "unityCategory": "SceneKit",
       "recommendedPipeline": "Blender Direct",
-      "assetQualityTier": "procedural_kitbash",
+      "assetQualityTier": "hero_sculpted",
       "primaryFbxPath": "Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD0.fbx",
       "fbxFiles": [
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD0.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD1.fbx",
         "D:/UNITY/Projects/SANDBOX/Assets/_Tangent/Art/Props/SceneKit/prop_faction_syndicate_LOD2.fbx"
       ],
-      "lod0Triangles": 448,
+      "lod0Triangles": 372,
       "webGlbUrl": "/models-3d/prop_faction_syndicate.glb",
       "briefPath": "C:/3D_Unity_Inbox/Briefs/Catalog/prop_faction_syndicate.3d-brief.json",
-      "updatedAtUtc": "2026-12-21T15:06:46Z"
+      "updatedAtUtc": "2026-12-22T17:36:33Z"
     },
     {
       "canonicalId": "omnicortex:mecha:armored-grav-gunship",
