@@ -8,6 +8,7 @@
  *   4. Duplicate const/let/import bindings in the same lexical block
  *   5. Conditional or loop-nested React Hook calls inside components/custom hooks
  *   6. Disallowed Konva imports (when --no-konva is active)
+ *   7. Disallowed inverted imports from src/components/VTT or src/components/Tactical into src/pages/Foundry/MapMaker
  */
 
 import fs from 'node:fs';
@@ -206,7 +207,38 @@ function scanHooksInConditionalOrLoop(node, inConditionalBranch, sf, issues, fil
  * Runs AST static lint checks against a single source file string.
  */
 export function lintSourceCode(code, filePath = 'input.jsx', options = {}) {
-  const { checkKonva = true } = options;
+  const { checkKonva = true, checkBoundaries = true } = options;
+  const normalizedFilePath = filePath.replace(/\\/g, '/');
+  const isSharedOrVtt =
+    normalizedFilePath.startsWith('src/components/VTT/') ||
+    normalizedFilePath.startsWith('src/components/Tactical/');
+  const checkMapMakerBoundary = (mod, node) => {
+    if (!checkBoundaries || !isSharedOrVtt) return;
+    if (!mod.startsWith('.')) {
+      if (mod.includes('pages/Foundry/MapMaker')) {
+        const loc = formatLocation(sf, node.getStart(sf));
+        issues.push({
+          filePath,
+          line: loc.line,
+          column: loc.column,
+          rule: 'no-vtt-mapmaker-import',
+          message: `Disallowed inverted import '${mod}' into pages/Foundry/MapMaker. Move shared tactical modules to src/components/Tactical/.`
+        });
+      }
+      return;
+    }
+    const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(normalizedFilePath), mod));
+    if (resolved.startsWith('src/pages/Foundry/MapMaker')) {
+      const loc = formatLocation(sf, node.getStart(sf));
+      issues.push({
+        filePath,
+        line: loc.line,
+        column: loc.column,
+        rule: 'no-vtt-mapmaker-import',
+        message: `Disallowed inverted import '${mod}' into '${resolved}'. Move shared tactical modules to src/components/Tactical/.`
+      });
+    }
+  };
   const sf = ts.createSourceFile(
     filePath,
     code,
@@ -232,9 +264,9 @@ export function lintSourceCode(code, filePath = 'input.jsx', options = {}) {
   checkBlockDuplicateBindings(sf.statements, sf, issues, filePath);
 
   const visit = (node) => {
-    if (checkKonva && ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
       const mod = node.moduleSpecifier.text;
-      if (mod === 'konva' || mod === 'react-konva' || mod.startsWith('konva/')) {
+      if (checkKonva && (mod === 'konva' || mod === 'react-konva' || mod.startsWith('konva/'))) {
         const loc = formatLocation(sf, node.getStart(sf));
         issues.push({
           filePath,
@@ -244,6 +276,16 @@ export function lintSourceCode(code, filePath = 'input.jsx', options = {}) {
           message: `Disallowed legacy Konva import '${mod}'. Use PixiJS v8 renderer modules instead.`
         });
       }
+      checkMapMakerBoundary(mod, node);
+    }
+
+    if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+      node.arguments.length >= 1 &&
+      ts.isStringLiteral(node.arguments[0])
+    ) {
+      checkMapMakerBoundary(node.arguments[0].text, node);
     }
 
     if (ts.isBlock(node)) {

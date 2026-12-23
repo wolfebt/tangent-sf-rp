@@ -28,7 +28,7 @@ import {
   getBiomeTextureUrl,
   generateLandmassGrid,
   convertGridToKonvaElements
-} from '../../src/pages/Foundry/MapMaker/map/landmassGenerator.js';
+} from '../../src/components/Tactical/constants/landmassGenerator.js';
 import { YjsProviderBridge } from '../../src/engine/network/YjsProviderBridge.ts';
 import { VttMultiplayerSyncService } from '../../src/services/vttMultiplayerSyncService.ts';
 

@@ -54,9 +54,9 @@ import SpatialAudio from '../../services/spatialAudioService';
 import { SENSOR_MODES } from '../../services/sensorVisionService.js';
 import { filterExpiredPings } from '../../services/mapPingService';
 import { useAssetUnitStore } from '../../engine/assets/assetUnitStore';
-import { DEFAULT_LAYERS } from '../../pages/Foundry/MapMaker/map/MapConstants';
+import { DEFAULT_LAYERS } from '../Tactical/constants/MapConstants';
 import { createDefaultAssetUnit } from '../../schemas/assetUnitSchema';
-import { useMapHistory } from '../../pages/Foundry/MapMaker/hooks/useMapHistory';
+import { useMapHistory } from '../Tactical/hooks/useMapHistory';
 
 // Map Maker Modals & Drawers
 import { StageModalsContainer } from './stage/StageModalsContainer';
@@ -73,8 +73,8 @@ import { useStagePointerTools } from './stage/useStagePointerTools';
 import { StageTopHudBar } from './stage/StageTopHudBar';
 import { StageTokenLayer } from './stage/StageTokenLayer';
 import { useMultiplayerCursors } from './hooks/useMultiplayerCursors';
-import { SelectedElementInspectorBar } from '../../pages/Foundry/MapMaker/map/SelectedElementInspectorBar';
-import { PlacedChunkInspectorBar } from '../../pages/Foundry/MapMaker/map/PlacedChunkInspectorBar';
+import { SelectedElementInspectorBar } from '../Tactical/inspectors/SelectedElementInspectorBar';
+import { PlacedChunkInspectorBar } from '../Tactical/inspectors/PlacedChunkInspectorBar';
 
 const SelectedElementInspector = SelectedElementInspectorBar as unknown as React.ComponentType<any>;
 const PlacedChunkInspector = PlacedChunkInspectorBar as unknown as React.ComponentType<any>;

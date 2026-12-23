@@ -78,8 +78,8 @@ export function parseNarrationSyntax(rawText: string = ''): ParsedNarrationLine 
 
   const speakerMatch = trimmed.match(/^([A-Za-z0-9 _.'-]{2,32}):\s+([\s\S]+)$/);
   if (speakerMatch) {
-    speaker = speakerMatch[1].trim();
-    body = speakerMatch[2].trim();
+    speaker = (speakerMatch[1] || '').trim();
+    body = (speakerMatch[2] || '').trim();
   }
 
   const segments: NarrationSegment[] = [];

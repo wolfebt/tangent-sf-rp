@@ -4,7 +4,7 @@ import { useDBM } from '../../../../context/DBMContext';
 import { useFolio } from '../../../../context/FolioContext';
 import { buildUnifiedAdeCatalog } from '../../../../utils/cortexAdeAssetBridge';
 import { AudioService } from '../../../../services/audioService';
-import DraggablePanel from './DraggablePanel';
+import DraggablePanel from '../../../../components/Tactical/panels/DraggablePanel';
 import { 
   BookOpen, Search, Sparkles, Plus, 
   MapPin, User, Shield, Swords, Gem, FileText, 

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SemanticZoneMask, SemanticFlag } from '../../src/engine/executor/SemanticZoneMask.ts';
 import { CollisionClearanceTester } from '../../src/engine/executor/CollisionClearanceTester.ts';
-import { MapContextAggregator } from '../../src/engine/ai/MapContextAggregator.ts';
 import { PCGExecutor } from '../../src/engine/executor/PCGExecutor.ts';
 import { PCGPromptAnalyzer } from '../../src/engine/executor/PCGPromptAnalyzer.ts';
 const mockCatalog = [
@@ -86,38 +85,6 @@ const mockCatalog = [
     }
   }
 ];
-
-test('MapContextAggregator - Aggregates rooms, zones, and doors into spatial prompt', () => {
-  const mask = new SemanticZoneMask(20, 20);
-  mask.fillRect(2, 2, 10, 10, SemanticFlag.FLOOR);
-  mask.setFlag(6, 2, SemanticFlag.DOORWAY);
-  mask.setFlag(4, 4, SemanticFlag.HAZARD);
-
-  const context = MapContextAggregator.aggregate({
-    width: 20,
-    height: 20,
-    theme: 'Cyber-Research Facility',
-    rooms: [
-      { id: 'room_med_lab', minCol: 2, minRow: 2, maxCol: 10, maxRow: 10, roomType: 'med_lab' }
-    ],
-    doors: [{ col: 6, row: 2, status: 'closed' }],
-    mask
-  });
-
-  assert.equal(context.map_dimensions[0], 20);
-  assert.equal(context.map_dimensions[1], 20);
-  assert.equal(context.totalRooms, 1);
-  assert.equal(context.rooms[0].id, 'room_med_lab');
-  assert.equal(context.rooms[0].connectedDoors.length, 1);
-  assert.equal(context.rooms[0].zoneSummary.hazardCells, 1);
-
-  const prompt = MapContextAggregator.buildSpatialPrompt(context, 'Add medical gear and consoles.');
-  assert.ok(prompt.includes('Cyber-Research Facility'));
-  assert.ok(prompt.includes('room_med_lab'));
-
-  const schema = MapContextAggregator.getStructuredResponseSchema();
-  assert.ok(schema.properties.execute_scripts);
-});
 
 test('CollisionClearanceTester - Detects boundary, wall, doorway, and frozen conflicts', () => {
   const mask = new SemanticZoneMask(15, 15);

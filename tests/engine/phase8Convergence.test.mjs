@@ -38,7 +38,7 @@ import {
   getLoadedImage,
   getImageCacheSize,
   clearImageCache
-} from '../../src/pages/Foundry/MapMaker/map/MapTextures.js';
+} from '../../src/components/Tactical/constants/MapTextures.js';
 import {
   computeVisibilityPolygon,
   isPointVisible

@@ -28,7 +28,7 @@ import {
 import {
   convertGridToMapElements,
   convertGridToKonvaElements
-} from '../../src/pages/Foundry/MapMaker/map/landmassGenerator.js';
+} from '../../src/components/Tactical/constants/landmassGenerator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

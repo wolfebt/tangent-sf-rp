@@ -31,7 +31,7 @@ vi.mock('../../../services/adeMediaStorageService', () => ({
   }))
 }));
 
-vi.mock('../MapMaker/map/AssetDrawingStudio', () => ({
+vi.mock('../../../components/Tactical/studios/AssetDrawingStudio', () => ({
   default: ({ label }) => <div data-testid="mock-drawing-studio">{label}</div>
 }));
 

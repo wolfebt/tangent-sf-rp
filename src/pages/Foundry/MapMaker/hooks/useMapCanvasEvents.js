@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import { getTextureUrlFromColor } from '../map/MapTextures';
+import { getTextureUrlFromColor } from '../../../../components/Tactical/constants/MapTextures';
 import { createWallSegment, WALL_TYPES } from '../../../../schemas/vttWallSchema.js';
 import { getHexCellAtPoint, snapPointToGrid } from '../map/gridGeometry';
 

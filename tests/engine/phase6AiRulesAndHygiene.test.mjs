@@ -41,7 +41,6 @@ import {
   buildStaticRulesPrefix,
   synthesizeSuperPrompt
 } from '../../src/services/superPromptSynthesizer.js';
-import { MapWallingProcessor } from '../../src/engine/ai/MapWallingProcessor.ts';
 import { extractNarrativeDeltas } from '../../src/services/cronicleService.js';
 
 import { sanitizeMapForSpectator } from '../../src/utils/spectatorSanitizer.js';
@@ -300,53 +299,9 @@ test('AI Pipeline Convergence: SSE tool parsing, AIME bare context, SuperPrompt 
     });
     assert.ok(synth.includes('Monomolecular cutter'));
 
-    // 4. MapWallingProcessor uses gemini-2.5-flash, attaches inlineData, and preserves 'window' walls
+    // 4. cronicleService defaults to gemini-2.5-flash and forwards model via preferredModel
     const capturedRequests = [];
     setInMemoryFirebaseIdToken('mock.firebase.jwt.token');
-    globalThis.fetch = async (url, init) => {
-      const body = JSON.parse(init.body);
-      capturedRequests.push({ url: String(url), body });
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({
-          candidates: [
-            {
-              content: {
-                parts: [
-                  {
-                    text: JSON.stringify({
-                      detectedWalls: [
-                        { x1: 0, y1: 0, x2: 1, y2: 0, type: 'solid' },
-                        { x1: 0.2, y1: 0.5, x2: 0.4, y2: 0.5, type: 'window' },
-                        { x1: 0.5, y1: 0.5, x2: 0.6, y2: 0.5, type: 'door' }
-                      ]
-                    })
-                  }
-                ]
-              }
-            }
-          ]
-        })
-      };
-    };
-
-    const wallRes = await MapWallingProcessor.processMapWalling({
-      imageUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
-      imageWidth: 1000,
-      imageHeight: 1000
-    });
-    assert.equal(wallRes.success, true);
-    assert.equal(capturedRequests[0].body.model, 'gemini-2.5-flash');
-    const sentParts = capturedRequests[0].body.contents[0].parts;
-    assert.ok(sentParts.some((p) => p.inlineData?.mimeType === 'image/png'));
-    const windowWall = wallRes.walls.find((w) => w.wallType === 'window');
-    assert.ok(windowWall, 'Window wallType must be preserved');
-    assert.equal(windowWall.blocksLight, false);
-    assert.equal(windowWall.blocksMovement, true);
-
-    // 5. cronicleService defaults to gemini-2.5-flash and forwards model via preferredModel
-    capturedRequests.length = 0;
     globalThis.fetch = async (_url, init) => {
       capturedRequests.push(JSON.parse(init.body));
       return {

@@ -122,7 +122,7 @@ vi.mock('../StoryModule/workspaces/VisualStoryGraph', () => ({
   default: () => <div data-testid="visual-story-graph" />
 }));
 
-vi.mock('../MapMaker/map/DraggablePanel', () => ({
+vi.mock('../../../components/Tactical/panels/DraggablePanel', () => ({
   default: ({ title, children }) => (
     <div data-testid="draggable-panel">
       <div>{title}</div>

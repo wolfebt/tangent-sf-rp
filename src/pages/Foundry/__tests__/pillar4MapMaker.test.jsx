@@ -188,7 +188,7 @@ vi.mock('./MapTextures', () => ({
   getLoadedImage: (src) => ({ complete: true, naturalWidth: 64, width: 64, src })
 }));
 
-vi.mock('../MapMaker/map/MapTextures', async (importOriginal) => {
+vi.mock('../../../components/Tactical/constants/MapTextures', async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,
@@ -253,13 +253,13 @@ vi.mock('../MapMaker/map/VttCommandDrawer', () => ({
 
 import MapMaker from '../MapMaker/MapMaker';
 import { useMapCanvasEvents } from '../MapMaker/hooks/useMapCanvasEvents';
-import { useMapHistory } from '../MapMaker/hooks/useMapHistory';
+import { useMapHistory } from '../../../components/Tactical/hooks/useMapHistory';
 import {
   requestPixiTexture,
   getPixiTextureCacheSize,
   clearPixiTextureCache
 } from '../MapMaker/pixi/mapMakerPixiHelpers';
-import { UvttImportModal } from '../MapMaker/map/UvttImportModal';
+import { UvttImportModal } from '../../../components/Tactical/modals/UvttImportModal';
 import { VttExportTab } from '../MapMaker/components/VttExportTab';
 import { MapMaker3DPreviewModal } from '../MapMaker/components/MapMaker3DPreviewModal';
 import { PlayerSpectatorView } from '../MapMaker/PlayerSpectatorView';

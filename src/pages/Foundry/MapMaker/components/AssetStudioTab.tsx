@@ -31,7 +31,7 @@ import { AssetSearchFilterBar } from '../../../../components/VTT/tree/AssetSearc
 import { AssetIngestionModal } from '../../../../components/VTT/ingestion/AssetIngestionModal';
 import { SpriteSheetCutterModal } from '../../../../components/VTT/ingestion/SpriteSheetCutterModal';
 import { AssetStudioModal } from '../../../../components/VTT/studio/AssetStudioModal';
-import AssetDrawingStudio from '../map/AssetDrawingStudio';
+import AssetDrawingStudio from '../../../../components/Tactical/studios/AssetDrawingStudio';
 import { TileSynthesizerModal } from './TileSynthesizerModal';
 import { TangentPackager } from '../../../../engine/assets/TangentPackager';
 import { uploadAdeImageAsset } from '../../../../services/adeMediaStorageService';

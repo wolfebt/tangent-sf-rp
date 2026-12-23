@@ -115,7 +115,7 @@ export function parseSceneMetersJsonBlock(
 ): SceneMeterDelta[] | Record<string, number | string> | null {
   if (!rawText || typeof rawText !== 'string') return null;
   const tagMatch = rawText.match(/\[SCENE_METERS_JSON\]([\s\S]*?)\[\/SCENE_METERS_JSON\]/i);
-  const candidate = (tagMatch ? tagMatch[1] : rawText)
+  const candidate = (tagMatch ? (tagMatch[1] || '') : rawText)
     .replace(/```json/gi, '')
     .replace(/```/g, '')
     .trim();

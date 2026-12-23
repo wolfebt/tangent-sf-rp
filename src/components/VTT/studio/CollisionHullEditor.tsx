@@ -103,7 +103,7 @@ export const CollisionHullEditor: React.FC<CollisionHullEditorProps> = ({
   };
 
   const handleReset = () => {
-    onChange(HULL_PRESETS.Box);
+    onChange(HULL_PRESETS.Box!);
     setSelectedIndex(null);
   };
 

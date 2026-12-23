@@ -90,7 +90,7 @@ vi.mock('../../../services/uvttImportService', () => ({
   }))
 }));
 
-vi.mock('../MapMaker/map/DraggablePanel', () => ({
+vi.mock('../../../components/Tactical/panels/DraggablePanel', () => ({
   default: ({ children, className }) => <div className={className}>{children}</div>
 }));
 
@@ -100,9 +100,9 @@ vi.mock('../../../components/StoryFoundry/ArtistHubModal', () => ({
 
 import MapToolbar from '../MapMaker/map/MapToolbar';
 import { useMapCanvasEvents } from '../MapMaker/hooks/useMapCanvasEvents';
-import { SelectedElementInspectorBar } from '../MapMaker/map/SelectedElementInspectorBar';
-import { MapUnderlayCalibrationModal } from '../MapMaker/map/MapUnderlayCalibrationModal';
-import { UvttImportModal } from '../MapMaker/map/UvttImportModal';
+import { SelectedElementInspectorBar } from '../../../components/Tactical/inspectors/SelectedElementInspectorBar';
+import { MapUnderlayCalibrationModal } from '../../../components/Tactical/modals/MapUnderlayCalibrationModal';
+import { UvttImportModal } from '../../../components/Tactical/modals/UvttImportModal';
 import MapKeyPanel from '../MapMaker/map/MapKeyPanel';
 import { uploadAdeImageAsset } from '../../../services/adeMediaStorageService';
 

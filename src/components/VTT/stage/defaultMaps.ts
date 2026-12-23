@@ -6,7 +6,7 @@
  */
 
 import { v4 as uuidv4 } from 'uuid';
-import { DEFAULT_LAYERS } from '../../../pages/Foundry/MapMaker/map/MapConstants.js';
+import { DEFAULT_LAYERS } from '../../Tactical/constants/MapConstants.js';
 
 export interface CreateBlankCanvasOptions {
   id?: string;

@@ -331,7 +331,7 @@ export class AssetIngestionPipeline {
       return { success: false, error: validation.error?.message || 'Failed schema validation.' };
     }
 
-    return { success: true, asset: validation.data };
+    return validation.data ? { success: true, asset: validation.data } : { success: false, error: 'Missing validated asset payload.' };
   }
 
   /**
@@ -353,8 +353,7 @@ export class AssetIngestionPipeline {
         category,
         treePath,
         tags: [...tags, 'sliced_frame'],
-        imageDataUrl: frame.dataUrl,
-        thumbnailUrl: frame.dataUrl
+        ...(frame.dataUrl !== undefined ? { imageDataUrl: frame.dataUrl, thumbnailUrl: frame.dataUrl } : {})
       });
 
       if (result.success && result.asset) {

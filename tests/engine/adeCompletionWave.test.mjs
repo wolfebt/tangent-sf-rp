@@ -15,7 +15,7 @@ import {
   applyStarshipSymmetryAndTheme,
   applyMiningBranchesAndRails,
   applyOutpostPerimeterWall
-} from '../../src/pages/Foundry/MapMaker/components/pcgGridHelpers.ts';
+} from '../../src/components/Tactical/studios/pcgGridHelpers.ts';
 import * as cortexBridge from '../../src/utils/cortexAdeAssetBridge.js';
 import {
   sanitizeScenarioForOperator,

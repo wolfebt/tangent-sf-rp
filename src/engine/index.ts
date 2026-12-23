@@ -71,7 +71,6 @@ export { SemanticZoneMask, SemanticFlag } from './executor/SemanticZoneMask.ts';
 export { CollisionClearanceTester } from './executor/CollisionClearanceTester.ts';
 export { PCGExecutor } from './executor/PCGExecutor.ts';
 export { PCGPromptAnalyzer } from './executor/PCGPromptAnalyzer.ts';
-export { MapContextAggregator } from './ai/MapContextAggregator.ts';
 
 // Stage 5: Tangent SF RP Rules Execution & Damage Pipelines
 export { CharacterBuilder, MECHANICS_DB } from './rules/CharacterBuilder.ts';
@@ -127,8 +126,6 @@ export { AimeAgent, AimeNarrativeAgent } from './ai/AimeAgent.ts';
 export type { GroundingContext, ChatMessage } from './ai/AimeAgent.ts';
 export { DBMFunctionRegistry } from './ai/DBMFunctionRegistry.ts';
 export type { FunctionCallDefinition, ToolCallInvocation } from './ai/DBMFunctionRegistry.ts';
-export { MapWallingProcessor } from './ai/MapWallingProcessor.ts';
-export type { AutoWallRequest, DetectedWall, AutoWallResponse } from './ai/MapWallingProcessor.ts';
 
 // Stage 9: Publishing Compilers, VTT Packagers & Exporters
 export { PagedPdfCompiler } from './compilers/PagedPdfCompiler.ts';

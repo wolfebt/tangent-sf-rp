@@ -131,7 +131,7 @@ export function createTurnTree(
 }
 
 export function getActiveBranch(tree: TurnTreeState): StoryBranch {
-  return tree.branches[tree.activeBranchId] || Object.values(tree.branches)[0];
+  return tree.branches[tree.activeBranchId] || Object.values(tree.branches)[0]!;
 }
 
 export function getActiveTimeline(tree: TurnTreeState): StoryTurn[] {

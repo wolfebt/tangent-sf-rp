@@ -13,7 +13,7 @@ import {
   type SceneLightSource
 } from '../../../engine/vision/LightSourceManager';
 import { BIOME_OPTIONS, type PaletteItem } from '../designToolTypes';
-import { MASTER_TERRAINS } from '../../../pages/Foundry/MapMaker/map/MapConstants.js';
+import { MASTER_TERRAINS } from '../../Tactical/constants/MapConstants.js';
 import { createSceneRegion, type SceneRegionTriggerType } from '../../../engine/cartography/SceneRegionManager';
 import { AudioService } from '../../../services/audioService';
 import { evaluateTrapTriggers } from '../../../services/reactiveVttService';

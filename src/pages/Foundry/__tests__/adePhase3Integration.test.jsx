@@ -147,7 +147,7 @@ vi.mock('../ElementForge/EditElementModal', () => ({
 import AimeThreeTierStack from '../ElementForge/components/AimeThreeTierStack.jsx';
 import { SelectivePrintModal } from '../../../components/StoryFoundry/SelectivePrintModal.jsx';
 import StoryWeaver from '../StoryModule/workspaces/StoryWeaver.jsx';
-import InteractiveObjectModal from '../MapMaker/map/InteractiveObjectModal.jsx';
+import InteractiveObjectModal from '../../../components/Tactical/modals/InteractiveObjectModal.jsx';
 import { StoryElementModal } from '../MapMaker/map/StoryElementModal.jsx';
 import { useStageLighting } from '../../../components/VTT/stage/useStageLighting';
 import ModuleMissionControl from '../Dashboard/ModuleMissionControl.jsx';

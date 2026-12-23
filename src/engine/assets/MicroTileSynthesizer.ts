@@ -1421,7 +1421,7 @@ export function synthesizeTileSvgDataUrl(
             [x + w - rOffset, y + h - rOffset]
           ]) {
             body.push(
-              `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="1.6" fill="${ink}"/>`
+              `<circle cx="${(rx ?? 0).toFixed(1)}" cy="${(ry ?? 0).toFixed(1)}" r="1.6" fill="${ink}"/>`
             );
           }
         }
@@ -1661,22 +1661,22 @@ function renderTileToCanvas(
           continue;
         }
         isContourBorder = maskEval.isContourEdge;
-      } else if (isDecal && heightMap[idx] <= 0.02) {
+      } else if (isDecal && (heightMap[idx] ?? 0) <= 0.02) {
         data[pIdx + 3] = 0;
         continue;
       }
 
-      const h = heightMap[idx];
-      const seamDist = seamDistMap[idx];
+      const h = heightMap[idx] ?? 0;
+      const seamDist = seamDistMap[idx] ?? 0;
       const fbm = sampleToroidalFbm(u, v, scale * 3, 2, recipe.seed + 99);
 
       // Toroidal finite-difference surface gradient for top-left 45-deg zenithal light
-      const dhdx = heightMap[y * size + xNext] - heightMap[y * size + xPrev];
-      const dhdy = heightMap[yNext * size + x] - heightMap[yPrev * size + x];
+      const dhdx = (heightMap[y * size + xNext] ?? 0) - (heightMap[y * size + xPrev] ?? 0);
+      const dhdy = (heightMap[yNext * size + x] ?? 0) - (heightMap[yPrev * size + x] ?? 0);
       const lightDot = (-dhdx - dhdy) * 2.8 * bevel;
 
       // Base chroma mix between primary and secondary
-      const cellTint = ((cellIdMap[idx] * 2654435761) >>> 0) / 4294967296;
+      const cellTint = (((cellIdMap[idx] ?? 0) * 2654435761) >>> 0) / 4294967296;
       const baseMix = Math.max(0, Math.min(1, h * 0.65 + cellTint * 0.25 + (fbm - 0.5) * weather * 0.4));
 
       let r = lerp(colPrimary.r, colSecondary.r, baseMix);
@@ -1795,7 +1795,7 @@ export function synthesizeAutoTileAtlas4Bit(
     for (let mask = 0; mask < 16; mask++) {
       variants.push(synthesizeTileSvgDataUrl(subRecipe, mask));
     }
-    return { atlasDataUrl: variants[15], variants };
+    return { atlasDataUrl: variants[15] || '', variants };
   }
 
   const atlasSize = cellPx * 4;
@@ -1819,7 +1819,7 @@ export function synthesizeAutoTileAtlas4Bit(
   }
 
   if (!atlasCtx) {
-    return { atlasDataUrl: variants[15], variants };
+    return { atlasDataUrl: variants[15] || '', variants };
   }
 
   return {

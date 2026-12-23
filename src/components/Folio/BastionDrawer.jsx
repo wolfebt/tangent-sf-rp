@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { useLocation } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import DraggablePanel from '../../pages/Foundry/MapMaker/map/DraggablePanel';
+import DraggablePanel from '../Tactical/panels/DraggablePanel';
 import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useDBM } from '../../context/DBMContext';
 import { useCampaign } from '../../context/CampaignContext';

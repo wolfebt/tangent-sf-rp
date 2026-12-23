@@ -846,7 +846,7 @@ export class DBMFunctionRegistryService {
 
         const itemCreditValue = calculateCreditValue(itemCr, { hasFlaw, microMod });
         const characterWealthValue = calculateCreditValue(effectiveWs);
-        const tierInfo = getComplexityTierV6(itemCr);
+        const tierInfo = getComplexityTierV6(itemCr) ?? { label: `CR ${itemCr}`, benchmarkCr: itemCr };
         const isAutoBuy = itemCr <= effectiveWs;
         const liquidityGapCredits = isAutoBuy ? 0 : Math.max(0, itemCreditValue - characterWealthValue);
         const pristineMaterialCredits = Math.round(itemCreditValue * 0.5);

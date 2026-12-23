@@ -1,14 +1,14 @@
 import React from 'react';
-import { PcgAiStudioTab } from '../../../pages/Foundry/MapMaker/components/PcgAiStudioTab';
-import { UvttImportModal } from '../../../pages/Foundry/MapMaker/map/UvttImportModal.jsx';
-import MapAssetManagerModal from '../../../pages/Foundry/MapMaker/map/MapAssetManagerModal.jsx';
-import MapUnderlayCalibrationModal from '../../../pages/Foundry/MapMaker/map/MapUnderlayCalibrationModal.jsx';
-import { FolioHeroTokenDrawer } from '../../../pages/Foundry/MapMaker/map/FolioHeroTokenDrawer.jsx';
-import { OmnicortexAssetDrawer } from '../../../pages/Foundry/MapMaker/map/OmnicortexAssetDrawer.jsx';
-import InteractiveObjectModal from '../../../pages/Foundry/MapMaker/map/InteractiveObjectModal.jsx';
-import HazmatVolumeManagerModal from '../../../pages/Foundry/MapMaker/map/HazmatVolumeManagerModal.jsx';
-import MapLayersPanel from '../../../pages/Foundry/MapMaker/map/MapLayersPanel.jsx';
-import { DEFAULT_LAYERS } from '../../../pages/Foundry/MapMaker/map/MapConstants';
+import { PcgAiStudioTab } from '../../Tactical/studios/PcgAiStudioTab';
+import { UvttImportModal } from '../../Tactical/modals/UvttImportModal.jsx';
+import MapAssetManagerModal from '../../Tactical/modals/MapAssetManagerModal.jsx';
+import MapUnderlayCalibrationModal from '../../Tactical/modals/MapUnderlayCalibrationModal.jsx';
+import { FolioHeroTokenDrawer } from '../../Tactical/drawers/FolioHeroTokenDrawer.jsx';
+import { OmnicortexAssetDrawer } from '../../Tactical/drawers/OmnicortexAssetDrawer.jsx';
+import InteractiveObjectModal from '../../Tactical/modals/InteractiveObjectModal.jsx';
+import HazmatVolumeManagerModal from '../../Tactical/modals/HazmatVolumeManagerModal.jsx';
+import MapLayersPanel from '../../Tactical/panels/MapLayersPanel.jsx';
+import { DEFAULT_LAYERS } from '../../Tactical/constants/MapConstants';
 import { useAuth } from '../../../context/AuthContext';
 import { useEngineStore } from '../../../engine/state/VolatileSharder.ts';
 import { getVttMultiplayerSync } from '../../../services/vttMultiplayerSyncService';
@@ -19,7 +19,7 @@ import { SpriteSheetCutterModal } from '../ingestion/SpriteSheetCutterModal';
 import type { AssetUnit } from '../../../schemas/assetUnitSchema';
 
 const LazyChunkStudioModal = React.lazy(() =>
-  import('../../../pages/Foundry/MapMaker/components/ChunkStudioModal')
+  import('../../Tactical/studios/ChunkStudioModal')
 );
 
 export interface StageModalsContainerProps {

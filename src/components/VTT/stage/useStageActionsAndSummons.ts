@@ -24,7 +24,7 @@ import { AudioService } from '../../../services/audioService';
 import { createTacticalPing } from '../../../services/mapPingService';
 import { getVttMultiplayerSync } from '../../../services/vttMultiplayerSyncService';
 import { expandWallsForGeometry, createWallSegment, WALL_TYPES, DOOR_STATES } from '../../../schemas/vttWallSchema.js';
-import { DEFAULT_LAYERS } from '../../../pages/Foundry/MapMaker/map/MapConstants';
+import { DEFAULT_LAYERS } from '../../Tactical/constants/MapConstants';
 import { VttEventBus } from '../../../utils/vttEventBus';
 import { disarmTrap, TRAP_TYPES } from '../../../services/reactiveVttService';
 import { executeStageAiDecision } from './stageAiDecisionExecutor';

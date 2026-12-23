@@ -6,8 +6,8 @@
  */
 
 import { drawSquareGridOnCanvas, drawHexGridOnCanvas } from '../map/gridGeometry.js';
-import { getLoadedImage, getTextureUrlFromColor } from '../map/MapTextures.js';
-import { getBiomeTextureUrl } from '../map/landmassGenerator.js';
+import { getLoadedImage, getTextureUrlFromColor } from '../../../../components/Tactical/constants/MapTextures.js';
+import { getBiomeTextureUrl } from '../../../../components/Tactical/constants/landmassGenerator.js';
 import {
   CONDITION_COLORS,
   computeWallStrokeStyle,

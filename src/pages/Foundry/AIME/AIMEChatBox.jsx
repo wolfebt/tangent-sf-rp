@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import DraggablePanel from '../MapMaker/map/DraggablePanel';
+import DraggablePanel from '../../../components/Tactical/panels/DraggablePanel';
 import { streamChatContent, parseRollCommand, formatCronicleContextForAIME } from '../../../services/aimeService';
 import { useStory } from '../../../context/CampaignContext';
 import { useConfirm } from '../../../context/ConfirmContext';

@@ -10,8 +10,8 @@ import { clearPixiContainer } from '../../../../components/VTT/utils/pixiCleanup
 import { applyAssetCustomizationToPixiSprite } from '../../../../engine/canvas/AssetCustomizerShader.ts';
 import { AudioService } from '../../../../services/audioService';
 import { WALL_TYPES, DOOR_STATES } from '../../../../schemas/vttWallSchema.js';
-import { getBiomeTextureUrl } from '../map/landmassGenerator.js';
-import { getTextureUrlFromColor } from '../map/MapTextures.js';
+import { getBiomeTextureUrl } from '../../../../components/Tactical/constants/landmassGenerator.js';
+import { getTextureUrlFromColor } from '../../../../components/Tactical/constants/MapTextures.js';
 import {
   CONDITION_COLORS,
   parseHexColor,

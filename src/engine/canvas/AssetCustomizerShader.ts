@@ -64,7 +64,7 @@ export function buildCssFilterFromCustomization(
 
   return {
     filter: `hue-rotate(${hue}deg) saturate(${sat}) brightness(${bri}) contrast(${con})`,
-    tintOverlay: tint !== '#ffffff' && tint !== '#fff' ? `${customization.tintColor}33` : undefined
+    ...(tint !== '#ffffff' && tint !== '#fff' ? { tintOverlay: `${customization.tintColor}33` } : {})
   };
 }
 

@@ -165,7 +165,7 @@ export const PassengerNodePlacer: React.FC<PassengerNodePlacerProps> = ({
                 >
                   {seatsHere.length > 0 && (
                     <span className="px-1 rounded bg-cyan-900/90 border border-cyan-400/60 font-bold uppercase">
-                      {seatsHere[0].role.slice(0, 3)}
+                      {seatsHere[0]!.role.slice(0, 3)}
                       {seatsHere.length > 1 ? `+${seatsHere.length - 1}` : ''}
                     </span>
                   )}

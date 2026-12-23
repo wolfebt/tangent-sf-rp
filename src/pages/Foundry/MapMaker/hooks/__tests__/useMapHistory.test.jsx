@@ -5,7 +5,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useMapHistory } from '../useMapHistory.js';
+import { useMapHistory } from '../../../../../components/Tactical/hooks/useMapHistory.js';
 
 describe('useMapHistory Hook — Undo/Redo Stack & Keyboard Shortcuts', () => {
   const createProps = (overrides = {}) => ({

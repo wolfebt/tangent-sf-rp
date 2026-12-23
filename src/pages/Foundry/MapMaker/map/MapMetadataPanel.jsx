@@ -1,6 +1,6 @@
 import React from 'react';
-import { MAP_TYPES, SCALE_METADATA_SCHEMAS } from './MapConstants';
-import DraggablePanel from './DraggablePanel';
+import { MAP_TYPES, SCALE_METADATA_SCHEMAS } from '../../../../components/Tactical/constants/MapConstants';
+import DraggablePanel from '../../../../components/Tactical/panels/DraggablePanel';
 
 const MapMetadataPanel = ({
   showPanel,

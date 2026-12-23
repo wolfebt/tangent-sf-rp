@@ -308,7 +308,7 @@ import { SelectivePrintModal } from '../../../components/StoryFoundry/SelectiveP
 import { VttCompilerModal } from '../../../components/StoryFoundry/VttCompilerModal';
 import CronicleDeckModal from '../../../components/StoryFoundry/Cronicle/CronicleDeckModal';
 import { VttModuleCompiler } from '../../../services/vttModuleCompilerService';
-import { ArchitectToolOptionsPanels } from '../MapMaker/map/console/ArchitectToolOptionsPanels';
+import { ArchitectToolOptionsPanels } from '../../../components/Tactical/rails/console/ArchitectToolOptionsPanels';
 import { useMultiplayerCursors } from '../../../components/VTT/hooks/useMultiplayerCursors';
 
 describe('Wave 4: UX Consolidation & Chrome De-Bloat', () => {

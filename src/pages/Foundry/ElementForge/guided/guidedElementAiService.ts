@@ -189,7 +189,7 @@ Return a JSON object populating each trait concisely (1–3 crisp, sensory-rich 
       },
       enforceJson: true,
       responseSchema,
-      signal
+      ...(signal ? { signal } : {})
     });
 
     if (signal?.aborted) {
@@ -301,7 +301,7 @@ Output Format: Provide structured markdown with rich sections, atmospheric read-
     customCatalog: catalog
   };
 
-  const text = await callAimeGenerate({ prompt, context, signal });
+  const text = await callAimeGenerate({ prompt, context, ...(signal ? { signal } : {}) });
   if (signal?.aborted) {
     throw new DOMException('Blueprint synthesis aborted', 'AbortError');
   }

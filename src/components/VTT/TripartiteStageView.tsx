@@ -25,9 +25,9 @@ import { ModuleCatalogPanel } from './catalog/ModuleCatalogPanel';
 import { ADEScenarioStageDrawer } from './stage/ADEScenarioStageDrawer';
 import VttModuleIngestionModal from './VttModuleIngestionModal';
 import { StageSettingsModal } from './stage/StageSettingsModal';
-import { OperativeCockpitRail } from '../../pages/Foundry/MapMaker/map/OperativeCockpitRail';
-import { ArchitectConsoleRail } from '../../pages/Foundry/MapMaker/map/ArchitectConsoleRail';
-import { DEFAULT_LAYERS } from '../../pages/Foundry/MapMaker/map/MapConstants';
+import { OperativeCockpitRail } from '../Tactical/rails/OperativeCockpitRail';
+import { ArchitectConsoleRail } from '../Tactical/rails/ArchitectConsoleRail';
+import { DEFAULT_LAYERS } from '../Tactical/constants/MapConstants';
 import { adeElementToStageToken, adeElementToInteractiveObject } from '../../utils/storyAssetAdapter';
 import { getStarterMapsCollection } from './stage/defaultMaps';
 

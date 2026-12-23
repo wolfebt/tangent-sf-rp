@@ -267,8 +267,8 @@ vi.mock('../MapMaker/ChunkToolDrawerContent', () => ({
 }));
 
 import { computeRulerPaceStats } from '../MapMaker/pixi/mapMakerPixiHelpers';
-import { useMapHistory } from '../MapMaker/hooks/useMapHistory';
-import { ArchitectToolOptionsPanels } from '../MapMaker/map/console/ArchitectToolOptionsPanels';
+import { useMapHistory } from '../../../components/Tactical/hooks/useMapHistory';
+import { ArchitectToolOptionsPanels } from '../../../components/Tactical/rails/console/ArchitectToolOptionsPanels';
 import { GlobalHUD } from '../../../components/Layout/GlobalHUD';
 import { CreateScenarioModal } from '../StoryModule/CreateScenarioModal';
 import { SelectivePrintModal } from '../../../components/StoryFoundry/SelectivePrintModal';

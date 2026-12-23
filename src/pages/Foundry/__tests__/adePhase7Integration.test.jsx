@@ -41,13 +41,13 @@ vi.mock('../../../components/Folio/views/TacticalPlayView', () => ({
   TacticalPlayView: () => <div data-testid="mock-tactical-play-view" />
 }));
 
-vi.mock('../MapMaker/map/ArchitectAssetCockpit', () => ({
+vi.mock('../../../components/Tactical/rails/ArchitectAssetCockpit', () => ({
   default: () => <div data-testid="mock-architect-asset-cockpit" />
 }));
 
 import { SpriteSheetCutterModal } from '../../../components/VTT/ingestion/SpriteSheetCutterModal';
-import DraggablePanel from '../MapMaker/map/DraggablePanel.jsx';
-import OperativeCockpitRail from '../MapMaker/map/OperativeCockpitRail.jsx';
+import DraggablePanel from '../../../components/Tactical/panels/DraggablePanel.jsx';
+import OperativeCockpitRail from '../../../components/Tactical/rails/OperativeCockpitRail.jsx';
 
 describe('ADE Phase 7 P0 UI Stabilization Suite', () => {
   beforeEach(() => {

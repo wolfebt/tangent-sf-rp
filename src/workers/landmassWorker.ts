@@ -3,7 +3,7 @@
  * @description Off-thread Web Worker for heavy procedural planetary landmass generation.
  */
 
-import { generateLandmassGrid } from '../pages/Foundry/MapMaker/map/landmassGenerator.js';
+import { generateLandmassGrid } from '../components/Tactical/constants/landmassGenerator.js';
 
 export interface LandmassWorkerRequest {
   id: string;

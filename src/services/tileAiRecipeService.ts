@@ -56,7 +56,7 @@ export function parsePromptToTileRecipeSync(
 
   // 1. Start from the closest canonical preset or provided baseRecipe
   let matchedPreset: TileSynthesisRecipe =
-    baseRecipe || HIFI_CHROMA_TILE_PRESETS[0];
+    baseRecipe || HIFI_CHROMA_TILE_PRESETS[0]!;
 
   if (/grate|grating|catwalk|mesh|sub-?floor|conduit/i.test(lower)) {
     matchedPreset =
@@ -398,7 +398,9 @@ export async function synthesizeTileRecipeFromPrompt(
         irregularity: clampFinite(rawGeom.irregularity, 0, 1, baseline.geometry.irregularity),
         bevelDepth: clampFinite(rawGeom.bevelDepth, 0, 1, baseline.geometry.bevelDepth),
         gapWidth: clampFinite(rawGeom.gapWidth, 0, 16, baseline.geometry.gapWidth),
-        transparentBg: rawGeom.transparentBg !== undefined ? Boolean(rawGeom.transparentBg) : baseline.geometry.transparentBg
+        ...(rawGeom.transparentBg !== undefined
+          ? { transparentBg: Boolean(rawGeom.transparentBg) }
+          : (baseline.geometry.transparentBg !== undefined ? { transparentBg: baseline.geometry.transparentBg } : {}))
       },
       ligneClaire: {
         ...baseline.ligneClaire,

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { MASTER_TERRAINS } from './MapConstants';
-import DraggablePanel from './DraggablePanel';
+import { MASTER_TERRAINS } from '../../../../components/Tactical/constants/MapConstants';
+import DraggablePanel from '../../../../components/Tactical/panels/DraggablePanel';
 
 const MapKeyPanel = ({
   showKeyPanel, setShowKeyPanel,

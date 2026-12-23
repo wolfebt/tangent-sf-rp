@@ -74,7 +74,7 @@ export const ShaderTintCustomizer: React.FC<ShaderTintCustomizerProps> = ({
         </span>
         <button
           type="button"
-          onClick={() => applyPreset(PRESET_TINTS[0])}
+          onClick={() => PRESET_TINTS[0] && applyPreset(PRESET_TINTS[0])}
           className="flex items-center space-x-1 text-[10px] text-slate-400 hover:text-slate-200"
         >
           <RefreshCw className="w-3 h-3" />

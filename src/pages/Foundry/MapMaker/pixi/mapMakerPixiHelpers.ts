@@ -6,7 +6,7 @@
  */
 
 import { Graphics, Texture, type Rectangle } from 'pixi.js';
-import { getLoadedImage } from '../map/MapTextures.js';
+import { getLoadedImage } from '../../../../components/Tactical/constants/MapTextures.js';
 import { computeVisibleGridBounds } from '../map/gridGeometry.js';
 import { WALL_TYPES, DOOR_STATES, tessellateBezierWall } from '../../../../schemas/vttWallSchema.js';
 

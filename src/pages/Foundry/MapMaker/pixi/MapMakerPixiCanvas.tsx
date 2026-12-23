@@ -498,7 +498,7 @@ export const MapMakerPixiCanvas = React.forwardRef<MapMakerStageHandle, MapMaker
     activePings,
     rulerWaypoints,
     rulerPointer,
-    rulerSelectedPace,
+    ...(rulerSelectedPace !== undefined ? { rulerSelectedPace } : {}),
     liveDragPreview,
     activeStrokePreview,
     chunkGhostPreviewData,

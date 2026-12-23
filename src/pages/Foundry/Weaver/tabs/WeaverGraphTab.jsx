@@ -48,6 +48,12 @@ import {
   computeIntelligentAssetLayout,
   computeAssetGraphBounds
 } from './assetGraphUtils';
+import { WeaverGraphToolbar } from './graph/WeaverGraphToolbar';
+import { WeaverGraphCatalogTray } from './graph/WeaverGraphCatalogTray';
+import { WeaverGraphSuggestionsPopover } from './graph/WeaverGraphSuggestionsPopover';
+import { WeaverGraphEdgeQuickBar } from './graph/WeaverGraphEdgeQuickBar';
+import { WeaverGraphInspector } from './graph/WeaverGraphInspector';
+import { WeaverGraphLinkModal } from './graph/WeaverGraphLinkModal';
 
 const CONNECTED_SCOPE_SOFT_CAP = 36;
 
@@ -1100,201 +1106,29 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
 
   return (
     <div className="flex-1 h-full w-full bg-[#070b13] flex flex-col overflow-hidden font-mono text-slate-100 select-none">
-      {/* ── SINGLE-ROW UNIFIED GRAPH STUDIO TOOLBAR ── */}
-      <div className="h-11 px-3 bg-[#0a0f1d] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-20 text-xs overflow-x-auto no-scrollbar">
-        {/* Left: Compact Studio Title + Mode Switcher */}
-        <div className="flex items-center gap-2 shrink-0">
-          <div
-            className={`p-1 rounded-lg border shrink-0 ${
-              graphMode === 'assets'
-                ? 'bg-emerald-950/80 border-emerald-500/40 text-emerald-400'
-                : 'bg-cyan-950/80 border-cyan-500/40 text-cyan-400'
-            }`}
-          >
-            {graphMode === 'assets' ? <Network size={14} /> : <GitBranch size={14} />}
-          </div>
-
-          <h2
-            className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap ${
-              graphMode === 'assets' ? 'text-emerald-300' : 'text-cyan-300'
-            }`}
-          >
-            {graphMode === 'assets' ? 'Asset Interconnection Graph' : 'Scenario Branching Flowchart'}
-          </h2>
-
-          <div className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[10px] font-bold shrink-0">
-            <button
-              type="button"
-              onClick={() => setGraphMode('assets')}
-              className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
-                graphMode === 'assets'
-                  ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40 shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-              title="Asset Interconnection Network (Personas, Factions, Locations, Lore)"
-            >
-              <Network size={11} />
-              <span>Asset Network</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setGraphMode('flowchart')}
-              className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
-                graphMode === 'flowchart'
-                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40 shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-              title="Scenario Branching Flowchart, Play Simulator & AIME Continuity Audit"
-            >
-              <GitBranch size={11} />
-              <span>Scenario Flowchart</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Center & Right Controls (Asset Network mode) */}
-        {graphMode === 'assets' ? (
-          <>
-            {/* Scope Filter Pills & Slide-Over Element Picker Toggle */}
-            <div className="flex items-center gap-1.5 shrink-0">
-              <div
-                role="group"
-                aria-label="Graph Scope"
-                className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[10px] font-bold"
-              >
-                <button
-                  type="button"
-                  onClick={() => setGraphScopeMode('active_scene')}
-                  className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                    graphScopeMode === 'active_scene'
-                      ? 'bg-cyan-950 text-cyan-200 border border-cyan-500/40'
-                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                  }`}
-                  title="Auto-focus around Active Scenario + 1-hop neighbors"
-                >
-                  Active Scene
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setGraphScopeMode('connected')}
-                  className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                    graphScopeMode === 'connected'
-                      ? 'bg-emerald-950 text-emerald-200 border border-emerald-500/40'
-                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                  }`}
-                  title="Show all interconnected assets across the story"
-                >
-                  All Connected
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (graphScopeMode !== 'selected' && activeSelectedIds.length === 0) {
-                      if (visibleNodes.length > 0) {
-                        setSelectedGraphIds(visibleNodes.map((n) => n.id));
-                      } else {
-                        setIsPickerOpen(true);
-                      }
-                    }
-                    setGraphScopeMode('selected');
-                  }}
-                  className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                    graphScopeMode === 'selected'
-                      ? 'bg-purple-950 text-purple-200 border border-purple-500/40'
-                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                  }`}
-                  title="Hand-pick exact elements to display"
-                >
-                  Custom ({activeSelectedIds.length})
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsPickerOpen((prev) => !prev)}
-                className={`h-7 px-2 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
-                  isPickerOpen
-                    ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-200'
-                    : 'bg-slate-950/90 hover:bg-slate-900 border-slate-700/80 text-slate-300'
-                }`}
-                title="Toggle slide-over Element Picker"
-              >
-                <Layers size={12} className="text-emerald-400" />
-                <span>Elements ({visibleNodes.length}/{catalogAssets.length})</span>
-              </button>
-
-              {graphScopeMode === 'selected' && activeSelectedIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={clearGraphSelection}
-                  className="h-7 px-2 rounded-lg bg-slate-950/90 hover:bg-rose-950/50 border border-slate-700/80 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap"
-                  title="Clear all selected elements from the graph"
-                >
-                  <X size={11} />
-                  <span>Clear</span>
-                </button>
-              )}
-            </div>
-
-            {/* Right Actions: Connect, Lazy Suggestions, Organize, Inspector */}
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                disabled={isStoryReadOnly}
-                onClick={() => openConnectModal()}
-                className="h-7 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[10px] font-bold uppercase tracking-wide flex items-center gap-1 cursor-pointer shadow-xs transition-colors shrink-0 whitespace-nowrap"
-              >
-                <Plus size={12} />
-                <span>Connect Assets</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsSuggestionsOpen((prev) => !prev)}
-                className={`h-7 px-2 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
-                  isSuggestionsOpen
-                    ? 'bg-amber-950 border-amber-400 text-amber-200'
-                    : 'bg-amber-950/40 hover:bg-amber-950/80 border-amber-500/40 text-amber-300'
-                }`}
-                title="Scan catalog for unlinked cross-asset lore references"
-              >
-                <Sparkles size={11} />
-                <span>Suggest Links</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleAutoOrganize}
-                disabled={visibleNodes.length === 0 || isStoryReadOnly}
-                className="h-7 px-2 rounded-lg bg-slate-950/90 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700/80 text-slate-300 hover:text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap"
-                title="Auto-organize connected clusters into a non-overlapping layout"
-              >
-                <LayoutGrid size={11} className="text-emerald-400" />
-                <span className="hidden xl:inline">Organize</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsInspectorOpen((prev) => !prev)}
-                disabled={!selectedEdge && !selectedNode}
-                className={`h-7 px-2 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors shrink-0 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
-                  isInspectorOpen && (selectedEdge || selectedNode)
-                    ? 'bg-cyan-950/90 border-cyan-500/60 text-cyan-200'
-                    : 'bg-slate-950/90 hover:bg-slate-900 border-slate-700/80 text-slate-300'
-                }`}
-                title="Toggle Asset / Connection Inspector Drawer"
-              >
-                <SlidersHorizontal size={11} />
-                <span className="hidden xl:inline">Inspector</span>
-              </button>
-            </div>
-          </>
-        ) : (
-          <span className="text-[10px] font-bold text-cyan-300/80 uppercase tracking-wider shrink-0 whitespace-nowrap">
-            {scenariosFlat.length} {scenariosFlat.length === 1 ? 'Scene' : 'Scenes'}
-          </span>
-        )}
-      </div>
+      <WeaverGraphToolbar
+        graphMode={graphMode}
+        setGraphMode={setGraphMode}
+        setGraphScopeMode={setGraphScopeMode}
+        graphScopeMode={graphScopeMode}
+        activeSelectedIds={activeSelectedIds}
+        visibleNodes={visibleNodes}
+        setSelectedGraphIds={setSelectedGraphIds}
+        setIsPickerOpen={setIsPickerOpen}
+        isPickerOpen={isPickerOpen}
+        catalogAssets={catalogAssets}
+        clearGraphSelection={clearGraphSelection}
+        isStoryReadOnly={isStoryReadOnly}
+        openConnectModal={openConnectModal}
+        setIsSuggestionsOpen={setIsSuggestionsOpen}
+        isSuggestionsOpen={isSuggestionsOpen}
+        handleAutoOrganize={handleAutoOrganize}
+        setIsInspectorOpen={setIsInspectorOpen}
+        selectedEdge={selectedEdge}
+        selectedNode={selectedNode}
+        isInspectorOpen={isInspectorOpen}
+        scenariosFlat={scenariosFlat}
+      />
 
       {/* ── MODE 2: SCENARIO FLOWCHART WORKSPACE ── */}
       {graphMode === 'flowchart' ? (
@@ -1329,264 +1163,38 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
         <>
           <div className="flex-1 flex overflow-hidden relative min-h-0">
             {/* Slide-Over Left Drawer: Multiselect Element List */}
-            {isPickerOpen && (
-              <aside
-                aria-label="Asset Graph Element Selector"
-                className="absolute inset-y-0 left-0 w-72 sm:w-80 bg-[#090e1a]/98 border-r border-slate-800 flex flex-col z-30 shadow-2xl backdrop-blur-md"
-              >
-                <div className="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
-                      <Layers size={13} />
-                      <span>Select Elements</span>
-                      <span className="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[9px]">
-                        {activeSelectedIds.length} selected
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-slate-500 font-sans mt-0.5">
-                      Check elements below to display them on the graph
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    {activeSelectedIds.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={clearGraphSelection}
-                        className="px-1.5 py-0.5 rounded bg-slate-900 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/40 text-[10px] font-bold text-slate-300 hover:text-rose-200 cursor-pointer"
-                      >
-                        Clear
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setIsPickerOpen(false)}
-                      aria-label="Close element selector"
-                      className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Search & Category Filters */}
-                <div className="p-2.5 border-b border-slate-800/80 space-y-2">
-                  <div className="relative">
-                    <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
-                    <input
-                      type="text"
-                      value={pickerSearch}
-                      onChange={(e) => setPickerSearch(e.target.value)}
-                      placeholder="Search elements to show..."
-                      aria-label="Search elements to show"
-                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-lg pl-7 pr-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none"
-                    />
-                  </div>
-
-                  {/* Category Filter Chips */}
-                  <div className="flex flex-wrap gap-1">
-                    {categories.map((cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setPickerCategory(cat)}
-                        className={`px-2 py-0.5 rounded-md text-[9.5px] font-bold border cursor-pointer transition-colors ${
-                          pickerCategory === cat
-                            ? 'bg-emerald-950 text-emerald-300 border-emerald-500/50'
-                            : 'bg-slate-950/80 text-slate-400 border-slate-800 hover:text-slate-200'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Linked Only Toggle + Active Scene Quick Add */}
-                  <div className="flex items-center justify-between gap-2 pt-0.5 text-[10px]">
-                    <label className="flex items-center gap-1.5 text-slate-400 hover:text-slate-200 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={onlyLinkedInPicker}
-                        onChange={(e) => setOnlyLinkedInPicker(e.target.checked)}
-                        className="accent-emerald-500 rounded cursor-pointer"
-                      />
-                      <span>Linked only</span>
-                    </label>
-                    {activeNode?.id && catalogById.has(activeNode.id) && !activeSelectedSet.has(activeNode.id) && (
-                      <button
-                        type="button"
-                        onClick={() => addGraphElements([activeNode.id])}
-                        className="px-2 py-0.5 rounded bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 font-bold cursor-pointer"
-                      >
-                        + Active Scene
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* Selected Chips Summary */}
-                {activeSelectedIds.length > 0 && (
-                  <div className="p-2 border-b border-slate-800/80 bg-slate-950/60 flex flex-wrap gap-1 max-h-24 overflow-y-auto">
-                    {activeSelectedIds.map((id) => {
-                      const asset = catalogById.get(id);
-                      if (!asset) return null;
-                      return (
-                        <span
-                          key={id}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-[10px] font-bold max-w-full"
-                        >
-                          <span className="break-words whitespace-normal leading-snug">{asset.title}</span>
-                          <button
-                            type="button"
-                            onClick={() => toggleGraphElement(id)}
-                            aria-label={`Remove ${asset.title}`}
-                            className="text-emerald-300/80 hover:text-white cursor-pointer shrink-0"
-                          >
-                            ×
-                          </button>
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Scrollable Multiselect Checkbox List */}
-                <div className="flex-1 overflow-y-auto p-2 space-y-1">
-                  {filteredPickerItems.length === 0 ? (
-                    <div className="p-4 text-center text-[11px] text-slate-500">
-                      No elements match your search or category filter.
-                    </div>
-                  ) : (
-                    filteredPickerItems.map((asset) => {
-                      const deg = totalDegreeMap.get(asset.id) || 0;
-                      const isChecked =
-                        graphScopeMode === 'selected'
-                          ? activeSelectedSet.has(asset.id)
-                          : visibleNodeIdSet.has(asset.id);
-                      return (
-                        <label
-                          key={asset.id}
-                          className={`p-2 rounded-xl border flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                            isChecked
-                              ? 'bg-emerald-950/40 border-emerald-500/40'
-                              : 'bg-slate-900/60 hover:bg-slate-900 border-slate-800/90 hover:border-slate-700'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2 min-w-0 flex-1">
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              onChange={() => toggleGraphElement(asset.id)}
-                              className="accent-emerald-500 rounded shrink-0 cursor-pointer"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <div className="text-xs font-bold text-slate-200 break-words whitespace-normal leading-snug" title={asset.title}>
-                                {asset.title}
-                              </div>
-                              <div className="flex items-center gap-1.5 mt-0.5">
-                                <span
-                                  className={`text-[8px] px-1.5 py-0.2 rounded border font-bold uppercase shrink-0 ${getTypePillStyle(
-                                    asset.type
-                                  )}`}
-                                >
-                                  {asset.isScenario ? 'Scenario' : asset.type}
-                                </span>
-                                {deg > 0 && (
-                                  <span className="text-[9px] text-emerald-400 font-bold">
-                                    {deg}🔗
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </label>
-                      );
-                    })
-                  )}
-                </div>
-              </aside>
-            )}
+      <WeaverGraphCatalogTray
+        isPickerOpen={isPickerOpen}
+        activeSelectedIds={activeSelectedIds}
+        clearGraphSelection={clearGraphSelection}
+        setIsPickerOpen={setIsPickerOpen}
+        pickerSearch={pickerSearch}
+        setPickerSearch={setPickerSearch}
+        categories={categories}
+        setPickerCategory={setPickerCategory}
+        pickerCategory={pickerCategory}
+        onlyLinkedInPicker={onlyLinkedInPicker}
+        setOnlyLinkedInPicker={setOnlyLinkedInPicker}
+        activeNode={activeNode}
+        catalogById={catalogById}
+        activeSelectedSet={activeSelectedSet}
+        addGraphElements={addGraphElements}
+        toggleGraphElement={toggleGraphElement}
+        filteredPickerItems={filteredPickerItems}
+        totalDegreeMap={totalDegreeMap}
+        graphScopeMode={graphScopeMode}
+        visibleNodeIdSet={visibleNodeIdSet}
+      />
 
             {/* Smart Lore Suggestions Floating Popover */}
-            {isSuggestionsOpen && (
-              <div className="absolute top-3 right-4 z-30 w-96 max-w-[calc(100%-2rem)] bg-[#0a1020]/98 border border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden">
-                <div className="p-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-2">
-                  <div>
-                    <div className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles size={13} />
-                      <span>Discovered Lore References ({suggestedLinks.length})</span>
-                    </div>
-                    <p className="text-[10px] text-slate-400 font-sans">
-                      Pin detected worldbuilding links onto your connection graph
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    {suggestedLinks.length > 0 && (
-                      <button
-                        type="button"
-                        disabled={isStoryReadOnly}
-                        onClick={handleConfirmAllSuggestions}
-                        className="px-2 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-[10px] font-bold uppercase cursor-pointer"
-                      >
-                        Pin All
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setIsSuggestionsOpen(false)}
-                      aria-label="Close lore suggestions"
-                      className="p-1 text-slate-400 hover:text-white cursor-pointer"
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                </div>
-
-                {suggestedLinks.length === 0 ? (
-                  <div className="p-4 text-center text-xs text-slate-400 font-sans">
-                    All detected cross-asset lore references are already connected.
-                  </div>
-                ) : (
-                  <div className="max-h-72 overflow-y-auto p-2.5 space-y-1.5">
-                    {suggestedLinks.map((s) => {
-                      const relMeta = getRelationshipMeta(s.type);
-                      return (
-                        <div
-                          key={s.id}
-                          className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 flex items-center justify-between gap-2"
-                        >
-                          <div className="min-w-0 flex-1 space-y-0.5">
-                            <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-100">
-                              <span className="break-words whitespace-normal leading-snug">{s.sourceAsset.title}</span>
-                              <ArrowRight size={11} style={{ color: relMeta.color }} className="shrink-0" />
-                              <span className="break-words whitespace-normal leading-snug">{s.targetAsset.title}</span>
-                            </div>
-                            <div className="text-[10px] text-slate-400 font-sans truncate">
-                              <span
-                                className="uppercase font-mono font-bold text-[9px] mr-1.5"
-                                style={{ color: relMeta.color }}
-                              >
-                                [{relMeta.shortLabel}]
-                              </span>
-                              {s.reason}
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            disabled={isStoryReadOnly}
-                            onClick={() => handleConfirmSuggestion(s)}
-                            className="px-2.5 py-1 rounded-lg bg-emerald-950 hover:bg-emerald-900 disabled:opacity-40 disabled:cursor-not-allowed border border-emerald-500/50 text-emerald-300 text-[10px] font-bold uppercase flex items-center gap-1 cursor-pointer shrink-0"
-                          >
-                            <Plus size={11} />
-                            <span>Pin</span>
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            )}
+      <WeaverGraphSuggestionsPopover
+        isSuggestionsOpen={isSuggestionsOpen}
+        suggestedLinks={suggestedLinks}
+        isStoryReadOnly={isStoryReadOnly}
+        handleConfirmAllSuggestions={handleConfirmAllSuggestions}
+        setIsSuggestionsOpen={setIsSuggestionsOpen}
+        handleConfirmSuggestion={handleConfirmSuggestion}
+      />
 
             {/* ── INTERACTIVE CONNECTION GRAPH VIEWPORT ── */}
             <div
@@ -1943,100 +1551,21 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
               )}
 
               {/* Floating Bottom-Center Inline Edge Quick-Bar (1-step wiring / quick edit) */}
-              {selectedEdge && inlineEdgeEditorId === selectedEdge.id && (
-                <div
-                  role="region"
-                  aria-label="Edge Quick-Bar"
-                  onMouseDown={(e) => e.stopPropagation()}
-                  className="asset-edge-pill absolute bottom-14 left-1/2 -translate-x-1/2 z-30 max-w-[94%] bg-[#090e1a]/98 border border-amber-500/50 rounded-2xl px-3 py-2 shadow-2xl flex flex-wrap items-center gap-2 backdrop-blur-md"
-                >
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-200 shrink-0">
-                    <span className="truncate max-w-[110px] text-cyan-300">
-                      {catalogById.get(selectedEdge.source)?.title || selectedEdge.source}
-                    </span>
-                    <ArrowRight size={11} className="text-amber-400 shrink-0" />
-                    <span className="truncate max-w-[110px] text-emerald-300">
-                      {catalogById.get(selectedEdge.target)?.title || selectedEdge.target}
-                    </span>
-                  </div>
-
-                  <select
-                    aria-label="Quick Relationship Type"
-                    value={editingEdgeType}
-                    disabled={isStoryReadOnly}
-                    onChange={(e) => setEditingEdgeType(e.target.value)}
-                    className="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[10px] text-slate-100 outline-none cursor-pointer"
-                  >
-                    {MANUAL_RELATIONSHIP_OPTIONS.map((opt) => (
-                      <option key={opt.id} value={opt.id}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-
-                  <input
-                    type="text"
-                    aria-label="Quick Edge Note"
-                    value={editingEdgeNote}
-                    readOnly={isStoryReadOnly}
-                    onChange={(e) => setEditingEdgeNote(e.target.value)}
-                    placeholder="Add quick context note..."
-                    className="w-40 sm:w-48 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-2 py-1 text-[10px] text-slate-100 placeholder-slate-500 font-sans outline-none"
-                  />
-
-                  <button
-                    type="button"
-                    disabled={isStoryReadOnly}
-                    onClick={handleSaveEdgeDetails}
-                    className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-slate-950 text-[10px] font-bold uppercase cursor-pointer"
-                  >
-                    Save
-                  </button>
-
-                  {selectedEdge.isManual && (
-                    <>
-                      <button
-                        type="button"
-                        disabled={isStoryReadOnly}
-                        onClick={handleReverseEdgeDirection}
-                        className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 cursor-pointer"
-                        title="Reverse Direction"
-                        aria-label="Reverse Edge Direction"
-                      >
-                        <ArrowUpDown size={11} />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={isStoryReadOnly}
-                        onClick={() => handleDeleteLink(selectedEdge.id)}
-                        className="p-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-300 cursor-pointer"
-                        title="Sever Link (Delete)"
-                        aria-label="Sever Quick Edge"
-                      >
-                        <Trash2 size={11} />
-                      </button>
-                    </>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => setIsInspectorOpen(true)}
-                    className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-[10px] font-bold uppercase cursor-pointer"
-                    title="Open Full Connection Inspector"
-                  >
-                    Inspect
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setInlineEdgeEditorId(null)}
-                    aria-label="Close Edge Quick-Bar"
-                    className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
-                  >
-                    <X size={12} />
-                  </button>
-                </div>
-              )}
+      <WeaverGraphEdgeQuickBar
+        selectedEdge={selectedEdge}
+        inlineEdgeEditorId={inlineEdgeEditorId}
+        catalogById={catalogById}
+        editingEdgeType={editingEdgeType}
+        isStoryReadOnly={isStoryReadOnly}
+        setEditingEdgeType={setEditingEdgeType}
+        editingEdgeNote={editingEdgeNote}
+        setEditingEdgeNote={setEditingEdgeNote}
+        handleSaveEdgeDetails={handleSaveEdgeDetails}
+        handleReverseEdgeDirection={handleReverseEdgeDirection}
+        handleDeleteLink={handleDeleteLink}
+        setIsInspectorOpen={setIsInspectorOpen}
+        setInlineEdgeEditorId={setInlineEdgeEditorId}
+      />
 
               {/* Bottom-Left Compact Legend Pill */}
               {visibleNodes.length > 0 && (
@@ -2111,445 +1640,53 @@ export default function WeaverGraphTab({ activeNode, onSelectTab, onSwitchView }
             </div>
 
             {/* ── RIGHT SIDE: CONNECTION / ASSET INSPECTOR DRAWER (Closed Until Requested) ── */}
-            {isInspectorOpen && (selectedEdge || selectedNode) && (
-              <aside className="w-80 sm:w-96 bg-[#0a0f1d]/98 border-l border-slate-800 p-4 flex flex-col justify-between shrink-0 shadow-2xl z-30 overflow-y-auto">
-                {selectedEdge ? (
-                  /* 1. CONNECTION INSPECTOR */
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                      <span className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
-                        <Link2 size={14} />
-                        <span>Connection Inspector</span>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setIsInspectorOpen(false)}
-                        aria-label="Close Connection Inspector"
-                        className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
-                      >
-                        <X size={14} />
-                      </button>
-                    </div>
-
-                    <div className="space-y-3 text-xs">
-                      {/* Source Badge */}
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-400 font-bold text-[11px]">Link Source:</span>
-                        <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold uppercase text-slate-300">
-                          {selectedEdge.origin === 'manual'
-                            ? 'Authored Graph Link'
-                            : selectedEdge.origin === 'asset_hub'
-                            ? 'AIME Asset Hub'
-                            : selectedEdge.origin === 'prose'
-                            ? 'Story Prose [[Mention]]'
-                            : 'Element Schema Field'}
-                        </span>
-                      </div>
-
-                      {/* Endpoints Card */}
-                      <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 text-[11px]">
-                        <div className="flex items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedNodeId(selectedEdge.source);
-                              setSelectedEdgeId(null);
-                            }}
-                            className="text-left truncate font-bold text-cyan-300 hover:underline cursor-pointer"
-                          >
-                            {catalogById.get(selectedEdge.source)?.title || selectedEdge.source}
-                          </button>
-                          {selectedEdge.isManual && (
-                            <button
-                              type="button"
-                              disabled={isStoryReadOnly}
-                              onClick={handleReverseEdgeDirection}
-                              className="p-1 rounded bg-slate-950 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700 text-slate-300 cursor-pointer shrink-0"
-                              title="Reverse relationship direction"
-                            >
-                              <ArrowUpDown size={11} />
-                            </button>
-                          )}
-                        </div>
-                        <div className="text-[10px] text-slate-500 uppercase tracking-wider">
-                          ↓ {getRelationshipMeta(selectedEdge.type).label}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedNodeId(selectedEdge.target);
-                            setSelectedEdgeId(null);
-                          }}
-                          className="text-left truncate font-bold text-emerald-300 hover:underline cursor-pointer block w-full"
-                        >
-                          {catalogById.get(selectedEdge.target)?.title || selectedEdge.target}
-                        </button>
-                      </div>
-
-                      {/* Editable Relationship Type */}
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                          Relationship Classification
-                        </label>
-                        <select
-                          value={editingEdgeType}
-                          disabled={isStoryReadOnly}
-                          onChange={(e) => setEditingEdgeType(e.target.value)}
-                          className="w-full bg-slate-950 border border-slate-700/80 focus:border-amber-400 rounded-xl p-2 text-xs text-slate-100 outline-none cursor-pointer disabled:opacity-50"
-                        >
-                          {MANUAL_RELATIONSHIP_OPTIONS.map((opt) => (
-                            <option key={opt.id} value={opt.id}>
-                              {opt.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      {/* Explanatory / Secret Note */}
-                      <div className="space-y-1.5 pt-1">
-                        <label className="text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                          <span>Attached Note / Explanation</span>
-                          <span className="text-[9px] text-amber-400">Optional</span>
-                        </label>
-                        <textarea
-                          value={editingEdgeNote}
-                          readOnly={isStoryReadOnly}
-                          onChange={(e) => setEditingEdgeNote(e.target.value)}
-                          placeholder="e.g., Owes a blood debt; secret informant inside Sector 7 command..."
-                          className="w-full h-24 bg-slate-950 border border-slate-700/80 rounded-xl p-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500 font-sans"
-                        />
-                        <button
-                          type="button"
-                          disabled={isStoryReadOnly}
-                          onClick={handleSaveEdgeDetails}
-                          className="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-xs uppercase tracking-wide flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-md"
-                        >
-                          <Check size={13} />
-                          <span>
-                            {selectedEdge.isManual ? 'Save Link & Note' : 'Pin & Save Custom Note'}
-                          </span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {selectedEdge.isManual && (
-                      <div className="pt-4 border-t border-slate-800">
-                        <button
-                          type="button"
-                          disabled={isStoryReadOnly}
-                          onClick={() => handleDeleteLink(selectedEdge.id)}
-                          className="w-full py-1.5 rounded-xl bg-red-950/40 hover:bg-red-900/60 disabled:opacity-40 disabled:cursor-not-allowed border border-red-500/40 text-red-400 font-bold text-xs uppercase tracking-wide flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                        >
-                          <Trash2 size={12} />
-                          <span>Sever Connection</span>
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  /* 2. SELECTED ASSET NODE INSPECTOR */
-                  <div className="space-y-4">
-                    {(() => {
-                      const nodeLinks = confirmedConnections.filter(
-                        (l) => l.source === selectedNode.id || l.target === selectedNode.id
-                      );
-                      const directNeighborIds = getDirectNeighborIds(selectedNode.id);
-                      const unselectedNeighbors = directNeighborIds.filter((id) => !visibleNodeIdSet.has(id));
-
-                      return (
-                        <>
-                          <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                            <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider">
-                              {selectedNode.isScenario ? 'Scenario Hub' : 'Asset Dossier'}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setIsInspectorOpen(false)}
-                              aria-label="Close Asset Dossier"
-                              className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
-                            >
-                              <X size={14} />
-                            </button>
-                          </div>
-
-                          <div className="space-y-2">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span
-                                className={`text-[9px] px-2 py-0.5 rounded border uppercase font-bold ${getTypePillStyle(
-                                  selectedNode.type
-                                )}`}
-                              >
-                                {selectedNode.isScenario ? 'Scenario' : selectedNode.type}
-                              </span>
-                              <span className="text-[10px] text-slate-400">
-                                {nodeLinks.length}{' '}
-                                {nodeLinks.length === 1 ? 'Connection' : 'Connections'}
-                              </span>
-                            </div>
-
-                            <h3 className="text-sm font-bold text-slate-100 leading-snug">
-                              {selectedNode.title}
-                            </h3>
-
-                            <p className="text-xs text-slate-400 font-sans leading-relaxed">
-                              {selectedNode.description ||
-                                'No summary description recorded for this asset yet.'}
-                            </p>
-                          </div>
-
-                          {/* Quick Node Actions */}
-                          <div className="grid grid-cols-2 gap-2 pt-1">
-                            <button
-                              type="button"
-                              disabled={isStoryReadOnly}
-                              onClick={() => openConnectModal(selectedNode.id)}
-                              className="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[11px] font-bold uppercase flex items-center justify-center gap-1 cursor-pointer transition-colors"
-                            >
-                              <Plus size={12} />
-                              <span>Connect</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              disabled={unselectedNeighbors.length === 0}
-                              onClick={() => addGraphElements(unselectedNeighbors)}
-                              className="px-2.5 py-1.5 rounded-xl border bg-slate-900 hover:bg-slate-800 border-cyan-500/40 text-cyan-200 disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-bold uppercase flex items-center justify-center gap-1 cursor-pointer transition-colors"
-                              title="Add all directly connected neighbors of this asset into the graph"
-                            >
-                              <Link2 size={12} />
-                              <span>Add Direct Links (+{unselectedNeighbors.length})</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => toggleGraphElement(selectedNode.id)}
-                              className="col-span-2 px-2.5 py-1.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/40 text-rose-300 text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                            >
-                              <X size={12} />
-                              <span>Remove from Graph</span>
-                            </button>
-
-                            {selectedNode.isScenario ? (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  if (typeof setActiveScenarioId === 'function') {
-                                    setActiveScenarioId(selectedNode.id);
-                                  }
-                                  if (typeof onSelectTab === 'function') {
-                                    onSelectTab('write');
-                                  }
-                                }}
-                                className="col-span-2 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                              >
-                                <BookOpen size={12} />
-                                <span>Open Scenario in Write</span>
-                              </button>
-                            ) : selectedNode.isMap ? (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  if (typeof setActiveMapId === 'function') {
-                                    setActiveMapId(selectedNode.id);
-                                  }
-                                  if (typeof onSwitchView === 'function') {
-                                    onSwitchView('maps');
-                                  }
-                                }}
-                                className="col-span-2 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                              >
-                                <Layers size={12} />
-                                <span>Open in Map Maker</span>
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  useAdeStore.getState().setEditingElement(selectedNode.raw)
-                                }
-                                className="col-span-2 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-purple-300 text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                              >
-                                <Edit3 size={12} />
-                                <span>Edit in Element Forge</span>
-                              </button>
-                            )}
-                          </div>
-
-                          {/* Connected Neighbors List */}
-                          <div className="space-y-2 pt-3 border-t border-slate-800">
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                              Active Relationships ({nodeLinks.length})
-                            </span>
-
-                            {nodeLinks.length === 0 ? (
-                              <p className="text-xs text-slate-500 font-sans italic">
-                                Not connected yet. Click &ldquo;Connect&rdquo; above to link this asset.
-                              </p>
-                            ) : (
-                              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-0.5">
-                                {nodeLinks.map((l) => {
-                                  const otherId =
-                                    l.source === selectedNode.id ? l.target : l.source;
-                                  const otherNode = catalogById.get(otherId);
-                                  const meta = getRelationshipMeta(l.type);
-                                  const isOtherVisible = visibleNodeIdSet.has(otherId);
-
-                                  return (
-                                    <div
-                                      key={l.id}
-                                      onClick={() => {
-                                        if (!isOtherVisible) {
-                                          addGraphElements([otherId]);
-                                        }
-                                        setSelectedEdgeId(l.id);
-                                        setSelectedNodeId(null);
-                                      }}
-                                      className="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800 hover:border-emerald-500/50 cursor-pointer flex flex-col gap-1 text-[11px] transition-colors"
-                                    >
-                                      <div className="flex items-center justify-between gap-2">
-                                        <span className="font-bold text-slate-200 truncate">
-                                          {otherNode?.title || otherId}
-                                        </span>
-                                        <div className="flex items-center gap-1 shrink-0">
-                                          {!isOtherVisible && (
-                                            <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold">
-                                              + Show
-                                            </span>
-                                          )}
-                                          <span
-                                            className="text-[9px] px-1.5 py-0.5 rounded uppercase font-bold"
-                                            style={{
-                                              backgroundColor: `${meta.color}22`,
-                                              color: meta.color
-                                            }}
-                                          >
-                                            {meta.shortLabel}
-                                          </span>
-                                        </div>
-                                      </div>
-                                      {l.note && (
-                                        <span className="text-[10px] text-amber-300/90 italic font-sans line-clamp-2">
-                                          &ldquo;{l.note}&rdquo;
-                                        </span>
-                                      )}
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </div>
-                        </>
-                      );
-                    })()}
-                  </div>
-                )}
-              </aside>
-            )}
+      <WeaverGraphInspector
+        isInspectorOpen={isInspectorOpen}
+        selectedEdge={selectedEdge}
+        selectedNode={selectedNode}
+        setIsInspectorOpen={setIsInspectorOpen}
+        setSelectedNodeId={setSelectedNodeId}
+        setSelectedEdgeId={setSelectedEdgeId}
+        catalogById={catalogById}
+        isStoryReadOnly={isStoryReadOnly}
+        handleReverseEdgeDirection={handleReverseEdgeDirection}
+        editingEdgeType={editingEdgeType}
+        setEditingEdgeType={setEditingEdgeType}
+        editingEdgeNote={editingEdgeNote}
+        setEditingEdgeNote={setEditingEdgeNote}
+        handleSaveEdgeDetails={handleSaveEdgeDetails}
+        handleDeleteLink={handleDeleteLink}
+        confirmedConnections={confirmedConnections}
+        getDirectNeighborIds={getDirectNeighborIds}
+        visibleNodeIdSet={visibleNodeIdSet}
+        openConnectModal={openConnectModal}
+        addGraphElements={addGraphElements}
+        toggleGraphElement={toggleGraphElement}
+        setActiveScenarioId={setActiveScenarioId}
+        onSelectTab={onSelectTab}
+        setActiveMapId={setActiveMapId}
+        onSwitchView={onSwitchView}
+      />
           </div>
         </>
       )}
 
       {/* ── MODAL: ESTABLISH INTERCONNECTION LINK WITH SEARCHABLE ASSET PICKERS ── */}
-      {isCreateLinkOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#0a0f1d] border border-slate-700 rounded-2xl shadow-2xl overflow-visible font-mono text-slate-100">
-            <div className="p-3 px-4 bg-[#070b13] border-b border-slate-800 rounded-t-2xl flex items-center justify-between">
-              <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
-                <Link2 size={14} />
-                <span>Establish Interconnection Link</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsCreateLinkOpen(false)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
-              >
-                <X size={14} />
-              </button>
-            </div>
-
-            <form onSubmit={handleCreateLink} className="p-4 space-y-3.5">
-              <SearchableAssetSelect
-                label="Origin Asset (Source)"
-                assets={catalogAssets}
-                value={newLinkSource}
-                onChange={setNewLinkSource}
-              />
-
-              <div className="flex justify-center -my-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const prevSrc = newLinkSource;
-                    setNewLinkSource(newLinkTarget);
-                    setNewLinkTarget(prevSrc);
-                  }}
-                  className="px-2.5 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
-                  title="Swap Origin and Target"
-                >
-                  <ArrowUpDown size={11} />
-                  <span>Swap Direction</span>
-                </button>
-              </div>
-
-              <SearchableAssetSelect
-                label="Target Asset"
-                assets={catalogAssets}
-                value={newLinkTarget}
-                onChange={setNewLinkTarget}
-                excludeId={newLinkSource}
-              />
-
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                  Relationship Type
-                </label>
-                <select
-                  value={newLinkType}
-                  onChange={(e) => setNewLinkType(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-slate-100 outline-none cursor-pointer"
-                >
-                  {MANUAL_RELATIONSHIP_OPTIONS.map((opt) => (
-                    <option key={opt.id} value={opt.id}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
-                  <span>Optional Explanatory Note / Secret Context</span>
-                  <span className="text-amber-400 text-[9px]">Optional</span>
-                </label>
-                <textarea
-                  value={newLinkNote}
-                  onChange={(e) => setNewLinkNote(e.target.value)}
-                  placeholder="e.g., Hidden blood feud; holds the encryption cipher to Sector 7..."
-                  className="w-full h-20 bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-slate-100 placeholder-slate-500 font-sans outline-none focus:border-emerald-500"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setIsCreateLinkOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold uppercase text-slate-400 hover:text-white cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={!newLinkSource || !newLinkTarget || newLinkSource === newLinkTarget}
-                  className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-xs uppercase tracking-wide flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
-                  <Plus size={13} />
-                  <span>Establish Link</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      <WeaverGraphLinkModal
+        isCreateLinkOpen={isCreateLinkOpen}
+        setIsCreateLinkOpen={setIsCreateLinkOpen}
+        handleCreateLink={handleCreateLink}
+        SearchableAssetSelect={SearchableAssetSelect}
+        catalogAssets={catalogAssets}
+        newLinkSource={newLinkSource}
+        setNewLinkSource={setNewLinkSource}
+        newLinkTarget={newLinkTarget}
+        setNewLinkTarget={setNewLinkTarget}
+        newLinkType={newLinkType}
+        setNewLinkType={setNewLinkType}
+        newLinkNote={newLinkNote}
+        setNewLinkNote={setNewLinkNote}
+      />
     </div>
   );
 }

@@ -150,7 +150,7 @@ export const useStageStore = create<StageStoreState>()(
             const targetManifest =
               (prevScope === nextScope && state.activeStageId
                 ? scopedList.find((s) => s.id === state.activeStageId)
-                : null) || scopedList[0];
+                : null) || scopedList[0] || createDefaultManifest('', nextScope);
 
             if (
               prevScope === nextScope &&
@@ -232,7 +232,9 @@ export const useStageStore = create<StageStoreState>()(
             const filtered = existing.filter((s) => s && s.id !== stageId);
             const resolvedList = filtered.length > 0 ? filtered : [createDefaultManifest('', scopeKey)];
             const nextActive =
-              state.stageManifest?.id === stageId ? resolvedList[0] : state.stageManifest;
+              state.stageManifest?.id === stageId
+                ? (resolvedList[0] || createDefaultManifest('', scopeKey))
+                : state.stageManifest;
             return {
               manifestsByStory: {
                 ...state.manifestsByStory,

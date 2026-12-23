@@ -408,51 +408,54 @@ export function resolveHiFiInkForm(formOrPresetKey?: string, contextText = ''): 
   const lower = `${String(formOrPresetKey || '')} ${String(contextText || '')}`.toLowerCase();
   const explicitPreset = lower.match(/\bpreset\s*([a-f])\b/i);
   if (explicitPreset) {
-    return HIFI_INK_FORMS[byId[explicitPreset[1].toUpperCase()] || 'MASTER'];
+    const matched = byId[explicitPreset[1]?.toUpperCase() || ''];
+    return (matched ? HIFI_INK_FORMS[matched] : undefined) ?? HIFI_INK_FORMS.MASTER!;
   }
   if (/\b(concept sheet|turnaround|5-view|five view|orthographic|five-paneled)\b/.test(lower)) {
-    return HIFI_INK_FORMS.CHARACTER_CONCEPT_SHEET;
+    return HIFI_INK_FORMS.CHARACTER_CONCEPT_SHEET!;
   }
   if (/\b(portrait|headshot|close-up|closeup|face|macro|sidearm|pistol|relic)\b/.test(lower)) {
-    return HIFI_INK_FORMS.CLOSE_UP;
+    return HIFI_INK_FORMS.CLOSE_UP!;
   }
   if (/\b(mecha|vehicle|starship|walker|bike|chassis|fighter|apc|shuttle)\b/.test(lower)) {
-    return HIFI_INK_FORMS.VEHICLE_MECH_DESIGN;
+    return HIFI_INK_FORMS.VEHICLE_MECH_DESIGN!;
   }
   if (/\b(interior|cockpit|room|corridor|cabin|bridge|lab|sanctum|chamber)\b/.test(lower)) {
-    return HIFI_INK_FORMS.INTERIOR_SPACE;
+    return HIFI_INK_FORMS.INTERIOR_SPACE!;
   }
   if (/\b(landscape|scenery|establishing|cityscape|planet|vista|exterior|arcology|starport|skyline)\b/.test(lower)) {
-    return HIFI_INK_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT;
+    return HIFI_INK_FORMS.ARCHITECTURAL_ESTABLISHING_SHOT!;
   }
-  return HIFI_INK_FORMS.MASTER;
+  return HIFI_INK_FORMS.MASTER!;
 }
 
 export function resolvePolityStyle(polityKeyOrText = '', fallbackText = ''): PolityStyleSpec {
   const key = String(polityKeyOrText || '').trim().toLowerCase();
-  if (CANONICAL_POLITY_STYLES[key]) {
-    return CANONICAL_POLITY_STYLES[key];
+  const direct = CANONICAL_POLITY_STYLES[key];
+  if (direct) {
+    return direct;
   }
+  const fallback = CANONICAL_POLITY_STYLES.syndicate!;
   if (key === 'impyrium') {
-    return /\bradiant|psycholith\b/i.test(fallbackText)
+    return (/\bradiant|psycholith\b/i.test(fallbackText)
       ? CANONICAL_POLITY_STYLES.radiant_impyrium
-      : CANONICAL_POLITY_STYLES.impyrium_dominion;
+      : CANONICAL_POLITY_STYLES.impyrium_dominion) ?? fallback;
   }
 
   const combined = `${key} ${String(fallbackText || '').toLowerCase()}`;
-  if (/\b(radiant|psycholith)\b/.test(combined)) return CANONICAL_POLITY_STYLES.radiant_impyrium;
-  if (/\b(impyrium|dominion)\b/.test(combined)) return CANONICAL_POLITY_STYLES.impyrium_dominion;
-  if (/\b(ascendancy)\b/.test(combined)) return CANONICAL_POLITY_STYLES.ascendancy;
-  if (/\b(coalition)\b/.test(combined)) return CANONICAL_POLITY_STYLES.coalition;
-  if (/\b(dracon|dragon)\b/.test(combined)) return CANONICAL_POLITY_STYLES.dracon;
-  if (/\b(entari)\b/.test(combined)) return CANONICAL_POLITY_STYLES.entari;
-  if (/\b(auluran|cat|feline)\b/.test(combined)) return CANONICAL_POLITY_STYLES.auluran;
-  if (/\b(kitin|riezen|insect|chitin)\b/.test(combined)) return CANONICAL_POLITY_STYLES.kitin;
-  if (/\b(mekan|synthetic|automata)\b/.test(combined)) return CANONICAL_POLITY_STYLES.mekan;
-  if (/\b(outworld|frontier|mercenary|salvage)\b/.test(combined)) return CANONICAL_POLITY_STYLES.outworlds;
-  if (/\b(alterian|aeld|providence|schism)\b/.test(combined)) return CANONICAL_POLITY_STYLES.alterian;
-  if (/\b(thorn|ironwood)\b/.test(combined)) return CANONICAL_POLITY_STYLES.thorn;
-  return CANONICAL_POLITY_STYLES.syndicate;
+  if (/\b(radiant|psycholith)\b/.test(combined)) return CANONICAL_POLITY_STYLES.radiant_impyrium ?? fallback;
+  if (/\b(impyrium|dominion)\b/.test(combined)) return CANONICAL_POLITY_STYLES.impyrium_dominion ?? fallback;
+  if (/\b(ascendancy)\b/.test(combined)) return CANONICAL_POLITY_STYLES.ascendancy ?? fallback;
+  if (/\b(coalition)\b/.test(combined)) return CANONICAL_POLITY_STYLES.coalition ?? fallback;
+  if (/\b(dracon|dragon)\b/.test(combined)) return CANONICAL_POLITY_STYLES.dracon ?? fallback;
+  if (/\b(entari)\b/.test(combined)) return CANONICAL_POLITY_STYLES.entari ?? fallback;
+  if (/\b(auluran|cat|feline)\b/.test(combined)) return CANONICAL_POLITY_STYLES.auluran ?? fallback;
+  if (/\b(kitin|riezen|insect|chitin)\b/.test(combined)) return CANONICAL_POLITY_STYLES.kitin ?? fallback;
+  if (/\b(mekan|synthetic|automata)\b/.test(combined)) return CANONICAL_POLITY_STYLES.mekan ?? fallback;
+  if (/\b(outworld|frontier|mercenary|salvage)\b/.test(combined)) return CANONICAL_POLITY_STYLES.outworlds ?? fallback;
+  if (/\b(alterian|aeld|providence|schism)\b/.test(combined)) return CANONICAL_POLITY_STYLES.alterian ?? fallback;
+  if (/\b(thorn|ironwood)\b/.test(combined)) return CANONICAL_POLITY_STYLES.thorn ?? fallback;
+  return fallback;
 }
 
 export interface CompileHiFiInkInput {
