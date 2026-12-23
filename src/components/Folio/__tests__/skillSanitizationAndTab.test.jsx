@@ -61,7 +61,9 @@ vi.mock('../../../context/folio/FolioVitalsContext', () => ({
 }));
 
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => hoisted.dbmState
+  useDBM: () => hoisted.dbmState,
+  useDBMCatalog: () => hoisted.dbmState,
+  useDBMSync: () => hoisted.dbmState
 }));
 
 vi.mock('../../../context/DiceContext', () => ({

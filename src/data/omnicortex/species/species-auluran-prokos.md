@@ -212,7 +212,12 @@ recommended_traits:
   - trait-uncanny-sense-hearing
   - trait-uncanny-sense-scent
   - trait-uncanny-sense-vision
-recommended_skills: []
+recommended_skills:
+  - Survival
+  - Athletics
+  - Stealth
+  - Artificer
+  - Alertness
 ---
 
 # ***1.03.AULURANS.PROKOS***

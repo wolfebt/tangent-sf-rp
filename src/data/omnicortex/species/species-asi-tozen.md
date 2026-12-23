@@ -160,7 +160,12 @@ recommended_traits:
   - trait-animal-affinity
   - trait-immortal
   - trait-leaper
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Alertness
+  - Nature
+  - Survival
+  - Stealth
 ---
 
 # ***1.03.ASI.TOZEN***

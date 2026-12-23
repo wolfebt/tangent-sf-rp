@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useMemo, useCallback, useEffect } from 'react';
-import { useDBM } from '../DBMContext';
+import { useDBMCatalog } from '../DBMContext';
 import { useFolioIdentity, DEFAULT_CHARACTER } from './FolioIdentityContext';
 import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias, resolveCanonicalOrCortexSkill, resolveAllCortexSkillsFromSpec, BANNED_SKILL_CATEGORY_TOKENS } from '../../data/skillsData';
 import {
@@ -122,7 +122,7 @@ export const useFolioStats = () => {
 export const FolioStatsSliceProvider = ({ children }) => {
   const { characterData: rawCharacterData, setCharacterData, triggerSave } = useFolioIdentity();
   const characterData = (rawCharacterData && typeof rawCharacterData === 'object') ? rawCharacterData : DEFAULT_CHARACTER;
-  const dbContext = useDBM() || {};
+  const dbContext = useDBMCatalog() || {};
   const dbData = dbContext.dbData || {};
 
   // Comprehensive Identity & Modifier Calculation Engine

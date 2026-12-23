@@ -139,11 +139,13 @@ test('Firestore Rules: Core helper functions (isAuthenticated, isAdmin, isOwner)
 test('Firestore Rules: All 80+ Omnicortex DBM reference collections enforce Public Read & Admin-Only Write', () => {
   const requiredReferenceCollections = [
     'archetypes', 'architecture', 'armoring', 'attributes', 'augmentations',
-    'compendium', 'conditions', 'cybernetics', 'disadvantages', 'disciplines',
+    'companions', 'compendium', 'conditions', 'cybernetics', 'disadvantages', 'disciplines',
     'economatrix', 'equipment', 'factions', 'features', 'gear', 'invocations',
     'lore', 'maneuvers', 'mecha', 'occupations', 'origins', 'planetary_design',
-    'psionics', 'rules', 'skills', 'societies', 'species', 'species_movement',
-    'species_size', 'species_type', 'technology', 'traits', 'vehicles', 'weaponry', 'world'
+    'psionics', 'rules', 'skills', 'societies', 'society_computation', 'society_meta_sciences',
+    'society_science', 'society_synthetic_intelligence', 'society_transportation',
+    'species', 'species_lineage', 'species_movement', 'species_size', 'species_type',
+    'technology', 'traits', 'universe', 'vehicles', 'weaponry', 'world'
   ];
 
   for (const col of requiredReferenceCollections) {
@@ -440,6 +442,27 @@ test('Firestore Rules [@firebase/rules-unit-testing]: Live emulator evaluation w
     await assertSucceeds(gmDb.collection('system_settings').doc('banner').set({ text: 'Official Broadcast' }));
     await assertSucceeds(anonDb.collection('species').doc('human').get());
     await assertFails(playerDb.collection('species').doc('human').set({ name: 'Mutated' }));
+
+    // Verify all 8 OmniCortex reference collections added in Batch 2
+    const batch2Collections = [
+      'companions',
+      'society_computation',
+      'society_meta_sciences',
+      'society_science',
+      'society_synthetic_intelligence',
+      'society_transportation',
+      'species_lineage',
+      'universe'
+    ];
+    for (const col of batch2Collections) {
+      await assertSucceeds(anonDb.collection(col).doc('probe').get());
+      await assertFails(playerDb.collection(col).doc('probe').set({ name: 'Mutated' }));
+      await assertSucceeds(gmDb.collection(col).doc('probe').set({ name: 'Canonical' }));
+    }
+
+    // Verify nested /universe subcollections stay authenticated-read only
+    await assertFails(anonDb.collection('universe').doc('alpha').collection('notes').doc('private').get());
+    await assertSucceeds(playerDb.collection('universe').doc('alpha').collection('notes').doc('private').get());
   } finally {
     await testEnv.cleanup();
   }

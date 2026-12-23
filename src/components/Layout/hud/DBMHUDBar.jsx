@@ -36,8 +36,10 @@ export const DBMHUDBar = ({
   handleExportMasterJSON,
   handleImportMasterJSON,
   triggerMasterImport,
-  isAdmin
+  isAdmin,
+  isSignedIn = false
 }) => {
+  const canModify = Boolean(isSignedIn && isAdmin);
   const navigate = useNavigate();
   const [isDbmMenuOpen, setIsDbmMenuOpen] = useState(false);
   const dbmMenuRef = useRef(null);
@@ -95,19 +97,29 @@ export const DBMHUDBar = ({
       </div>
 
       {/* Master Developer Access Quick Indicator & Toggle */}
-      <button
-        type="button"
-        onClick={() => toggleAdminOverride && toggleAdminOverride()}
-        className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold font-mono uppercase tracking-wider border transition-all flex items-center gap-1.5 cursor-pointer cyan-shadow-thin ${
-          adminOverride
-            ? 'bg-amber-950/70 border-amber-500/80 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.25)]'
-            : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
-        }`}
-        title={adminOverride ? "Master Developer Access Active (Full CRUD: Add, Edit, Clone, Delete). Click to toggle." : "Operator View (Read-Only). Click to enable Master Developer Access."}
-      >
-        {adminOverride ? <Crown size={13} className="text-amber-400" /> : <Eye size={13} className="text-slate-400" />}
-        <span className="hidden lg:inline">{adminOverride ? 'MASTER ACCESS: ON' : 'PLAYER VIEW'}</span>
-      </button>
+      {isSignedIn ? (
+        <button
+          type="button"
+          onClick={() => import.meta.env?.DEV && toggleAdminOverride && toggleAdminOverride()}
+          className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold font-mono uppercase tracking-wider border transition-all flex items-center gap-1.5 ${import.meta.env?.DEV ? 'cursor-pointer' : 'cursor-default'} cyan-shadow-thin ${
+            canModify
+              ? 'bg-amber-950/70 border-amber-500/80 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.25)]'
+              : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+          }`}
+          title={canModify ? "Master Developer Access Active (Full CRUD: Add, Edit, Clone, Delete)." : "Operator View (Read-Only)."}
+        >
+          {canModify ? <Crown size={13} className="text-amber-400" /> : <Eye size={13} className="text-slate-400" />}
+          <span className="hidden lg:inline">{canModify ? 'MASTER ACCESS: ON' : 'PLAYER VIEW'}</span>
+        </button>
+      ) : (
+        <span
+          className="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold font-mono uppercase tracking-wider border bg-slate-900 border-slate-700 text-slate-300 flex items-center gap-1.5 cyan-shadow-thin"
+          title="Public Read-Only Mode — Sign in to modify or view private schemas"
+        >
+          <Eye size={13} className="text-cyan-400" />
+          <span className="hidden lg:inline">READ-ONLY</span>
+        </span>
+      )}
 
       {/* System Actions Dropdown Menu */}
       <div className="relative shrink-0" ref={dbmMenuRef}>
@@ -142,24 +154,26 @@ export const DBMHUDBar = ({
               <span>User Guide</span>
             </button>
 
-            {/* Key Developer Master Access Toggle */}
-            <button
-              type="button"
-              onClick={() => {
-                toggleAdminOverride && toggleAdminOverride();
-                setIsDbmMenuOpen(false);
-              }}
-              className="w-full text-left px-3 py-2 bg-slate-800/60 hover:bg-slate-800 text-cyan-300 rounded text-xs font-bold uppercase transition-colors flex items-center justify-between cursor-pointer"
-              title="Toggle Key Developer Master Access (Full CRUD)"
-            >
-              <div className="flex items-center gap-2">
-                <Crown size={13} className="text-amber-400" />
-                <span>Master Access</span>
-              </div>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${adminOverride ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-700 text-slate-400'}`}>
-                {adminOverride ? 'ACTIVE' : 'OFF'}
-              </span>
-            </button>
+            {/* Key Developer Master Access Toggle (Signed-In Dev Only) */}
+            {isSignedIn && import.meta.env?.DEV && (
+              <button
+                type="button"
+                onClick={() => {
+                  toggleAdminOverride && toggleAdminOverride();
+                  setIsDbmMenuOpen(false);
+                }}
+                className="w-full text-left px-3 py-2 bg-slate-800/60 hover:bg-slate-800 text-cyan-300 rounded text-xs font-bold uppercase transition-colors flex items-center justify-between cursor-pointer"
+                title="Toggle Key Developer Master Access (Full CRUD)"
+              >
+                <div className="flex items-center gap-2">
+                  <Crown size={13} className="text-amber-400" />
+                  <span>Master Access</span>
+                </div>
+                <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${adminOverride ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-700 text-slate-400'}`}>
+                  {adminOverride ? 'ACTIVE' : 'OFF'}
+                </span>
+              </button>
+            )}
 
             {/* Clear Local Cache */}
             <button
@@ -184,13 +198,13 @@ export const DBMHUDBar = ({
                 syncMasterSpeciesMatrix && syncMasterSpeciesMatrix();
                 setIsDbmMenuOpen(false);
               }}
-              disabled={!isAdmin}
+              disabled={!canModify}
               className={`w-full text-left px-3 py-2 rounded text-xs font-bold uppercase transition-colors flex items-center gap-2 ${
-                isAdmin
+                canModify
                   ? 'bg-blue-950/40 hover:bg-blue-900/60 border border-blue-500/40 text-blue-300 cursor-pointer'
                   : 'bg-slate-800/30 text-slate-600 border border-slate-800 cursor-not-allowed'
               }`}
-              title={isAdmin ? "Sync Canonical Species Matrix (Types, Sizes, Speeds, Traits, Disadvantages, Species) to Cloud" : "Requires Admin privileges"}
+              title={canModify ? "Sync Canonical Species Matrix (Types, Sizes, Speeds, Traits, Disadvantages, Species) to Cloud" : "Requires signed-in Admin privileges"}
             >
               <Dna size={13} className="text-blue-400" />
               <span>Sync Species Matrix</span>
@@ -203,13 +217,13 @@ export const DBMHUDBar = ({
                 syncCanonicalCompendium && syncCanonicalCompendium();
                 setIsDbmMenuOpen(false);
               }}
-              disabled={!isAdmin}
+              disabled={!canModify}
               className={`w-full text-left px-3 py-2 rounded text-xs font-bold uppercase transition-colors flex items-center gap-2 ${
-                isAdmin
+                canModify
                   ? 'bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/40 text-purple-300 cursor-pointer'
                   : 'bg-slate-800/30 text-slate-600 border border-slate-800 cursor-not-allowed'
               }`}
-              title={isAdmin ? "Sync Canonical Compendium Articles to Cloud" : "Requires Admin privileges"}
+              title={canModify ? "Sync Canonical Compendium Articles to Cloud" : "Requires signed-in Admin privileges"}
             >
               <Library size={13} className="text-purple-400" />
               <span>Sync Compendium</span>
@@ -239,13 +253,13 @@ export const DBMHUDBar = ({
                 else if (dbmFileInputRef.current) dbmFileInputRef.current.click();
                 setIsDbmMenuOpen(false);
               }}
-              disabled={!isAdmin}
+              disabled={!canModify}
               className={`w-full text-left px-3 py-2 rounded text-xs font-bold uppercase transition-colors flex items-center gap-2 ${
-                isAdmin
+                canModify
                   ? 'bg-cyan-950/40 hover:bg-cyan-900/60 border border-cyan-500/40 text-cyan-300 cursor-pointer'
                   : 'bg-slate-800/30 text-slate-600 border border-slate-800 cursor-not-allowed'
               }`}
-              title={isAdmin ? "Import Master Database Backup" : "Requires Architect/Admin access to import data"}
+              title={canModify ? "Import Master Database Backup" : "Requires signed-in Architect/Admin access to import data"}
             >
               <FolderOpen size={13} className="text-cyan-400" />
               <span>Master Import</span>

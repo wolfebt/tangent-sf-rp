@@ -193,7 +193,12 @@ recommended_traits:
   - trait-dark-sight
   - trait-powerful-charge
   - trait-thermal-sight
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Stealth
+  - Unarmed
+  - Alertness
+  - Survival
 ---
 
 # ***1.03.AULURANS.KODA***

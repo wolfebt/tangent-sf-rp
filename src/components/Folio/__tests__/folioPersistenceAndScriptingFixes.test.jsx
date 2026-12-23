@@ -64,20 +64,23 @@ vi.mock('../../../firebase', () => ({
   handleFirestoreQuotaError: () => false
 }));
 
-vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => ({
-    dbData: {
-      skills: [],
-      traits: [],
-      features: [],
-      species: [],
-      occupations: [],
-      origins: [],
-      factions: []
-    },
-    saveEntry: vi.fn()
-  })
-}));
+vi.mock('../../../context/DBMContext', () => {
+  const mockDbData = {
+    skills: [],
+    traits: [],
+    features: [],
+    species: [],
+    occupations: [],
+    origins: [],
+    factions: []
+  };
+  const mockSaveEntry = vi.fn();
+  return {
+    useDBM: () => ({ dbData: mockDbData, saveEntry: mockSaveEntry }),
+    useDBMCatalog: () => ({ dbData: mockDbData }),
+    useDBMSync: () => ({ saveEntry: mockSaveEntry })
+  };
+});
 
 vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => ({

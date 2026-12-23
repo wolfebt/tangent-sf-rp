@@ -645,40 +645,59 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
         .replace(/\s+human$/i, '')
         .trim();
 
-    const seedMap = new Map();
+    const seedByIdMap = new Map();
+    const seedByNameMap = new Map();
+    const ambiguousSeedNames = new Set();
+
+    const registerSeedNameKey = (key, seed) => {
+      if (!key) return;
+      if (ambiguousSeedNames.has(key)) return;
+      const seedId = (seed.id || seed.v6_id || '').toString().toLowerCase().trim();
+      const existing = seedByNameMap.get(key);
+      if (existing) {
+        const existingId = (existing.id || existing.v6_id || '').toString().toLowerCase().trim();
+        if (existingId !== seedId) {
+          ambiguousSeedNames.add(key);
+          seedByNameMap.delete(key);
+        }
+        return;
+      }
+      seedByNameMap.set(key, seed);
+    };
+
     fallbackSeeds.forEach(seed => {
       if (seed.id) {
         const sId = seed.id.toString().toLowerCase().trim();
-        seedMap.set(sId, seed);
+        seedByIdMap.set(sId, seed);
       }
       if (seed.v6_id) {
         const sv6Id = seed.v6_id.toString().toLowerCase().trim();
-        if (sv6Id) seedMap.set(sv6Id, seed);
+        if (sv6Id) seedByIdMap.set(sv6Id, seed);
       }
       if (seed.name) {
         const sName = seed.name.toString().toLowerCase().trim();
-        seedMap.set(sName, seed);
+        registerSeedNameKey(sName, seed);
         const shortName = normalizeShortName(sName);
-        if (shortName && !seedMap.has(shortName)) {
-          seedMap.set(shortName, seed);
+        if (shortName && shortName !== sName) {
+          registerSeedNameKey(shortName, seed);
         }
       }
       if (seed.v6_name) {
         const sv6Name = seed.v6_name.toString().toLowerCase().trim();
         if (sv6Name) {
-          seedMap.set(sv6Name, seed);
+          registerSeedNameKey(sv6Name, seed);
           const shortV6Name = normalizeShortName(sv6Name);
-          if (shortV6Name && !seedMap.has(shortV6Name)) {
-            seedMap.set(shortV6Name, seed);
+          if (shortV6Name && shortV6Name !== sv6Name) {
+            registerSeedNameKey(shortV6Name, seed);
           }
         }
       }
       if (seed.title) {
         const sTitle = seed.title.toString().toLowerCase().trim();
-        seedMap.set(sTitle, seed);
+        registerSeedNameKey(sTitle, seed);
         const shortTitle = normalizeShortName(sTitle);
-        if (shortTitle && !seedMap.has(shortTitle)) {
-          seedMap.set(shortTitle, seed);
+        if (shortTitle && shortTitle !== sTitle) {
+          registerSeedNameKey(shortTitle, seed);
         }
       }
     });
@@ -735,11 +754,12 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
 
       const docV5Id = (doc.v5_id || '').toString().toLowerCase().trim();
       const shortDocName = normalizeShortName(docName || docTitle);
-      const matchingSeed = seedMap.get(docId) ||
-        (docV5Id ? seedMap.get(docV5Id) : null) ||
-        (docName ? seedMap.get(docName) : null) ||
-        (docTitle ? seedMap.get(docTitle) : null) ||
-        (shortDocName ? seedMap.get(shortDocName) : null);
+      const matchingSeed =
+        seedByIdMap.get(docId) ||
+        (docV5Id ? seedByIdMap.get(docV5Id) : null) ||
+        (docName && !ambiguousSeedNames.has(docName) ? seedByNameMap.get(docName) : null) ||
+        (docTitle && !ambiguousSeedNames.has(docTitle) ? seedByNameMap.get(docTitle) : null) ||
+        (shortDocName && !ambiguousSeedNames.has(shortDocName) ? seedByNameMap.get(shortDocName) : null);
       if (!matchingSeed) return doc;
 
       let enriched = { ...doc };

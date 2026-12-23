@@ -64,7 +64,9 @@ vi.mock('../../../context/CampaignContext', () => ({
 }));
 
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => ({ dbData: {} })
+  useDBM: () => ({ dbData: {} }),
+  useDBMCatalog: () => ({ dbData: {} }),
+  useDBMSync: () => ({})
 }));
 
 vi.mock('../../../context/FolioContext', () => ({

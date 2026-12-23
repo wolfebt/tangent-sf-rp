@@ -4,7 +4,7 @@ import { collection, collectionGroup, doc, getDoc, getDocs, onSnapshot, query, s
 import { onAuthStateChanged } from 'firebase/auth';
 
 const EMPTY_TRACKED_MODS = Object.freeze([]);
-import { useDBM } from '../DBMContext';
+import { useDBMCatalog } from '../DBMContext';
 import { attachCreatorTag } from '../../utils/creatorUtils';
 import { packPersonaForCloud, unpackPersonaFromCloud } from '../../utils/personaCloudPayload';
 import { StorageService } from '../../services/storageService';
@@ -158,7 +158,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     setIsReadOnlyState(resolved);
   }, []);
 
-  const dbContext = useDBM() || {};
+  const dbContext = useDBMCatalog() || {};
   const dbData = dbContext.dbData || {};
 
   const [characterData, setCharacterData] = useState(() => {

@@ -326,7 +326,16 @@ export const ALL_CANONICAL_TRAITS = [
 
 export const DEFAULT_SPECIES_TRAITS = ALL_SPECIES_TRAITS;
 
-export const getTraitById = (id) => ALL_CANONICAL_TRAITS.find(t => t.id === id);
+export const getTraitById = (id) => {
+  if (!id) return undefined;
+  const direct = ALL_CANONICAL_TRAITS.find(t => t.id === id);
+  if (direct) return direct;
+  if (typeof id === 'string' && id.startsWith('trait-sig-')) {
+    const canonicalId = \`trait-\${id.slice('trait-sig-'.length)}\`;
+    return ALL_CANONICAL_TRAITS.find(t => t.id === canonicalId);
+  }
+  return undefined;
+};
 
 /**
  * Enriches a trait object with all canonical metadata (category, trait_type, trait_tier,

@@ -146,7 +146,12 @@ recommended_traits:
   - trait-adaptive-features
   - trait-adaptive-skill-set
   - trait-ageless
-recommended_skills: []
+recommended_skills:
+  - Diplomacy
+  - Attune
+  - Insight
+  - Science
+  - Medicine
 ---
 
 # ***1.03.HUMANS.DANAI***

@@ -156,7 +156,12 @@ recommended_traits:
   - trait-dark-sight
   - trait-exoskeleton-partial
   - trait-patagia
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Acrobatics
+  - Unarmed
+  - Survival
+  - Alertness
 ---
 
 # ***1.03.KONGI***

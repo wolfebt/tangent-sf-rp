@@ -46,20 +46,23 @@ const CodexToCortexRedirect = () => {
     augmentations: 'augmentations',
     mecha: 'mecha',
     architecture: 'architecture',
-    'species-traits': 'species',
+    'species-traits': 'trait',
     invocations: 'invocations',
     factions: 'factions',
     features: 'features',
-    companions: 'archetypes',
+    companions: 'companions',
     'stat-blocks': 'modular_characters',
-    planetary: 'planets'
+    planetary: 'planetary_design',
+    'planetary-design': 'planetary_design'
   };
+  const toolParam = params.get('tool');
   const matrixParam = params.get('matrix');
-  if (matrixParam && !params.has('cat')) {
-    params.set('cat', matrixMap[matrixParam] || matrixParam);
-    if (!params.has('mode')) {
-      params.set('mode', 'studio');
-    }
+  if (toolParam && !params.has('cat')) {
+    const cleanTool = toolParam.toLowerCase().replace(/^tool_/, '');
+    params.set('cat', `tool_${cleanTool}`);
+    params.delete('tool');
+  } else if (matrixParam && !params.has('cat')) {
+    params.set('cat', matrixMap[matrixParam.toLowerCase()] || matrixParam);
   }
   const qs = params.toString();
   return <Navigate to={`/dbm${qs ? `?${qs}` : ''}`} replace />;

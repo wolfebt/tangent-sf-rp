@@ -222,7 +222,12 @@ recommended_traits:
   - trait-martial-arts
   - trait-quick
   - trait-swimmer-species
-recommended_skills: []
+recommended_skills:
+  - Stealth
+  - Survival
+  - Athletics
+  - Alertness
+  - Melee
 ---
 
 # ***1.03.TRULDAN***

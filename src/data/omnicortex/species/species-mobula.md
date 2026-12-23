@@ -190,7 +190,12 @@ recommended_traits:
   - trait-energy-resist
   - trait-silent-hunter
   - trait-swimmer-species
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Navigation
+  - Alertness
+  - Stealth
+  - Survival
 ---
 
 # ***1.03.MOBULA***

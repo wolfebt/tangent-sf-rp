@@ -174,7 +174,12 @@ recommended_traits:
   - trait-natural-weapons
   - trait-reach
   - trait-treespeech
-recommended_skills: []
+recommended_skills:
+  - Nature
+  - Attune
+  - Survival
+  - Metaphysics
+  - Alertness
 ---
 
 # ***1.03.THORN***

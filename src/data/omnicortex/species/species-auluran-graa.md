@@ -202,7 +202,12 @@ recommended_traits:
   - trait-dark-sight
   - trait-powerful-charge
   - trait-thermal-sight
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Unarmed
+  - Intimidate
+  - Survival
+  - Alertness
 ---
 
 # ***1.03.AULURANS.GRAA***

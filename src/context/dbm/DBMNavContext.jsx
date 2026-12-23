@@ -1,18 +1,24 @@
-import { useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 
-export const useDBMHistory = (initialCategory = 'compendium', onNavigate) => {
-  const [activeCategory, setActiveCategory] = useState(initialCategory);
+const DBMNavContext =
+  globalThis.__TANGENT_DBM_NAV_CONTEXT__ ||
+  (globalThis.__TANGENT_DBM_NAV_CONTEXT__ = createContext(null));
+
+export const useDBMNav = () => useContext(DBMNavContext) || {};
+
+export const DBMNavProvider = ({ children }) => {
+  const [activeCategory, setActiveCategory] = useState('species');
   const [activeSubcategory, setActiveSubcategory] = useState(null);
-  const [history, setHistory] = useState([initialCategory]);
+  const [history, setHistory] = useState(['species']);
   const [historyIndex, setHistoryIndex] = useState(0);
+
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isBastionOpen, setIsBastionOpen] = useState(false);
+  const [isArchitectModalOpen, setIsArchitectModalOpen] = useState(false);
 
   const navigateToCategory = useCallback((catKey, subKey = null) => {
     setActiveCategory(catKey);
     setActiveSubcategory(subKey);
-    
-    if (onNavigate) {
-      onNavigate();
-    }
 
     setHistory(prevHistory => {
       const nextHistory = prevHistory.slice(0, historyIndex + 1);
@@ -20,7 +26,7 @@ export const useDBMHistory = (initialCategory = 'compendium', onNavigate) => {
       setHistoryIndex(nextHistory.length - 1);
       return nextHistory;
     });
-  }, [historyIndex, onNavigate]);
+  }, [historyIndex]);
 
   const handleBack = useCallback(() => {
     if (historyIndex > 0) {
@@ -35,8 +41,6 @@ export const useDBMHistory = (initialCategory = 'compendium', onNavigate) => {
         setActiveCategory(target);
         setActiveSubcategory(null);
       }
-    } else if (typeof window !== 'undefined' && window.history?.length > 1) {
-      window.history.back();
     }
   }, [history, historyIndex]);
 
@@ -53,12 +57,10 @@ export const useDBMHistory = (initialCategory = 'compendium', onNavigate) => {
         setActiveCategory(target);
         setActiveSubcategory(null);
       }
-    } else if (typeof window !== 'undefined' && window.history?.length > 1) {
-      window.history.forward();
     }
   }, [history, historyIndex]);
 
-  return {
+  const value = useMemo(() => ({
     activeCategory,
     setActiveCategory,
     activeSubcategory,
@@ -67,6 +69,29 @@ export const useDBMHistory = (initialCategory = 'compendium', onNavigate) => {
     historyIndex,
     navigateToCategory,
     handleBack,
-    handleForward
-  };
+    handleForward,
+    isSidebarOpen,
+    setIsSidebarOpen,
+    isBastionOpen,
+    setIsBastionOpen,
+    isArchitectModalOpen,
+    setIsArchitectModalOpen
+  }), [
+    activeCategory,
+    activeSubcategory,
+    history,
+    historyIndex,
+    navigateToCategory,
+    handleBack,
+    handleForward,
+    isSidebarOpen,
+    isBastionOpen,
+    isArchitectModalOpen
+  ]);
+
+  return (
+    <DBMNavContext.Provider value={value}>
+      {children}
+    </DBMNavContext.Provider>
+  );
 };

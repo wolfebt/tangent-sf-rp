@@ -149,7 +149,12 @@ recommended_traits:
   - trait-alter-form-adv
   - trait-animal-affinity
   - trait-immortal
-recommended_skills: []
+recommended_skills:
+  - Diplomacy
+  - Disguise
+  - Insight
+  - Stealth
+  - Nature
 ---
 
 # ***1.03.ASI.KOBAN***

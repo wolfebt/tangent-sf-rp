@@ -1923,6 +1923,37 @@ export const categoryConfig = {
             note: { type: 'textarea', label: 'Architect Notes' },
             ...ADE_CONSOLIDATED_LOREBOOK_FIELDS
         }
+    },
+    tools: {
+        label: 'MATRIX TOOLS',
+        isParent: true,
+        viewType: 'landing',
+        subItems: ['tool_economatrix', 'tool_technology', 'tool_scaling'],
+        description: 'Standalone Economatrix TSC, Technology TL0-TL5, and 14-Tier Volumetric Scaling calculators.'
+    },
+    tool_economatrix: {
+        label: 'ECONOMATRIX SUITE',
+        parent: 'tools',
+        hideFromMenu: true,
+        viewType: 'tool',
+        isVirtualTool: true,
+        description: 'TSC credit valuation, starting wealth, liquidity gaps, fabrication timelines, and interstellar trade.'
+    },
+    tool_technology: {
+        label: 'TECHNOLOGY TL0-TL5',
+        parent: 'tools',
+        hideFromMenu: true,
+        viewType: 'tool',
+        isVirtualTool: true,
+        description: '17-domain civilization profiler, adaptive matter, technologist bonuses, and TL operator penalties.'
+    },
+    tool_scaling: {
+        label: '14-TIER SCALING',
+        parent: 'tools',
+        hideFromMenu: true,
+        viewType: 'tool',
+        isVirtualTool: true,
+        description: 'Volumetric scaling matrix, die-step ladder, fluid combat, meta-tech amplification, and starship overblast.'
     }
 };
 

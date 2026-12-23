@@ -275,34 +275,66 @@ export async function indexRulesInOpfsWorker(worker) {
 }
 
 /**
- * Asynchronously searches rules using OPFS SQLite FTS5 if a worker is provided,
- * with seamless fallback to in-memory term scoring.
+ * Normalizes an OPFS SQLite FTS5 result row so callers receive both FTS fields
+ * and rulebook corpus fields seamlessly.
+ */
+function normalizeFtsRow(row) {
+  const title = row?.title || row?.topic || '';
+  const excerpt = row?.excerpt || row?.summary || row?.content || '';
+  return {
+    ...row,
+    id: row?.id,
+    title,
+    topic: row?.topic || title,
+    category: row?.category || 'rules',
+    excerpt,
+    summary: row?.summary || excerpt,
+    content: row?.content || excerpt,
+    rank: row?.rank ?? 0,
+    score: row?.score ?? (typeof row?.rank === 'number' ? -row.rank : 1)
+  };
+}
+
+/**
+ * Asynchronously searches rules using OPFS SQLite FTS5 if available,
+ * delegating to OpfsWorkerManager by default with seamless fallback to in-memory scoring.
  */
 export async function searchRulesFtsAsync(queryString, worker = null, limit = 10) {
   if (!queryString || !queryString.trim()) {
     return RULEBOOK_CORPUS.slice(0, limit);
   }
 
-  const activeWorker = worker || getOpfsWorkerManager().getWorker();
+  // Prefer OpfsWorkerManager when no explicit custom worker is injected
+  if (!worker) {
+    try {
+      const results = await getOpfsWorkerManager().searchFts(queryString, limit);
+      if (Array.isArray(results) && results.length > 0) {
+        return results.map(normalizeFtsRow);
+      }
+    } catch {
+      // Fallback to in-memory queryRulebook below
+    }
+    return queryRulebook(queryString).slice(0, limit);
+  }
 
-  if (activeWorker && typeof activeWorker.postMessage === 'function') {
+  if (typeof worker.postMessage === 'function') {
     try {
       const results = await new Promise((resolve, reject) => {
         const queryId = `fts_q_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
         const timer = setTimeout(() => {
-          activeWorker.removeEventListener('message', handler);
+          worker.removeEventListener?.('message', handler);
           reject(new Error('FTS query timeout'));
         }, 1500);
 
         const handler = (e) => {
           if (e.data?.queryId === queryId) {
             clearTimeout(timer);
-            activeWorker.removeEventListener('message', handler);
+            worker.removeEventListener?.('message', handler);
             resolve(e.data?.rows || []);
           }
         };
-        activeWorker.addEventListener('message', handler);
-        activeWorker.postMessage({
+        worker.addEventListener?.('message', handler);
+        worker.postMessage({
           type: 'FTS_SEARCH',
           queryId,
           query: queryString,
@@ -311,7 +343,7 @@ export async function searchRulesFtsAsync(queryString, worker = null, limit = 10
       });
 
       if (Array.isArray(results) && results.length > 0) {
-        return results;
+        return results.map(normalizeFtsRow);
       }
     } catch {
       // Fallback on timeout or worker error

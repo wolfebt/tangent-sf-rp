@@ -38,7 +38,9 @@ export const ContextMenuProvider = ({ children }) => {
   const dbmContext = useDBM();
   const campaignContext = useCampaign();
   const authContext = useAuth();
+  const isSignedIn = Boolean(authContext?.currentUser);
   const isAdmin = Boolean(authContext?.isAdmin);
+  const canModify = Boolean(isSignedIn && isAdmin);
 
   // Active Context Menu State
   const [menuState, setMenuState] = useState({
@@ -252,12 +254,16 @@ export const ContextMenuProvider = ({ children }) => {
       folio: folioContext,
       dbm: dbmContext,
       campaign: campaignContext,
-      isAdmin
+      isAdmin,
+      isSignedIn,
+      canModify
     };
 
     const handlers = {
       // General
       isAdmin,
+      isSignedIn,
+      canModify,
       activeOperative: folioContext?.activeOperative,
       currentCategoryConfig: dbmContext?.categoryConfig?.[dbmContext?.activeCategory] || dbmContext?.currentConfig,
       // BASTION Handlers

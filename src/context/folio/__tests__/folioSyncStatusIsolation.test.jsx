@@ -25,7 +25,9 @@ vi.mock('../../../firebase', () => ({
 }));
 
 vi.mock('../../DBMContext', () => ({
-  useDBM: () => ({ dbData: {} })
+  useDBM: () => ({ dbData: {} }),
+  useDBMCatalog: () => ({ dbData: {} }),
+  useDBMSync: () => ({})
 }));
 
 vi.mock('../../../services/storageService', () => ({

@@ -34,6 +34,7 @@ export function resolveCortexMenu(context, appState, handlers) {
   } = handlers;
 
   const items = [];
+  const canModify = Boolean(appState?.canModify ?? handlers?.canModify ?? false);
   const categoryLabel = currentCategoryConfig?.label || subcategory?.toUpperCase() || 'DATABASE';
   const entryName = entityData?.name || entityData?.title || 'Selected Entry';
 
@@ -97,18 +98,20 @@ export function resolveCortexMenu(context, appState, handlers) {
         label: `${categoryLabel}: ${entryName}`
       },
       {
-        id: 'edit-cortex-entry',
-        label: 'Edit Entry',
+        id: canModify ? 'edit-cortex-entry' : 'inspect-cortex-entry',
+        label: canModify ? 'Edit Entry' : 'Inspect Entry',
         icon: Edit,
         shortcut: 'Click',
         onClick: () => onEditEntry?.(entityData || { id: entityId })
       },
-      {
-        id: 'duplicate-cortex-entry',
-        label: 'Duplicate / Clone Entry',
-        icon: Copy,
-        onClick: () => onDuplicateEntry?.(entityData || { id: entityId })
-      },
+      ...(canModify ? [
+        {
+          id: 'duplicate-cortex-entry',
+          label: 'Duplicate / Clone Entry',
+          icon: Copy,
+          onClick: () => onDuplicateEntry?.(entityData || { id: entityId })
+        }
+      ] : []),
       {
         id: 'copy-entry-json',
         label: 'Copy Record JSON',
@@ -120,22 +123,24 @@ export function resolveCortexMenu(context, appState, handlers) {
         type: 'section-header',
         label: 'BASTION Content Synthesizer'
       },
-      {
-        id: 'bastion-autofill-fields',
-        label: 'BASTION: Auto-Fill Missing Fields',
-        icon: Bot,
-        aiType: 'BASTION',
-        highlight: true,
-        onClick: () => executeBastionPrompt({
-          title: `Auto-Fill Fields for ${entryName}`,
-          prompt: `Analyze the ${categoryLabel} record for "${entryName}" and generate complete, canonical content for any missing or sparse fields (such as description, mechanics, and gameplay guide). Respect the Tangent SFF RPG setting rules and formulas. Current data: ${JSON.stringify(entityData || {})}`,
-          context: `Category: ${categoryLabel}`,
-          isAutofill: true,
-          applyTarget: 'autofill',
-          applyLabel: 'Apply to Entry',
-          targetEntry: entityData
-        })
-      },
+      ...(canModify ? [
+        {
+          id: 'bastion-autofill-fields',
+          label: 'BASTION: Auto-Fill Missing Fields',
+          icon: Bot,
+          aiType: 'BASTION',
+          highlight: true,
+          onClick: () => executeBastionPrompt({
+            title: `Auto-Fill Fields for ${entryName}`,
+            prompt: `Analyze the ${categoryLabel} record for "${entryName}" and generate complete, canonical content for any missing or sparse fields (such as description, mechanics, and gameplay guide). Respect the Tangent SFF RPG setting rules and formulas. Current data: ${JSON.stringify(entityData || {})}`,
+            context: `Category: ${categoryLabel}`,
+            isAutofill: true,
+            applyTarget: 'autofill',
+            applyLabel: 'Apply to Entry',
+            targetEntry: entityData
+          })
+        }
+      ] : []),
       {
         id: 'bastion-balance-audit',
         label: 'BASTION: Audit Rules & Math Balance',
@@ -158,14 +163,16 @@ export function resolveCortexMenu(context, appState, handlers) {
           context: `Base Record: ${entryName}`
         })
       },
-      { type: 'divider' },
-      {
-        id: 'delete-cortex-entry',
-        label: 'Delete Record',
-        icon: Trash2,
-        danger: true,
-        onClick: () => onDeleteEntry?.(entityId || entityData?.id)
-      }
+      ...(canModify ? [
+        { type: 'divider' },
+        {
+          id: 'delete-cortex-entry',
+          label: 'Delete Record',
+          icon: Trash2,
+          danger: true,
+          onClick: () => onDeleteEntry?.(entityId || entityData?.id)
+        }
+      ] : [])
     );
   }
 
@@ -176,13 +183,15 @@ export function resolveCortexMenu(context, appState, handlers) {
         type: 'section-header',
         label: `${categoryLabel} Master Operations`
       },
-      {
-        id: 'create-new-cortex-entry',
-        label: `Create New ${categoryLabel} Entry`,
-        icon: Plus,
-        shortcut: 'Ctrl+N',
-        onClick: () => onCreateNew?.()
-      },
+      ...(canModify ? [
+        {
+          id: 'create-new-cortex-entry',
+          label: `Create New ${categoryLabel} Entry`,
+          icon: Plus,
+          shortcut: 'Ctrl+N',
+          onClick: () => onCreateNew?.()
+        }
+      ] : []),
       {
         id: 'export-category-json',
         label: `Export ${categoryLabel} Dataset`,

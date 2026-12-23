@@ -207,6 +207,8 @@ vi.mock('../../../context/AudioContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => hoisted.dbmState,
+  useDBMCatalog: () => hoisted.dbmState,
+  useDBMSync: () => hoisted.dbmState,
   loadCompendiumCatalog: vi.fn()
 }));
 

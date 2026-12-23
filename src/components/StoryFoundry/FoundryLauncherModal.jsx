@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useStory } from '../../context/CampaignContext';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMSync } from '../../context/DBMContext';
 import { useFolio } from '../../context/FolioContext';
 import { useAuth } from '../../context/AuthContext';
 import { persistAdeElement } from '../../utils/adeElementPersistence';
@@ -19,7 +19,7 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
   const perspectiveMode = useAdeStore((s) => s.perspectiveMode || 'architect');
   const isOperatorSafe = perspectiveMode === 'operator';
   const { toast } = useToast();
-  const { saveEntry } = useDBM() || {};
+  const { saveEntry } = useDBMSync() || {};
   const { saveCurrentToRoster } = useFolio() || {};
   const { isAdmin = false } = useAuth() || {};
   const {

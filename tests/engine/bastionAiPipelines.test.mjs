@@ -121,7 +121,7 @@ test('BASTION AI Pipelines — End-to-End Remediation & Verification Suite', asy
         entityId: 'ursan_01',
         entityData: { id: 'ursan_01', name: 'Ursan' }
       },
-      {},
+      { canModify: true },
       {
         executeBastionPrompt: (payload) => {
           capturedPromptPayload = payload;

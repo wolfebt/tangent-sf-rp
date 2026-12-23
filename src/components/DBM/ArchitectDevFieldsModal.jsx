@@ -108,8 +108,8 @@ export const ArchitectDevFieldsModal = ({
 
   // Handle Creating a New Entry in the active field
   const handleCreateNewEntry = async () => {
-    if (!isAdmin) {
-      showToast({ type: 'error', title: 'Access Denied', text: 'Administrator or Architect privileges are required to create development entries.' });
+    if (!currentUser || !isAdmin) {
+      showToast({ type: 'error', title: 'Access Denied', text: 'Sign in with Administrator or Architect privileges to create development entries.' });
       return;
     }
 
@@ -163,7 +163,7 @@ export const ArchitectDevFieldsModal = ({
   };
 
   // Handle Saving Entry from DBMItemModal
-  const handleSaveItemModal = async (closeOnSuccess = false) => {
+  const handleSaveItemModal = async (closeOnSuccess = false, customPayload = null) => {
     if (!currentUser) {
       showToast({ type: 'error', title: 'Authentication Required', text: 'You must be logged in to save entries.' });
       return;
@@ -172,14 +172,15 @@ export const ArchitectDevFieldsModal = ({
       showToast({ type: 'error', title: 'Access Denied', text: 'Administrator or Architect privileges are required to save development entries.' });
       return;
     }
-    if (!editFormData.name || !editFormData.name.trim()) {
+    const currentData = customPayload || editFormData;
+    if (!currentData?.name || !currentData.name.trim()) {
       showToast({ type: 'warn', title: 'Validation Warning', text: 'Entry name is mandatory before saving.' });
       return;
     }
-    const docId = selectedEntry?.id || editFormData.id || `entry_${Date.now()}`;
+    const docId = selectedEntry?.id || currentData.id || `entry_${Date.now()}`;
     const payload = {
-      ...editFormData,
-      name: editFormData.name.trim(),
+      ...currentData,
+      name: currentData.name.trim(),
       id: docId,
       updatedAt: new Date().toISOString()
     };
@@ -187,6 +188,8 @@ export const ArchitectDevFieldsModal = ({
     if (saveEntry) {
       const success = await saveEntry(payload, selectedFieldKey);
       if (success) {
+        setSelectedEntry(payload);
+        setEditFormData(payload);
         showToast({ type: 'success', title: 'Entry Saved', text: `Saved "${payload.name}" successfully.` });
         if (closeOnSuccess) {
           setIsEntryModalOpen(false);
@@ -201,8 +204,8 @@ export const ArchitectDevFieldsModal = ({
   const handleDeleteEntry = async (itemToDelete = selectedEntry) => {
     const target = itemToDelete || selectedEntry;
     if (!target) return;
-    if (!isAdmin) {
-      showToast({ type: 'error', title: 'Access Denied', text: 'Administrator or Architect privileges are required to delete development entries.' });
+    if (!currentUser || !isAdmin) {
+      showToast({ type: 'error', title: 'Access Denied', text: 'Sign in with Administrator or Architect privileges to delete development entries.' });
       return;
     }
     const entryName = target.name || target.title || 'this entry';
@@ -223,7 +226,7 @@ export const ArchitectDevFieldsModal = ({
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || !currentUser || !isAdmin) return null;
 
   return (
     <div className="fixed inset-0 z-[250] flex items-start justify-center bg-black/85 backdrop-blur-md p-2 sm:p-4 md:p-6 pt-6 sm:pt-10 md:pt-12 pb-8 overflow-y-auto select-none font-sans">

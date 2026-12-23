@@ -60,7 +60,7 @@ function assert(condition, testName, details = '') {
 console.log('[1/5] Checking Runtime Data Bundle Counts...');
 assert(DEFAULT_SPECIES.length === 84, 'Species count parity', `Expected 84, got ${DEFAULT_SPECIES.length}`);
 assert(DEFAULT_ARCHETYPES.length === 100, 'Archetypes count parity', `Expected 100, got ${DEFAULT_ARCHETYPES.length}`);
-assert(DEFAULT_FEATURES.length === 242, 'Features count parity', `Expected 242, got ${DEFAULT_FEATURES.length}`);
+assert(DEFAULT_FEATURES.length === 241, 'Features count parity', `Expected 241, got ${DEFAULT_FEATURES.length}`);
 assert(DEFAULT_SPECIES_TRAITS.length >= 190, 'Species Traits count parity', `Expected >= 190, got ${DEFAULT_SPECIES_TRAITS.length}`);
 assert(ALL_CANONICAL_TRAITS.length >= 286, 'Canonical Traits count parity', `Expected >= 286, got ${ALL_CANONICAL_TRAITS.length}`);
 assert(DEFAULT_SPECIES_DISADVANTAGES.length === 49, 'Disadvantages count parity', `Expected 49, got ${DEFAULT_SPECIES_DISADVANTAGES.length}`);
@@ -72,7 +72,7 @@ assert(DEFAULT_DAMAGE_TYPES.length === 24 && damageNamesSet.size === 24, `Damage
 const factionsWithPkg = DEFAULT_FACTIONS.filter(f => Array.isArray(f.skill_package) && f.skill_package.length > 0).length;
 assert(factionsWithPkg === 43, `Factions skill_package coverage: ${factionsWithPkg}/43`);
 const featuresWithKws = DEFAULT_FEATURES.filter(f => String(f.keywords || '').trim() && String(f.negative_keywords || '').trim()).length;
-assert(featuresWithKws === 242, `Features keywords & negative_keywords coverage: ${featuresWithKws}/242`);
+assert(featuresWithKws === 241, `Features keywords & negative_keywords coverage: ${featuresWithKws}/241`);
 const disadvWithKws = DEFAULT_SPECIES_DISADVANTAGES.filter(d => String(d.keywords || '').trim() && String(d.negative_keywords || '').trim()).length;
 assert(disadvWithKws === 49, `Disadvantages keywords & negative_keywords coverage: ${disadvWithKws}/49`);
 const otherWithNegKws = DEFAULT_OTHER_PROPERTY.filter(o => String(o.negative_keywords || '').trim()).length;

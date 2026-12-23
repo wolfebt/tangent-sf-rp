@@ -176,7 +176,12 @@ recommended_traits:
   - trait-silent-hunter
   - trait-telekinesis
   - trait-telepathic
-recommended_skills: []
+recommended_skills:
+  - Alertness
+  - Survival
+  - Nature
+  - Athletics
+  - Stealth
 ---
 
 # ***1.03.AWAKENEDANIMAL***

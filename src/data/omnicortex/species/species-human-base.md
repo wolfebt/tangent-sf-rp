@@ -101,7 +101,12 @@ description: >-
   Baseline Humans are the most populous and adaptable humanoid lineage across
   known space, gaining +10 unrestricted skills and +2 Recommended Features.
 recommended_traits: []
-recommended_skills: []
+recommended_skills:
+  - Diplomacy
+  - Insight
+  - Alertness
+  - Technology
+  - Survival
 ---
 
 # ***1.03.HUMANS.BASE***

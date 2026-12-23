@@ -23,7 +23,6 @@ import { BreadcrumbNav } from '../UI/BreadcrumbNav';
 
 import { useDBM } from '../../context/DBMContext';
 import { useBastion } from '../../context/BastionContext';
-import { useFirestoreSync } from './hooks/useFirestoreSync';
 import { fetchGeminiContent, getGeminiApiKey, sendBastionChatMessage } from '../../services/bastionService';
 import { SPECIES_LINEAGES, resolveSpeciesLineageName, doesSpeciesMatchLineage } from '../../data/speciesData';
 import { confirmTypedDeletion } from '../../utils/confirmationUtils';
@@ -32,8 +31,11 @@ import { lazyWithRetry } from '../../utils/lazyWithRetry';
 const DBMItemModal = lazyWithRetry(() => import('./DBMItemModal'));
 const ArchitectDevFieldsModal = lazyWithRetry(() => import('./ArchitectDevFieldsModal'));
 const UserSettingsModal = lazyWithRetry(() => import('../UserSettingsModal'));
+const EconomatrixDashboard = lazyWithRetry(() => import('../../pages/Codex/EconomatrixDashboard').then(m => ({ default: m.EconomatrixDashboard || m.default })));
+const TechnologyCodex = lazyWithRetry(() => import('../../pages/Codex/TechnologyCodex').then(m => ({ default: m.TechnologyCodex || m.default })));
+const ScalingCodex = lazyWithRetry(() => import('../../pages/Codex/ScalingCodex').then(m => ({ default: m.ScalingCodex || m.default })));
 
-import { PanelLeftOpen, ChevronRight, Menu, Crown, Bot } from 'lucide-react';
+import { PanelLeftOpen, ChevronRight, Menu, Crown, Bot, Eye, LogIn } from 'lucide-react';
 import { AudioService } from '../../services/audioService';
 import { OmnicortexNavRail } from './OmnicortexNavRail';
 import { getMatrixIdForAssetKey, adaptItemToCodexFormData } from '../../pages/Codex/codexAssetBridge';
@@ -45,7 +47,10 @@ export const DBMContainer = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
-  const { currentUser, userHandle, loginWithGoogle, isAdmin, toggleAdminOverride } = useAuth();
+  const { currentUser, userHandle, loginWithGoogle, openAuthModal, isAdmin, toggleAdminOverride } = useAuth();
+  const isSignedIn = Boolean(currentUser);
+  const canModify = Boolean(currentUser && isAdmin);
+  const canViewPrivate = Boolean(currentUser && isAdmin);
   const confirm = useConfirm();
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -139,16 +144,14 @@ export const DBMContainer = () => {
     || directConfig
     || EMPTY_CONFIG;
 
-  const hasGlobalDbm = Boolean(dbm.dbData && Object.keys(dbm.dbData).length > 0);
-  const syncHook = useFirestoreSync(hasGlobalDbm ? null : currentKey, currentUser);
-  const dbData = useMemo(() => ({ ...(syncHook.dbData || {}), ...(dbm.dbData || {}) }), [syncHook.dbData, dbm.dbData]);
-  const saveEntry = dbm.saveEntry || syncHook.saveEntry;
-  const moveEntry = dbm.moveEntry || syncHook.moveEntry;
-  const deleteEntry = dbm.deleteEntry || syncHook.deleteEntry;
-  const importJSON = dbm.importJSON || syncHook.importJSON;
-  const toastMessage = dbm.toastMessage || syncHook.toastMessage;
-  const clearToast = dbm.clearToast || syncHook.clearToast;
-  const showToast = dbm.showToast || syncHook.showToast;
+  const dbData = useMemo(() => dbm.dbData || {}, [dbm.dbData]);
+  const saveEntry = dbm.saveEntry;
+  const moveEntry = dbm.moveEntry;
+  const deleteEntry = dbm.deleteEntry;
+  const importJSON = dbm.importJSON;
+  const toastMessage = dbm.toastMessage;
+  const clearToast = dbm.clearToast;
+  const showToast = dbm.showToast;
   const currentItems = useMemo(() => {
     return dbData[currentKey] || [];
   }, [dbData, currentKey]);
@@ -370,11 +373,26 @@ export const DBMContainer = () => {
       equipment: 'gear',
       invocation: 'invocations',
       'modular-characters': 'modular_characters',
-      'planetary-design': 'planets',
-      planetary_design: 'planets',
-      traits: 'trait'
+      'planetary-design': 'planetary_design',
+      planets: 'planetary_design',
+      planetary: 'planetary_design',
+      'species-traits': 'trait',
+      economatrix: 'tool_economatrix',
+      technology_codex: 'tool_technology',
+      scaling: 'tool_scaling'
     };
-    const catParam = rawCatParam ? (MATRIX_TO_CORTEX_CAT[rawCatParam.toLowerCase()] || rawCatParam) : null;
+    const rawToolParam = searchParams.get('tool');
+    const resolvedToolCat = rawToolParam ? `tool_${rawToolParam.toLowerCase().replace(/^tool_/, '')}` : null;
+    const catParam = resolvedToolCat || (rawCatParam ? (MATRIX_TO_CORTEX_CAT[rawCatParam.toLowerCase()] || rawCatParam) : null);
+
+    // Block unauthenticated/non-admin access to private developer fields
+    if (catParam && isDevelopmentField(catParam) && !canViewPrivate) {
+      showToast?.({ type: 'warning', title: 'Sign In Required', text: 'Sign in with Architect/Admin access to view private developer schemas.' });
+      setActiveCategory?.('species');
+      setActiveSubcategory?.(null);
+      navigate({ pathname: location.pathname, search: '?cat=species' }, { replace: true });
+      return;
+    }
 
     if (catParam && catParam !== activeCategory) {
       setActiveCategory?.(catParam);
@@ -390,23 +408,35 @@ export const DBMContainer = () => {
       if (matched && selectedItem?.id !== matched.id) {
         setSelectedItem(matched);
         setEditFormData({ ...matched });
-        setIsEditMode(isAdmin ? true : false);
+        setIsEditMode(canModify);
         setIsEntryModalOpen(true);
       }
     } else if (modeParam === 'studio' || modeParam === 'create' || modeParam === 'guided' || modeParam === 'codex') {
-      const targetKey = subParam || catParam || currentKey;
-      const matrixId = getMatrixIdForAssetKey(targetKey);
-      const activeMatrix = matrixId ? getMatrixById(matrixId) : null;
-      const draft = adaptItemToCodexFormData(null, activeMatrix);
-      setSelectedItem(null);
-      setEditFormData(draft);
-      setIsEditMode(true);
-      setIsEntryModalOpen(true);
+      if (!canModify) {
+        setIsEditMode(false);
+        setIsEntryModalOpen(false);
+        setSelectedItem(null);
+        showToast?.({ type: 'warning', title: 'Read-Only Mode', text: 'Sign in with Architect/Admin access to create or modify records.' });
+        const nextParams = new URLSearchParams(location.search);
+        nextParams.delete('mode');
+        const nextSearch = nextParams.toString() ? `?${nextParams.toString()}` : '?cat=species';
+        pendingNavSearchRef.current = nextSearch;
+        navigate({ pathname: location.pathname, search: nextSearch }, { replace: true });
+      } else {
+        const targetKey = subParam || catParam || currentKey;
+        const matrixId = getMatrixIdForAssetKey(targetKey);
+        const activeMatrix = matrixId ? getMatrixById(matrixId) : null;
+        const draft = adaptItemToCodexFormData(null, activeMatrix);
+        setSelectedItem(null);
+        setEditFormData(draft);
+        setIsEditMode(true);
+        setIsEntryModalOpen(true);
+      }
     } else if (!itemParam && !modeParam && isEntryModalOpen) {
       setIsEntryModalOpen(false);
       setSelectedItem(null);
     }
-  }, [location.search, searchParams, activeCategory, activeSubcategory, dbData, currentKey, isAdmin, setActiveCategory, setActiveSubcategory, selectedItem?.id, isEntryModalOpen]);
+  }, [location.search, searchParams, activeCategory, activeSubcategory, dbData, currentKey, canModify, canViewPrivate, setActiveCategory, setActiveSubcategory, selectedItem?.id, isEntryModalOpen, navigate]);
 
   const handleNavigateCategory = useCallback((catKey, subKey = null, pushHistory = true) => {
     const newParams = new URLSearchParams();
@@ -428,10 +458,10 @@ export const DBMContainer = () => {
   }, [navigateToCategory, navigate, location.pathname, location.search]);
 
   // Entry Management Logic
-  const handleOpenItem = (item, edit = isAdmin) => {
+  const handleOpenItem = (item, edit = canModify) => {
     setSelectedItem(item);
     setEditFormData(item ? { ...item } : { name: '', description: '' });
-    setIsEditMode(isAdmin ? true : false);
+    setIsEditMode(canModify ? Boolean(edit) : false);
     setIsEntryModalOpen(true);
 
     const newParams = new URLSearchParams(location.search);
@@ -520,7 +550,11 @@ export const DBMContainer = () => {
   }, [activeCategory, activeSubcategory, selectedItem, isEntryModalOpen, parentConfig, subConfig, currentConfig, currentItems, handleNavigateCategory]);
 
   const handleCreateNew = (prefillData = null) => {
-    if (!isAdmin) {
+    if (!isSignedIn) {
+      showToast({ type: 'warning', title: 'Sign In Required', text: 'Please sign in to modify Omnicortex entries.' });
+      return;
+    }
+    if (!canModify) {
       showToast({ type: 'error', title: 'Access Denied', text: 'Administrator or Architect privileges are required to create new database entries.' });
       return;
     }
@@ -606,7 +640,11 @@ export const DBMContainer = () => {
   const handleDuplicateEntry = async (itemToDuplicate) => {
     const target = itemToDuplicate || selectedItem;
     if (!target) return;
-    if (!isAdmin) {
+    if (!isSignedIn) {
+      showToast({ type: 'warning', title: 'Sign In Required', text: 'Please sign in to modify Omnicortex entries.' });
+      return;
+    }
+    if (!canModify) {
       showToast({ type: 'error', title: 'Access Denied', text: 'Administrator or Architect privileges are required to duplicate database entries.' });
       return;
     }
@@ -633,6 +671,14 @@ export const DBMContainer = () => {
   };
 
   const handleSaveEntry = async (closeOnSuccess = false, customPayload = null) => {
+    if (!isSignedIn) {
+      showToast({ type: 'warning', title: 'Sign In Required', text: 'Please sign in to modify Omnicortex entries.' });
+      return false;
+    }
+    if (!canModify) {
+      showToast({ type: 'error', title: 'Access Denied', text: 'Administrator or Architect privileges are required to save database entries.' });
+      return false;
+    }
     // If AssetStudio already prepared and saved the payload via saveEntry
     if (customPayload) {
       setSelectedItem(customPayload);
@@ -667,7 +713,11 @@ export const DBMContainer = () => {
   const handleDeleteEntry = async (itemToDelete = selectedItem) => {
     const target = itemToDelete || selectedItem;
     if (!target) return;
-    if (!isAdmin) {
+    if (!isSignedIn) {
+      showToast({ type: 'warning', title: 'Sign In Required', text: 'Please sign in to modify Omnicortex entries.' });
+      return;
+    }
+    if (!canModify) {
       showToast({ type: 'error', title: 'Access Denied', text: 'Administrator or Architect privileges are required to delete database entries.' });
       return;
     }
@@ -700,7 +750,11 @@ export const DBMContainer = () => {
   };
 
   const handleImportJSON = (e) => {
-    if (!isAdmin) {
+    if (!isSignedIn) {
+      showToast({ type: 'warning', title: 'Sign In Required', text: 'Please sign in to modify Omnicortex entries.' });
+      return;
+    }
+    if (!canModify) {
       showToast({ type: 'error', title: 'Access Denied', text: 'Administrator or Architect privileges are required to import entries.' });
       return;
     }
@@ -756,38 +810,35 @@ export const DBMContainer = () => {
     key => !categoryConfig[key].hideFromMenu && !categoryConfig[key].parent
   );
 
-  // Auth gate — if not authenticated and not in admin/master developer override mode, offer login with option to proceed as Master Developer
-  if (!currentUser && !isAdmin) {
-    return (
-      <div className="flex flex-col h-full w-full tangent-grid-bg text-slate-100 font-sans items-center justify-center p-4">
-        <div className="text-center max-w-md px-8 py-10 bg-slate-900 border border-cyan-900/60 rounded-2xl shadow-2xl space-y-4">
-          {/* Logo */}
-          <div className="flex flex-col uppercase text-[#22d3ee] tangent-title-pulse mb-2">
-            <span className="text-[2rem] font-bold leading-none">TANGENT</span>
-            <span className="text-[1rem] leading-none">SCIENCE FANTASY ROLEPLAY</span>
-            <span className="text-[1.5rem] font-bold leading-none">OMNICORTEX</span>
-          </div>
-          <p className="text-slate-400 text-sm">
-            Sign in to sync database changes to the cloud, or proceed with Key Developer Master Access.
-          </p>
-          <button
-            onClick={loginWithGoogle}
-            className="w-full px-6 py-3 bg-cyan-700 hover:bg-cyan-600 text-white font-bold rounded-lg text-sm uppercase tracking-wider transition-colors shadow-lg shadow-cyan-900/40 cursor-pointer"
-          >
-            🔐 Sign In with Google
-          </button>
-          <button
-            onClick={() => {
-              if (toggleAdminOverride) toggleAdminOverride();
-            }}
-            className="w-full px-4 py-2.5 bg-amber-600/30 hover:bg-amber-600/50 border border-amber-500/60 text-amber-300 font-bold rounded-lg text-xs uppercase tracking-wider transition-all cursor-pointer"
-          >
-            👑 Proceed with Key Developer Master Access
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const handleOpenToolBuilder = useCallback((matrixId) => {
+    const matrixMap = {
+      weaponry: 'weaponry',
+      armor: 'armoring',
+      armoring: 'armoring',
+      equipment: 'gear',
+      gear: 'gear',
+      augmentations: 'augmentations',
+      mecha: 'mecha',
+      architecture: 'architecture',
+      'species-traits': 'species',
+      species: 'species',
+      invocations: 'invocations',
+      factions: 'factions',
+      features: 'features',
+      companions: 'companions',
+      'stat-blocks': 'modular_characters',
+      modular_characters: 'modular_characters',
+      planetary: 'planetary_design',
+      planetary_design: 'planetary_design'
+    };
+    const targetCat = matrixMap[String(matrixId || '').toLowerCase()] || 'weaponry';
+    handleNavigateCategory(targetCat, null);
+    if (canModify) {
+      const nextSearch = `?cat=${encodeURIComponent(targetCat)}&mode=studio`;
+      pendingNavSearchRef.current = nextSearch;
+      navigate({ pathname: location.pathname, search: nextSearch });
+    }
+  }, [handleNavigateCategory, canModify, navigate, location.pathname]);
 
   return (
     <div className="flex flex-col h-full w-full tangent-grid-bg text-slate-100 font-sans overflow-hidden">
@@ -824,20 +875,52 @@ export const DBMContainer = () => {
         }
         rightSlot={
           <div className="flex items-center gap-1.5 shrink-0">
-            {/* Master Access Badge */}
-            <button
-              type="button"
-              onClick={() => toggleAdminOverride && toggleAdminOverride()}
-              className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider border transition-all flex items-center gap-1 cursor-pointer ${
-                isAdmin
-                  ? 'bg-amber-950/60 border-amber-500/60 text-amber-300'
-                  : 'bg-slate-900 border-slate-800 text-slate-400'
-              }`}
-              title={isAdmin ? 'Master Developer Access Active' : 'Operator View (Read Only)'}
-            >
-              <Crown size={11} className={isAdmin ? 'text-amber-400' : 'text-slate-500'} />
-              <span className="hidden sm:inline">{isAdmin ? 'ADMIN' : 'VIEW'}</span>
-            </button>
+            {!isSignedIn ? (
+              <div className="flex items-center gap-1.5">
+                <span
+                  className="px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider border bg-slate-900 border-slate-700 text-slate-300 flex items-center gap-1"
+                  title="Public Read-Only Game Mode — Sign in to make changes"
+                >
+                  <Eye size={11} className="text-cyan-400" />
+                  <span className="hidden sm:inline">READ-ONLY</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => (openAuthModal ? openAuthModal() : loginWithGoogle?.())}
+                  className="px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider border bg-cyan-950/70 hover:bg-cyan-900/80 border-cyan-500/60 text-cyan-200 transition-all flex items-center gap-1 cursor-pointer"
+                  title="Sign in to unlock editing and private views"
+                >
+                  <LogIn size={11} className="text-cyan-300" />
+                  <span>SIGN IN</span>
+                </button>
+              </div>
+            ) : import.meta.env?.DEV ? (
+              <button
+                type="button"
+                onClick={() => toggleAdminOverride && toggleAdminOverride()}
+                className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider border transition-all flex items-center gap-1 cursor-pointer ${
+                  canModify
+                    ? 'bg-amber-950/60 border-amber-500/60 text-amber-300'
+                    : 'bg-slate-900 border-slate-800 text-slate-400'
+                }`}
+                title={canModify ? 'Master Developer Access Active' : 'Operator View (Read Only)'}
+              >
+                <Crown size={11} className={canModify ? 'text-amber-400' : 'text-slate-500'} />
+                <span className="hidden sm:inline">{canModify ? 'ADMIN' : 'VIEW'}</span>
+              </button>
+            ) : (
+              <span
+                className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider border flex items-center gap-1 ${
+                  canModify
+                    ? 'bg-amber-950/60 border-amber-500/60 text-amber-300'
+                    : 'bg-slate-900 border-slate-800 text-slate-400'
+                }`}
+                title={canModify ? 'Architect / Admin Access Active' : 'Operator View (Read Only)'}
+              >
+                <Crown size={11} className={canModify ? 'text-amber-400' : 'text-slate-500'} />
+                <span className="hidden sm:inline">{canModify ? 'ADMIN' : 'VIEW'}</span>
+              </span>
+            )}
           </div>
         }
       />
@@ -851,8 +934,8 @@ export const DBMContainer = () => {
             handleNavigateCategory(sectionKey, null);
           }}
           dbData={dbData}
-          isAdmin={isAdmin}
-          onOpenDevFields={() => setIsArchitectModalOpen && setIsArchitectModalOpen(true)}
+          isAdmin={canViewPrivate}
+          onOpenDevFields={canViewPrivate ? () => setIsArchitectModalOpen && setIsArchitectModalOpen(true) : null}
           onOpenUserGuide={() => handleNavigateCategory('user_guide', null)}
           isMobileOpen={isSidebarOpen}
           onCloseMobile={() => setIsSidebarOpen && setIsSidebarOpen(false)}
@@ -1006,8 +1089,8 @@ export const DBMContainer = () => {
                     }
                   }
                 }}
-                devMode={true}
-                isAdmin={isAdmin}
+                devMode={canViewPrivate}
+                isAdmin={canModify}
               />
             </Suspense>
           ) : (
@@ -1027,6 +1110,29 @@ export const DBMContainer = () => {
                 />
               )}
 
+              {/* VIEW TYPE: MATRIX TOOLS & CALCULATORS */}
+              {currentConfig.viewType === 'tool' && (
+                <div className="flex-1 overflow-y-auto p-1 sm:p-2 no-scrollbar">
+                  <Suspense
+                    fallback={
+                      <div className="flex-1 flex items-center justify-center py-16 text-xs font-mono text-cyan-400">
+                        Loading Matrix Calculator Suite...
+                      </div>
+                    }
+                  >
+                    {currentKey === 'tool_economatrix' && (
+                      <EconomatrixDashboard onOpenBuilder={handleOpenToolBuilder} />
+                    )}
+                    {currentKey === 'tool_technology' && (
+                      <TechnologyCodex onOpenBuilder={handleOpenToolBuilder} />
+                    )}
+                    {currentKey === 'tool_scaling' && (
+                      <ScalingCodex onOpenBuilder={handleOpenToolBuilder} />
+                    )}
+                  </Suspense>
+                </div>
+              )}
+
               {/* VIEW TYPE: WIKI */}
               {currentConfig.viewType === 'wiki' && (
                 <DBMWikiView
@@ -1034,7 +1140,7 @@ export const DBMContainer = () => {
                   handleCreateNew={handleCreateNew}
                   currentItems={currentItems}
                   handleOpenItem={handleOpenItem}
-                  isAdmin={isAdmin}
+                  isAdmin={canModify}
                   handleDeleteEntry={handleDeleteEntry}
                   handleDuplicateEntry={handleDuplicateEntry}
                 />
@@ -1078,7 +1184,7 @@ export const DBMContainer = () => {
                   availableDirectives={availableDirectives}
                   availableRailguards={availableRailguards}
                   currentItems={currentItems}
-                  isAdmin={isAdmin}
+                  isAdmin={canModify}
                   handleDeleteEntry={handleDeleteEntry}
                   handleDuplicateEntry={handleDuplicateEntry}
                   saveEntry={saveEntry}
@@ -1099,7 +1205,7 @@ export const DBMContainer = () => {
           />
         )}
 
-        {isArchitectModalOpen && (
+        {isArchitectModalOpen && canViewPrivate && (
           <ArchitectDevFieldsModal
             isOpen={isArchitectModalOpen}
             onClose={() => setIsArchitectModalOpen(false)}
@@ -1107,7 +1213,7 @@ export const DBMContainer = () => {
             saveEntry={saveEntry}
             deleteEntry={deleteEntry}
             currentUser={currentUser}
-            isAdmin={isAdmin}
+            isAdmin={canModify}
           />
         )}
       </Suspense>

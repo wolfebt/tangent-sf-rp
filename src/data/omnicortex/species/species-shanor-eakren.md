@@ -132,7 +132,12 @@ recommended_traits:
   - trait-fast-heal
   - trait-immortal
   - trait-regeneration
-recommended_skills: []
+recommended_skills:
+  - Metaphysics
+  - Attune
+  - Stealth
+  - Intimidate
+  - Alertness
 ---
 
 # ***1.03.SHANOR.EAKREN***

@@ -161,7 +161,12 @@ recommended_traits:
   - trait-synthetic-exotic-opt
   - trait-synthetic-tech-assim
   - trait-synthetic-weapon-opts
-recommended_skills: []
+recommended_skills:
+  - Technology
+  - Computers
+  - Insight
+  - Diplomacy
+  - Investigation
 ---
 
 \[BASTION // ACCESSING ARCHIVE: Tangent SFRP v1.0/operator/species/synthetic/1.03.Synthetics.Shell\]

@@ -24,7 +24,7 @@ import {
 import { useAdeStore } from '../../pages/Foundry/store/adeStore';
 import { useAuth } from '../../context/AuthContext';
 import { useChat } from '../../context/ChatContext';
-import { useDBM, loadCompendiumCatalog } from '../../context/DBMContext';
+import { useDBMSync, loadCompendiumCatalog } from '../../context/DBMContext';
 import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useFolioStats } from '../../context/folio/FolioStatsContext';
 import { useFolioVitals } from '../../context/folio/FolioVitalsContext';
@@ -85,7 +85,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
   const confirm = useConfirm();
   const { currentUser, userHandle, openAuthModal, confirmLogout, isAdmin } = useAuth();
   const { totalUnreadCount, toggleCommsDock } = useChat();
-  const { handleImportMasterJSON } = useDBM() || {};
+  const { handleImportMasterJSON } = useDBMSync() || {};
   const folioIdentity = useFolioIdentity() || {};
   const folioStats = useFolioStats() || {};
   const folioVitals = useFolioVitals() || {};
@@ -300,13 +300,26 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
 
   const handleClearDbmCache = async () => {
     const ok = await confirm({
-      title: 'Clear Omnicortex Cache',
-      message: 'Are you sure you want to clear your local Omnicortex temporary cache and search filters? The page will reload.',
+      title: 'Reset Omnicortex Cache & Local Overrides',
+      message: 'This clears local Omnicortex custom overrides, deletion tombstones, legacy cache keys, and reloads canonical seed data. Continue?',
       danger: true,
-      confirmLabel: 'Clear Cache'
+      confirmLabel: 'Reset Cache'
     });
     if (ok) {
-      localStorage.removeItem('tangent_dbm_cache');
+      try {
+        localStorage.removeItem('omnicortex_custom_entries_v1');
+        localStorage.removeItem('omnicortex_deleted_entries');
+        localStorage.removeItem('tangent_dbm_cache');
+      } catch {}
+      try {
+        const { StorageService } = await import('../../services/storageService');
+        await StorageService?.removeItem?.('omnicortex_custom_entries_v1');
+        await StorageService?.removeItem?.('omnicortex_deleted_entries');
+      } catch {}
+      try {
+        const { getOpfsWorkerManager } = await import('../../services/opfsWorkerManager.ts');
+        getOpfsWorkerManager()?.terminate?.();
+      } catch {}
       window.location.reload();
     }
   };

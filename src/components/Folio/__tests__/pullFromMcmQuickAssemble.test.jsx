@@ -29,6 +29,12 @@ vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({
     dbData: hoisted.dbmState.dbData,
     saveEntry: hoisted.saveEntryMock
+  }),
+  useDBMCatalog: () => ({
+    dbData: hoisted.dbmState.dbData
+  }),
+  useDBMSync: () => ({
+    saveEntry: hoisted.saveEntryMock
   })
 }));
 

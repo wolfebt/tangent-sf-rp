@@ -130,6 +130,7 @@ service cloud.firestore {
     match /availability/{document} { allow read: if true; allow write: if isAdmin(); }
     match /body_location/{document} { allow read: if true; allow write: if isAdmin(); }
     match /classification/{document} { allow read: if true; allow write: if isAdmin(); }
+    match /companions/{document} { allow read: if true; allow write: if isAdmin(); }
     match /compendium/{document} { allow read: if true; allow write: if isAdmin(); }
     match /component/{document} { allow read: if true; allow write: if isAdmin(); }
     match /conditions/{document} { allow read: if true; allow write: if isAdmin(); }
@@ -179,18 +180,24 @@ service cloud.firestore {
     match /society_biotechnology/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_commerce/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_communication/{document} { allow read: if true; allow write: if isAdmin(); }
+    match /society_computation/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_devices/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_education/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_energy/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_manufacturing/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_materials/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_medicine/{document} { allow read: if true; allow write: if isAdmin(); }
+    match /society_meta_sciences/{document} { allow read: if true; allow write: if isAdmin(); }
+    match /society_science/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_society/{document} { allow read: if true; allow write: if isAdmin(); }
+    match /society_synthetic_intelligence/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_synthetics/{document} { allow read: if true; allow write: if isAdmin(); }
+    match /society_transportation/{document} { allow read: if true; allow write: if isAdmin(); }
     match /society_weaponry/{document} { allow read: if true; allow write: if isAdmin(); }
     match /special/{document} { allow read: if true; allow write: if isAdmin(); }
     match /special_abilities/{document} { allow read: if true; allow write: if isAdmin(); }
     match /species/{document} { allow read: if true; allow write: if isAdmin(); }
+    match /species_lineage/{document} { allow read: if true; allow write: if isAdmin(); }
     match /species_movement/{document} { allow read: if true; allow write: if isAdmin(); }
     match /species_size/{document} { allow read: if true; allow write: if isAdmin(); }
     match /species_type/{document} { allow read: if true; allow write: if isAdmin(); }
@@ -199,6 +206,7 @@ service cloud.firestore {
     match /technology/{document} { allow read: if true; allow write: if isAdmin(); }
     match /trait/{document} { allow read: if true; allow write: if isAdmin(); }
     match /traits/{document} { allow read: if true; allow write: if isAdmin(); }
+    match /universe/{document} { allow read: if true; allow write: if isAdmin(); }
     match /vehicles/{document} { allow read: if true; allow write: if isAdmin(); }
     match /weaponry/{document} { allow read: if true; allow write: if isAdmin(); }
     match /world/{document} { allow read: if true; allow write: if isAdmin(); }

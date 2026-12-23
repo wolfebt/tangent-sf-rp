@@ -877,6 +877,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-033': sp({
     queue_id: 'Q-033',
     v5_id: 'species-asi-koban',
+    recommended_skills: ['Diplomacy', 'Disguise', 'Insight', 'Stealth', 'Nature'],
     name: 'Koban (Shifter Asi)',
     title: 'Koban (Shifter Asi / Guise Diplomats)',
     parent_species: 'Asi (Fey Lineages)',
@@ -961,6 +962,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-035': sp({
     queue_id: 'Q-035',
     v5_id: 'species-asi-tozen',
+    recommended_skills: ['Athletics', 'Alertness', 'Nature', 'Survival', 'Stealth'],
     name: 'Tozen (Cervine Centaurid Asi)',
     title: 'Tozen (Cervine Centaurid Asi)',
     parent_species: 'Asi (Fey Lineages)',
@@ -1038,6 +1040,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-037': sp({
     queue_id: 'Q-037',
     v5_id: 'species-asi-wildling',
+    recommended_skills: ['Nature', 'Survival', 'Stealth', 'Handler', 'Alertness'],
     name: 'Wildling (Koban Animist Lineage)',
     title: 'Wildling (Koban Animist Lineage / Shifter Asi)',
     parent_species: 'Asi (Fey Lineages)',
@@ -1117,6 +1120,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-040': sp({
     queue_id: 'Q-040',
     v5_id: 'species-auluran-graa',
+    recommended_skills: ['Athletics', 'Unarmed', 'Intimidate', 'Survival', 'Alertness'],
     name: 'Graa (Auluran Apex Quadruped)',
     title: 'Graa (Auluran Industrial Vanguard / Apex Quadruped)',
     parent_species: 'Aulurans (Cat Folk)',
@@ -1164,6 +1168,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-041': sp({
     queue_id: 'Q-041',
     v5_id: 'species-auluran-koda',
+    recommended_skills: ['Athletics', 'Stealth', 'Unarmed', 'Alertness', 'Survival'],
     name: 'Koda (Auluran Tactical Hunter)',
     title: 'Koda (Auluran Tactical Hunter / Digitigrade Subspecies)',
     parent_species: 'Aulurans (Cat Folk)',
@@ -1203,6 +1208,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-042': sp({
     queue_id: 'Q-042',
     v5_id: 'species-auluran-prokos',
+    recommended_skills: ['Survival', 'Athletics', 'Stealth', 'Artificer', 'Alertness'],
     name: 'Prokos (Arctic Biform Auluran)',
     title: 'Prokos (Arctic Biform Auluran)',
     parent_species: 'Aulurans (Cat Folk)',
@@ -1249,6 +1255,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-044': sp({
     queue_id: 'Q-044',
     v5_id: 'species-human-base',
+    recommended_skills: ['Diplomacy', 'Insight', 'Alertness', 'Technology', 'Survival'],
     name: 'Humans (Base)',
     title: 'Baseline Humans',
     parent_species: 'Humans (Variants)',
@@ -1271,6 +1278,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-045': sp({
     queue_id: 'Q-045',
     v5_id: 'species-human-aquarian',
+    recommended_skills: ['Athletics', 'Survival', 'Navigation', 'Alertness', 'Stealth'],
     name: 'Aquarian (Aquarius Native)',
     title: 'Aquarian (Aquarius Native)',
     parent_species: 'Humans (Variants)',
@@ -1347,6 +1355,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-047': sp({
     queue_id: 'Q-047',
     v5_id: 'species-human-bdren',
+    recommended_skills: ['Acrobatics', 'Athletics', 'Stealth', 'Alertness', 'Survival'],
     name: "B'Dren (Twilight Ringworld Offshoot)",
     title: "B'Dren (Twilight Ringworld Offshoot)",
     parent_species: 'Humans (Variants)',
@@ -1506,6 +1515,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-051': sp({
     queue_id: 'Q-051',
     v5_id: 'species-human-danai',
+    recommended_skills: ['Diplomacy', 'Attune', 'Insight', 'Science', 'Medicine'],
     name: 'Danai (Davae Hybrid)',
     title: 'Danai (Davae Hybrid)',
     parent_species: 'Humans (Variants)',
@@ -1540,6 +1550,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-052': sp({
     queue_id: 'Q-052',
     v5_id: 'species-human-draconic',
+    recommended_skills: ['Nobility', 'Leadership', 'Intimidate', 'Alertness', 'Melee'],
     name: 'Draconic (Dragon-Blooded Humans)',
     title: 'Draconic (Dragon-Blooded Humans)',
     parent_species: 'Humans (Variants)',
@@ -1709,6 +1720,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-056': sp({
     queue_id: 'Q-056',
     v5_id: 'species-human-nian',
+    recommended_skills: ['Athletics', 'Survival', 'Intimidate', 'Melee', 'Defense'],
     name: 'Nian (Calcified Dermal Humans)',
     title: 'Nian (Calcified Dermal Humans)',
     parent_species: 'Humans (Variants)',
@@ -2378,6 +2390,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-074': sp({
     queue_id: 'Q-074',
     v5_id: 'species-kitin-riezen',
+    recommended_skills: ['Stealth', 'Survival', 'Intimidate', 'Unarmed', 'Alertness'],
     name: 'Riezen (The Divergent Swarm)',
     title: 'Riezen (The Divergent Swarm — The Static)',
     parent_species: 'Kitin (Genomatrix Collective)',
@@ -2721,6 +2734,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-085': sp({
     queue_id: 'Q-085',
     v5_id: 'species-shanor-eakren',
+    recommended_skills: ['Metaphysics', 'Attune', 'Stealth', 'Intimidate', 'Alertness'],
     name: 'Eakren (The Corrupted)',
     title: "Eakren (Sha'Nor-Mutated Lineages)",
     parent_species: "Sha'Nor (Void Lineages)",
@@ -2756,6 +2770,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-087': sp({
     queue_id: 'Q-087',
     v5_id: 'species-synthetic-aetherion',
+    recommended_skills: ['Metaphysics', 'Technology', 'History', 'Artificer', 'Attune'],
     name: 'Aetherion (Precursor Aether-Construct)',
     title: 'Aetherion (Precursor Aether-Construct Builders)',
     parent_species: 'Synthetics (Artificial Lifeforms)',
@@ -2860,6 +2875,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-090': sp({
     queue_id: 'Q-090',
     v5_id: 'species-synthetic-eidolon',
+    recommended_skills: ['Alertness', 'Investigation', 'Metaphysics', 'Stealth', 'Science'],
     name: 'Eidolon (Holophotonic Silicon Specialists)',
     title: 'Eidolon (Holophotonic Silicon Specialists)',
     parent_species: 'Synthetics (Artificial Lifeforms)',
@@ -3182,6 +3198,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-097': sp({
     queue_id: 'Q-097',
     v5_id: 'species-synthetic-shell',
+    recommended_skills: ['Technology', 'Computers', 'Insight', 'Diplomacy', 'Investigation'],
     name: 'Shell (Cybernetic Consciousness Vessel)',
     title: 'Shell (Cybernetic Consciousness Vessel)',
     parent_species: 'Synthetics (Artificial Lifeforms)',
@@ -3313,6 +3330,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-100': sp({
     queue_id: 'Q-100',
     v5_id: 'species-awakened-animal',
+    recommended_skills: ['Alertness', 'Survival', 'Nature', 'Athletics', 'Stealth'],
     name: 'Awakened Animal (Sapient Uplifted Fauna)',
     title: 'Awakened Animal (Sapient Uplifted Fauna)',
     parent_species: 'Independent Xenotypes',
@@ -3395,6 +3413,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-102': sp({
     queue_id: 'Q-102',
     v5_id: 'species-jorni',
+    recommended_skills: ['Athletics', 'Acrobatics', 'Survival', 'Stealth', 'Alertness'],
     name: 'Jorni (Semi-Aquatic Reptilian Humanoids)',
     title: 'Jorni (Semi-Aquatic Reptilian Humanoids)',
     parent_species: 'Independent Xenotypes',
@@ -3450,6 +3469,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-104': sp({
     queue_id: 'Q-104',
     v5_id: 'species-kannid',
+    recommended_skills: ['Athletics', 'Alertness', 'Style', 'Streetwise', 'Unarmed'],
     name: 'Lupan (Kannid Lupine Pack Folk)',
     title: 'Lupan (Kannid Lupine Pack Folk)',
     parent_species: 'Kannid',
@@ -3530,6 +3550,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-106': sp({
     queue_id: 'Q-106',
     v5_id: 'species-kongi',
+    recommended_skills: ['Athletics', 'Acrobatics', 'Unarmed', 'Survival', 'Alertness'],
     name: 'Kongi (High-Gravity Simian Humanoids)',
     title: 'Kongi (High-Gravity Simian Humanoids)',
     parent_species: 'Independent Xenotypes',
@@ -3565,6 +3586,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-107': sp({
     queue_id: 'Q-107',
     v5_id: 'species-mobula',
+    recommended_skills: ['Athletics', 'Navigation', 'Alertness', 'Stealth', 'Survival'],
     name: 'Mobula (Pelagic Manta-Shifters)',
     title: 'Mobula (Pelagic Manta-Shifters)',
     parent_species: 'Independent Xenotypes',
@@ -3728,6 +3750,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-111': sp({
     queue_id: 'Q-111',
     v5_id: 'species-qeric',
+    recommended_skills: ['Acrobatics', 'Stealth', 'Alertness', 'Diplomacy', 'Nature'],
     name: 'Qeric (Six-Limbed Canopy Gliders)',
     title: 'Qeric (Six-Limbed Arboreal Canopy Gliders & Scavengers)',
     parent_species: 'Independent Xenotypes',
@@ -3806,6 +3829,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-113': sp({
     queue_id: 'Q-113',
     v5_id: 'species-thorn',
+    recommended_skills: ['Nature', 'Attune', 'Survival', 'Metaphysics', 'Alertness'],
     name: 'Thorn (Verdant Biosphere Guardians)',
     title: 'Thorn (Awakened Verdant Biosphere Guardians)',
     parent_species: 'Independent Xenotypes',
@@ -3855,6 +3879,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-114': sp({
     queue_id: 'Q-114',
     v5_id: 'species-truldan',
+    recommended_skills: ['Stealth', 'Survival', 'Athletics', 'Alertness', 'Melee'],
     name: 'Truldan (Amphibious Swamp Aristocrats)',
     title: 'Truldan (Amphibious Regenerating Trolls)',
     parent_species: 'Independent Xenotypes',
@@ -3899,6 +3924,7 @@ export const SPECIES_V6_MECHANICS = {
   'Q-115': sp({
     queue_id: 'Q-115',
     v5_id: 'species-vassoth',
+    recommended_skills: ['Religion', 'Athletics', 'Stealth', 'Intimidate', 'Alertness'],
     name: 'Vassoth (Serpentauric Arcane Guardians)',
     title: 'Vassoth (Serpentauric Arcane Guardians & Dragon-Kin)',
     parent_species: 'Independent Xenotypes',

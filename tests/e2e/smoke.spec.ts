@@ -121,13 +121,15 @@ test.describe('Tangent SF RP — Enterprise Smoke & Health Suite', () => {
     const foundryText = main.getByText(/Foundry|Mission Control|Scenario|Weaver|Elements|Stage/i).first();
     await expect(foundryText).toBeVisible({ timeout: 15000 });
 
-    // Verify /codex?matrix=weaponry redirects to /dbm with cat=weaponry & mode=studio
+    // Verify /codex?matrix=weaponry redirects to public Read-Only /dbm?cat=weaponry (no forced mode=studio)
     await page.goto('/codex?matrix=weaponry');
-    await expect(page).toHaveURL(/\/dbm\?.*cat=weaponry.*mode=studio|\/dbm\?.*mode=studio.*cat=weaponry/);
+    await expect(page).toHaveURL(/\/dbm\?.*cat=weaponry/);
+    await expect(page).not.toHaveURL(/mode=studio/);
 
-    // Verify /codex?matrix=mecha redirects to /dbm with cat=mecha & mode=studio
+    // Verify /codex?matrix=mecha redirects to public Read-Only /dbm?cat=mecha (no forced mode=studio)
     await page.goto('/codex?matrix=mecha');
-    await expect(page).toHaveURL(/\/dbm\?.*cat=mecha.*mode=studio|\/dbm\?.*mode=studio.*cat=mecha/);
+    await expect(page).toHaveURL(/\/dbm\?.*cat=mecha/);
+    await expect(page).not.toHaveURL(/mode=studio/);
 
     // Verify /comms redirects to /network?view=comms
     await page.goto('/comms');

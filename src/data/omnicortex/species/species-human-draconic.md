@@ -193,7 +193,12 @@ recommended_traits:
   - trait-hardy
   - trait-natural-weapons
   - trait-tail
-recommended_skills: []
+recommended_skills:
+  - Nobility
+  - Leadership
+  - Intimidate
+  - Alertness
+  - Melee
 ---
 
 # ***1.03.HUMANS.DRACONIC***

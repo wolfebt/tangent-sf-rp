@@ -129,7 +129,12 @@ recommended_traits:
   - trait-synthetic-exotic-opt
   - trait-synthetic-tech-assim
   - trait-synthetic-weapon-opts
-recommended_skills: []
+recommended_skills:
+  - Metaphysics
+  - Technology
+  - History
+  - Artificer
+  - Attune
 ---
 
 # ***1.03.SYNTHETICS.AETHERION***

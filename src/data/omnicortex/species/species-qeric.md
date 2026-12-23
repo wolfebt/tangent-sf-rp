@@ -187,7 +187,12 @@ recommended_traits:
   - trait-silent-hunter
   - trait-sneaky
   - trait-swarming
-recommended_skills: []
+recommended_skills:
+  - Acrobatics
+  - Stealth
+  - Alertness
+  - Diplomacy
+  - Nature
 ---
 
 # ***1.03.QERIC***

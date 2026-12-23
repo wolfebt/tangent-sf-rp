@@ -288,7 +288,12 @@ recommended_traits:
   - trait-reduced-sustenance
   - trait-thermal-sight
   - trait-venom
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Acrobatics
+  - Survival
+  - Stealth
+  - Alertness
 ---
 
 # ***1.03.JORNI***

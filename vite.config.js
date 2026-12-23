@@ -169,7 +169,19 @@ export default defineConfig(({ command, mode }) => {
           if (cleanId.includes('src/data/factionsData')) return 'data-factions';
           if (cleanId.includes('src/data/archetypesData')) return 'data-archetypes';
           if (cleanId.includes('src/data/invocationsData')) return 'data-invocations';
-          if (cleanId.includes('src/data/weaponryData') || cleanId.includes('src/data/armoringData') || cleanId.includes('src/data/augmentationsData')) return 'data-equipment';
+          if (cleanId.includes('src/data/occupationsData') || cleanId.includes('src/data/originsData')) return 'data-pillars';
+          if (cleanId.includes('src/data/synthesisData')) return 'data-synthesis';
+          if (
+            cleanId.includes('src/data/weaponryData') ||
+            cleanId.includes('src/data/armoringData') ||
+            cleanId.includes('src/data/augmentationsData') ||
+            cleanId.includes('src/data/mechaData') ||
+            cleanId.includes('src/data/gearData') ||
+            cleanId.includes('src/data/architectureData') ||
+            cleanId.includes('src/data/otherPropertyData')
+          ) {
+            return 'data-equipment';
+          }
           if (cleanId.includes('src/data/skillsData')) return 'data-skills';
           if (cleanId.includes('src/data/supportingCatalogsData')) return 'data-supporting-catalogs';
           if (cleanId.includes('src/data/')) return 'data-omnicortex-misc';

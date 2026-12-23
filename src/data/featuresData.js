@@ -1,7 +1,7 @@
 /**
  * Canonical Features & Traits Database for Tangent SF RP
  * Auto-generated from src/data/omnicortex/features/
- * Total Features: 242
+ * Total Features: 241
  */
 
 export const FEATURE_CATEGORIES = [
@@ -4953,54 +4953,6 @@ export const DEFAULT_FEATURES = [
       "[Rule] Ranked: Bonus stacks with additional purchases",
       "[Rule] Ranked selection. Prerequisite: Associated Occupation (such as Soldier, Law Enforcement / Constable,...",
       "[Prerequisite] Associated Occupation (such as Soldier, Law Enforcement / Constable, or Operative / Agent in 1.06 OCCUPATIONS)"
-    ]
-  },
-  {
-    "id": "general-benefit",
-    "name": "Benefit (Authority)",
-    "category": "General",
-    "type": "general",
-    "cp": 3,
-    "bp": 3,
-    "recommended_cp": 2,
-    "costs": {
-      "cp": 3,
-      "bp": 3,
-      "credits": 0,
-      "nodes": 0,
-      "sockets": 0,
-      "strain": 0,
-      "focus": 0,
-      "ap": 0
-    },
-    "is_ranked": true,
-    "staged": true,
-    "max_rank": 4,
-    "is_multiple": false,
-    "multi": false,
-    "repeatable": true,
-    "acquisition_type": "Staged",
-    "feature_mode": "Staged",
-    "prerequisites": "Associated Occupation (Soldier, Constable, Agent)",
-    "prerequisite": "Associated Occupation (Soldier, Constable, Agent)",
-    "prerequisite_text": "Associated Occupation (Soldier, Constable, Agent)",
-    "modifiers": [],
-    "keywords": "benefit (authority), general, special-feature, recognized, within, enforcement",
-    "negative_keywords": "incompetent, untrained, vulnerable",
-    "description": "The character holds a recognized rank within a law enforcement or military organization, granting them legal power and jurisdiction.",
-    "benefit": "You hold a specific rank.  \n  * *Rank 1:* Deputy / Corporal (Local jurisdiction).  \n  * *Rank 2:* Officer / Sergeant (Regional jurisdiction).  \n  * *Rank 3:* Marshal / Lieutenant (Planet-wide jurisdiction).  \n  * *Rank 4:* Agent / Commander (Interstellar/System-wide jurisdiction).  \n* **Mechanics:** Grants **\\+2 to Intimidate and Diplomacy** when interacting with law-abiding citizens or lower-ranking officials.",
-    "effect": "You hold a specific rank.  \n  * *Rank 1:* Deputy / Corporal (Local jurisdiction).  \n  * *Rank 2:* Officer / Sergeant (Regional jurisdiction).  \n  * *Rank 3:* Marshal / Lieutenant (Planet-wide jurisdiction).  \n  * *Rank 4:* Agent / Commander (Interstellar/System-wide jurisdiction).  \n* **Mechanics:** Grants **\\+2 to Intimidate and Diplomacy** when interacting with law-abiding citizens or lower-ranking officials.",
-    "mechanic": "You hold a specific rank.  \n  * *Rank 1:* Deputy / Corporal (Local jurisdiction).  \n  * *Rank 2:* Officer / Sergeant (Regional jurisdiction).  \n  * *Rank 3:* Marshal / Lieutenant (Planet-wide jurisdiction).  \n  * *Rank 4:* Agent / Commander (Interstellar/System-wide jurisdiction).  \n* **Mechanics:** Grants **\\+2 to Intimidate and Diplomacy** when interacting with law-abiding citizens or lower-ranking officials.",
-    "mechanics": "You hold a specific rank.  \n  * *Rank 1:* Deputy / Corporal (Local jurisdiction).  \n  * *Rank 2:* Officer / Sergeant (Regional jurisdiction).  \n  * *Rank 3:* Marshal / Lieutenant (Planet-wide jurisdiction).  \n  * *Rank 4:* Agent / Commander (Interstellar/System-wide jurisdiction).  \n* **Mechanics:** Grants **\\+2 to Intimidate and Diplomacy** when interacting with law-abiding citizens or lower-ranking officials.",
-    "rules": "Ranked selection. Prerequisite: Associated Occupation (Soldier, Constable, Agent).",
-    "special_rules": "Ranked selection. Prerequisite: Associated Occupation (Soldier, Constable, Agent).",
-    "body": "# Benefit (Authority)\n\n**Category**: General Features  \n**Cost**: 3 CP (2 CP if Suggested Feature, minimum 1 CP)  \n**Prerequisite**: Associated Occupation (Soldier, Constable, Agent)\n\n## Description\nThe character holds a recognized rank within a law enforcement or military organization, granting them legal power and jurisdiction.\n\n## Mechanics & Benefit\nYou hold a specific rank.  \n  * *Rank 1:* Deputy / Corporal (Local jurisdiction).  \n  * *Rank 2:* Officer / Sergeant (Regional jurisdiction).  \n  * *Rank 3:* Marshal / Lieutenant (Planet-wide jurisdiction).  \n  * *Rank 4:* Agent / Commander (Interstellar/System-wide jurisdiction).  \n* **Mechanics:** Grants **\\+2 to Intimidate and Diplomacy** when interacting with law-abiding citizens or lower-ranking officials.",
-    "full_text": "# Benefit (Authority)\n\n**Category**: General Features  \n**Cost**: 3 CP (2 CP if Suggested Feature, minimum 1 CP)  \n**Prerequisite**: Associated Occupation (Soldier, Constable, Agent)\n\n## Description\nThe character holds a recognized rank within a law enforcement or military organization, granting them legal power and jurisdiction.\n\n## Mechanics & Benefit\nYou hold a specific rank.  \n  * *Rank 1:* Deputy / Corporal (Local jurisdiction).  \n  * *Rank 2:* Officer / Sergeant (Regional jurisdiction).  \n  * *Rank 3:* Marshal / Lieutenant (Planet-wide jurisdiction).  \n  * *Rank 4:* Agent / Commander (Interstellar/System-wide jurisdiction).  \n* **Mechanics:** Grants **\\+2 to Intimidate and Diplomacy** when interacting with law-abiding citizens or lower-ranking officials.",
-    "notes": "[Rule] Ranked: Bonus stacks with additional purchases\n[Rule] Ranked selection. Prerequisite: Associated Occupation (Soldier, Constable, Agent).\n[Prerequisite] Associated Occupation (Soldier, Constable, Agent)",
-    "notesList": [
-      "[Rule] Ranked: Bonus stacks with additional purchases",
-      "[Rule] Ranked selection. Prerequisite: Associated Occupation (Soldier, Constable, Agent).",
-      "[Prerequisite] Associated Occupation (Soldier, Constable, Agent)"
     ]
   },
   {

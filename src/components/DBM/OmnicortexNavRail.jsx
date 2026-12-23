@@ -19,6 +19,10 @@ import {
   X, 
   Boxes, 
   Wrench, 
+  Calculator,
+  Coins,
+  Cpu,
+  Maximize2,
   HelpCircle,
   ExternalLink,
   ChevronRight,
@@ -181,7 +185,10 @@ export const SUB_SECTION_META = {
   universe: { label: 'Universe Rules', shortLabel: 'UNIVERSE', icon: Sparkles, color: '#818cf8' },
   setting: { label: 'Settings', shortLabel: 'SETTINGS', icon: Compass, color: '#818cf8' },
   philosophy: { label: 'Philosophy', shortLabel: 'PHILOSOPHY', icon: Flame, color: '#818cf8' },
-  scene: { label: 'Scenes', shortLabel: 'SCENES', icon: Landmark, color: '#818cf8' }
+  scene: { label: 'Scenes', shortLabel: 'SCENES', icon: Landmark, color: '#818cf8' },
+  tool_economatrix: { label: 'Economatrix Suite', shortLabel: 'ECONOMATRIX', icon: Coins, color: '#34d399' },
+  tool_technology: { label: 'Technology TL0-TL5', shortLabel: 'TECH TL0-5', icon: Cpu, color: '#38bdf8' },
+  tool_scaling: { label: '14-Tier Scaling', shortLabel: 'SCALING', icon: Maximize2, color: '#f59e0b' }
 };
 
 /**
@@ -303,6 +310,16 @@ export const OMNICORTEX_SECTIONS = [
     isParent: true,
     subItems: ['planetary_design', 'world', 'universe', 'setting', 'philosophy', 'scene'],
     sublabel: 'Planetary Specs, Universe & Settings'
+  },
+  {
+    id: 'tools',
+    label: 'Matrix Tools & Calculators',
+    shortLabel: 'TOOLS',
+    icon: Calculator,
+    colorTheme: 'cyan',
+    isParent: true,
+    subItems: ['tool_economatrix', 'tool_technology', 'tool_scaling'],
+    sublabel: 'Economatrix, Tech TL0-TL5 & 14-Tier Scaling'
   }
 ];
 

@@ -127,7 +127,7 @@ export const UniversalModifiersWidget = ({
     }
 
     // 3. Standard Specific Modifier Entry
-    const target = (customTargetText.trim() || newModTarget.trim());
+    const target = (customTargetText.trim() || newModTarget.trim() || (newModType === 'wealth' ? 'Wealth Score' : ''));
     if (!target) {
       showToast({
         type: 'warn',
@@ -160,7 +160,7 @@ export const UniversalModifiersWidget = ({
     }
 
     onChange(updated);
-    setNewModTarget('');
+    setNewModTarget(newModType === 'wealth' ? 'Wealth Score' : '');
     setCustomTargetText('');
     setNewModValue(1);
   };
@@ -593,8 +593,9 @@ export const UniversalModifiersWidget = ({
               <select
                 value={newModType}
                 onChange={e => {
-                  setNewModType(e.target.value);
-                  setNewModTarget('');
+                  const nextType = e.target.value;
+                  setNewModType(nextType);
+                  setNewModTarget(nextType === 'wealth' ? 'Wealth Score' : '');
                   setCustomTargetText('');
                 }}
                 className="w-full bg-slate-900 border border-slate-700 text-cyan-300 p-2 rounded text-xs outline-none focus:border-cyan-500 font-bold"

@@ -188,7 +188,12 @@ recommended_traits:
   - trait-toxic-blood
   - trait-venom-spit
   - trait-venomous-saliva
-recommended_skills: []
+recommended_skills:
+  - Stealth
+  - Survival
+  - Intimidate
+  - Unarmed
+  - Alertness
 ---
 
 # ***1.03.KITIN.RIEZEN***

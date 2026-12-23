@@ -166,7 +166,12 @@ recommended_traits:
   - trait-bodyform-weapons
   - trait-exoskeleton-light
   - trait-stable-footed
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Survival
+  - Intimidate
+  - Melee
+  - Defense
 ---
 
 # ***1.03.HUMANS.NIAN***

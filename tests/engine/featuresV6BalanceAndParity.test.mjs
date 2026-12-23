@@ -118,8 +118,8 @@ test('SSOT v6.309 Stage 2 features (232) pass balance validator, category counts
   assert.match(connected.mechanic, /Rank 4/i);
 });
 
-test('Local DEFAULT_FEATURES (242) pass validator and achieve 100% parity with all 232 SSOT v6.309 features', () => {
-  assert.equal(DEFAULT_FEATURES.length, 242, `Expected 242 local DEFAULT_FEATURES, got ${DEFAULT_FEATURES.length}`);
+test('Local DEFAULT_FEATURES (241) pass validator and achieve 100% parity with all 232 SSOT v6.309 features', () => {
+  assert.equal(DEFAULT_FEATURES.length, 241, `Expected 241 local DEFAULT_FEATURES, got ${DEFAULT_FEATURES.length}`);
 
   const localById = new Map(DEFAULT_FEATURES.map((f) => [String(f.id || '').toLowerCase(), f]));
   const localByNormName = new Map(DEFAULT_FEATURES.map((f) => [normalizeFeatureLookupKey(f.name), f]));

@@ -67,6 +67,16 @@ export const CANONICAL_STIGMAS = [
   'Monstrous (-4), Xeno (-2)'
 ];
 
+const parseModifierString = (rawStr, fallbackLabel) => {
+  const str = String(rawStr || '').trim();
+  const match = str.match(/^(.*?)\s*(?::\s*)?\(?([+-]?\d+)\)?\s*$/);
+  if (match && match[1] && match[1].trim()) {
+    return { label: match[1].trim(), bonus: parseInt(match[2], 10) };
+  }
+  const num = parseInt(str.replace(/[^0-9-]/g, ''), 10);
+  return { label: str || fallbackLabel, bonus: Number.isFinite(num) ? num : 1 };
+};
+
 /**
  * 1. ATTRIBUTE MODIFIERS SELECTOR
  */
@@ -88,11 +98,10 @@ export const AttributeModifiersSelector = ({
           bonus: Number(item.bonus ?? item.value ?? 1)
         };
       }
-      const str = String(item).trim();
-      const parts = str.split(/[:+ ]/);
+      const parsed = parseModifierString(item, 'Strength');
       return {
-        attribute: parts[0] || str,
-        bonus: parseInt(str.replace(/[^0-9-]/g, ''), 10) || 1
+        attribute: parsed.label,
+        bonus: parsed.bonus
       };
     });
   }, [value]);
@@ -232,10 +241,10 @@ export const SkillBonusesSelector = ({
           bonus: Number(item.bonus ?? item.value ?? 1)
         };
       }
-      const str = String(item).trim();
+      const parsed = parseModifierString(item, 'Athletics');
       return {
-        skill: str.split(/[:+ ]/)[0] || str,
-        bonus: parseInt(str.replace(/[^0-9-]/g, ''), 10) || 1
+        skill: parsed.label,
+        bonus: parsed.bonus
       };
     });
   }, [value]);
@@ -421,11 +430,7 @@ export const FeaturesSelector = ({
           const clean = idStr.toLowerCase();
           if (clean.startsWith('trait-') || clean.includes('traits-') || clean.startsWith('trait_')) return false;
         }
-        // Strictly require feature to exist in Omnicortex Features catalog
-        const match = featureMap.get(idStr.toLowerCase()) || 
-                      featureMap.get(idStr.replace(/^feature-|^ability-|^feat-/, '').toLowerCase()) ||
-                      featureMap.get('ability-' + idStr.replace(/^feature-|^ability-|^feat-/, '').toLowerCase());
-        return !!match;
+        return true;
       })
       .map(item => {
         const idStr = typeof item === 'object' && item !== null ? (item.id || item.name || '') : String(item).trim();
@@ -436,8 +441,9 @@ export const FeaturesSelector = ({
           raw: idStr,
           id: match?.id || idStr,
           name: match?.name || idStr,
-          bp: match?.bp || 3,
-          category: match?.category || 'Feature'
+          bp: match?.bp ?? match?.cp ?? 3,
+          category: match?.category || 'Custom Feature',
+          isCustom: !match
         };
       });
   }, [value, featureMap, isSpeciesMode]);

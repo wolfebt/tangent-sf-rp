@@ -194,7 +194,12 @@ recommended_traits:
   - trait-acute-senses
   - trait-low-light-vision
   - trait-scent
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Alertness
+  - Style
+  - Streetwise
+  - Unarmed
 ---
 # **1.03.Kannid.Lupan — LUPAN (LUPINE PACK FOLK)**
 

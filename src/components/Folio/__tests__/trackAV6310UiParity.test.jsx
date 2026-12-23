@@ -80,7 +80,9 @@ vi.mock('../../../context/folio/FolioVitalsContext', () => ({
 }));
 
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => ({ dbData: hoisted.folioState.dbData || {} })
+  useDBM: () => ({ dbData: hoisted.folioState.dbData || {} }),
+  useDBMCatalog: () => ({ dbData: hoisted.folioState.dbData || {} }),
+  useDBMSync: () => ({})
 }));
 
 vi.mock('../../../context/AuthContext', () => ({

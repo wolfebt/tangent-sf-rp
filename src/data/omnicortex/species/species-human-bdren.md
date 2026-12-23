@@ -190,7 +190,12 @@ recommended_traits:
   - trait-longevity
   - trait-scent
   - trait-thermal-sight
-recommended_skills: []
+recommended_skills:
+  - Acrobatics
+  - Athletics
+  - Stealth
+  - Alertness
+  - Survival
 ---
 
 # ***1.03.HUMANS.BDREN***

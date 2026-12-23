@@ -38,7 +38,7 @@ export const TechnologyCodex = ({ onOpenBuilder }) => {
   const [selectedTL, setSelectedTL] = useState(3);
   const [expandedTL, setExpandedTL] = useState(3);
 
-  // 1. 16-Domain Profiler State
+  // 1. 17-Domain Profiler State
   const [domainRatings, setDomainRatings] = useState({
     agriculture: 3,
     architecture: 3,
@@ -337,8 +337,8 @@ export const TechnologyCodex = ({ onOpenBuilder }) => {
                     key={i}
                     x1={radarPoints.center}
                     y1={radarPoints.center}
-                    x2={radarPoints.center + radarPoints.maxRadius * Math.cos((i * 2 * Math.PI) / 16 - Math.PI / 2)}
-                    y2={radarPoints.center + radarPoints.maxRadius * Math.sin((i * 2 * Math.PI) / 16 - Math.PI / 2)}
+                    x2={radarPoints.center + radarPoints.maxRadius * Math.cos((i * 2 * Math.PI) / (radarPoints.points.length || 17) - Math.PI / 2)}
+                    y2={radarPoints.center + radarPoints.maxRadius * Math.sin((i * 2 * Math.PI) / (radarPoints.points.length || 17) - Math.PI / 2)}
                     stroke="#1e293b"
                     strokeWidth={1}
                   />

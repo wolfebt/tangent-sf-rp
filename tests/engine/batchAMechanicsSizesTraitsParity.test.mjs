@@ -78,7 +78,7 @@ test('SSOT v6.309 Species Sizes (14) have clean names, numeric scaling/CP/mods, 
   assert.equal(enormous.stealth_mod, null);
 });
 
-test('SSOT v6.309 Species Traits (235) & Pillar Traits (346) achieve 100% validator parity and zero legacy leaks', () => {
+test('SSOT v6.309 Species Traits (235) & Pillar Traits (337) achieve 100% validator parity and zero legacy leaks', () => {
   const docText = fs.readFileSync(
     path.join(ROOT, 'docs', 'game_rules', 'architect', 'species', '99.Species.TraitsAndDisadvantages.md'),
     'utf8'
@@ -97,7 +97,7 @@ test('SSOT v6.309 Species Traits (235) & Pillar Traits (346) achieve 100% valida
   assert.equal(stagedSpeciesTraits.length, ALL_SPECIES_TRAITS.length);
   assert.equal(stagedPillarTraits.length, ALL_PILLAR_TRAITS.length);
   assert.ok(ALL_SPECIES_TRAITS.length >= 235);
-  assert.equal(ALL_PILLAR_TRAITS.length, 346);
+  assert.equal(ALL_PILLAR_TRAITS.length, 337);
 
   for (const t of ALL_SPECIES_TRAITS) {
     const val = evaluateAssetBuildCost(t, 'trait');

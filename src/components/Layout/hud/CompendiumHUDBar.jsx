@@ -32,14 +32,14 @@ export const CompendiumHUDBar = ({
           type="button"
           onClick={() => {
             AudioService.playTerminalBeep(1100, 0.02);
-            navigate('/codex');
+            navigate('/dbm');
           }}
           className={`px-2 py-0.5 rounded font-bold uppercase transition-colors flex items-center gap-1 cursor-pointer ${
-            location.pathname.startsWith('/codex')
+            location.pathname.startsWith('/dbm')
               ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/60'
               : 'text-slate-400 hover:text-emerald-300'
           }`}
-          title="Open Omnicortex Codex Studio"
+          title="Open Omnicortex Database Manager"
         >
           <Globe size={11} />
           <span>Omnicortex</span>

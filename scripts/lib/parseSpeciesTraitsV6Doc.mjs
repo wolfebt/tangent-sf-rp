@@ -6,7 +6,7 @@
  *   - 58 Advanced Traits (2 CP) — handles the flattened Section III block cleanly
  *   - 24 Elite Traits (4 CP)
  *
- * Also builds Plane B `trait` (234 Species Traits) and `traits` (346 Pillar Traits) datasets
+ * Also builds Plane B `trait` (234 Species Traits) and `traits` (337 Pillar Traits) datasets
  * with official_compendium v6.310 provenance, zero legacy terminology leaks, and clean alias mapping.
  */
 

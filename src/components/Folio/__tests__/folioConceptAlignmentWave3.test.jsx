@@ -40,7 +40,9 @@ vi.mock('../../../context/folio/FolioInventoryContext', () => ({
   useFolioInventory: () => hoisted.inventory
 }));
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => ({ dbData: hoisted.dbData })
+  useDBM: () => ({ dbData: hoisted.dbData }),
+  useDBMCatalog: () => ({ dbData: hoisted.dbData }),
+  useDBMSync: () => ({})
 }));
 vi.mock('../../../context/CampaignContext', () => ({
   useStory: () => ({ elementsCatalog: [] })

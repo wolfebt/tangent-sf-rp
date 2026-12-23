@@ -2286,7 +2286,13 @@ export const DEFAULT_SPECIES = [
       "Builder",
       "Drifter"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Diplomacy",
+      "Disguise",
+      "Insight",
+      "Stealth",
+      "Nature"
+    ],
     "keywords": "shifter, camouflage, burrower, adaptable, nimble, wilderness, nature-communion",
     "negative_keywords": "conspicuous, rigid, metallic-cybernetics, heavy-weapons",
     "description": "Calm, observant fey diplomats whose small true form adopts a bespoke Medium humanoid Guise to trade and negotiate across the galaxy.",
@@ -2724,7 +2730,13 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Scholar"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Alertness",
+      "Nature",
+      "Survival",
+      "Stealth"
+    ],
     "keywords": "centauroid, fleet-footed, astronomy, archery, open-steppes, proud, nomadic",
     "negative_keywords": "indoor-confined, starship-ductwork, urbanite, cramped-cockpits",
     "description": "Graceful cervine-centaurid fey uniting a sylvan humanoid upper torso with a swift four-legged gazelle lower frame and primeval Nature attunement.",
@@ -3142,7 +3154,13 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Drifter"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Nature",
+      "Survival",
+      "Stealth",
+      "Handler",
+      "Alertness"
+    ],
     "keywords": "totem-shifter, apex-predator, feral, pack-bond, wilderness, primal-instinct",
     "negative_keywords": "urban-court, high-technology, starship-bridge, academic-formal",
     "description": "Koban kin-lineage of mottled woodland shifters that bond with totemic beasts and assume true animal forms rather than humanoid guises.",
@@ -3665,7 +3683,13 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Drifter"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Unarmed",
+      "Intimidate",
+      "Survival",
+      "Alertness"
+    ],
     "keywords": "quadruped, beast-juggernaut, crushing-power, apex-carnivore, charge, natural-armor",
     "negative_keywords": "fine-manipulation, marksmanship, tool-crafting, academic, urban-formal",
     "description": "Massive 600-lb quadrupedal feline vanguards whose apex charge, 1d10 martial strikes, and functional prehensile tail anchor Auluran heavy industry.",
@@ -3914,7 +3938,13 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Specialist"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Stealth",
+      "Unarmed",
+      "Alertness",
+      "Survival"
+    ],
     "keywords": "feline-artisan, bio-architect, chitin-breeder, digitigrade, dense-muscle, athletic",
     "negative_keywords": "sedentary, fragile, metallic-machinery, technophobia",
     "description": "Towering seven-foot digitigrade feline hunters combining explosive sprint velocity, dense muscle, and unarmed martial lethality.",
@@ -4189,7 +4219,13 @@ export const DEFAULT_SPECIES = [
       "Drifter",
       "Specialist"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Survival",
+      "Athletics",
+      "Stealth",
+      "Artificer",
+      "Alertness"
+    ],
     "keywords": "cryo-adapted, biform-shifter, tundra-hunter, dual-form, thermal-fur, resilient",
     "negative_keywords": "heat-intolerant, desert-dweller, static-form, fragile",
     "description": "Cold-adapted biform Aulurans separated beyond the Reach, shifting between digitigrade bipedal artisans and swift quadrupedal tundra stalkers.",
@@ -5269,7 +5305,13 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Representative"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Technology",
+      "Science",
+      "Alertness",
+      "Medicine"
+    ],
     "keywords": "transhuman, genetic-optimization, disease-immunity, clean-genome, adaptive, athletic",
     "negative_keywords": "primitive, bio-purist, degenerative-defects, superstition",
     "description": "Non-hybridically bio-engineered human germline stock tailored in corporate, imperial, and secret research foundries.",
@@ -6177,7 +6219,13 @@ export const DEFAULT_SPECIES = [
       "Specialist",
       "Citizen"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Survival",
+      "Navigation",
+      "Alertness",
+      "Stealth"
+    ],
     "keywords": "aquatic, hydro-thrusters, diving, coastal-settler, pelagic-life",
     "negative_keywords": "arid-desert, heavy-foundry, claustrophobia",
     "description": "Indigenous pelagic humanoids of Aquarius adapted for deep-ocean life, carrying ancient predatory neurochemistry governed by the Tiburon Taboo.",
@@ -6627,7 +6675,13 @@ export const DEFAULT_SPECIES = [
       "Specialist",
       "Criminal"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Acrobatics",
+      "Athletics",
+      "Stealth",
+      "Alertness",
+      "Survival"
+    ],
     "keywords": "nocturnal, twilight-world, tapetum-eyes, low-light-reflex, dark-adapted",
     "negative_keywords": "blinding-sunlight, open-plains, desert-heat",
     "description": "Tall, lean, coiled-muscle humans from a twilight ringworld beyond the Reach, combining rapid burst speed with sharp crepuscular vision.",
@@ -7492,7 +7546,13 @@ export const DEFAULT_SPECIES = [
       "Criminal",
       "Entertainer"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Diplomacy",
+      "Attune",
+      "Insight",
+      "Science",
+      "Medicine"
+    ],
     "keywords": "empathic-diplomat, bio-resonance, gentle-glow, mediator, hybrid-psion",
     "negative_keywords": "brutality, isolation, violent-outburst",
     "description": "Human-Davae hybrids uniting human social warmth with mental Awakening, biotechnology affinity, and 500-ft Davae Collective telepathy.",
@@ -7746,7 +7806,13 @@ export const DEFAULT_SPECIES = [
       "Representative",
       "Specialist"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Nobility",
+      "Leadership",
+      "Intimidate",
+      "Alertness",
+      "Melee"
+    ],
     "keywords": "dragon-blood, feudal-knight, iridescent-scales, heat-hardened, commanding",
     "negative_keywords": "cowardly, dishonorable, treacherous",
     "description": "Revered Dragon-Blooded nobles of the Dracon Dynasty carrying Draconic sharp senses, claws and scales, and hereditary Status.",
@@ -8164,7 +8230,13 @@ export const DEFAULT_SPECIES = [
       "Representative",
       "Specialist"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Diplomacy",
+      "Insight",
+      "Alertness",
+      "Technology",
+      "Survival"
+    ],
     "keywords": "adaptable, ubiquitous, ambitious, versatile, tenacious, core-lineage",
     "negative_keywords": "environmental-extremophile, biologically-inflexible",
     "description": "Baseline Humans are the most populous and adaptable humanoid lineage across known space, gaining +10 unrestricted skills and +2 Recommended Features.",
@@ -8824,7 +8896,13 @@ export const DEFAULT_SPECIES = [
       "Scholar",
       "Specialist"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Survival",
+      "Intimidate",
+      "Melee",
+      "Defense"
+    ],
     "keywords": "calcified-armor, abrasive-badlands, rugged-survivor, heavy-slugthrower, tough",
     "negative_keywords": "aristocratic, delicate, indoor-sedentary",
     "description": "Seven-foot Denisovan-built frontier humans sporting natural calcified bone armor plates (Biological DR = STR + 2) and brutal melee lethality.",
@@ -9940,7 +10018,13 @@ export const DEFAULT_SPECIES = [
       "Drifter",
       "Citizen"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Alertness",
+      "Survival",
+      "Nature",
+      "Athletics",
+      "Stealth"
+    ],
     "keywords": "uplifted-beast, quadruped-speed, acute-senses, pack-instinct, companion-fighter",
     "negative_keywords": "fine-tools, speech-inhibited, corporate-executive",
     "description": "Sapient uplifted fauna built from the modular -3 CP Beast-minus-Stigma baseline plus host species size, locomotion, and animal body traits.",
@@ -10553,7 +10637,13 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Drifter"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Acrobatics",
+      "Survival",
+      "Stealth",
+      "Alertness"
+    ],
     "keywords": "reptilian, rapid-regeneration, swamp-hunter, severed-limb-regrowth, hardy",
     "negative_keywords": "arid-desert, delicate, fragile",
     "description": "Seven-foot semi-aquatic reptilian humanoids commanding tri-modal 40-ft speed on land, water, and vertical surfaces alongside Regeneration.",
@@ -10753,7 +10843,13 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Entertainer"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Acrobatics",
+      "Unarmed",
+      "Survival",
+      "Alertness"
+    ],
     "keywords": "simian-colossus, canopy-climber, prehensile-limbs, crushing-biceps, mega-jungle",
     "negative_keywords": "tiny-spaces, aerial-glide, frail",
     "description": "Compact high-gravity simian humanoids possessing Mighty Surge, prehensile feet and tail, and mastery of vertical cavern climbing.",
@@ -10999,7 +11095,13 @@ export const DEFAULT_SPECIES = [
       "Drifter",
       "Specialist"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Navigation",
+      "Alertness",
+      "Stealth",
+      "Survival"
+    ],
     "keywords": "manta-biform, aerial-glide, sonar-echolocation, pelagic-dive, winged, gas-giant",
     "negative_keywords": "confined-corridors, arid-desert, subterranean",
     "description": "Biform oceanic manta-shifters alternating between amphibious humanoid divers and nine-foot wingspan pelagic rays.",
@@ -11900,7 +12002,13 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Soldier"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Acrobatics",
+      "Stealth",
+      "Alertness",
+      "Diplomacy",
+      "Nature"
+    ],
     "keywords": "patagial-glider, tiny-charmer, canopy-scamper, charismatic, acrobatic, friendly",
     "negative_keywords": "heavy-infantry, slugthrower, terrifying",
     "description": "Friendly Small six-limbed arboreal gliders combining multi-limb climbing agility, patagia membranes, and communal curiosity.",
@@ -12336,7 +12444,13 @@ export const DEFAULT_SPECIES = [
       "Scout",
       "Drifter"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Nature",
+      "Attune",
+      "Survival",
+      "Metaphysics",
+      "Alertness"
+    ],
     "keywords": "plant-humanoid, briar-armor, photosynthetic-sap, root-communion, verdant",
     "negative_keywords": "fire, industrial-pollution, herbicide",
     "description": "Planetary-gestalt Verdant defenders of living ironwood and sap, combining Psychic Entropy mastery with Immortality and Regeneration.",
@@ -12628,7 +12742,13 @@ export const DEFAULT_SPECIES = [
       "Drifter",
       "Agent"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Stealth",
+      "Survival",
+      "Athletics",
+      "Alertness",
+      "Melee"
+    ],
     "keywords": "amphibious, chameleon-camouflage, prehensile-tongue, mangrove-stalker, regeneration",
     "negative_keywords": "dry-desert, heavy-metal, fire",
     "description": "Regal seven-foot amphibious humanoids with 10-ft limb reach, adaptive swamp camouflage, dermal scute plating, and rapid Regeneration.",
@@ -12904,7 +13024,13 @@ export const DEFAULT_SPECIES = [
       "Drifter",
       "Adept"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Religion",
+      "Athletics",
+      "Stealth",
+      "Intimidate",
+      "Alertness"
+    ],
     "keywords": "serpentine-colossus, crushing-constriction, heat-sensing-pits, venom, massive",
     "negative_keywords": "stealth-in-crowds, pilot-small-cockpit, tiny",
     "description": "Serpentauric temple guardians uniting a humanoid torso with 12-to-18-foot constricting coils, venom, and innate Arcane Awakening.",
@@ -13421,7 +13547,13 @@ export const DEFAULT_SPECIES = [
       "Citizen",
       "Merchant"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Athletics",
+      "Alertness",
+      "Style",
+      "Streetwise",
+      "Unarmed"
+    ],
     "keywords": "canine-humanoid, tracker, loyal-bodyguard, scent-master, pack-tactics, guardian",
     "negative_keywords": "treason, lone-wolf, stealth-disguise",
     "description": "Pack-bonded lupine humanoids renowned for fashion-forward urban culture, 50-ft digitigrade velocity, and dual Uncanny Senses.",
@@ -15094,7 +15226,13 @@ export const DEFAULT_SPECIES = [
       "Adept",
       "Agent"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Stealth",
+      "Survival",
+      "Intimidate",
+      "Unarmed",
+      "Alertness"
+    ],
     "keywords": "divergent-swarm, insect-ooze, psionic-static, counter-chorus, host-zombification, honey-paper-manufacture, blindsight, fast-heal-regeneration, nbc-survivor, toxic-cloud",
     "negative_keywords": "orderly-chorus, solitary-humanoid, rigid-endoskeleton",
     "description": "Quarantined outcast insectoid swarm excluded from the Star-Hive Chorus, capable of Host Zombification and generating psionic Static.",
@@ -16513,7 +16651,13 @@ export const DEFAULT_SPECIES = [
       "Soldier",
       "Scout"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Metaphysics",
+      "Attune",
+      "Stealth",
+      "Intimidate",
+      "Alertness"
+    ],
     "keywords": "void-mutant, warp-touched, chaotic-physiology, resilient-aberration, fringe-dweller",
     "negative_keywords": "pureblood-society, stable-form, pristine",
     "description": "Modular aberration template for humanoid, faunal, or plant hosts infused with Sha'Nor dark-matter resonance.",
@@ -17091,7 +17235,13 @@ export const DEFAULT_SPECIES = [
       "Adept",
       "Specialist"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Metaphysics",
+      "Technology",
+      "History",
+      "Artificer",
+      "Attune"
+    ],
     "keywords": "aether-powered, progenitor-golem, builder-construct, high-metaphysics, synthetic-humanoid",
     "negative_keywords": "rust, primitive-clockwork, organic-flesh",
     "description": "Aether-stone and bronze-aurum TL 5 / ML 5 precursor constructs forged by ancient U'Nonn megastructure builders.",
@@ -17723,7 +17873,13 @@ export const DEFAULT_SPECIES = [
       "Adept",
       "Specialist"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Alertness",
+      "Investigation",
+      "Metaphysics",
+      "Stealth",
+      "Science"
+    ],
     "keywords": "silicon-crystalline, photonic-pathways, consensus-hive, zero-point-energy, chrono-shaper",
     "negative_keywords": "dirty-oil, primitive-slugthrower, rust",
     "description": "Silent, translucent silicon-polymatter TL 5 / ML 5 precursor observers allied to ancient Ila observation mandates.",
@@ -19619,7 +19775,13 @@ export const DEFAULT_SPECIES = [
       "Agent",
       "Citizen"
     ],
-    "recommended_skills": [],
+    "recommended_skills": [
+      "Technology",
+      "Computers",
+      "Insight",
+      "Diplomacy",
+      "Investigation"
+    ],
     "keywords": "cortical-stack, resleeve, transhuman-mind, digitized-consciousness, sleeve-swap",
     "negative_keywords": "permanent-death-fear, natural-aging, bio-purist",
     "description": "Organic minds projected or transferred into Synthetic vessels, combining the 29 CP Synthetic foundation with flexible host overlays.",

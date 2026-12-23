@@ -110,7 +110,9 @@ vi.mock('../../../context/folio/FolioVitalsContext', () => ({
   useFolioVitals: () => hoisted.vitals
 }));
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => ({ dbData: {} })
+  useDBM: () => ({ dbData: {} }),
+  useDBMCatalog: () => ({ dbData: {} }),
+  useDBMSync: () => ({})
 }));
 vi.mock('../../../context/DiceContext', () => ({
   useDice: () => ({ openDiceRoller: vi.fn() })

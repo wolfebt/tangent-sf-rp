@@ -107,6 +107,32 @@ const SUBITEM_METADATA = {
     color: 'rose',
     pill: 'Narrative',
     tagline: 'AIME narrative beats, dramatic hooks, clues, and encounter scenes.'
+  },
+  world: {
+    icon: '🌍',
+    color: 'indigo',
+    pill: 'Worlds',
+    tagline: 'Complete planetary world dossiers, geography, societies, and local hazards.'
+  },
+
+  // --- Matrix Tools & Calculators ---
+  tool_economatrix: {
+    icon: '🪙',
+    color: 'emerald',
+    pill: 'Calculator',
+    tagline: 'TSC credit valuation, starting wealth, liquidity gaps, fabrication timelines, and interstellar trade.'
+  },
+  tool_technology: {
+    icon: '🔬',
+    color: 'cyan',
+    pill: 'Calculator',
+    tagline: '17-domain civilization profiler, adaptive matter, technologist bonuses, and TL operator penalties.'
+  },
+  tool_scaling: {
+    icon: '📐',
+    color: 'amber',
+    pill: 'Calculator',
+    tagline: 'Volumetric scaling matrix, die-step ladder, fluid combat, meta-tech amplification, and starship overblast.'
   }
 };
 
@@ -121,12 +147,16 @@ const DEFAULT_ICONS = {
   architecture: '🏛️',
   other: '📦',
   planetary_design: '🪐',
+  world: '🌍',
   universe: '🌌',
   philosophy: '⚖️',
   factions: '🚩',
   technology: '💡',
   setting: '📍',
-  scene: '🎬'
+  scene: '🎬',
+  tool_economatrix: '🪙',
+  tool_technology: '🔬',
+  tool_scaling: '📐'
 };
 
 export const DBMLandingView = ({ parentKey, onNavigateToSubItem, dbData = {} }) => {
@@ -134,6 +164,7 @@ export const DBMLandingView = ({ parentKey, onNavigateToSubItem, dbData = {} }) 
   const subItems = config.subItems || [];
   const isProperty = parentKey === 'personal_property';
   const isMetaphysics = parentKey === 'metaphysics';
+  const isTools = parentKey === 'tools';
 
   // Compute total entries count across all sub-items
   const totalAssetsCount = subItems.reduce((acc, subKey) => {
@@ -155,21 +186,25 @@ export const DBMLandingView = ({ parentKey, onNavigateToSubItem, dbData = {} }) 
           <div className={`p-2 rounded-lg border flex items-center justify-center text-lg ${
             isProperty || isMetaphysics
               ? 'bg-amber-500/15 border-amber-500/30 text-amber-400' 
-              : 'bg-indigo-500/15 border-indigo-500/30 text-indigo-400'
+              : isTools
+                ? 'bg-cyan-500/15 border-cyan-500/30 text-cyan-400'
+                : 'bg-indigo-500/15 border-indigo-500/30 text-indigo-400'
           }`}>
-            {isProperty ? '📦' : isMetaphysics ? '🔥' : '🌌'}
+            {isProperty ? '📦' : isMetaphysics ? '🔥' : isTools ? '🧰' : '🌌'}
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-sm sm:text-base font-mono font-bold text-white uppercase tracking-wider">
-                {config.label || (isProperty ? 'PROPERTY & ARMORY' : isMetaphysics ? 'METAPHYSICS' : 'WORLD DESIGN & COSMOLOGY')}
+                {config.label || (isProperty ? 'PROPERTY & ARMORY' : isMetaphysics ? 'METAPHYSICS' : isTools ? 'MATRIX TOOLS & CALCULATORS' : 'WORLD DESIGN & COSMOLOGY')}
               </h2>
               <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold uppercase border ${
                 isProperty || isMetaphysics
                   ? 'bg-amber-950/80 text-amber-300 border-amber-500/40' 
-                  : 'bg-indigo-950/80 text-indigo-300 border-indigo-500/40'
+                  : isTools
+                    ? 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40'
+                    : 'bg-indigo-950/80 text-indigo-300 border-indigo-500/40'
               }`}>
-                {subItems.length} SUB-DIRECTORIES
+                {isTools ? `${subItems.length} CALCULATOR SUITES` : `${subItems.length} SUB-DIRECTORIES`}
               </span>
             </div>
             <p className="text-[10px] text-slate-400 font-mono">
@@ -177,7 +212,9 @@ export const DBMLandingView = ({ parentKey, onNavigateToSubItem, dbData = {} }) 
                 ? 'Unified database index for offensive ordnance, armoring, field gear, bionics, and assets.' 
                 : isMetaphysics
                   ? 'Unified database index for metaphysical invocations, disciplines, and special abilities.'
-                  : 'Planetary specifications, macroscopic cosmology, philosophies, polities, and setting profiles.'}
+                  : isTools
+                    ? 'Interactive standalone suites for Economatrix TSC math, Technology TL0-TL5 profiling, and 14-Tier Volumetric Scaling.'
+                    : 'Planetary specifications, macroscopic cosmology, philosophies, polities, and setting profiles.'}
             </p>
           </div>
         </div>

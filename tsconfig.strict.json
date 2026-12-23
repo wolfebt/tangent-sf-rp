@@ -65,6 +65,9 @@
     "src/components/VTT/A11yStageFeed.tsx",
     "src/components/VTT/SpectatorPixiCanvas.tsx",
     "src/pages/Foundry/MapMaker/pixi/**/*.ts",
-    "src/pages/Foundry/MapMaker/pixi/**/*.tsx"
+    "src/pages/Foundry/MapMaker/pixi/**/*.tsx",
+    "src/services/opfsWorkerManager.ts",
+    "src/engine/database/OPFSDatabaseWorker.ts",
+    "src/services/omnicortexVectorRag.ts"
   ]
 }

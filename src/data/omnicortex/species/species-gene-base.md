@@ -20,6 +20,12 @@ bonus_attribute_points: 2
 specific_skill_bonuses: []
 bonus_skills: 5
 bonus_skill_choices: []
+recommended_skills:
+  - Athletics
+  - Technology
+  - Science
+  - Alertness
+  - Medicine
 species_skills_raw: +5 Any Skills (5 CP)
 inherent_features: []
 bonus_features: 1

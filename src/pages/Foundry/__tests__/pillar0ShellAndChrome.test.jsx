@@ -205,7 +205,9 @@ vi.mock('../../../components/StoryFoundry/ArtistHubModal', () => ({
 }));
 
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => ({ dbData: {} })
+  useDBM: () => ({ dbData: {} }),
+  useDBMCatalog: () => ({ dbData: {} }),
+  useDBMSync: () => ({})
 }));
 
 vi.mock('../../../context/FolioContext', () => ({

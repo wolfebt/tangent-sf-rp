@@ -160,7 +160,12 @@ recommended_traits:
   - trait-synthetic-tech-assim
   - trait-synthetic-weapon-opts
   - trait-teleportal
-recommended_skills: []
+recommended_skills:
+  - Alertness
+  - Investigation
+  - Metaphysics
+  - Stealth
+  - Science
 ---
 
 # ***1.03.SYNTHETICS.EIDOLON***

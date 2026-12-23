@@ -142,7 +142,12 @@ description: >-
 recommended_traits:
   - trait-alternate-form
   - trait-immortal
-recommended_skills: []
+recommended_skills:
+  - Nature
+  - Survival
+  - Stealth
+  - Handler
+  - Alertness
 ---
 
 # ***1.03.ASI.WILDLING***

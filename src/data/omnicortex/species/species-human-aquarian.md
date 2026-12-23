@@ -181,7 +181,12 @@ recommended_traits:
   - trait-low-light-vision
   - trait-quick
   - trait-swimmer-species
-recommended_skills: []
+recommended_skills:
+  - Athletics
+  - Survival
+  - Navigation
+  - Alertness
+  - Stealth
 ---
 
 # ***1.03.HUMANS.AQUARIAN***

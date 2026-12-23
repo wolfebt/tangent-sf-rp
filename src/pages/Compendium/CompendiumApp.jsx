@@ -4,7 +4,6 @@ import { categoryConfig } from '../../components/DBM/categoryConfig';
 import { useAuth } from '../../context/AuthContext';
 import { useDBM } from '../../context/DBMContext';
 import { useBastion } from '../../context/BastionContext';
-import { useFirestoreSync } from '../../components/DBM/hooks/useFirestoreSync';
 import { DBMWikiView } from '../../components/DBM/DBMWikiView';
 import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import { Toast } from '../../components/UI/Toast';
@@ -32,6 +31,7 @@ export const CompendiumApp = () => {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const { currentUser, isAdmin } = useAuth();
+  const canModify = Boolean(currentUser && isAdmin);
   const dbm = useDBM() || {};
   const { toast } = useToast();
   const confirm = useConfirm();
@@ -58,15 +58,9 @@ export const CompendiumApp = () => {
     }
   };
 
-  // Firestore sync for compendium wiki rules (skip duplicate hook init/subscription when global DBMContext is active)
-  const hasGlobalDbm = Boolean(dbm.dbData && Object.keys(dbm.dbData).length > 0);
-  const { dbData: firestoreDbData, saveEntry, deleteEntry, toastMessage, clearToast } = useFirestoreSync(
-    hasGlobalDbm ? null : currentRulesKey,
-    currentUser
-  );
-
-  // Consolidate full dbData from DBMContext (with all reference collections & seed fallbacks)
-  const fullDbData = dbm.dbData || firestoreDbData || {};
+  // Consolidate full dbData and actions from global DBMContext
+  const fullDbData = dbm.dbData || {};
+  const { saveEntry, deleteEntry, toastMessage, clearToast } = dbm;
   const currentRulesItems = fullDbData[currentRulesKey] || [];
 
   // Ensure compendium seed articles are loaded when entering CompendiumApp
@@ -89,11 +83,11 @@ export const CompendiumApp = () => {
   const [bastionInput, setBastionInput] = useState('');
   const [apiKey] = useState(() => getGeminiApiKey());
 
-  // Synchronize active article with URL query parameter (?article=... or ?id=...) and redirect legacy ?tab=omnicortex|split to /codex
+  // Synchronize active article with URL query parameter (?article=... or ?id=...) and redirect legacy ?tab=omnicortex|split to /dbm
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     if (tabParam === 'omnicortex' || tabParam === 'split') {
-      navigate('/codex', { replace: true });
+      navigate('/dbm', { replace: true });
       return;
     }
 
@@ -106,14 +100,14 @@ export const CompendiumApp = () => {
         setSelectedItem(match);
         setActiveItemCategoryKey('compendium');
         setEditFormData({ ...match });
-        setIsEditMode(Boolean(isAdmin));
+        setIsEditMode(canModify);
         setIsEntryModalOpen(true);
       }
     } else if (!articleParam && isEntryModalOpen) {
       setIsEntryModalOpen(false);
       setSelectedItem(null);
     }
-  }, [searchParams, currentRulesItems, selectedItem?.id, isEntryModalOpen, isAdmin]);
+  }, [searchParams, currentRulesItems, selectedItem?.id, isEntryModalOpen, canModify, navigate]);
 
   // Handle open item for viewing / inspecting
   const handleOpenItem = (item, catKey = currentRulesKey) => {
@@ -121,7 +115,7 @@ export const CompendiumApp = () => {
     setSelectedItem(item);
     setActiveItemCategoryKey(catKey);
     setEditFormData(item ? { ...item } : { name: '', description: '' });
-    setIsEditMode(Boolean(isAdmin));
+    setIsEditMode(canModify);
     setIsEntryModalOpen(true);
 
     if (item?.id) {
@@ -175,8 +169,8 @@ export const CompendiumApp = () => {
 
   // Handle create new compendium article (for rules)
   const handleCreateNew = async () => {
-    if (!isAdmin) {
-      toast({ type: 'warning', text: 'Administrator or Architect privileges are required to create new compendium articles.' });
+    if (!canModify) {
+      toast({ type: 'warning', text: 'Sign in with Administrator or Architect privileges to create new compendium articles.' });
       return;
     }
 
@@ -255,8 +249,8 @@ export const CompendiumApp = () => {
   const handleDeleteEntry = async (itemToDelete = selectedItem) => {
     const target = itemToDelete || selectedItem;
     if (!target) return;
-    if (!isAdmin) {
-      toast({ type: 'warning', text: 'Administrator privileges are required to delete entries.' });
+    if (!canModify) {
+      toast({ type: 'warning', text: 'Sign in with Administrator or Architect privileges to delete entries.' });
       return;
     }
 
@@ -374,7 +368,7 @@ export const CompendiumApp = () => {
             handleCreateNew={handleCreateNew}
             currentItems={currentRulesItems}
             handleOpenItem={(item, edit) => handleOpenItem(item, 'compendium', edit)}
-            isAdmin={isAdmin}
+            isAdmin={canModify}
             handleDeleteEntry={handleDeleteEntry}
           />
         </div>
@@ -397,8 +391,8 @@ export const CompendiumApp = () => {
             onDelete={handleDeleteEntry}
             dbData={fullDbData}
             saveEntry={dbm.saveEntry || saveEntry}
-            devMode={isAdmin}
-            isAdmin={isAdmin}
+            devMode={canModify}
+            isAdmin={canModify}
           />
         </Suspense>
       )}

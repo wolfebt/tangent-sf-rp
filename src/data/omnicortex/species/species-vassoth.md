@@ -211,7 +211,12 @@ recommended_traits:
   - trait-martial-arts
   - trait-quick
   - trait-thermal-sight
-recommended_skills: []
+recommended_skills:
+  - Religion
+  - Athletics
+  - Stealth
+  - Intimidate
+  - Alertness
 ---
 
 # ***1.03.VASSOTH***

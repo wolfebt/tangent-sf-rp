@@ -7,14 +7,15 @@ import {
   Flame, Rocket, ExternalLink, Plus, Package, Eye
 } from 'lucide-react';
 import { DBMItemModal } from '../../DBM/DBMItemModal';
+import { categoryConfig } from '../../DBM/categoryConfig';
 
 const CATEGORY_TABS = [
-  { id: 'bestiary', label: 'Bestiary & Units', icon: Swords, filterKeys: ['bestiary', 'adversaries', 'creatures', 'npc', 'enemies'] },
+  { id: 'bestiary', label: 'Bestiary & Units', icon: Swords, filterKeys: ['modular_characters', 'companions', 'bestiary', 'adversaries', 'creatures', 'npc', 'enemies'] },
   { id: 'weaponry', label: 'Weaponry', icon: Swords, filterKeys: ['weaponry', 'weapons'] },
   { id: 'armoring', label: 'Armoring', icon: Shield, filterKeys: ['armoring', 'armor', 'shields'] },
   { id: 'augmentations', label: 'Cybernetics', icon: Zap, filterKeys: ['augmentations', 'cybernetics'] },
   { id: 'hazards', label: 'Hazards & Traps', icon: Flame, filterKeys: ['hazards', 'traps', 'environment'] },
-  { id: 'vehicles', label: 'Vehicles', icon: Rocket, filterKeys: ['vehicles', 'starships', 'mechs'] },
+  { id: 'vehicles', label: 'Vehicles', icon: Rocket, filterKeys: ['mecha', 'vehicles', 'starships', 'mechs'] },
   { id: 'all', label: 'All Codex', icon: Database }
 ];
 
@@ -68,8 +69,11 @@ export const OmnicortexAssetDrawer = ({
     const currentTabObj = CATEGORY_TABS.find(t => t.id === activeTab);
     if (activeTab !== 'all' && currentTabObj?.filterKeys) {
       list = list.filter(item => {
-        const itemCat = (item.category || item._categoryKey || '').toLowerCase();
-        return currentTabObj.filterKeys.some(fk => itemCat.includes(fk));
+        const primaryKey = String(item._categoryKey || '').toLowerCase();
+        const fallbackCat = String(item.category || '').toLowerCase();
+        return currentTabObj.filterKeys.some(fk =>
+          primaryKey === fk || primaryKey.includes(fk) || fallbackCat.includes(fk)
+        );
       });
     }
 
@@ -247,10 +251,17 @@ export const OmnicortexAssetDrawer = ({
       {/* Inspect Omnicortex Item Modal */}
       {inspectingItem && (
         <DBMItemModal
-          isOpen={!!inspectingItem}
+          isOpen={Boolean(inspectingItem)}
           onClose={() => setInspectingItem(null)}
-          categoryKey={inspectingItem._categoryKey || inspectingItem.category || 'compendium'}
-          initialItem={inspectingItem}
+          currentKey={inspectingItem._categoryKey || 'compendium'}
+          selectedItem={inspectingItem}
+          editFormData={inspectingItem}
+          currentConfig={categoryConfig[inspectingItem._categoryKey] || {}}
+          isEditMode={false}
+          isModal={true}
+          isAdmin={false}
+          devMode={false}
+          dbData={dbData}
         />
       )}
     </>

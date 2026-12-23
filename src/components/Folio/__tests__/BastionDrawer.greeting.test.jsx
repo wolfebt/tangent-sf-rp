@@ -23,6 +23,8 @@ vi.mock('../../../context/FolioContext', () => ({
 }));
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({}),
+  useDBMCatalog: () => ({}),
+  useDBMSync: () => ({}),
 }));
 vi.mock('../../../context/CampaignContext', () => ({
   useCampaign: () => ({}),

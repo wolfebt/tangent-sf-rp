@@ -95,7 +95,7 @@ test('resolveCortexMenu: Generates BASTION auto-fill and balance audit for datab
       entityId: 'wp-plasma-1', 
       entityData: { id: 'wp-plasma-1', name: 'Overcharge Plasma Carbine', tech_level: 4 } 
     },
-    {},
+    { canModify: true },
     handlers
   );
 
