@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { useMapAssets, useStoryAssets, useElementAssets } from '../../assetContracts';
 import { useStageStore } from '../stageStore';
-import { useStory } from '../../../../context/CampaignContext';
+import { useCampaignElements, useCampaignLayers } from '../../../../context/CampaignContext';
 import { AudioService } from '../../../../services/audioService';
 
 export default function SetupTab({
@@ -25,14 +25,19 @@ export default function SetupTab({
   moduleHealth
 }) {
   const { stageManifest, updateStageManifest } = useStageStore();
-  const { universeState } = useStory() || {};
+  const { galleryModifiers = [] } = useCampaignElements() || {};
+  const { layerStack = null } = useCampaignLayers() || {};
   const { list: mapsList, openInEditor: openMapInEditor } = useMapAssets();
   const { list: scenariosList, openInEditor: openStoryInWeaver } = useStoryAssets();
   const { list: elementsList = [] } = useElementAssets() || {};
 
   const boundMap = mapsList.find(m => m.id === stageManifest.mapId) || null;
   const boundScenario = scenariosList.find(s => s.id === stageManifest.storyId) || null;
-  const activeModifiersCount = (universeState?.galleryModifiers || []).filter((m) => m?.isActive).length;
+  const activeModifiersCount = (galleryModifiers || []).filter((m) => m?.isActive).length;
+  const mountedUpLayers = layerStack?.up || [];
+  const mountedSideLayers = (layerStack?.side || []).filter((s) => s?.active);
+  const mountedDownLayers = layerStack?.down || [];
+  const hasMountedLayers = mountedUpLayers.length + mountedSideLayers.length + mountedDownLayers.length > 0;
   const encountersCount = Array.isArray(stageManifest?.encounters) ? stageManifest.encounters.length : 0;
   const scriptsCount = Array.isArray(stageManifest?.macros) ? stageManifest.macros.length : 0;
   const boundMapTrapsCount = (boundMap?.objects || []).filter((o) => o?.isTrap || o?.type === 'hazard').length;
@@ -136,6 +141,42 @@ export default function SetupTab({
             </span>
           </div>
         </div>
+
+        {hasMountedLayers && (
+          <div
+            data-testid="setup-mounted-layers"
+            className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/80 text-[10px]"
+          >
+            <span className="text-slate-400 uppercase font-bold mr-1">Mounted Narrative Layers:</span>
+            {mountedUpLayers.map((layer) => (
+              <span
+                key={`up-${layer.storyId}`}
+                title={`${layer.title} [${layer.scaleTier || 'world'}]`}
+                className="px-2 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-500/40 text-indigo-300 font-bold"
+              >
+                UP: {layer.title}
+              </span>
+            ))}
+            {mountedSideLayers.map((layer) => (
+              <span
+                key={`side-${layer.storyId}`}
+                title={`${layer.title} (${layer.realmType || 'alternate'})`}
+                className="px-2 py-0.5 rounded-full bg-fuchsia-950/80 border border-fuchsia-500/40 text-fuchsia-300 font-bold"
+              >
+                SIDE: {layer.title}
+              </span>
+            ))}
+            {mountedDownLayers.map((layer) => (
+              <span
+                key={`down-${layer.storyId}`}
+                title={`${layer.title} [${layer.scaleTier || 'world'}]`}
+                className="px-2 py-0.5 rounded-full bg-sky-950/80 border border-sky-500/40 text-sky-300 font-bold"
+              >
+                DOWN: {layer.title}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

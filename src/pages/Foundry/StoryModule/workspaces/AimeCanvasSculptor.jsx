@@ -23,7 +23,7 @@ import { generateContent } from '../../../../services/aimeService';
 import { synthesizeSuperPrompt } from '../../../../services/superPromptSynthesizer';
 import { AudioService } from '../../../../services/audioService';
 import { useAdeStore } from '../../store/adeStore';
-import { useStory } from '../../../../context/CampaignContext';
+import { useCampaignStorage } from '../../../../context/CampaignContext';
 
 /**
  * Computes a lightweight word-level diff for visual comparison.
@@ -86,7 +86,7 @@ export default function AimeCanvasSculptor({
   onExtractElement = null,
   onShowToast
 }) {
-  const { isStoryReadOnly: ctxReadOnly = false } = useStory() || {};
+  const { isStoryReadOnly: ctxReadOnly = false } = useCampaignStorage() || {};
   const perspectiveMode = useAdeStore((state) => state.perspectiveMode || 'architect');
   const isStoryReadOnly = propIsReadOnly ?? ctxReadOnly;
   const [selection, setSelection] = useState(null); // { range, text, bounds }

@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { useStory } from '../../../../context/CampaignContext';
+import { useCampaignElements, useCampaignScenarios, useStoryActions } from '../../../../context/CampaignContext';
 import { useDBM } from '../../../../context/DBMContext';
 import { useFolio } from '../../../../context/FolioContext';
 import { buildUnifiedAdeCatalog } from '../../../../utils/cortexAdeAssetBridge';
@@ -57,7 +57,9 @@ export const StoryElementsDrawer = ({
   onSummonElement,
   onInspectElement
 }) => {
-  const { elementsCatalog, universeState, saveElementToCloud, updateSavedElement, isStoryReadOnly = false } = useStory();
+  const { elementsCatalog, isStoryReadOnly = false } = useCampaignElements();
+  const { scenarios } = useCampaignScenarios();
+  const { saveElementToCloud, updateSavedElement } = useStoryActions();
   const { dbData = EMPTY_OBJ } = useDBM() || EMPTY_OBJ;
   const { roster: folioRoster = EMPTY_ARRAY, personaRoster = EMPTY_ARRAY, publicPersonas = EMPTY_ARRAY } = useFolio() || EMPTY_OBJ;
   const [activeSlot, setActiveSlot] = useState('Scene');
@@ -142,12 +144,12 @@ export const StoryElementsDrawer = ({
       });
     };
 
-    if (universeState?.scenarios) {
-      traverseScenarios(universeState.scenarios);
+    if (scenarios) {
+      traverseScenarios(scenarios);
     }
 
     return list;
-  }, [elementsCatalog, dbData, folioRoster, personaRoster, publicPersonas, universeState?.scenarios]);
+  }, [elementsCatalog, dbData, folioRoster, personaRoster, publicPersonas, scenarios]);
 
   // Counts by element type
   const typeCounts = useMemo(() => {
@@ -618,6 +620,26 @@ export const StoryElementsDrawer = ({
                     <span className={`inline-block text-[10px] px-2 py-0.5 rounded-full border font-mono font-bold uppercase tracking-wider ${pillStyle}`}>
                       {item.type || 'Element'}
                     </span>
+                    {['up', 'side', 'down'].includes(item.layerDirection) && (
+                      <span
+                        data-testid={`drawer-layer-badge-${item.layerDirection}`}
+                        title={`Inherited from ${item.sourceLayerTitle || 'Mounted Layer'}${item.sourceLayerScale ? ` [${item.sourceLayerScale}]` : ''}`}
+                        className={`inline-block text-[9px] px-1.5 py-0.5 rounded-full border font-mono font-bold uppercase ${
+                          item.layerDirection === 'up'
+                            ? 'bg-indigo-950/80 border-indigo-500/40 text-indigo-300'
+                            : item.layerDirection === 'side'
+                            ? 'bg-fuchsia-950/80 border-fuchsia-500/40 text-fuchsia-300'
+                            : 'bg-sky-950/80 border-sky-500/40 text-sky-300'
+                        }`}
+                      >
+                        {item.layerDirection.toUpperCase()}
+                      </span>
+                    )}
+                    {item.isInheritedReadOnly && (
+                      <span className="inline-block text-[9px] px-1.5 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-400 font-mono">
+                        Inherited (Read-Only)
+                      </span>
+                    )}
                     {sourceCol && (
                       <span className="inline-block text-[9px] px-1.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-300 font-mono font-bold">
                         {sourceCol}

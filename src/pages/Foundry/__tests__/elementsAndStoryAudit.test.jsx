@@ -157,8 +157,8 @@ vi.mock('../StoryModule/workspaces/OsrControlPanelDeck', () => ({
   default: () => <div data-testid="mock-osr-deck" />
 }));
 
-vi.mock('../StoryModule/workspaces/InteractiveStoryStudio', () => ({
-  default: () => <div data-testid="mock-interactive-studio" />
+vi.mock('../../../components/dynamicStory/DynamicStoryWorkspace', () => ({
+  default: () => <div data-testid="mock-dynamic-story" />
 }));
 
 vi.mock('../store/adeStore', () => ({

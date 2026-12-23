@@ -9,7 +9,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Stage3DRendererContext,
   TacticalCameraRig,
-  Stage3DCompositor
+  Stage3DCompositor,
+  fetchStage3dManifestOnce
 } from '../../../../engine/3d';
 import { 
   Box, 
@@ -41,7 +42,10 @@ export const MapMaker3DPreviewModal = ({
   const [atmosphere, setAtmosphere] = useState('clear');
   const [activeDeckId, setActiveDeckId] = useState('deck_0');
   const [isSliceActive, setIsSliceActive] = useState(true);
+  const [renderMode, setRenderMode] = useState('miniatures');
   const [webglError, setWebglError] = useState(null);
+  const latestMapTokensRef = useRef({ currentMap, tokens });
+  latestMapTokensRef.current = { currentMap, tokens };
 
   const availableDecks = React.useMemo(() => {
     if (Array.isArray(currentMap?.decks) && currentMap.decks.length > 0) {
@@ -102,6 +106,18 @@ export const MapMaker3DPreviewModal = ({
         cameraRig.updateAspect(w / h);
       }
     });
+    compositor.setRenderMode(renderMode);
+    compositor.setOnAssetReady(() => {
+      if (isDestroyed) return;
+      const snap = latestMapTokensRef.current;
+      compositor.syncFromMap(snap.currentMap, snap.tokens, null, null, cameraRig.camera);
+    });
+    void fetchStage3dManifestOnce().then((manifest) => {
+      if (isDestroyed || !manifest) return;
+      compositor.setManifest(manifest);
+      const snap = latestMapTokensRef.current;
+      compositor.syncFromMap(snap.currentMap, snap.tokens, null, null, cameraRig.camera);
+    });
     compositor.syncFromMap(currentMap, tokens, null, null, cameraRig.camera);
 
     const unbindRender = renderer.onRender((delta, elapsed) => {
@@ -130,9 +146,11 @@ export const MapMaker3DPreviewModal = ({
     const cameraRig = cameraRigRef.current;
     if (!compositor || !currentMap) return;
 
+    compositor.setRenderMode(renderMode);
     compositor.syncFromMap(currentMap, tokens, null, null, cameraRig?.camera);
   }, [
     isOpen,
+    renderMode,
     currentMap,
     currentMap?.walls,
     currentMap?.terrains,
@@ -249,6 +267,19 @@ export const MapMaker3DPreviewModal = ({
             title="Toggle between Tactical Isometric and Free Orbit"
           >
             {cameraMode === 'tactical' ? 'ISO' : 'ORBIT'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setRenderMode((prev) => (prev === 'miniatures' ? 'standees' : 'miniatures'))}
+            className={`px-1.5 py-0.5 rounded font-semibold transition border cursor-pointer ${
+              renderMode === 'miniatures'
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                : 'bg-slate-800 text-slate-300 border-slate-700'
+            }`}
+            title="Toggle between 3D Forge GLB Miniatures and Portrait Standees"
+          >
+            {renderMode === 'miniatures' ? '3D GLB' : 'STANDEE'}
           </button>
 
           <button

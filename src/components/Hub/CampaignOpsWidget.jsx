@@ -4,24 +4,27 @@ import {
   Target, MapPin, Play, Sliders, Layers, Eye, Copy, Check, 
   Map as MapIcon, Users, Swords, Radio, Sparkles, ChevronRight, Activity 
 } from 'lucide-react';
-import { useStory } from '../../context/CampaignContext';
+import { useCampaignStorage, useCampaignScenarios, useCampaignMaps, useStoryActions } from '../../context/CampaignContext';
 import { useFolio } from '../../context/FolioContext';
 import { AudioService } from '../../services/audioService';
 
 export const CampaignOpsWidget = ({ onOpenVttOptionsDrawer, onShowOverview }) => {
   const navigate = useNavigate();
-  const { universeState, mapsCatalog, activeMapId, setActiveMapId } = useStory();
+  const { projectName } = useCampaignStorage();
+  const { scenarios } = useCampaignScenarios();
+  const { maps: projectMaps, mapsCatalog, activeMapId } = useCampaignMaps();
+  const { setActiveMapId } = useStoryActions();
   const { roster, personaRoster } = useFolio();
   const [copiedId, setCopiedId] = useState(null);
 
-  const activeStoryTitle = universeState?.projectName || universeState?.title || 'Tangent Universe';
-  const activeScenarios = universeState?.scenarios || [];
+  const activeStoryTitle = projectName || 'Tangent Universe';
+  const activeScenarios = scenarios || [];
   const currentScenario = activeScenarios[0] || null;
 
   // Combine campaign maps
   const allMaps = [
-    ...(universeState?.maps || []),
-    ...(mapsCatalog || []).filter(cm => !(universeState?.maps || []).some(m => m.id === cm.id))
+    ...(projectMaps || []),
+    ...(mapsCatalog || []).filter(cm => !(projectMaps || []).some(m => m.id === cm.id))
   ];
 
   const primaryMap = allMaps.find(m => m.id === activeMapId) || allMaps[0] || null;
@@ -33,7 +36,7 @@ export const CampaignOpsWidget = ({ onOpenVttOptionsDrawer, onShowOverview }) =>
     if (setActiveMapId && mapId) {
       setActiveMapId(mapId);
     }
-    navigate(`/foundry/map-maker${mapId ? `?mapId=${mapId}` : ''}`);
+    navigate(`/foundry?view=map${mapId ? `&mapId=${encodeURIComponent(mapId)}` : ''}`);
   };
 
   const handleCopySpectator = (mapId, e) => {

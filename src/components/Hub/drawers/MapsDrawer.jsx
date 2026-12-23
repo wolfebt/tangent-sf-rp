@@ -66,7 +66,7 @@ export const MapsDrawer = ({ onClose, onOpenDrawer }) => {
     if (onOpenDrawer) {
       onOpenDrawer('foundry-maps-workspace');
     } else {
-      navigate(`/foundry/map-maker?mapId=${mapId}`);
+      navigate(`/foundry?view=map${mapId ? `&mapId=${encodeURIComponent(mapId)}` : ''}`);
     }
   };
 
@@ -74,7 +74,7 @@ export const MapsDrawer = ({ onClose, onOpenDrawer }) => {
     if (e) e.stopPropagation();
     AudioService.playTerminalBeep(1100, 0.03);
     if (setActiveMapId && mapId) setActiveMapId(mapId);
-    navigate(`/foundry/map-maker${mapId ? `?mapId=${mapId}` : ''}`);
+    navigate(`/foundry?view=map${mapId ? `&mapId=${encodeURIComponent(mapId)}` : ''}`);
   };
 
   const handleDeployStarterMaps = () => {
@@ -244,7 +244,7 @@ export const MapsDrawer = ({ onClose, onOpenDrawer }) => {
             onClick={() => {
               AudioService.playTerminalBeep(1300, 0.03);
               if (onOpenDrawer) onOpenDrawer('foundry-maps-workspace');
-              else navigate('/foundry/map-maker');
+              else navigate('/foundry?view=map');
             }}
             className="px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-white rounded-lg text-xs font-mono font-bold uppercase shadow transition-all flex items-center gap-1.5"
           >
@@ -254,10 +254,10 @@ export const MapsDrawer = ({ onClose, onOpenDrawer }) => {
           <button
             onClick={() => {
               AudioService.playTerminalBeep(1200, 0.02);
-              navigate('/foundry/map-maker');
+              navigate('/foundry?view=map');
             }}
             className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 rounded-lg text-xs font-mono font-bold uppercase transition-colors hidden sm:flex items-center gap-1"
-            title="Open Full Browser View (/foundry/map-maker)"
+            title="Open Full Browser View (/foundry?view=map)"
           >
             <ArrowUpRight size={13} />
             <span>FULL BROWSER</span>
@@ -303,7 +303,7 @@ export const MapsDrawer = ({ onClose, onOpenDrawer }) => {
               <button
                 onClick={() => {
                   if (onOpenDrawer) onOpenDrawer('foundry-maps-workspace');
-                  else navigate('/foundry/map-maker');
+                  else navigate('/foundry?view=map');
                 }}
                 className="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white font-mono text-xs font-bold uppercase rounded-lg shadow inline-flex items-center gap-1.5"
               >

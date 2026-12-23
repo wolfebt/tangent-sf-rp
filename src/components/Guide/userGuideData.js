@@ -335,7 +335,7 @@ Tangent integrates every aspect of the tabletop lifecycle into a cohesive digita
     sixW: [
       'Lead Architects directing combat scenes and Operators maneuvering tactical unit tokens.',
       'A real-time 2D/isometric virtual tabletop equipped with marching squares auto-tiling, dynamic line-of-sight occlusion, and interactive smart props.',
-      'Found in Map Maker (/foundry/map) and the live combat Stage Workspace.',
+      'Found in Map Maker (/foundry?view=map) and the live combat Stage Workspace.',
       'Engaged during tactical combat encounters, boarding actions, dungeon exploration, and stealth infiltrations.',
       'To deliver precise spatial immersion, automate line-of-sight fog-of-war, and adjudicate cover and movement penalties accurately.',
       'Controlled with mouse terrain brushes, collision wall pens, prop placement tools, and drag-and-drop token handles.'
@@ -389,7 +389,7 @@ Tangent integrates every aspect of the tabletop lifecycle into a cohesive digita
     sixW: [
       'Architects needing instant creative synthesis and game masters forging customized setting elements.',
       'An integrated narrative AI assistant and custom asset forge for generating NPCs, monsters, weaponry, cybernetics, and environmental traps.',
-      'Located in the AIME Studio (/foundry/aime) and contextual Element Forge dialogs.',
+      'Located in Story Weaver Brainstorm (/foundry?view=scenarios&tab=brainstorm), Floating AIME, and contextual Element Forge dialogs.',
       'Engaged during prep when brainstorming unique adversaries, designing exotic relics, or generating unexpected scenario twists.',
       'To eliminate creative fatigue and output rules-compliant, compendium-ready assets in seconds.',
       'Harnessed through guided prompt templates, recursive lorebook context injection, and one-click database compilation.'

@@ -163,7 +163,6 @@ vi.mock('react-split', () => ({
 }));
 
 import { formatAimeProseToHtml } from '../AIME/aimeTextUtils';
-import AIME from '../AIME/AIME';
 import AIMEChatBox from '../AIME/AIMEChatBox';
 import CronicleDeckModal from '../../../components/StoryFoundry/Cronicle/CronicleDeckModal';
 import { findElementsUsed, generateStoryScratchbook, generateScratchbookMarkdown } from '../StoryModule/scratchbookService';
@@ -211,60 +210,11 @@ describe('Pillar 7: AIME, Cronicle, Scratchbook, Export & Compiler Convergence',
     expect(formatAimeProseToHtml(existingHtml)).toBe(existingHtml);
   });
 
-  it('AIME converts Markdown outline to HTML, extracts fenced concept JSON safely, lists elementsCatalog, and clamps context menu', async () => {
-    const { rerender } = render(
-      <MemoryRouter>
-        <AIME />
-      </MemoryRouter>
-    );
-
-    // ElementsCatalog entry appears directly in Linked Context Elements
-    expect(screen.getByText('Commander Vega')).toBeInTheDocument();
-
-    // Right-click context menu far offscreen is clamped within viewport
-    window.getSelection = () => ({ toString: () => 'selected words' });
-    const seedTextarea = screen.getByPlaceholderText(/A rogue AI awakens/i);
-    fireEvent.contextMenu(seedTextarea, { clientX: 5000, clientY: 5000 });
-    const menuTitle = screen.getByText('AI Pair Authoring');
-    const menuEl = menuTitle.closest('.fixed');
-    expect(parseInt(menuEl.style.left, 10)).toBeLessThanOrEqual((window.innerWidth || 1024) - 250);
-
-    // Preamble + fenced JSON array parses cleanly
-    hoisted.generateContent.mockResolvedValueOnce(
-      'Here are your concepts:\n```json\n[{"title":"Hull Breach","hook":"Air is failing","premise":"Fix it","themes":"Survival"}]\n```'
-    );
-    fireEvent.change(seedTextarea, { target: { value: 'Derelict orbital station' } });
-    fireEvent.click(screen.getByText('Generate Concept Cards'));
-
-    await waitFor(() => {
-      expect(hoisted.updateStoryCards).toHaveBeenCalledWith([
-        expect.objectContaining({ title: 'Hull Breach' })
-      ]);
-    });
-
-    // Reflect updated storyCards into mock context and re-render Stage 1 to inspect Develop Outline
-    hoisted.storyContextState.universeState.creativeState.storyCards = hoisted.updateStoryCards.mock.calls[0][0];
-    rerender(
-      <MemoryRouter>
-        <AIME />
-      </MemoryRouter>
-    );
-    fireEvent.click(screen.getByText('1. Brainstorm'));
-
-    // Develop Outline feeds HTML through formatAimeProseToHtml instead of raw markdown
-    hoisted.generateContent.mockResolvedValueOnce('## Act I\n\n- **Alarm** sounds');
-    fireEvent.click(screen.getByText('Develop Outline').closest('button'));
-    await waitFor(() => {
-      expect(hoisted.updateOutline).toHaveBeenCalledWith('<h2>Act I</h2><ul><li><strong>Alarm</strong> sounds</li></ul>');
-    });
-
-    // Malformed JSON triggers error toast
-    fireEvent.click(screen.getByText('1. Brainstorm'));
-    hoisted.generateContent.mockResolvedValueOnce('not json at all');
-    fireEvent.click(screen.getByText('Generate Concept Cards'));
-    await waitFor(() => {
-      expect(hoisted.toast).toHaveBeenCalledWith(expect.objectContaining({ type: 'error' }));
-    });
+  it('stores pending AIME prefill prompt cleanly via adeStore for unified Story Weaver handoff', () => {
+    useAdeStore.getState().setPendingAimePrefillPrompt?.('Derelict orbital station');
+    expect(useAdeStore.getState().pendingAimePrefillPrompt).toBe('Derelict orbital station');
+    useAdeStore.getState().setPendingAimePrefillPrompt?.(null);
+    expect(useAdeStore.getState().pendingAimePrefillPrompt).toBeNull();
   });
 
   it('AIMEChatBox redacts GM secrets and Cronicle notes inside object contextData when in operator mode', async () => {

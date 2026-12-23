@@ -119,7 +119,13 @@ vi.mock('../../../services/aimeService.js', () => ({
 
 vi.mock('../../../context/CampaignContext', () => ({
   useCampaign: () => hoisted.campaignState,
-  useStory: () => hoisted.campaignState
+  useStory: () => hoisted.campaignState,
+  useStoryActions: () => hoisted.campaignState,
+  useCampaignStorage: () => hoisted.campaignState,
+  useCampaignScenarios: () => hoisted.campaignState,
+  useCampaignElements: () => hoisted.campaignState,
+  useCampaignMaps: () => hoisted.campaignState,
+  useCampaignLayers: () => hoisted.campaignState
 }));
 
 vi.mock('../../../context/DBMContext', () => ({

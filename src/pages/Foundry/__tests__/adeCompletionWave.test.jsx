@@ -72,13 +72,24 @@ vi.mock('../../../services/vttMultiplayerSyncService', () => ({
   })
 }));
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useCampaign: () => ({
+vi.mock('../../../context/CampaignContext', () => {
+  const state = () => ({
     universeState: { maps: [mockCurrentMap] },
+    maps: [mockCurrentMap],
     activeMapId: mockCurrentMap.id,
     updateMap: mockUpdateMap
-  })
-}));
+  });
+  return {
+    useCampaign: state,
+    useStory: state,
+    useStoryActions: state,
+    useCampaignMaps: state,
+    useCampaignStorage: state,
+    useCampaignScenarios: state,
+    useCampaignElements: state,
+    useCampaignLayers: state
+  };
+});
 
 vi.mock('../../../engine/state/VolatileSharder.ts', () => {
   const stateObj = {
@@ -97,6 +108,7 @@ vi.mock('../../../engine/state/VolatileSharder.ts', () => {
 });
 
 vi.mock('../../../engine/3d', () => ({
+  fetchStage3dManifestOnce: vi.fn(async () => null),
   Stage3DRendererContext: class {
     initialize() { return true; }
     onResize() { return () => {}; }
@@ -114,6 +126,9 @@ vi.mock('../../../engine/3d', () => ({
     focusOn() {}
   },
   Stage3DCompositor: class {
+    setRenderMode() {}
+    setManifest() {}
+    setOnAssetReady() {}
     constructor() {
       this.scene = {};
       this.lightingManager = { setAtmosphere: vi.fn() };
@@ -152,8 +167,8 @@ vi.mock('../StoryModule/workspaces/OsrControlPanelDeck', () => ({
   default: () => <div data-testid="mock-osr-deck">OsrControlPanelDeck</div>
 }));
 
-vi.mock('../StoryModule/workspaces/InteractiveStoryStudio', () => ({
-  default: () => <div data-testid="mock-interactive-studio">InteractiveStoryStudio</div>
+vi.mock('../../../components/dynamicStory/DynamicStoryWorkspace', () => ({
+  default: () => <div data-testid="mock-dynamic-story">DynamicStoryWorkspace</div>
 }));
 
 vi.mock('../store/adeStore', () => {

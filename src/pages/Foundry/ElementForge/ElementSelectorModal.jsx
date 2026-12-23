@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { useCampaign, useStory } from '../../../context/CampaignContext';
+import { useCampaignElements, useCampaignStorage, useStoryActions } from '../../../context/CampaignContext';
 import { useDBM } from '../../../context/DBMContext';
 import { useFolio } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
@@ -31,8 +31,9 @@ export const ElementSelectorModal = ({
   onSelect, 
   isMulti = false 
 }) => {
-  const { elementsCatalog } = useCampaign();
-  const storyContext = useStory();
+  const { elementsCatalog, isStoryReadOnly = false } = useCampaignElements();
+  const { activeStoryId = null } = useCampaignStorage();
+  const { updateSavedElement } = useStoryActions();
   const { dbData, saveEntry } = useDBM() || { dbData: {} };
   const { personaRoster = [], publicCatalog = [], saveCurrentToRoster } = useFolio() || {};
   const { isAdmin = false } = useAuth() || {};
@@ -243,15 +244,15 @@ export const ElementSelectorModal = ({
     };
     const res = await persistAdeElement({
       element: ensured,
-      elementsCatalog: storyContext?.elementsCatalog || elementsCatalog || [],
-      updateSavedElement: storyContext?.updateSavedElement,
+      elementsCatalog: elementsCatalog || [],
+      updateSavedElement,
       saveEntry,
       saveCurrentToRoster,
       showToast,
-      isStoryReadOnly: Boolean(storyContext?.isStoryReadOnly),
+      isStoryReadOnly: Boolean(isStoryReadOnly),
       fromEditModal: true,
       isAdmin: Boolean(isAdmin),
-      activeStoryId: storyContext?.universeState?.id || null
+      activeStoryId
     });
     if (!res) return null;
     if (onSelect) {

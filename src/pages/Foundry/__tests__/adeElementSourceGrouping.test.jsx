@@ -176,11 +176,24 @@ vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => hoisted.folioState
 }));
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useStory: () => hoisted.campaignState,
-  useCampaign: () => hoisted.campaignState,
-  formatExportFilename: (t) => `${t || 'export'}.md`
-}));
+vi.mock('../../../context/CampaignContext', () => {
+  const get = () => ({
+    ...hoisted.campaignState,
+    scenarios: hoisted.campaignState?.scenarios ?? hoisted.campaignState?.universeState?.scenarios ?? [],
+    maps: hoisted.campaignState?.maps ?? hoisted.campaignState?.universeState?.maps ?? []
+  });
+  return {
+    useStory: get,
+    useCampaign: get,
+    useStoryActions: get,
+    useCampaignStorage: get,
+    useCampaignScenarios: get,
+    useCampaignElements: get,
+    useCampaignMaps: get,
+    useCampaignLayers: get,
+    formatExportFilename: (t) => `${t || 'export'}.md`
+  };
+});
 
 vi.mock('../../../components/StoryFoundry/ArtistHubModal', () => ({
   ArtistHubModal: () => null

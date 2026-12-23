@@ -2116,7 +2116,7 @@ export const DashboardCatalogPanel = () => {
               icon={<Sparkles size={14} />}
               color="var(--accent-cyan-dark)"
               items={activityData.aimeItems}
-              onItemClick={(item) => navigate('/foundry/aime')}
+              onItemClick={(item) => navigate('/foundry?view=scenarios&tab=brainstorm')}
             />
           </div>
         )}

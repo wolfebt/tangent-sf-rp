@@ -8,7 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { X, Send, FileText, Sparkles } from 'lucide-react';
 import { VttEventBus } from '../../../utils/vttEventBus';
 import { getVttMultiplayerSync } from '../../../services/vttMultiplayerSyncService';
-import { useCampaign } from '../../../context/CampaignContext';
+import { useCampaignElements } from '../../../context/CampaignContext';
 
 export interface BroadcastHandout {
   id: string;
@@ -30,7 +30,7 @@ export const HandoutBroadcastOverlay: React.FC<HandoutBroadcastOverlayProps> = (
   onClosePushModal,
   isArchitect = true
 }) => {
-  const { elementsCatalog = [] } = (useCampaign() as any) || {};
+  const { elementsCatalog = [] } = (useCampaignElements() as any) || {};
   const [activeHandout, setActiveHandout] = useState<BroadcastHandout | null>(null);
   const [customTitle, setCustomTitle] = useState('');
   const [customText, setCustomText] = useState('');

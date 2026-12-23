@@ -25,11 +25,11 @@ import {
 import StoryWeaver from '../StoryModule/workspaces/StoryWeaver';
 import { AudioService } from '../../../services/audioService';
 
-const InteractiveStoryStudio = lazyWithRetry(() => import('../StoryModule/workspaces/InteractiveStoryStudio'));
+const DynamicStoryWorkspace = lazyWithRetry(() => import('../../../components/dynamicStory/DynamicStoryWorkspace'));
 import BrainstormTab from './tabs/BrainstormTab';
 import ElementsTab, { stripElementMentionFromContent } from './tabs/ElementsTab';
 import WeaverGraphTab from './tabs/WeaverGraphTab';
-import { useStory } from '../../../context/CampaignContext';
+import { useStoryActions, useCampaignStorage } from '../../../context/CampaignContext';
 
 export default function WeaverWorkspace({
   activeNode,
@@ -48,7 +48,8 @@ export default function WeaverWorkspace({
   handleDeleteElement,
   locationPath
 }) {
-  const { getActiveGemsText, isStoryReadOnly = false } = useStory();
+  const { getActiveGemsText } = useStoryActions();
+  const { isStoryReadOnly = false } = useCampaignStorage();
 
   // Normalize legacy tab names
   const currentTab = useMemo(() => {
@@ -258,15 +259,16 @@ export default function WeaverWorkspace({
           />
         )}
 
-        {/* TAB 6: INTERACTIVE PLAY (Text-based Interactive Story Engine) */}
+        {/* TAB 6: DYNAMIC STORY (Bicameral BASTION/AIME Engine) */}
         {currentTab === 'play' && (
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#080c14]">
-            <Suspense fallback={<div className="flex-1 flex items-center justify-center text-cyan-400 font-mono text-xs">Loading Interactive Story Studio...</div>}>
-              <InteractiveStoryStudio
+            <Suspense fallback={<div className="flex-1 flex items-center justify-center text-purple-300 font-mono text-xs">Loading Dynamic Story Workspace...</div>}>
+              <DynamicStoryWorkspace
                 activeNode={activeNode}
                 onSelectScenario={(id) => {
                   if (typeof setActiveScenarioId === 'function') setActiveScenarioId(id);
                 }}
+                onSwitchView={onSwitchView}
               />
             </Suspense>
           </div>

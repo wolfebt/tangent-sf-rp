@@ -68,6 +68,7 @@ export default function FoundryModalHost({
   setActiveScenarioId,
   setGalleryModifiers,
   saveStageManifest,
+  saveDynamicStorySession,
   updateCreativeState,
   updateCronicle,
   updateStoryLayers,
@@ -407,7 +408,8 @@ export default function FoundryModalHost({
                 setActiveMapId,
                 setActiveScenarioId,
                 setGalleryModifiers,
-                saveStageManifest
+                saveStageManifest,
+                saveDynamicStorySession
               });
             }
           }}

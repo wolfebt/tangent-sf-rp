@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { v4 as uuidv4 } from 'uuid';
 import { getTypePillStyle, ELEMENT_TYPES, normalizeElementType } from '../ElementForge/elementSchemas';
-import { useStory } from '../../../context/CampaignContext';
+import { useStoryActions, useCampaignStorage, useCampaignLayers } from '../../../context/CampaignContext';
 import { showToast } from '../../../context/ToastContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { batchIngestAimeFiles } from '../../../services/aimeAssetFileService';
@@ -413,10 +413,30 @@ export const ScenarioOutlinerRail = ({
   isStoryReadOnly: propIsReadOnly,
   perspectiveMode = 'architect'
 }) => {
-  const { undoScenarioTree, redoScenarioTree, deleteSavedElement, updateSavedElement: contextUpdateSavedElement, batchUpdateSavedElements, addStory: contextAddStory, isStoryReadOnly: ctxReadOnly = false } = useStory();
+  const {
+    undoScenarioTree,
+    redoScenarioTree,
+    deleteSavedElement,
+    updateSavedElement: contextUpdateSavedElement,
+    batchUpdateSavedElements,
+    addStory: contextAddStory
+  } = useStoryActions();
+  const { isStoryReadOnly: ctxReadOnly = false } = useCampaignStorage();
+  const { layerStack = null } = useCampaignLayers();
   const isStoryReadOnly = propIsReadOnly ?? ctxReadOnly;
   const updateSavedElement = propUpdateSavedElement || contextUpdateSavedElement;
   const addStory = propAddStory || contextAddStory;
+  const [layerFilter, setLayerFilter] = useState('all');
+
+  const hasMountedLayers = useMemo(() => {
+    if (!layerStack) return false;
+    return (
+      (layerStack.up?.length || 0) +
+      (layerStack.side?.filter((s) => s?.active)?.length || 0) +
+      (layerStack.down?.length || 0) >
+      0
+    );
+  }, [layerStack]);
 
   const [elementsViewMode, setElementsViewMode] = useState(() => {
     try {
@@ -448,6 +468,10 @@ export const ScenarioOutlinerRail = ({
     const q = String(deferredSearchFilter || '').trim().toLowerCase();
     const list = (filteredOutlinerElements || []).filter((el) => {
       if (!el) return false;
+      if (hasMountedLayers && layerFilter !== 'all') {
+        const dir = el.layerDirection || 'self';
+        if (dir !== layerFilter) return false;
+      }
       if (!q) return true;
       return (
         (el.title || '').toLowerCase().includes(q) ||
@@ -460,7 +484,7 @@ export const ScenarioOutlinerRail = ({
       if (aLinked !== bLinked) return aLinked - bLinked;
       return String(a.title || '').localeCompare(String(b.title || ''));
     });
-  }, [filteredOutlinerElements, deferredSearchFilter, activeNodeLinkIndex]);
+  }, [filteredOutlinerElements, deferredSearchFilter, activeNodeLinkIndex, hasMountedLayers, layerFilter]);
 
   const visibleFlatOutlinerElements = useMemo(
     () =>
@@ -650,11 +674,28 @@ export const ScenarioOutlinerRail = ({
           </span>
         </div>
 
-        {/* Row 2: Type badge + action icons directly beneath title */}
+        {/* Row 2: Type badge + layer provenance pill + action icons directly beneath title */}
         <div className="flex items-center justify-between gap-1.5 pl-4">
-          <span className={`text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.2 rounded border shrink-0 ${getTypePillStyle(elem.type)}`}>
-            {elem.type || 'Custom'}
-          </span>
+          <div className="flex items-center gap-1 min-w-0 flex-wrap">
+            <span className={`text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.2 rounded border shrink-0 ${getTypePillStyle(elem.type)}`}>
+              {elem.type || 'Custom'}
+            </span>
+            {['up', 'side', 'down'].includes(elem.layerDirection) && (
+              <span
+                data-testid={`layer-badge-${elem.layerDirection}`}
+                title={`Inherited from ${elem.sourceLayerTitle || 'Mounted Layer'}${elem.sourceLayerScale ? ` [${elem.sourceLayerScale}]` : ''}`}
+                className={`text-[8px] font-extrabold uppercase tracking-wider px-1.5 py-0.2 rounded border shrink-0 ${
+                  elem.layerDirection === 'up'
+                    ? 'bg-indigo-950/80 text-indigo-300 border-indigo-500/50'
+                    : elem.layerDirection === 'side'
+                    ? 'bg-fuchsia-950/80 text-fuchsia-300 border-fuchsia-500/50'
+                    : 'bg-sky-950/80 text-sky-300 border-sky-500/50'
+                }`}
+              >
+                {elem.layerDirection.toUpperCase()}
+              </span>
+            )}
+          </div>
 
           <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity shrink-0">
             <button
@@ -914,32 +955,67 @@ export const ScenarioOutlinerRail = ({
         </div>
 
         {outlinerTab === 'elements' && (
-          <div className="flex items-center justify-between gap-1 pt-0.5">
-            {/* Wiki Tree vs List Toggle */}
-            <div className="flex items-center bg-slate-900 border border-slate-800 rounded-md p-0.5 text-[9px] font-bold">
-              <button
-                type="button"
-                onClick={() => handleViewModeChange('wiki_tree')}
-                className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors flex items-center gap-1 ${
-                  elementsViewMode === 'wiki_tree' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
-                }`}
-                title="Wiki Category Folders View"
-              >
-                <FolderTree size={10} />
-                <span>Wiki Tree</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleViewModeChange('flat_list')}
-                className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors flex items-center gap-1 ${
-                  elementsViewMode === 'flat_list' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
-                }`}
-                title="Filterable Flat List View"
-              >
-                <List size={10} />
-                <span>List</span>
-              </button>
+          <div className="flex flex-col gap-1 pt-0.5">
+            <div className="flex items-center justify-between gap-1">
+              {/* Wiki Tree vs List Toggle */}
+              <div className="flex items-center bg-slate-900 border border-slate-800 rounded-md p-0.5 text-[9px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => handleViewModeChange('wiki_tree')}
+                  className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors flex items-center gap-1 ${
+                    elementsViewMode === 'wiki_tree' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+                  }`}
+                  title="Wiki Category Folders View"
+                >
+                  <FolderTree size={10} />
+                  <span>Wiki Tree</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleViewModeChange('flat_list')}
+                  className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors flex items-center gap-1 ${
+                    elementsViewMode === 'flat_list' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+                  }`}
+                  title="Filterable Flat List View"
+                >
+                  <List size={10} />
+                  <span>List</span>
+                </button>
+              </div>
             </div>
+            {hasMountedLayers && (
+              <div
+                data-testid="outliner-layer-filter"
+                className="flex items-center gap-1 overflow-x-auto scrollbar-none"
+              >
+                {[
+                  { id: 'all', label: 'All' },
+                  { id: 'self', label: 'Self' },
+                  { id: 'up', label: 'UP' },
+                  { id: 'side', label: 'SIDE' },
+                  { id: 'down', label: 'DOWN' }
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setLayerFilter(opt.id)}
+                    className={`px-1.5 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer border ${
+                      layerFilter === opt.id
+                        ? opt.id === 'up'
+                          ? 'bg-indigo-950 text-indigo-300 border-indigo-500/60'
+                          : opt.id === 'side'
+                          ? 'bg-fuchsia-950 text-fuchsia-300 border-fuchsia-500/60'
+                          : opt.id === 'down'
+                          ? 'bg-sky-950 text-sky-300 border-sky-500/60'
+                          : 'bg-cyan-950 text-cyan-300 border-cyan-500/60'
+                        : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 

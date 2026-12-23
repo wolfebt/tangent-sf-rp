@@ -155,10 +155,24 @@ vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => hoisted.authState
 }));
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useCampaign: () => hoisted.campaignState,
-  useStory: () => hoisted.campaignState
-}));
+vi.mock('../../../context/CampaignContext', () => {
+  const get = () => ({
+    ...hoisted.campaignState,
+    scenarios: hoisted.campaignState?.scenarios ?? hoisted.campaignState?.universeState?.scenarios ?? [],
+    maps: hoisted.campaignState?.maps ?? hoisted.campaignState?.universeState?.maps ?? [],
+    creativeState: hoisted.campaignState?.creativeState ?? hoisted.campaignState?.universeState?.creativeState ?? {}
+  });
+  return {
+    useCampaign: get,
+    useStory: get,
+    useStoryActions: get,
+    useCampaignStorage: get,
+    useCampaignScenarios: get,
+    useCampaignElements: get,
+    useCampaignMaps: get,
+    useCampaignLayers: get
+  };
+});
 
 vi.mock('../../../context/ToastContext', () => ({
   showToast: hoisted.toastState.showToast,

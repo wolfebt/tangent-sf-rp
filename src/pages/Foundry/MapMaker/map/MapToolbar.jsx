@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { useCampaign } from '../../../../context/CampaignContext';
+import { useCampaignMaps, useStoryActions } from '../../../../context/CampaignContext';
 import { useAuth } from '../../../../context/AuthContext';
 import { extractCreatorInfo } from '../../../../utils/creatorUtils';
 import { ArtistHubModal } from '../../../../components/StoryFoundry/ArtistHubModal';
@@ -53,7 +53,8 @@ const MapToolbar = ({
   is3DPreviewOpen,
   onToggle3DPreview
 }) => {
-  const { universeState, activeMapId, setActiveMapId, updateMap, publishSpectatorMap, addCustomObject } = useCampaign();
+  const { maps: projectMaps = [], activeMapId } = useCampaignMaps();
+  const { setActiveMapId, updateMap, publishSpectatorMap, addCustomObject } = useStoryActions();
 
   // Dropdown states & refs
   const [isFileMenuOpen, setIsFileMenuOpen] = useState(false);
@@ -96,7 +97,7 @@ const MapToolbar = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isCastModalOpen]);
 
-  const currentMap = universeState.maps.find(m => m.id === activeMapId);
+  const currentMap = projectMaps.find(m => m.id === activeMapId);
 
   return (
     <div className="relative z-[100] bg-slate-950/95 border-b border-cyan-500/30 px-3 py-1.5 flex items-center justify-start gap-2 select-none shadow-xl backdrop-blur-xl flex-nowrap overflow-x-auto no-scrollbar font-mono">
@@ -143,11 +144,11 @@ const MapToolbar = ({
               <div className="py-1">
                 <div className="px-3 py-1 text-[10px] uppercase font-bold text-cyan-400/80 tracking-wider flex items-center justify-between">
                   <span>Sector / Map Selector</span>
-                  <span className="text-slate-500">{universeState.maps?.length || 0} maps</span>
+                  <span className="text-slate-500">{projectMaps.length} maps</span>
                 </div>
 
                 <div className="max-h-40 overflow-y-auto custom-scrollbar my-1">
-                  {universeState.maps?.map(m => {
+                  {projectMaps.map(m => {
                     const isActive = m.id === activeMapId;
                     return (
                       <button
@@ -193,7 +194,7 @@ const MapToolbar = ({
                     <span>New Map</span>
                   </button>
 
-                  {onDeleteActiveMap && (universeState.maps?.length || 0) > 1 && (
+                  {onDeleteActiveMap && projectMaps.length > 1 && (
                     <button
                       onClick={() => {
                         AudioService.playTerminalBeep(800, 0.03);

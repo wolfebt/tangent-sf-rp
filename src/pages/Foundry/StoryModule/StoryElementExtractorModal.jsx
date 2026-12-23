@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { AudioService } from '../../../services/audioService';
 import { generateContent } from '../../../services/aimeService';
-import { useStory } from '../../../context/CampaignContext';
+import { useStoryActions, useCampaignStorage } from '../../../context/CampaignContext';
 import { useToast } from '../../../context/ToastContext';
 import { useDirtyModalClose } from '../../../hooks/useDirtyModalClose';
 import { normalizeElementType } from '../ElementForge/elementSchemas';
@@ -37,7 +37,8 @@ export default function StoryElementExtractorModal({
   activeNode = null,
   onCreated = null
 }) {
-  const { updateSavedElement, updateStory, isStoryReadOnly = false } = useStory();
+  const { updateSavedElement, updateStory } = useStoryActions();
+  const { isStoryReadOnly = false } = useCampaignStorage();
   const { toast } = useToast();
 
   const [type, setType] = useState('Persona'); // 'Persona' | 'Item' | 'Smart Prop' | 'Hazard' | 'Clue' | 'Faction'

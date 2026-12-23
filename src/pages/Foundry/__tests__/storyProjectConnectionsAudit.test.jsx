@@ -108,10 +108,24 @@ vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => mockFolioValue
 }));
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useStory: () => mockStoryValue,
-  useCampaign: () => mockStoryValue
-}));
+vi.mock('../../../context/CampaignContext', () => {
+  const get = () => ({
+    ...mockStoryValue,
+    activeStoryId: mockStoryValue?.universeState?.id || null,
+    scenarios: mockStoryValue?.scenarios ?? mockStoryValue?.universeState?.scenarios ?? [],
+    maps: mockStoryValue?.maps ?? mockStoryValue?.universeState?.maps ?? []
+  });
+  return {
+    useStory: get,
+    useCampaign: get,
+    useStoryActions: get,
+    useCampaignStorage: get,
+    useCampaignScenarios: get,
+    useCampaignElements: get,
+    useCampaignMaps: get,
+    useCampaignLayers: get
+  };
+});
 
 vi.mock('../store/adeStore', () => {
   const useAdeStore = (selector) => (typeof selector === 'function' ? selector(mockAdeState) : mockAdeState);

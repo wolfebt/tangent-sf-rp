@@ -22,23 +22,37 @@ vi.mock('../../../context/ToastContext', () => ({
 const mockUpdateMap = vi.fn();
 const mockPublishSpectatorMap = vi.fn();
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useCampaign: () => ({
+vi.mock('../../../context/CampaignContext', () => {
+  const mockMaps = [
+    { id: 'map_alpha', title: 'Alpha Deck', type: 'Interior', gridMode: 'hex' },
+    { id: 'map_beta', title: 'Beta Bay', type: 'Sector', gridMode: 'square' }
+  ];
+  const state = () => ({
     universeState: {
-      maps: [
-        { id: 'map_alpha', title: 'Alpha Deck', type: 'Interior', gridMode: 'hex' },
-        { id: 'map_beta', title: 'Beta Bay', type: 'Sector', gridMode: 'square' }
-      ],
+      maps: mockMaps,
       customAssets: { terrains: [], objects: [] }
     },
+    maps: mockMaps,
+    allMaps: mockMaps,
+    customAssets: { terrains: [], objects: [] },
     activeMapId: 'map_alpha',
     setActiveMapId: vi.fn(),
     updateMap: mockUpdateMap,
     publishSpectatorMap: mockPublishSpectatorMap,
     addCustomObject: vi.fn()
-  }),
-  formatExportFilename: (t) => `${t}.png`
-}));
+  });
+  return {
+    useCampaign: state,
+    useStory: state,
+    useStoryActions: state,
+    useCampaignStorage: state,
+    useCampaignScenarios: state,
+    useCampaignElements: state,
+    useCampaignMaps: state,
+    useCampaignLayers: state,
+    formatExportFilename: (t) => `${t}.png`
+  };
+});
 
 vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => ({ currentUser: { uid: 'architect_uid_1' } })

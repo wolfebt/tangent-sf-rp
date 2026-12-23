@@ -25,7 +25,7 @@ import { useStageStore } from '../stageStore';
 import { useAdeStore } from '../../store/adeStore';
 import { useMapAssets, useStoryAssets, useElementAssets } from '../../assetContracts';
 import { compileStage } from '../vttModuleCompilerService';
-import { useStory } from '../../../../context/CampaignContext';
+import { useStory, useStoryActions } from '../../../../context/CampaignContext';
 import { AudioService } from '../../../../services/audioService';
 import { VttEventBus } from '../../../../utils/vttEventBus';
 
@@ -37,7 +37,8 @@ export default function RunTab() {
   const { list: mapsList } = useMapAssets();
   const { list: scenariosList } = useStoryAssets();
   const { list: elementsList } = useElementAssets();
-  const { universeState, saveStageManifest } = useStory();
+  const { universeState } = useStory();
+  const { saveStageManifest } = useStoryActions();
 
   const [isCompiling, setIsCompiling] = useState(false);
   const [compiledPayload, setCompiledPayload] = useState(null);

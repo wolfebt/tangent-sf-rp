@@ -242,7 +242,7 @@ test.describe('Tangent SF RP — ADE Convergence (Pair Author, MapMaker, Stage V
     await page.goto('/foundry');
     await page.waitForLoadState('domcontentloaded');
 
-    const studioBtn = page.getByRole('button', { name: /STUDIO/i });
+    const studioBtn = page.getByRole('button', { name: /(ARCHITECT|OPERATOR)\s+STUDIO/i });
     await expect(studioBtn).toBeVisible({ timeout: 15000 });
     await expect(studioBtn).toContainText('ARCHITECT');
 

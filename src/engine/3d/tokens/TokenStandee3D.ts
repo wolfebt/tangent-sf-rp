@@ -8,15 +8,30 @@
 import * as THREE from 'three';
 import type { FusedToken } from '../../state/VolatileSharder';
 import { feetToWorldUnits } from '../scaleConstants.ts';
+import {
+  GlbAssetCache3D,
+  resolveEntityGlbUrl,
+  type GlbManifestLike
+} from '../assets/GlbAssetCache3D.ts';
+
+export type TokenRenderMode3D = 'miniatures' | 'standees';
 
 export interface Token3DOptions {
   baseRadius?: number;        // in world units (default 24 = standard 5ft footprint)
   standeeHeight?: number;     // height of billboard standee (default 48 = ~6.8ft)
+  renderMode?: TokenRenderMode3D;
+  glbCache?: GlbAssetCache3D | null;
+  manifest?: GlbManifestLike | null;
+  onAssetReady?: () => void;
 }
 
 export class TokenStandee3D {
   private baseRadius: number;
   private standeeHeight: number;
+  private renderMode: TokenRenderMode3D;
+  private glbCache: GlbAssetCache3D | null;
+  private manifest: GlbManifestLike | null;
+  private onAssetReady?: () => void;
   private textureLoader: THREE.TextureLoader = new THREE.TextureLoader();
   private tokenTextures: Map<string, THREE.Texture> = new Map();
 
@@ -28,6 +43,10 @@ export class TokenStandee3D {
   constructor(options: Token3DOptions = {}) {
     this.baseRadius = options.baseRadius || 24;
     this.standeeHeight = options.standeeHeight || 48;
+    this.renderMode = options.renderMode || 'miniatures';
+    this.glbCache = options.glbCache || null;
+    this.manifest = options.manifest || null;
+    this.onAssetReady = options.onAssetReady;
 
     // Plinth disc base
     this.baseGeometry = new THREE.CylinderGeometry(this.baseRadius, this.baseRadius * 1.05, 4, 32);
@@ -44,6 +63,21 @@ export class TokenStandee3D {
     this.defaultStandeeGeometry = new THREE.PlaneGeometry(this.standeeHeight * 0.85, this.standeeHeight);
     this.defaultStandeeGeometry.translate(0, this.standeeHeight / 2 + 4, 0);
     this.defaultStandeeGeometry.userData.shared = true;
+  }
+
+  public setRenderMode(mode: TokenRenderMode3D) {
+    this.renderMode = mode;
+  }
+
+  public setManifest(manifest: GlbManifestLike | null) {
+    this.manifest = manifest;
+  }
+
+  public setGlbCache(cache: GlbAssetCache3D | null, onAssetReady?: () => void) {
+    this.glbCache = cache;
+    if (onAssetReady !== undefined) {
+      this.onAssetReady = onAssetReady;
+    }
   }
 
   /**
@@ -118,9 +152,32 @@ export class TokenStandee3D {
       group.add(selectMesh);
     }
 
-    // 4. Upright Portrait Standee (Billboard)
-    const standeeMesh = this.createStandeeCard(token, isDowned);
-    group.add(standeeMesh);
+    // 4. GLB 3D Miniature (with non-blocking portrait standee placeholder/fallback)
+    let mountedGlb = false;
+    if (this.renderMode === 'miniatures' && this.glbCache) {
+      const glbUrl = resolveEntityGlbUrl(token as unknown as Record<string, unknown>, this.manifest);
+      if (glbUrl) {
+        const cachedClone = this.glbCache.getCachedClone(glbUrl, this.standeeHeight);
+        if (cachedClone) {
+          cachedClone.name = 'GlbMiniature';
+          cachedClone.position.set(0, 4, 0);
+          if (isDowned) {
+            // Tilt downed miniature without mutating shared cached materials
+            cachedClone.rotation.x = Math.PI / 2.2;
+            cachedClone.position.set(0, 10, 0);
+          }
+          group.add(cachedClone);
+          mountedGlb = true;
+        } else {
+          void this.glbCache.preload(glbUrl, this.onAssetReady);
+        }
+      }
+    }
+
+    if (!mountedGlb) {
+      const standeeMesh = this.createStandeeCard(token, isDowned);
+      group.add(standeeMesh);
+    }
 
     // 5. Floating Status & Health/Vitality Mini-Bars
     const hudGroup = this.createFloatingStatusHUD(token, isSynthetic);

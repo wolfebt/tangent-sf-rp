@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { doc, getDoc, onSnapshot } from 'firebase/firestore';
 import { db, auth } from '../../../firebase';
-import { useCampaign } from '../../../context/CampaignContext';
+import { useCampaignMaps } from '../../../context/CampaignContext';
 import { computeVisibilityPolygon } from '../../../services/raycastVisionService';
 import { expandWallsForGeometry } from '../../../schemas/vttWallSchema';
 import { getVttMultiplayerSync } from '../../../services/vttMultiplayerSyncService';
@@ -19,7 +19,7 @@ export const PlayerSpectatorView = () => {
   const blockMobileView = isMobile && (typeof window === 'undefined' ? true : window.innerWidth < 768);
   const { mapId } = useParams();
   const navigate = useNavigate();
-  const { universeState, allMaps } = useCampaign();
+  const { maps: projectMaps, allMaps } = useCampaignMaps();
 
   const [mapData, setMapData] = useState(null);
   const [scale, setScale] = useState(1);
@@ -51,7 +51,7 @@ export const PlayerSpectatorView = () => {
           }
         } catch {}
       }
-      const localPool = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : universeState?.maps) || [];
+      const localPool = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : projectMaps) || [];
       const localMap = localPool.find(m => m.id === mapId);
       if (localMap) setMapData(sanitizeMapForSpectator(localMap, auth?.currentUser));
     };
@@ -73,12 +73,12 @@ export const PlayerSpectatorView = () => {
           }
         );
       } else {
-        const localPool = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : universeState?.maps) || [];
+        const localPool = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : projectMaps) || [];
         const localMap = localPool.find(m => m.id === mapId);
         if (localMap) setMapData(sanitizeMapForSpectator(localMap, auth?.currentUser));
       }
     } catch (e) {
-      const localPool = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : universeState?.maps) || [];
+      const localPool = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : projectMaps) || [];
       const localMap = localPool.find(m => m.id === mapId);
       if (localMap) setMapData(sanitizeMapForSpectator(localMap, auth?.currentUser));
     }
@@ -92,7 +92,7 @@ export const PlayerSpectatorView = () => {
       unsub();
       window.removeEventListener('resize', handleResize);
     };
-  }, [blockMobileView, mapId, allMaps, universeState?.maps]);
+  }, [blockMobileView, mapId, allMaps, projectMaps]);
 
   // Listen to pushed handouts, live multiplayer tokens/doors/fog/pings
   useEffect(() => {

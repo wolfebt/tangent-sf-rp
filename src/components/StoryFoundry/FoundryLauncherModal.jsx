@@ -40,6 +40,7 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
     isStoryReadOnly = false,
     setIsStoryReadOnly,
     setGalleryModifiers,
+    saveDynamicStorySession,
     updateCreativeState,
     updateCronicle,
     handleSaveLocal,
@@ -381,7 +382,8 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
             },
             setActiveMapId,
             setActiveScenarioId,
-            setGalleryModifiers
+            setGalleryModifiers,
+            saveDynamicStorySession
           });
           setIsStoryReadOnly?.(false);
           setIsDirty?.(true);

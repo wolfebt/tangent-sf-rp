@@ -265,6 +265,15 @@ vi.mock('../../../services/ade/adeEngineBridge.ts', () => ({
     diceSummary: { formula: '2d10+4=16' },
     narrativeBounds: { prescribedOutcome: 'Yields telemetry' }
   })),
+  gateAimeGenerationWithBastion: vi.fn(() => ({
+    bastionResolvedOutcome: {
+      checkType: '2d10 + Persuasion (+0) vs CR 14',
+      rollResult: 16,
+      outcome: 'Success',
+      stateDeltas: []
+    },
+    mandateDirective: 'SYSTEM STRUCTURAL MANDATE: Yields telemetry'
+  })),
   formatMandateForPrompt: vi.fn(() => ''),
   validateUniverseRules: vi.fn(() => ({
     score: 100,
@@ -274,9 +283,13 @@ vi.mock('../../../services/ade/adeEngineBridge.ts', () => ({
   }))
 }));
 
-vi.mock('../../../services/lorebookScanner.ts', () => ({
-  scanDynamicLorebook: vi.fn(() => ({ injectedEntries: [], formattedPromptContext: '' }))
-}));
+vi.mock('../../../services/lorebookScanner.ts', async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    scanDynamicLorebook: vi.fn(() => ({ injectedEntries: [], formattedPromptContext: '' }))
+  };
+});
 
 vi.mock('../StoryModule/panels/TacticalStageViewport', () => ({
   default: () => <div data-testid="mock-stage-viewport" />
@@ -391,7 +404,7 @@ vi.mock('../store/adeStore', () => {
 });
 
 import { createOperativeFromDatabasePersona } from '../StoryModule/interactivePlayService.js';
-import { InteractiveStoryStudio } from '../StoryModule/workspaces/InteractiveStoryStudio.jsx';
+import DynamicStoryWorkspace from '../../../components/dynamicStory/DynamicStoryWorkspace.jsx';
 import { persistAdeElement } from '../../../utils/adeElementPersistence.js';
 import { TokenFramerPanel } from '../../../components/StoryFoundry/TokenFramerPanel.jsx';
 import { ArtistHubModal } from '../../../components/StoryFoundry/ArtistHubModal.jsx';
@@ -467,59 +480,32 @@ describe('Wave 2 — Data Safety, Sync & Cross-Tool Handoffs', () => {
     expect(synthOp.vitals.vitality).toBe(0);
   });
 
-  it('2. InteractiveStoryStudio preserves vitality (no strain overwrite), routes synthetic structure, and renders Split telemetry', async () => {
-    const { unmount } = render(<InteractiveStoryStudio />);
+  it('2. DynamicStoryWorkspace reads Folio operatives read-only (zero global Folio mutations) and opens Epistemic Terminal drawer', async () => {
+    render(<DynamicStoryWorkspace />);
 
-    fireEvent.click(screen.getByTestId('trigger-bio-vitals'));
-    expect(hoisted.updateCharacterHealth).toHaveBeenCalledWith('folio_op_1', 24);
-    expect(hoisted.updateCharacterVitality).toHaveBeenCalledWith('folio_op_1', 18);
-    expect(hoisted.updateCharacterStructure).not.toHaveBeenCalled();
+    const opSelect = screen.getByLabelText('Folio Operative (Read-Only)');
+    fireEvent.change(opSelect, { target: { value: 'folio_op_1' } });
+    expect(screen.getByText(/read-only stats/i)).toBeInTheDocument();
 
-    // Unmount and remount with synthetic active folio operative to verify structure routing
-    unmount();
-    hoisted.updateCharacterVitality.mockClear();
-    hoisted.folioState.characterData = {
-      'character-doc-id': 'folio_synth_1',
-      'char-name': 'Frame-9',
-      is_synthetic: true,
-      current_health: 26,
-      max_health: 30,
-      current_structure: 50,
-      max_structure: 60
-    };
-    render(<InteractiveStoryStudio />);
-    fireEvent.click(screen.getByTestId('trigger-synth-vitals'));
-    expect(hoisted.updateCharacterStructure).toHaveBeenCalledWith('folio_synth_1', 42);
-    expect(hoisted.updateCharacterVitality).not.toHaveBeenCalled();
-
-    // Epistemic console & roll telemetry in default Split mode
-    fireEvent.click(screen.getByTitle('Toggle Epistemic Interrogation & Deduction Console'));
-    const npcInput = screen.getByPlaceholderText('Target NPC...');
-    fireEvent.change(npcInput, { target: { value: 'Harbor Master' } });
-    fireEvent.change(screen.getByPlaceholderText('Ask epistemic question...'), {
-      target: { value: 'Who unlocked bay 4?' }
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Inquire' }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/Target: Harbor Master/i)).toBeInTheDocument();
-      expect(screen.getByText(/Tactical infiltration note from AIME\./i)).toBeInTheDocument();
-    });
-
-    // Advance a beat so Split mode renders 2d10 option roll, roll check, then clear result
-    fireEvent.change(screen.getByPlaceholderText('Declare operator action...'), {
+    fireEvent.change(screen.getByLabelText('Dynamic Story Input'), {
       target: { value: 'Inspect relay panel' }
     });
-    fireEvent.keyDown(screen.getByPlaceholderText('Declare operator action...'), { key: 'Enter' });
+    fireEvent.click(screen.getByRole('button', { name: /Execute Turn/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Slice security relay/i)).toBeInTheDocument();
+      expect(screen.getByTestId('story-turn-1')).toBeInTheDocument();
     });
-    fireEvent.click(screen.getByText(/^🎲\s*2d10$/));
-    const clearBtn = await screen.findByLabelText('Clear roll result');
-    expect(clearBtn).toBeInTheDocument();
-    fireEvent.click(clearBtn);
-    expect(screen.queryByLabelText('Clear roll result')).not.toBeInTheDocument();
+
+    expect(hoisted.updateCharacterHealth).not.toHaveBeenCalled();
+    expect(hoisted.updateCharacterVitality).not.toHaveBeenCalled();
+    expect(hoisted.updateCharacterStructure).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: /Terminal/i }));
+    const interrogationTab = await screen.findByRole('button', { name: /^Interrogation$/i });
+    fireEvent.click(interrogationTab);
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /^Question$/i })).toBeInTheDocument();
+    });
   });
 
   it('3. persistAdeElement returns canonical Folio/Cortex IDs unpinned and keeps targetModuleId when pinned', async () => {

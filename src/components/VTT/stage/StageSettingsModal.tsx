@@ -21,7 +21,7 @@ import {
   X,
   Plus
 } from 'lucide-react';
-import { useCampaign } from '../../../context/CampaignContext';
+import { useCampaignMaps, useStoryActions } from '../../../context/CampaignContext';
 import { useFolio } from '../../../context/FolioContext';
 import { useUILayoutStore } from '../store/uiLayoutStore';
 import { GridType } from '../../../engine/math/CoordinateEngine';
@@ -50,7 +50,8 @@ export const StageSettingsModal: React.FC<StageSettingsModalProps> = ({
 }) => {
   const navigate = useNavigate();
   const confirm = useConfirm();
-  const { universeState, updateMap, setActiveMapId, publishSpectatorMap } = useCampaign();
+  const { maps: projectMaps = [] } = useCampaignMaps();
+  const { updateMap, setActiveMapId, publishSpectatorMap } = useStoryActions();
   const { personaRoster, roster } = (useFolio() as any) || {};
 
   const {
@@ -73,7 +74,7 @@ export const StageSettingsModal: React.FC<StageSettingsModalProps> = ({
     return typeof window !== 'undefined' ? parseFloat(localStorage.getItem('tangent_audio_volume') || '0.35') : 0.35;
   });
 
-  const availableMaps = universeState?.maps || [];
+  const availableMaps = projectMaps || [];
   const currentMap = availableMaps.find((m: any) => m.id === activeMapId) || availableMaps[0];
   const currentMapId = currentMap?.id || activeMapId || 'tactical-zone';
 

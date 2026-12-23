@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { getTypePillStyle } from '../../ElementForge/elementSchemas';
 import OsrControlPanelDeck from '../workspaces/OsrControlPanelDeck';
-const InteractiveStoryStudio = lazyWithRetry(() => import('../workspaces/InteractiveStoryStudio'));
+const DynamicStoryWorkspace = lazyWithRetry(() => import('../../../../components/dynamicStory/DynamicStoryWorkspace'));
 import TacticalStageViewport from './TacticalStageViewport';
 import WeaverWorkspace from '../../Weaver/WeaverWorkspace';
 import { useAdeStore } from '../../store/adeStore';
@@ -142,10 +142,11 @@ export default function ScenarioCanvasSwitch({
   if (!activeNode && isInteractivePlay) {
     return (
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#080c14] font-mono">
-        <Suspense fallback={<div className="flex-1 flex items-center justify-center text-cyan-400 font-mono text-xs">Loading Interactive Story Studio...</div>}>
-          <InteractiveStoryStudio
+        <Suspense fallback={<div className="flex-1 flex items-center justify-center text-purple-300 font-mono text-xs">Loading Dynamic Story Workspace...</div>}>
+          <DynamicStoryWorkspace
             activeNode={null}
             onSelectScenario={(id) => setActiveScenarioId(id)}
+            onSwitchView={onSwitchView}
           />
         </Suspense>
       </div>

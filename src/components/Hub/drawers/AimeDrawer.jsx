@@ -16,7 +16,7 @@ export const AimeDrawer = ({ onClose, onOpenDrawer }) => {
     if (onOpenDrawer) {
       onOpenDrawer('foundry-aime-workspace');
     } else {
-      navigate('/foundry/aime');
+      navigate('/foundry?view=scenarios&tab=brainstorm');
     }
   };
 
@@ -48,10 +48,10 @@ export const AimeDrawer = ({ onClose, onOpenDrawer }) => {
           <button
             onClick={() => {
               AudioService.playTerminalBeep(1200, 0.02);
-              navigate('/foundry/aime');
+              navigate('/foundry?view=scenarios&tab=brainstorm');
             }}
             className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 rounded-lg text-xs font-mono font-bold uppercase transition-colors hidden sm:flex items-center gap-1"
-            title="Open Full Browser View (/foundry/aime)"
+            title="Open Full Browser View (/foundry?view=scenarios&tab=brainstorm)"
           >
             <ArrowUpRight size={13} />
             <span>FULL BROWSER</span>

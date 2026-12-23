@@ -11,10 +11,12 @@ import {
   Stage3DRendererContext,
   TacticalCameraRig,
   Stage3DCompositor,
+  fetchStage3dManifestOnce,
   type CameraMode3D,
   type LoSResult3D
 } from '../../../engine/3d';
-import { useCampaign } from '../../../context/CampaignContext';
+import { useCampaignMaps, useStoryActions } from '../../../context/CampaignContext';
+import { useUILayoutStore } from '../store/uiLayoutStore';
 import {
   useEngineStore,
   selectAllFusedTokens
@@ -54,8 +56,9 @@ export const Stage3DViewport: React.FC<Stage3DViewportProps> = ({
   const cameraRigRef = useRef<TacticalCameraRig | null>(null);
   const compositorRef = useRef<Stage3DCompositor | null>(null);
 
-  const { universeState, activeMapId, updateMap } = useCampaign();
-  const currentMap = (universeState?.maps || []).find((m: any) => m.id === activeMapId) || universeState?.maps?.[0] || null;
+  const { maps: projectMaps = [], activeMapId } = useCampaignMaps();
+  const { updateMap } = useStoryActions();
+  const currentMap = (projectMaps || []).find((m: any) => m.id === activeMapId) || projectMaps?.[0] || null;
   const currentMapRef = useRef<any>(currentMap);
   currentMapRef.current = currentMap;
 
@@ -71,6 +74,20 @@ export const Stage3DViewport: React.FC<Stage3DViewportProps> = ({
   const [activeDeckId, setActiveDeckId] = useState<string>('deck_0');
   const [isSliceActive, setIsSliceActive] = useState<boolean>(true);
   const [losEvaluation, setLosEvaluation] = useState<LoSResult3D | null>(null);
+  const stage3dRenderMode = useUILayoutStore((s) => s.stage3dRenderMode || 'miniatures');
+  const setStage3dRenderMode = useUILayoutStore((s) => s.setStage3dRenderMode);
+  const latestSyncRef = useRef({
+    tokens,
+    selectedTokenId,
+    targetTokenId,
+    isArchitectRole
+  });
+  latestSyncRef.current = {
+    tokens,
+    selectedTokenId,
+    targetTokenId,
+    isArchitectRole
+  };
 
   // Dragging state for token movement and elevation adjustment
   const [draggingTokenId, setDraggingTokenId] = useState<string | null>(null);
@@ -109,6 +126,34 @@ export const Stage3DViewport: React.FC<Stage3DViewportProps> = ({
       if (w > 0 && h > 0) {
         cameraRig.updateAspect(w / h);
       }
+    });
+
+    // Sync GLB miniature / standee rendering mode & manifest cache
+    compositor.setRenderMode(stage3dRenderMode);
+    compositor.setOnAssetReady(() => {
+      if (isDestroyed) return;
+      const snap = latestSyncRef.current;
+      compositor.syncFromMap(
+        currentMapRef.current,
+        snap.tokens,
+        snap.selectedTokenId,
+        snap.targetTokenId,
+        cameraRig.camera,
+        snap.isArchitectRole
+      );
+    });
+    void fetchStage3dManifestOnce().then((manifest) => {
+      if (isDestroyed || !manifest) return;
+      compositor.setManifest(manifest);
+      const snap = latestSyncRef.current;
+      compositor.syncFromMap(
+        currentMapRef.current,
+        snap.tokens,
+        snap.selectedTokenId,
+        snap.targetTokenId,
+        cameraRig.camera,
+        snap.isArchitectRole
+      );
     });
 
     // Initial map sync
@@ -203,8 +248,9 @@ export const Stage3DViewport: React.FC<Stage3DViewportProps> = ({
     const cameraRig = cameraRigRef.current;
     if (!compositor || !currentMap) return;
 
+    compositor.setRenderMode(stage3dRenderMode);
     compositor.syncFromMap(currentMap, tokens, selectedTokenId, targetTokenId, cameraRig?.camera, isArchitectRole);
-  }, [currentMap, currentMap?.walls, currentMap?.terrains, currentMap?.lights, currentMap?.background_url, isArchitectRole]);
+  }, [currentMap, currentMap?.walls, currentMap?.terrains, currentMap?.lights, currentMap?.background_url, isArchitectRole, stage3dRenderMode]);
 
   // Sync token changes (positions, health bars, conditions, selection)
   useEffect(() => {
@@ -472,6 +518,21 @@ export const Stage3DViewport: React.FC<Stage3DViewportProps> = ({
           >
             <Camera className="w-3.5 h-3.5" />
             <span>{cameraMode === 'tactical' ? 'TACTICAL ISO' : 'FREE ORBIT'}</span>
+          </button>
+
+          {/* 3D GLB Miniature vs Portrait Standee Mode Toggle */}
+          <button
+            type="button"
+            data-testid="toggle-3d-render-mode"
+            onClick={() => setStage3dRenderMode(stage3dRenderMode === 'miniatures' ? 'standees' : 'miniatures')}
+            className={`px-2 py-1 rounded font-semibold transition border cursor-pointer ${
+              stage3dRenderMode === 'miniatures'
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+                : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'
+            }`}
+            title="Toggle between 3D Forge GLB Miniatures and Portrait Standees"
+          >
+            {stage3dRenderMode === 'miniatures' ? 'MINIATURES (3D)' : 'STANDEES'}
           </button>
 
           {/* Rotate Azimuth Steps (Q/E) */}

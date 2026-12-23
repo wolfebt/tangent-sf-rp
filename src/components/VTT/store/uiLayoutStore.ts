@@ -72,6 +72,7 @@ export interface VttLayoutPreferences {
   activeCategory: CatalogCategory;
   activeCockpitTab: CockpitTab;
   userRole: UserVttRole;
+  stage3dRenderMode: 'miniatures' | 'standees';
 }
 
 const STORAGE_KEY = 'tangent_vtt_layout_prefs_v2';
@@ -84,6 +85,7 @@ const DEFAULT_PREFS: VttLayoutPreferences = {
   activeCategory: 'armory',
   activeCockpitTab: 'inspector',
   userRole: 'architect',
+  stage3dRenderMode: 'miniatures',
 };
 
 function loadStoredPrefs(): VttLayoutPreferences {
@@ -170,6 +172,7 @@ export interface UILayoutState extends VttLayoutPreferences {
   activeSplitTab: 'folio' | 'roster' | 'story' | 'bestiary';
   is3DActive: boolean;
   viewportMode: ViewportMode;
+  stage3dRenderMode: 'miniatures' | 'standees';
 
   // Actions
   toggleSplitOpen: () => void;
@@ -178,6 +181,7 @@ export interface UILayoutState extends VttLayoutPreferences {
   toggle3DActive: () => void;
   set3DActive: (active: boolean) => void;
   setViewportMode: (mode: ViewportMode) => void;
+  setStage3dRenderMode: (mode: 'miniatures' | 'standees') => void;
   toggleLeftWideMode: () => void;
   setLeftWideMode: (wide: boolean) => void;
   setRulerSelectedPace: (pace: 'walk' | 'jog' | 'run' | 'sprint') => void;
@@ -355,6 +359,10 @@ export const useUILayoutStore = create<UILayoutState>()(
       setViewportMode: (mode: ViewportMode) => set((draft) => {
         draft.viewportMode = mode;
         draft.is3DActive = mode === '3d';
+      }),
+      setStage3dRenderMode: (mode: 'miniatures' | 'standees') => set((draft) => {
+        draft.stage3dRenderMode = mode;
+        savePrefs({ stage3dRenderMode: mode });
       }),
 
       // Tactical Actions

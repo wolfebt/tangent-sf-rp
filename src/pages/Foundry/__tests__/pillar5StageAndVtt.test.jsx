@@ -57,27 +57,39 @@ hoisted.mockUniverseState = {
   galleryModifiers: []
 };
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useCampaign: () => ({
+vi.mock('../../../context/CampaignContext', () => {
+  const get = () => ({
     universeState: hoisted.mockUniverseState,
+    maps: hoisted.mockUniverseState?.maps || hoisted.mockMaps || [],
+    allMaps: hoisted.mockMaps || hoisted.mockUniverseState?.maps || [],
+    mapsCatalog: hoisted.mockMaps || [],
+    scenarios: hoisted.mockUniverseState?.scenarios || hoisted.mockScenarios || [],
+    creativeState: hoisted.mockUniverseState?.creativeState || {},
+    galleryModifiers: hoisted.mockUniverseState?.galleryModifiers || [],
     elementsCatalog: hoisted.mockElements,
     updateScenario: hoisted.updateScenario,
     updateStory: vi.fn(),
     saveStageManifest: hoisted.saveStageManifest,
+    setUniverseState: vi.fn(),
+    setActiveScenarioId: vi.fn(),
+    activeScenarioId: 'sc-1',
     cronicle: { pendingDeltas: [] },
     acceptPendingDelta: vi.fn(),
     rejectPendingDelta: vi.fn(),
     acceptAllPendingDeltas: vi.fn(),
     isStoryReadOnly: true
-  }),
-  useStory: () => ({
-    universeState: hoisted.mockUniverseState,
-    saveStageManifest: hoisted.saveStageManifest,
-    updateStory: vi.fn(),
-    setUniverseState: vi.fn(),
-    activeScenarioId: 'sc-1'
-  })
-}));
+  });
+  return {
+    useCampaign: get,
+    useStory: get,
+    useStoryActions: get,
+    useCampaignStorage: get,
+    useCampaignScenarios: get,
+    useCampaignElements: get,
+    useCampaignMaps: get,
+    useCampaignLayers: get
+  };
+});
 
 vi.mock('../assetContracts', async (importOriginal) => {
   const actual = await importOriginal();

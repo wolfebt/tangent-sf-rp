@@ -14,6 +14,7 @@
     "src/types/**/*.ts",
     "src/schemas/**/*.ts",
     "src/engine/3d/scaleConstants.ts",
+    "src/engine/3d/assets/**/*.ts",
     "src/services/lorebookScanner.ts",
     "src/utils/vttEventBus.ts",
     "src/engine/compilers/UniversalVttPackager.ts",

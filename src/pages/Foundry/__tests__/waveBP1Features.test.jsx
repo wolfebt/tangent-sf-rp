@@ -125,16 +125,30 @@ vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => mockFolioValue
 }));
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useStory: () => mockStoryValue,
-  useCampaign: () => mockStoryValue
-}));
+vi.mock('../../../context/CampaignContext', () => {
+  const get = () => ({
+    ...mockStoryValue,
+    activeStoryId: mockStoryValue?.universeState?.id || null,
+    scenarios: mockStoryValue?.scenarios ?? mockStoryValue?.universeState?.scenarios ?? [],
+    maps: mockStoryValue?.maps ?? mockStoryValue?.universeState?.maps ?? []
+  });
+  return {
+    useStory: get,
+    useCampaign: get,
+    useStoryActions: get,
+    useCampaignStorage: get,
+    useCampaignScenarios: get,
+    useCampaignElements: get,
+    useCampaignMaps: get,
+    useCampaignLayers: get
+  };
+});
 
 import EpistemicPlayPanel from '../StoryModule/workspaces/EpistemicPlayPanel.jsx';
 import GraphInspectorDrawer from '../StoryModule/workspaces/graph/GraphInspectorDrawer.jsx';
 import { ElementSelectorModal } from '../ElementForge/ElementSelectorModal.jsx';
 import Stage3CoreReality from '../ElementForge/guided/stages/Stage3CoreReality.jsx';
-import { InteractiveStoryStudio } from '../StoryModule/workspaces/InteractiveStoryStudio.jsx';
+import DynamicStoryWorkspace from '../../../components/dynamicStory/DynamicStoryWorkspace.jsx';
 
 describe('Wave B (P1) React UI Integration Suite', () => {
   beforeEach(() => {
@@ -298,21 +312,14 @@ describe('Wave B (P1) React UI Integration Suite', () => {
     expect(screen.getByDisplayValue('Deep Trench IX')).toBeInTheDocument();
   });
 
-  it('5. InteractiveStoryStudio opens Sessions Drawer for new/fork/delete and disables Commit when read-only', () => {
-    render(<InteractiveStoryStudio />);
+  it('5. DynamicStoryWorkspace manages timeline branches, checkpoints, and disables execution when read-only', () => {
+    render(<DynamicStoryWorkspace />);
 
-    const sessionsBtn = screen.getByRole('button', { name: /Sessions \(\d+\)/i });
-    fireEvent.click(sessionsBtn);
+    expect(screen.getByLabelText('Active Timeline Branch')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Checkpoint name...')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Checkpoint/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /New Session/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Sessions \(1\)/i }));
-    expect(screen.getByText(/Saved Play Sessions \(1\)/i)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /Fork Checkpoint/i }));
-    expect(screen.getByRole('button', { name: /Sessions \(2\)/i })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /Story & Session Options/i }));
-    const commitBtn = screen.getByRole('button', { name: /Commit Beats to Story Weaver/i });
-    expect(commitBtn).toBeDisabled();
+    expect(screen.getByLabelText('Dynamic Story Input')).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Execute Turn/i })).toBeDisabled();
   });
 });

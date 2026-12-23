@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, Suspense } from 'react';
 import {
   Play,
   Send,
@@ -18,13 +18,18 @@ import {
   BookOpen,
   Layers,
   Palette,
-  Dice5
+  Dice5,
+  Terminal,
+  Cloud
 } from 'lucide-react';
 import { useCampaign } from '../../context/CampaignContext';
+import { useFolio } from '../../context/FolioContext';
 import { useAdeStore } from '../../pages/Foundry/store/adeStore';
 import { cloneCampaignWorkingCopies } from '../../services/cronicleService.js';
 import { generateContent } from '../../services/aimeService.js';
 import { gateAimeGenerationWithBastion } from '../../services/ade/adeEngineBridge.ts';
+import { VttEventBus } from '../../utils/vttEventBus';
+import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import {
   assembleWorkingContext,
   buildPartitionedStoryPrompt
@@ -55,6 +60,10 @@ import {
 } from '../../engine/story/narrationSyntaxParser.ts';
 import { AudioService } from '../../services/audioService.js';
 import WorkingContextDrawer from './WorkingContextDrawer';
+
+const EpistemicPlayPanel = lazyWithRetry(() =>
+  import('../../pages/Foundry/StoryModule/workspaces/EpistemicPlayPanel')
+);
 
 const PLAY_MODES = [
   { id: 'dialogue', label: 'Dialogue', icon: MessageSquare },
@@ -115,7 +124,8 @@ function buildOfflineBastionNarration(outcome, playerInput, playMode) {
 
 export default function DynamicStoryWorkspace({
   activeNode = null,
-  onSelectScenario
+  onSelectScenario,
+  onSwitchView
 }) {
   const campaign = useCampaign() || {};
   const {
@@ -124,8 +134,37 @@ export default function DynamicStoryWorkspace({
     elementsCatalog = [],
     activeScenarioId,
     setActiveScenarioId,
+    saveDynamicStorySession,
+    updateCronicle,
+    cronicle = null,
     isStoryReadOnly = false
   } = campaign;
+
+  // Read-only Persona Folio bridge (zero writes to global Folio or OmniCortex DBM)
+  const folio = useFolio() || {};
+  const folioOperatives = useMemo(() => {
+    const list =
+      Array.isArray(folio.roster) && folio.roster.length > 0
+        ? folio.roster
+        : Array.isArray(folio.personaRoster)
+          ? folio.personaRoster
+          : [];
+    const activeDoc = folio.characterData;
+    const merged = [...list];
+    if (
+      activeDoc &&
+      typeof activeDoc === 'object' &&
+      (activeDoc['character-doc-id'] || activeDoc.id) &&
+      !merged.some(
+        (op) =>
+          (op?.['character-doc-id'] || op?.id) ===
+          (activeDoc['character-doc-id'] || activeDoc.id)
+      )
+    ) {
+      merged.unshift(activeDoc);
+    }
+    return merged.filter(Boolean);
+  }, [folio.roster, folio.personaRoster, folio.characterData]);
 
   const perspectiveMode = useAdeStore((s) => s.perspectiveMode || 'architect');
   const excludeGmSecrets = perspectiveMode === 'operator';
@@ -147,6 +186,13 @@ export default function DynamicStoryWorkspace({
     );
   }, [activeNode, allScenarios, activeScenarioId]);
 
+  const sessionId = `ds_${campaignId}_${activeScene?.id || 'default'}`;
+  const persistedCloudSession = useMemo(() => {
+    const map = universeState?.dynamicStorySessions;
+    if (!map || typeof map !== 'object') return null;
+    return map[sessionId] || map[`ds_${campaignId}`] || null;
+  }, [universeState?.dynamicStorySessions, sessionId, campaignId]);
+
   const initialGuidanceGems = useMemo(() => {
     const rawGems = activeScene?.guidance || universeState?.creativeState?.guidance || {};
     return {
@@ -163,9 +209,15 @@ export default function DynamicStoryWorkspace({
 
   // Campaign-local standalone state (zero writes to global DBM or Persona Folio)
   const [workingCopies, setWorkingCopies] = useState(() =>
-    cloneCampaignWorkingCopies(elementsCatalog, campaignTitle)
+    Array.isArray(persistedCloudSession?.workingCopyOverrides) &&
+    persistedCloudSession.workingCopyOverrides.length > 0
+      ? persistedCloudSession.workingCopyOverrides
+      : cloneCampaignWorkingCopies(elementsCatalog, campaignTitle)
   );
   const [turnTree, setTurnTree] = useState(() => {
+    if (persistedCloudSession?.turnTree?.branches) {
+      return persistedCloudSession.turnTree;
+    }
     if (typeof window !== 'undefined') {
       try {
         const raw = localStorage.getItem(storageKey);
@@ -180,6 +232,9 @@ export default function DynamicStoryWorkspace({
     return createTurnTree(campaignId, activeScene?.title || campaignTitle);
   });
   const [sceneMeters, setSceneMeters] = useState(() => {
+    if (Array.isArray(persistedCloudSession?.sceneMeters) && persistedCloudSession.sceneMeters.length >= 5) {
+      return persistedCloudSession.sceneMeters;
+    }
     if (typeof window !== 'undefined') {
       try {
         const raw = localStorage.getItem(storageKey);
@@ -195,9 +250,17 @@ export default function DynamicStoryWorkspace({
     }
     return createDefaultSceneMeters(activeScene);
   });
-  const [stickyState, setStickyState] = useState({});
+  const [stickyState, setStickyState] = useState(() =>
+    persistedCloudSession?.stickyState && typeof persistedCloudSession.stickyState === 'object'
+      ? persistedCloudSession.stickyState
+      : {}
+  );
   const [layerFilters, setLayerFilters] = useState({ up: true, side: true, down: true });
   const [guidanceGems, setGuidanceGems] = useState(initialGuidanceGems);
+  const [selectedOperativeId, setSelectedOperativeId] = useState('');
+  const [isEpistemicOpen, setIsEpistemicOpen] = useState(false);
+  const [lastMeterDeltas, setLastMeterDeltas] = useState([]);
+  const hasMigratedRef = useRef(false);
 
   // Sync any newly added catalog items into standalone workingCopies without overwriting local edits
   useEffect(() => {
@@ -244,27 +307,127 @@ export default function DynamicStoryWorkspace({
     });
   }, [elementsCatalog, campaignTitle]);
 
-  // Persist campaign-local state safely in localStorage (never touches global DBM/Folio)
+  // Persist campaign-local state safely in localStorage (offline mirror) AND cloud-synced CampaignContext
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify({
+            dbmSyncStatus: 'standalone',
+            campaignId,
+            sessionId,
+            turnTree,
+            sceneMeters,
+            stickyState
+          })
+        );
+      } catch {
+        // Ignore quota errors
+      }
+    }
+  }, [storageKey, campaignId, sessionId, turnTree, sceneMeters, stickyState]);
+
+  // One-time idempotent migration of legacy localStorage state into CampaignContext cloud session
+  useEffect(() => {
+    if (hasMigratedRef.current || isStoryReadOnly || typeof saveDynamicStorySession !== 'function') return;
+    if (persistedCloudSession?.turnTree?.branches) {
+      hasMigratedRef.current = true;
+      return;
+    }
     if (typeof window === 'undefined') return;
     try {
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify({
-          dbmSyncStatus: 'standalone',
-          campaignId,
-          turnTree,
-          sceneMeters,
-          stickyState
-        })
-      );
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.turnTree?.branches) {
+          hasMigratedRef.current = true;
+          saveDynamicStorySession({
+            id: sessionId,
+            storyId: campaignId,
+            scenarioId: activeScene?.id || null,
+            title: activeScene?.title || campaignTitle,
+            turnTree: parsed.turnTree,
+            sceneMeters: Array.isArray(parsed.sceneMeters) ? parsed.sceneMeters : sceneMeters,
+            stickyState: parsed.stickyState || {},
+            workingCopyOverrides: workingCopies,
+            dbmSyncStatus: 'standalone',
+            updatedAt: new Date().toISOString()
+          });
+        }
+      }
     } catch {
-      // Ignore quota errors
+      // Ignore migration parse errors
     }
-  }, [storageKey, campaignId, turnTree, sceneMeters, stickyState]);
+  }, [isStoryReadOnly, saveDynamicStorySession, persistedCloudSession, storageKey, sessionId, campaignId, activeScene?.id, activeScene?.title, campaignTitle]);
+
+  // Debounced sync to CampaignContext / Firestore story document
+  const [playMode, setPlayMode] = useState(() => persistedCloudSession?.playMode || 'dialogue_action_hybrid');
+  useEffect(() => {
+    if (isStoryReadOnly || typeof saveDynamicStorySession !== 'function') return undefined;
+    const hasTurns = Object.values(turnTree?.branches || {}).some(
+      (b) => Array.isArray(b?.turns) && b.turns.length > 0
+    );
+    if (!hasTurns && !persistedCloudSession) return undefined;
+    const timer = setTimeout(() => {
+      saveDynamicStorySession({
+        id: sessionId,
+        storyId: campaignId,
+        scenarioId: activeScene?.id || null,
+        title: activeScene?.title || campaignTitle,
+        playMode,
+        turnTree,
+        sceneMeters,
+        stickyState,
+        workingCopyOverrides: workingCopies,
+        dbmSyncStatus: 'standalone',
+        updatedAt: new Date().toISOString()
+      });
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [
+    isStoryReadOnly,
+    saveDynamicStorySession,
+    persistedCloudSession,
+    sessionId,
+    campaignId,
+    activeScene?.id,
+    activeScene?.title,
+    campaignTitle,
+    playMode,
+    turnTree,
+    sceneMeters,
+    stickyState,
+    workingCopies
+  ]);
+
+  const selectedOperative = useMemo(() => {
+    if (!selectedOperativeId) return null;
+    return (
+      folioOperatives.find(
+        (op) => (op?.['character-doc-id'] || op?.id) === selectedOperativeId
+      ) || null
+    );
+  }, [folioOperatives, selectedOperativeId]);
+
+  const handleSelectOperative = (opId) => {
+    setSelectedOperativeId(opId);
+    const op = folioOperatives.find(
+      (item) => (item?.['character-doc-id'] || item?.id) === opId
+    );
+    if (!op) return;
+    // Read-only stat pull into BASTION gate (zero writes to global Folio)
+    const attrs = op.attributes || {};
+    const inferredCha = Number(
+      op['attr-charisma'] ?? op.charisma ?? attrs.charisma ?? op['attr-intellect'] ?? attrs.intellect ?? 0
+    );
+    if (Number.isFinite(inferredCha)) {
+      setAttributeScore(Math.max(-5, Math.min(6, inferredCha)));
+    }
+    setStatusBanner(`Linked Folio Operative "${op['char-name'] || op.name || opId}" (read-only stats).`);
+  };
 
   // Composer & UI controls
-  const [playMode, setPlayMode] = useState('dialogue_action_hybrid');
   const [playerInput, setPlayerInput] = useState('');
   const [oocSteering, setOocSteering] = useState('');
   const [requireBastionCheck, setRequireBastionCheck] = useState(true);
@@ -546,6 +709,12 @@ export default function DynamicStoryWorkspace({
         extractedJson: parsedJson
       });
 
+      const changedMeters = updatedMeters.filter((m) => {
+        const prev = sceneMeters.find((p) => p.id === m.id);
+        return !prev || prev.current !== m.current;
+      });
+      setLastMeterDeltas(changedMeters);
+
       nextTree = appendTurn(nextTree, {
         role: 'aime',
         speaker: 'AIME',
@@ -564,6 +733,47 @@ export default function DynamicStoryWorkspace({
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  const handleStageMeterDeltasToCronicle = () => {
+    if (isStoryReadOnly || excludeGmSecrets || typeof updateCronicle !== 'function' || lastMeterDeltas.length === 0) {
+      return;
+    }
+    const existingPending = Array.isArray(cronicle?.pendingDeltas) ? cronicle.pendingDeltas : [];
+    const newDeltas = lastMeterDeltas.map((m) => ({
+      id: `delta_ds_${Date.now()}_${m.id}`,
+      entityId: activeScene?.id || campaignId,
+      entityName: activeScene?.title || campaignTitle,
+      source: 'dynamic_story',
+      summary: `${m.label}: ${m.current}/${m.max}`,
+      field: m.id,
+      newValue: m.current,
+      timestamp: new Date().toISOString()
+    }));
+    updateCronicle({ pendingDeltas: [...existingPending, ...newDeltas] });
+    setLastMeterDeltas([]);
+    setStatusBanner(`Staged ${newDeltas.length} Dynamic Story delta(s) to CRONICLE pending review.`);
+  };
+
+  const handleEscalateToStage = () => {
+    const mapId = activeScene?.mapId || activeScene?.fields?.mapId || universeState?.maps?.[0]?.id || null;
+    const summary = `Dynamic Story escalated from "${activeScene?.title || campaignTitle}" at Turn ${nextTurnIndex - 1}.`;
+    VttEventBus.emit('dynamic-story-escalate', {
+      campaignId,
+      scenarioId: activeScene?.id || null,
+      mapId,
+      turnIndex: Math.max(0, nextTurnIndex - 1),
+      summary,
+      sceneMeters
+    });
+    VttEventBus.emit('chat-message', {
+      sender: 'Dynamic Story',
+      text: summary,
+      type: 'system',
+      timestamp: new Date().toISOString()
+    });
+    onSwitchView?.('stage', 'run');
+    setStatusBanner('Escalated active scene to Stage VTT.');
   };
 
   const handleSaveInlineEdit = (turnId) => {
@@ -788,6 +998,42 @@ export default function DynamicStoryWorkspace({
             >
               <Upload size={10} />
               <span>Import</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsEpistemicOpen((prev) => !prev)}
+              className={`px-2 py-1 rounded-lg border text-[10px] flex items-center gap-1 cursor-pointer ${
+                isEpistemicOpen
+                  ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-200'
+                  : 'bg-slate-900 border-slate-700 text-emerald-300 hover:bg-slate-800'
+              }`}
+              title="Open Epistemic Terminal & NPC Interrogation drawer"
+            >
+              <Terminal size={11} />
+              <span>Terminal</span>
+            </button>
+
+            {lastMeterDeltas.length > 0 && !isStoryReadOnly && !excludeGmSecrets && typeof updateCronicle === 'function' && (
+              <button
+                type="button"
+                onClick={handleStageMeterDeltasToCronicle}
+                className="px-2 py-1 rounded-lg bg-amber-950/70 hover:bg-amber-900 border border-amber-500/50 text-[10px] text-amber-200 font-bold flex items-center gap-1 cursor-pointer"
+                title="Stage updated scene meter deltas into CRONICLE pending review"
+              >
+                <Cloud size={11} />
+                <span>Stage to Cronicle ({lastMeterDeltas.length})</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={handleEscalateToStage}
+              className="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-[10px] text-rose-200 flex items-center gap-1 cursor-pointer"
+              title="Escalate this scene to Stage VTT live combat"
+            >
+              <Swords size={11} />
+              <span>Escalate to Stage</span>
             </button>
 
             <button
@@ -1063,6 +1309,25 @@ export default function DynamicStoryWorkspace({
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
+              {folioOperatives.length > 0 && (
+                <select
+                  aria-label="Folio Operative (Read-Only)"
+                  value={selectedOperativeId}
+                  onChange={(e) => handleSelectOperative(e.target.value)}
+                  className="bg-slate-900 border border-cyan-500/40 rounded px-1.5 py-0.5 text-cyan-200 max-w-[150px]"
+                  title="Pull read-only operative stats from Persona Folio (zero global writes)"
+                >
+                  <option value="">Operative: Manual</option>
+                  {folioOperatives.map((op) => {
+                    const opId = op['character-doc-id'] || op.id || '';
+                    return (
+                      <option key={opId} value={opId}>
+                        {op['char-name'] || op.name || opId}
+                      </option>
+                    );
+                  })}
+                </select>
+              )}
               <label className="flex items-center gap-1 text-emerald-300 cursor-pointer">
                 <input
                   type="checkbox"
@@ -1174,6 +1439,25 @@ export default function DynamicStoryWorkspace({
           setLayerFilters((prev) => ({ ...prev, [dir]: !(prev?.[dir] !== false) }))
         }
       />
+
+      {/* Optional Epistemic Terminal & Interrogation Drawer */}
+      {isEpistemicOpen && (
+        <Suspense fallback={null}>
+          <EpistemicPlayPanel
+            isOpen={isEpistemicOpen}
+            onClose={() => setIsEpistemicOpen(false)}
+            activeOperative={selectedOperative}
+            activeNode={activeScene}
+            elementsCatalog={elementsCatalog}
+            isStoryReadOnly={isStoryReadOnly}
+            onInsertToProse={(text) => {
+              if (text && !isStoryReadOnly) {
+                setPlayerInput((prev) => (prev ? `${prev} ${text}` : text));
+              }
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

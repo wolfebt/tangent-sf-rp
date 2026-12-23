@@ -245,6 +245,10 @@ export function buildModulePackagePayload(universeState = {}, elementsCatalog = 
     ...(universeState?.narrativeLayers ? { narrativeLayers: universeState.narrativeLayers } : {}),
     maps,
     stages: Array.isArray(universeState?.stages) ? universeState.stages : [],
+    dynamicStorySessions:
+      universeState?.dynamicStorySessions && typeof universeState.dynamicStorySessions === 'object'
+        ? universeState.dynamicStorySessions
+        : {},
     elements: (elementsCatalog || []).map((el) => stripTransientLayerFields(el)),
     ...(referencedSnapshots.length > 0 ? { referencedSnapshots } : {}),
     galleryModifiers: modifiers,
@@ -312,6 +316,7 @@ export function buildSanitizedOperatorPackagePayload(universeState = {}, element
     creativeState: {},
     maps: sanitizedMaps,
     stages: Array.isArray(basePayload.stages) ? basePayload.stages : [],
+    dynamicStorySessions: {},
     elements: sanitizedElements,
     ...(sanitizedReferencedSnapshots.length > 0 ? { referencedSnapshots: sanitizedReferencedSnapshots } : {}),
     galleryModifiers: [],
@@ -433,6 +438,7 @@ export function hydrateModuleIntoCampaign(parsedData, handlers = {}) {
     setActiveScenarioId,
     setGalleryModifiers,
     saveStageManifest,
+    saveDynamicStorySession,
     updateCreativeState,
     updateCronicle,
     updateStoryLayers,
@@ -446,6 +452,7 @@ export function hydrateModuleIntoCampaign(parsedData, handlers = {}) {
     mapsImported: 0,
     scenariosImported: 0,
     stagesImported: 0,
+    dynamicStorySessionsRestored: 0,
     elementsImported: 0,
     snapshotsImported: 0,
     creativeStateRestored: false,
@@ -638,6 +645,28 @@ export function hydrateModuleIntoCampaign(parsedData, handlers = {}) {
     typeof updateStoryLayers === 'function'
   ) {
     updateStoryLayers(parsedData.narrativeLayers);
+  }
+
+  // 6d. Restore Dynamic Story sessions if included (empty object in sanitized Operator packages)
+  if (
+    !parsedData?.manifest?.isSanitizedForPlayers &&
+    parsedData.dynamicStorySessions &&
+    typeof parsedData.dynamicStorySessions === 'object' &&
+    typeof saveDynamicStorySession === 'function'
+  ) {
+    Object.values(parsedData.dynamicStorySessions).forEach((session) => {
+      if (!session || typeof session !== 'object' || !session.id) return;
+      const remappedScenarioId =
+        session.scenarioId && scenarioIdRemap.has(session.scenarioId)
+          ? scenarioIdRemap.get(session.scenarioId)
+          : session.scenarioId;
+      saveDynamicStorySession({
+        ...session,
+        ...(remappedScenarioId ? { scenarioId: remappedScenarioId } : {}),
+        dbmSyncStatus: 'standalone'
+      });
+      results.dynamicStorySessionsRestored++;
+    });
   }
 
   AudioService.playCriticalChime(true);

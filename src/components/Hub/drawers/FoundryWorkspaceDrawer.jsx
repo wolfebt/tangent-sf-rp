@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { BookOpen, Database, Map, Sparkles, Maximize2, X, List } from 'lucide-react';
 import StoryModule from '../../../pages/Foundry/StoryModule/StoryModule';
 import MapMaker from '../../../pages/Foundry/MapMaker/MapMaker';
-import AIME from '../../../pages/Foundry/AIME/AIME';
 import { AudioService } from '../../../services/audioService';
 
 const TOOL_CONFIG = {
@@ -12,7 +11,7 @@ const TOOL_CONFIG = {
     subtitle: 'Campaign nodes, tactical story branches, and scenario outlines.',
     icon: BookOpen,
     color: 'purple',
-    path: '/foundry/story',
+    path: '/foundry?view=scenarios',
     badge: 'STORY WEAVER',
     catalogDrawer: 'foundry-scenarios'
   },
@@ -21,7 +20,7 @@ const TOOL_CONFIG = {
     subtitle: 'Personas, factions, items, locations, tech, and narrative element database.',
     icon: Database,
     color: 'emerald',
-    path: '/foundry/story',
+    path: '/foundry?view=elements',
     badge: 'STORY FOUNDRY',
     catalogDrawer: 'foundry-elements'
   },
@@ -30,7 +29,7 @@ const TOOL_CONFIG = {
     subtitle: 'Battlemap editor, fog of war, tokens, and tactical combat grid.',
     icon: Map,
     color: 'cyan',
-    path: '/foundry/map-maker',
+    path: '/foundry?view=map',
     badge: 'VTT ENGINE',
     catalogDrawer: 'foundry-maps'
   },
@@ -39,7 +38,7 @@ const TOOL_CONFIG = {
     subtitle: 'AI narrative co-writer, brainstorm generator, and idea cards.',
     icon: Sparkles,
     color: 'cyan',
-    path: '/foundry/aime',
+    path: '/foundry?view=scenarios&tab=brainstorm',
     badge: 'AIME SUITE',
     catalogDrawer: 'foundry-aime'
   }
@@ -122,7 +121,7 @@ export const FoundryWorkspaceDrawer = ({ tool = 'scenarios', onClose, onOpenDraw
         {tool === 'scenarios' && <StoryModule />}
         {tool === 'elements' && <StoryModule defaultView="elements" />}
         {tool === 'maps' && <MapMaker />}
-        {tool === 'aime' && <AIME />}
+        {tool === 'aime' && <StoryModule defaultView="scenarios" defaultWorkspaceTab="brainstorm" />}
       </div>
     </div>
   );

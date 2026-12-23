@@ -291,7 +291,7 @@ export const WelcomeBriefing = ({ onDismiss, isMobile = false, docked = false })
           badge: 'ADE',
           badgeClass: 'bg-purple-950/80 text-purple-300 border-purple-500/50',
           icon: <Layers size={13} className="text-purple-400" />,
-          onSelect: () => handleDeploy(`/foundry/map?mapId=${encodeURIComponent(map.id || '')}`)
+          onSelect: () => handleDeploy(`/foundry?view=map&mapId=${encodeURIComponent(map.id || '')}`)
         });
       }
     });

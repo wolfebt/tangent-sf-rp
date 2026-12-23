@@ -7,7 +7,13 @@
 
 import { useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useStory } from '../../context/CampaignContext';
+import {
+  useStoryActions,
+  useCampaignMaps,
+  useCampaignElements,
+  useCampaignScenarios,
+  useCampaignLayers
+} from '../../context/CampaignContext';
 import { useDBM } from '../../context/DBMContext';
 import { useFolio } from '../../context/FolioContext';
 import { buildUnifiedAdeCatalog } from '../../utils/cortexAdeAssetBridge';
@@ -33,20 +39,20 @@ export function flattenScenariosTree(nodes = []) {
  */
 export function useMapAssets() {
   const navigate = useNavigate();
-  const { allMaps: contextAllMaps, mapsCatalog, universeState } = useStory();
+  const { allMaps: contextAllMaps, mapsCatalog, maps: projectMaps } = useCampaignMaps();
 
   const list = useMemo(() => {
     if (Array.isArray(contextAllMaps) && contextAllMaps.length > 0) {
       return contextAllMaps;
     }
-    const combined = [...(universeState?.maps || []), ...(mapsCatalog || [])];
+    const combined = [...(projectMaps || []), ...(mapsCatalog || [])];
     const seen = new Set();
     return combined.filter(map => {
       if (!map || !map.id || seen.has(map.id)) return false;
       seen.add(map.id);
       return true;
     });
-  }, [contextAllMaps, mapsCatalog, universeState?.maps]);
+  }, [contextAllMaps, mapsCatalog, projectMaps]);
 
   const getById = useCallback((mapId) => {
     if (!mapId) return null;
@@ -75,7 +81,7 @@ const EMPTY_OBJ = {};
  */
 export function useElementAssets() {
   const navigate = useNavigate();
-  const { elementsCatalog } = useStory() || EMPTY_OBJ;
+  const { elementsCatalog } = useCampaignElements() || EMPTY_OBJ;
   const { dbData = EMPTY_OBJ } = useDBM() || EMPTY_OBJ;
   const { roster: folioRoster = EMPTY_ARRAY, personaRoster = EMPTY_ARRAY, publicPersonas = EMPTY_ARRAY } = useFolio() || EMPTY_OBJ;
 
@@ -122,11 +128,13 @@ export function useElementAssets() {
  */
 export function useStoryAssets() {
   const navigate = useNavigate();
-  const { universeState, layerStack = null, activeScenarioId, setActiveScenarioId } = useStory();
+  const { scenarios = EMPTY_ARRAY, activeScenarioId } = useCampaignScenarios() || EMPTY_OBJ;
+  const { layerStack = null } = useCampaignLayers() || EMPTY_OBJ;
+  const { setActiveScenarioId } = useStoryActions() || EMPTY_OBJ;
 
   const flatScenarios = useMemo(() => {
-    return flattenScenariosTree(universeState?.scenarios || []);
-  }, [universeState?.scenarios]);
+    return flattenScenariosTree(scenarios || []);
+  }, [scenarios]);
 
   const list = flatScenarios;
 
@@ -146,7 +154,7 @@ export function useStoryAssets() {
   }, [navigate, setActiveScenarioId]);
 
   return {
-    story: universeState,
+    story: null,
     layerStack,
     list,
     activeScenarioId,

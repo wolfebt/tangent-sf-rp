@@ -9,7 +9,12 @@ import * as THREE from 'three';
 import { TerrainMeshBuilder } from './geometry/TerrainMeshBuilder';
 import { Grid3DOverlay } from './geometry/Grid3DOverlay';
 import { WallExtruder3D } from './geometry/WallExtruder3D';
-import { TokenStandee3D } from './tokens/TokenStandee3D';
+import { TokenStandee3D, type TokenRenderMode3D } from './tokens/TokenStandee3D';
+import {
+  GlbAssetCache3D,
+  resolveEntityGlbUrl,
+  type GlbManifestLike
+} from './assets/GlbAssetCache3D.ts';
 import { Lighting3DManager } from './lighting/Lighting3DManager';
 import { WaypointRuler3D } from './volumetrics/WaypointRuler3D';
 import { LoSRaycast3D, type LoSResult3D } from './vision/LoSRaycast3D';
@@ -24,10 +29,16 @@ export class Stage3DCompositor {
   public gridOverlay: Grid3DOverlay;
   public wallExtruder: WallExtruder3D;
   public tokenStandees: TokenStandee3D;
+  public glbCache: GlbAssetCache3D;
   public lightingManager: Lighting3DManager;
   public waypointRuler: WaypointRuler3D;
   public losRaycaster: LoSRaycast3D;
   public deckManager: MultiDeckManager;
+
+  // GLB rendering state
+  private renderMode: TokenRenderMode3D = 'miniatures';
+  private manifest: GlbManifestLike | null = null;
+  private onAssetReady?: () => void;
 
   // Scene root containers
   private groundMesh: THREE.Mesh | null = null;
@@ -49,7 +60,13 @@ export class Stage3DCompositor {
     this.terrainBuilder = new TerrainMeshBuilder();
     this.gridOverlay = new Grid3DOverlay();
     this.wallExtruder = new WallExtruder3D();
-    this.tokenStandees = new TokenStandee3D();
+    this.glbCache = new GlbAssetCache3D();
+    this.tokenStandees = new TokenStandee3D({
+      renderMode: this.renderMode,
+      glbCache: this.glbCache,
+      manifest: this.manifest,
+      onAssetReady: () => this.onAssetReady?.()
+    });
     this.lightingManager = new Lighting3DManager({ enableShadows: true });
     this.waypointRuler = new WaypointRuler3D();
     this.losRaycaster = new LoSRaycast3D();
@@ -67,6 +84,25 @@ export class Stage3DCompositor {
     // Initialize baseline ground
     this.groundMesh = this.terrainBuilder.buildGroundPlane();
     this.scene.add(this.groundMesh);
+  }
+
+  public setRenderMode(mode: TokenRenderMode3D) {
+    this.renderMode = mode;
+    this.tokenStandees.setRenderMode(mode);
+  }
+
+  public getRenderMode(): TokenRenderMode3D {
+    return this.renderMode;
+  }
+
+  public setManifest(manifest: GlbManifestLike | null) {
+    this.manifest = manifest;
+    this.tokenStandees.setManifest(manifest);
+  }
+
+  public setOnAssetReady(cb?: () => void) {
+    this.onAssetReady = cb;
+    this.tokenStandees.setGlbCache(this.glbCache, () => this.onAssetReady?.());
   }
 
   /**
@@ -157,6 +193,19 @@ export class Stage3DCompositor {
         }
         const propHeight = obj.height || 24;
         const propRadius = (obj.size || 28) / 2;
+        if (this.renderMode === 'miniatures') {
+          const propGlbUrl = resolveEntityGlbUrl(obj, this.manifest, 'OmniCortex');
+          if (propGlbUrl) {
+            const cachedProp = this.glbCache.getCachedClone(propGlbUrl, propHeight);
+            if (cachedProp) {
+              cachedProp.name = `PropGlb_${obj.id || 'obj'}`;
+              cachedProp.position.set(obj.x, 0, obj.y);
+              this.propsGroup.add(cachedProp);
+              continue;
+            }
+            void this.glbCache.preload(propGlbUrl, () => this.onAssetReady?.());
+          }
+        }
         const propGeo = new THREE.CylinderGeometry(propRadius * 0.85, propRadius, propHeight, 8);
         propGeo.translate(0, propHeight / 2, 0);
         const propColor = obj.color || (obj.type === 'explosive_canister' ? '#ef4444' : obj.type === 'terminal' ? '#06b6d4' : '#f59e0b');
@@ -336,6 +385,7 @@ export class Stage3DCompositor {
     this.gridOverlay.dispose();
     this.wallExtruder.dispose();
     this.tokenStandees.dispose();
+    this.glbCache.dispose();
     this.lightingManager.dispose();
     this.waypointRuler.dispose();
 

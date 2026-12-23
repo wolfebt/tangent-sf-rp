@@ -79,7 +79,13 @@ vi.mock('../../../services/audioService', () => ({
 
 vi.mock('../../../context/CampaignContext', () => ({
   useStory: () => hoisted.campaignState,
-  useCampaign: () => hoisted.campaignState
+  useCampaign: () => hoisted.campaignState,
+  useStoryActions: () => hoisted.campaignState,
+  useCampaignStorage: () => hoisted.campaignState,
+  useCampaignScenarios: () => hoisted.campaignState,
+  useCampaignElements: () => hoisted.campaignState,
+  useCampaignMaps: () => hoisted.campaignState,
+  useCampaignLayers: () => hoisted.campaignState
 }));
 
 vi.mock('../../../context/DBMContext', () => ({

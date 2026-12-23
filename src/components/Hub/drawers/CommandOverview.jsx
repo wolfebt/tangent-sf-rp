@@ -150,7 +150,7 @@ export const CommandOverview = ({ onOpenDrawer, onClose }) => {
             Browse Operators
           </button>
           <button
-            onClick={() => navigate('/foundry/map-maker')}
+            onClick={() => navigate('/foundry?view=map')}
             className="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono font-bold uppercase rounded-lg shadow transition-colors flex items-center gap-1.5"
           >
             <Play size={12} fill="currentColor" /> Enter VTT

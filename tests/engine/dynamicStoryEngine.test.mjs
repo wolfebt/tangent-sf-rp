@@ -389,3 +389,51 @@ test('Phase 4: Scene Meters, TTS [emote]/(stage) parser, HI-FI anchors & .md/.js
   assert.equal(importedFromAime.guidanceGems.tone, 'Taut Noir');
   assert.equal(importedFromAime.sceneMeters.length, updatedMeters.length);
 });
+
+test('Track A Wave A1: modulePackageService exports/hydrates dynamicStorySessions (Architect) and strips them (Operator)', async () => {
+  const {
+    buildModulePackagePayload,
+    buildSanitizedOperatorPackagePayload,
+    hydrateModuleIntoCampaign
+  } = await import('../../src/services/modulePackageService.js');
+
+  const sampleSession = {
+    id: 'ds_camp_1_sc_1',
+    storyId: 'camp_1',
+    scenarioId: 'sc_1',
+    title: 'Airlock Negotiation',
+    dbmSyncStatus: 'standalone',
+    turnTree: createTurnTree('camp_1', 'Airlock'),
+    sceneMeters: createDefaultSceneMeters({ title: 'Airlock' })
+  };
+
+  const universe = {
+    id: 'camp_1',
+    projectName: 'Relay Test',
+    scenarios: [{ id: 'sc_1', title: 'Airlock', type: 'Scene', content: 'Open door.' }],
+    maps: [],
+    dynamicStorySessions: { [sampleSession.id]: sampleSession }
+  };
+
+  const archPkg = buildModulePackagePayload(universe, []);
+  assert.ok(archPkg.dynamicStorySessions?.[sampleSession.id]);
+
+  const opPkg = buildSanitizedOperatorPackagePayload(universe, []);
+  assert.deepEqual(opPkg.dynamicStorySessions, {});
+
+  const restored = [];
+  const summary = hydrateModuleIntoCampaign(archPkg, {
+    saveDynamicStorySession: (s) => restored.push(s)
+  });
+  assert.equal(summary.dynamicStorySessionsRestored, 1);
+  assert.equal(restored.length, 1);
+  assert.equal(restored[0].id, sampleSession.id);
+  assert.equal(restored[0].dbmSyncStatus, 'standalone');
+
+  const opRestored = [];
+  const opSummary = hydrateModuleIntoCampaign(opPkg, {
+    saveDynamicStorySession: (s) => opRestored.push(s)
+  });
+  assert.equal(opSummary.dynamicStorySessionsRestored, 0);
+  assert.equal(opRestored.length, 0);
+});

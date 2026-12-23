@@ -265,11 +265,15 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
       } else if (key === 'a' || code === 'KeyA') {
         e.preventDefault();
         AudioService.playTerminalBeep(1150, 0.02);
-        navigate('/foundry/aime');
+        if (location.pathname.startsWith('/foundry')) {
+          window.dispatchEvent(new CustomEvent('toggle-aime-copilot'));
+        } else {
+          navigate('/foundry?view=scenarios&tab=brainstorm');
+        }
       } else if (key === 'm' || code === 'KeyM') {
         e.preventDefault();
         AudioService.playTerminalBeep(1150, 0.02);
-        navigate('/foundry/map');
+        navigate('/foundry?view=map');
       } else if (key === 'g' || code === 'KeyG') {
         e.preventDefault();
         handleOpenGuide();

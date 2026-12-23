@@ -15,7 +15,7 @@ import { STORAGE_KEYS } from '../../../constants/storageKeys.ts';
 export type StudioMode = 'development' | 'live_session';
 export type PerspectiveMode = 'architect' | 'operator';
 export type AdePillar = 'mission_control' | 'narrative' | 'dynamic_story' | 'stage' | 'maps' | 'scripts' | 'assets' | 'live_director';
-export type AdeView = 'mission_control' | 'scenarios' | 'dynamicStory' | 'stage' | 'control-panel' | 'interactive' | 'graph' | 'gallery' | 'elements' | 'map' | 'scripts';
+export type AdeView = 'mission_control' | 'scenarios' | 'dynamicStory' | 'stage' | 'control-panel' | 'interactive' | 'graph' | 'gallery' | 'elements' | 'catalog' | 'map' | 'scripts';
 
 /**
  * Derives the canonical ADE pillar corresponding to an active ADE workspace view.
@@ -38,6 +38,7 @@ export function derivePillarForView(view: AdeView): AdePillar {
       return 'scripts';
     case 'elements':
     case 'gallery':
+    case 'catalog':
       return 'assets';
     case 'control-panel':
       return 'live_director';

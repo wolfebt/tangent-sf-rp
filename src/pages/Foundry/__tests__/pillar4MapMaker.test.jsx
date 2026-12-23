@@ -119,11 +119,24 @@ vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => ({ currentUser: { uid: 'arch_p4' }, isAdmin: true })
 }));
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useCampaign: () => mockCampaignValue,
-  useStory: () => mockCampaignValue,
-  formatExportFilename: (t) => `${t || 'map'}.png`
-}));
+vi.mock('../../../context/CampaignContext', () => {
+  const get = () => ({
+    ...mockCampaignValue,
+    maps: mockCampaignValue?.maps ?? mockCampaignValue?.universeState?.maps ?? [],
+    scenarios: mockCampaignValue?.scenarios ?? mockCampaignValue?.universeState?.scenarios ?? []
+  });
+  return {
+    useCampaign: get,
+    useStory: get,
+    useStoryActions: get,
+    useCampaignStorage: get,
+    useCampaignScenarios: get,
+    useCampaignElements: get,
+    useCampaignMaps: get,
+    useCampaignLayers: get,
+    formatExportFilename: (t) => `${t || 'map'}.png`
+  };
+});
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: {} })
@@ -215,10 +228,14 @@ vi.mock('../../../engine/3d', () => ({
     scene = {};
     lightingManager = { setAtmosphere: vi.fn() };
     deckManager = { setActiveDeck: vi.fn(), setSliceActive: mockDeckSetSliceActive };
+    setRenderMode = vi.fn();
+    setManifest = vi.fn();
+    setOnAssetReady = vi.fn();
     syncFromMap = vi.fn();
     update = vi.fn();
     dispose = vi.fn();
-  }
+  },
+  fetchStage3dManifestOnce: vi.fn(async () => null)
 }));
 
 vi.mock('../../../components/DBM/UnifiedRelationalSelectorModal', () => ({

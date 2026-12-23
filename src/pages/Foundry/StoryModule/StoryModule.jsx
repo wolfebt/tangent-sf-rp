@@ -20,6 +20,7 @@ import { useIsMobile } from '../../../hooks/useIsMobile';
 const MapMaker = React.lazy(() => import('../MapMaker/MapMaker'));
 const DynamicStoryWorkspace = React.lazy(() => import('../../../components/dynamicStory/DynamicStoryWorkspace'));
 const WeaverGraphTab = React.lazy(() => import('../Weaver/tabs/WeaverGraphTab'));
+const DashboardCatalogPanel = React.lazy(() => import('../Dashboard/DashboardCatalogPanel'));
 import { useStory } from '../../../context/CampaignContext';
 import { useAuth } from '../../../context/AuthContext';
 import { useDBM } from '../../../context/DBMContext';
@@ -69,6 +70,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
     addStory,
     setGalleryModifiers,
     saveStageManifest,
+    saveDynamicStorySession,
     updateCreativeState,
     updateCronicle,
     updateStoryLayers,
@@ -302,6 +304,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
       if (v === 'mission_control' || v === 'dashboard' || v === 'mission-control' || v === 'hub') resolvedView = 'mission_control';
       else if (v === 'map' || v === 'map-maker' || v === 'mapmaker') resolvedView = 'map';
       else if (v === 'elements' || v === 'gallery' || v === 'assets') resolvedView = 'elements';
+      else if (v === 'catalog') resolvedView = 'catalog';
       else if (v === 'stage' || v === 'live' || v === 'live-studio' || v === 'ade-stage' || v === 'vtt' || v === 'director' || v === 'live_director') {
         resolvedView = 'stage';
         if (v === 'vtt' || v === 'director' || v === 'live_director' || v === 'live' || v === 'live-studio' || v === 'ade-stage') {
@@ -423,6 +426,8 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
       resolvedTargetTab = undefined;
     } else if (newView === 'elements' || newView === 'gallery' || newView === 'assets') {
       resolvedView = 'elements';
+    } else if (newView === 'catalog') {
+      resolvedView = 'catalog';
     } else if (newView === 'scenarios' || newView === 'weaver' || newView === 'manuscript' || newView === 'aime') {
       resolvedView = 'scenarios';
       resolvedTargetTab = targetTab || 'write';
@@ -530,9 +535,8 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
 
   return (
     <div className="flex flex-col h-full w-full tangent-grid-bg text-slate-100 overflow-hidden font-sans relative select-none">
-      {/* ── UNIFIED 3-ZONE GLASS-COCKPIT ADE TOOLBAR WITH BREADCRUMBS (All workspaces except Hub, which hosts consolidated pulldowns directly in its Launchpad block) ── */}
-      {activeView !== 'mission_control' && (
-        <ADETopToolbar
+      {/* ── UNIFIED 3-ZONE GLASS-COCKPIT ADE TOOLBAR WITH BREADCRUMBS (Mounted across all workspaces including Hub) ── */}
+      <ADETopToolbar
           activeView={activeView}
           scenarioWorkspaceTab={scenarioWorkspaceTab}
           stageWorkspaceTab={stageWorkspaceTab}
@@ -568,7 +572,6 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
             exportElementPDF(activeNode, universeState, { operatorSafe: perspectiveMode === 'operator', userHandle, currentUser })
           }
         />
-      )}
 
       {returnToParam === 'stage' && (
         <div className="px-3 py-1 bg-purple-950/70 border-b border-purple-500/40 flex items-center justify-between text-xs font-mono shrink-0 z-30">
@@ -712,6 +715,21 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
           </div>
         )}
 
+        {/* VIEW 4A: IN-SHELL ASSET CATALOG & FOLDERS (folded from /foundry/catalog) */}
+        {activeView === 'catalog' && (
+          <div className="flex-1 min-w-0 h-full overflow-y-auto p-3 sm:p-4">
+            <React.Suspense
+              fallback={
+                <div className="flex items-center justify-center h-full text-amber-300 font-mono text-xs">
+                  <span>Loading ADE Catalog &amp; Folders...</span>
+                </div>
+              }
+            >
+              <DashboardCatalogPanel />
+            </React.Suspense>
+          </div>
+        )}
+
         {/* VIEW 4B: FULL-VIEWPORT STORY & ASSET GRAPH STUDIO */}
         {activeView === 'graph' && (
           <div className="flex-1 min-w-0 h-full overflow-hidden">
@@ -802,6 +820,7 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
         setActiveScenarioId={setActiveScenarioId}
         setGalleryModifiers={setGalleryModifiers}
         saveStageManifest={saveStageManifest}
+        saveDynamicStorySession={saveDynamicStorySession}
         updateCreativeState={updateCreativeState}
         updateCronicle={updateCronicle}
         updateStoryLayers={updateStoryLayers}

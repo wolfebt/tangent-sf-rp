@@ -123,6 +123,7 @@ export default function ModuleMissionControl({
     setActiveMapId,
     setActiveScenarioId,
     setGalleryModifiers,
+    saveDynamicStorySession,
     updateCreativeState,
     updateCronicle,
     confirmIfDirty,
@@ -466,6 +467,7 @@ export default function ModuleMissionControl({
             setActiveMapId: setActiveMapId || (() => {}),
             setActiveScenarioId: setActiveScenarioId || (() => {}),
             setGalleryModifiers: setGalleryModifiers || (() => {}),
+            saveDynamicStorySession,
             updateCreativeState,
             updateCronicle,
             existingMaps: universeState?.maps || [],
@@ -1072,7 +1074,8 @@ export default function ModuleMissionControl({
                     type="button"
                     onClick={() => {
                       setIsToolsMenuOpen(false);
-                      navigate('/foundry/catalog');
+                      if (onSwitchView) onSwitchView('catalog');
+                      else navigate('/foundry?view=catalog');
                     }}
                     className="w-full text-left px-3.5 py-1.5 hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
                   >

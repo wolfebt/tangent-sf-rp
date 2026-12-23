@@ -39,7 +39,7 @@ import {
   Settings
 } from 'lucide-react';
 import { useAdeStore } from '../../../pages/Foundry/store/adeStore';
-import { useCampaign, formatExportFilename } from '../../../context/CampaignContext';
+import { useCampaignMaps, useStoryActions, formatExportFilename } from '../../../context/CampaignContext';
 import { showToast } from '../../../context/ToastContext';
 import { useConfirm } from '../../../context/ConfirmContext';
 import { useUILayoutStore } from '../store/uiLayoutStore';
@@ -100,7 +100,8 @@ export const StageBreadcrumbTabs: React.FC<StageBreadcrumbTabsProps> = ({
   roundNumber = 1,
   onOpenMacroQuickRun
 }) => {
-  const { universeState, allMaps, setActiveMapId, addMap, updateMap, deleteMap } = useCampaign();
+  const { maps: projectMaps = [], allMaps } = useCampaignMaps();
+  const { setActiveMapId, addMap, updateMap, deleteMap } = useStoryActions();
   const confirm = useConfirm();
   const {
     isZenMode,
@@ -153,7 +154,7 @@ export const StageBreadcrumbTabs: React.FC<StageBreadcrumbTabsProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const availableMaps = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : universeState?.maps) || [];
+  const availableMaps = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : projectMaps) || [];
   const activeMap = availableMaps.find((m: any) => m.id === currentMapId) || availableMaps[0] || null;
 
   // Handle Delete Active Map with Confirmation

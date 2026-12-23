@@ -149,12 +149,25 @@ vi.mock('../../../services/ade/adeEngineBridge.ts', () => ({
     diceSummary: { formula: '2d10 (7+6=13) + Mod 6 = 19 vs CR 12' },
     narrativeBounds: { prescribedOutcome: 'Succeeds cleanly.', requiredSensoryCues: [] },
     mechanicalOutcomes: {}
+  })),
+  gateAimeGenerationWithBastion: vi.fn(() => ({
+    bastionResolvedOutcome: {
+      checkType: '2d10 + Persuasion (+0) vs CR 14',
+      rollResult: 16,
+      outcome: 'Success',
+      stateDeltas: []
+    },
+    mandateDirective: 'SYSTEM STRUCTURAL MANDATE: Succeeds cleanly.'
   }))
 }));
 
-vi.mock('../../../services/lorebookScanner.ts', () => ({
-  scanDynamicLorebook: vi.fn(() => ({ injectedEntries: [], formattedPromptContext: '' }))
-}));
+vi.mock('../../../services/lorebookScanner.ts', async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    scanDynamicLorebook: vi.fn(() => ({ injectedEntries: [], formattedPromptContext: '' }))
+  };
+});
 
 vi.mock('../store/adeStore', () => {
   const hook = (selector) => (typeof selector === 'function' ? selector(hoisted.adeState) : hoisted.adeState);
@@ -196,11 +209,15 @@ vi.mock('../ElementForge/EditElementModal', () => ({
   default: () => null
 }));
 
-import { InteractiveStoryStudio } from '../StoryModule/workspaces/InteractiveStoryStudio.jsx';
+vi.mock('../StoryModule/workspaces/EpistemicPlayPanel', () => ({
+  default: () => null
+}));
+
+import DynamicStoryWorkspace from '../../../components/dynamicStory/DynamicStoryWorkspace.jsx';
 import ScenarioCanvasSwitch from '../StoryModule/panels/ScenarioCanvasSwitch.jsx';
 import ToolbarQuickActions from '../StoryModule/toolbar/ToolbarQuickActions.jsx';
 
-describe('ADE Interactive Play — Text-Based Interactive Story Engine', () => {
+describe('ADE Dynamic Story — Unified Text-Based Story Engine', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -213,8 +230,8 @@ describe('ADE Interactive Play — Text-Based Interactive Story Engine', () => {
     cleanup();
   });
 
-  it('1. InteractiveStoryStudio renders purely as a text engine without TacticalStageViewport or Split/Stage map controls', () => {
-    render(<InteractiveStoryStudio activeNode={hoisted.campaignState.universeState.scenarios[0]} />);
+  it('1. DynamicStoryWorkspace renders purely as a text engine without TacticalStageViewport or Split/Stage map controls', () => {
+    render(<DynamicStoryWorkspace activeNode={hoisted.campaignState.universeState.scenarios[0]} />);
 
     expect(screen.queryByTestId('tactical-stage-viewport')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Split$/i })).not.toBeInTheDocument();
@@ -224,32 +241,28 @@ describe('ADE Interactive Play — Text-Based Interactive Story Engine', () => {
     expect(screen.queryByRole('button', { name: '25/75' })).not.toBeInTheDocument();
   });
 
-  it('2. InteractiveStoryStudio switches Story/Book modes, collapses Vitals & Modifiers by default, and advances on Begin Scene', async () => {
-    const { container } = render(
-      <InteractiveStoryStudio activeNode={hoisted.campaignState.universeState.scenarios[0]} />
+  it('2. DynamicStoryWorkspace supports Dialogue/Action/Prose modes, Working Context toggle, and turn execution', async () => {
+    render(
+      <DynamicStoryWorkspace activeNode={hoisted.campaignState.universeState.scenarios[0]} />
     );
 
-    const detailsEl = container.querySelector('details');
-    expect(detailsEl).toBeInTheDocument();
-    expect(detailsEl.open).toBe(false);
-    expect(screen.getByText(/Vitals & Modifiers/i)).toBeInTheDocument();
+    expect(screen.getByTestId('dynamic-story-workspace')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^Dialogue$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Action$/i }));
 
-    // Switch to Book reading mode and back to Story reading mode
-    fireEvent.click(screen.getByRole('button', { name: /^Book$/i }));
-    expect(screen.getByText(/Chapter Opening Briefing/i)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Dynamic Story Input'), {
+      target: { value: 'Force the airlock seam' }
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Execute Turn/i }));
 
-    fireEvent.click(screen.getByRole('button', { name: /^Story$/i }));
-    const beginBtn = screen.getByRole('button', { name: /Begin Scene/i });
-    expect(beginBtn).toBeInTheDocument();
-
-    fireEvent.click(beginBtn);
     await waitFor(() => {
-      expect(screen.getByText(/Emergency bulkheads groan/i)).toBeInTheDocument();
+      expect(screen.getByTestId('story-turn-1')).toBeInTheDocument();
+      expect(screen.getByTestId('story-turn-2')).toBeInTheDocument();
     });
     expect(screen.getByText(/Force the airlock seam/i)).toBeInTheDocument();
   });
 
-  it('3. ScenarioCanvasSwitch renders Interactive Play full-width without TacticalStageViewport in play tab even when isSplitView=true or activeNode=null', async () => {
+  it('3. ScenarioCanvasSwitch renders DynamicStoryWorkspace full-width without TacticalStageViewport in play tab even when isSplitView=true or activeNode=null', async () => {
     const { rerender } = render(
       <ScenarioCanvasSwitch
         activeNode={hoisted.campaignState.universeState.scenarios[0]}
@@ -282,7 +295,7 @@ describe('ADE Interactive Play — Text-Based Interactive Story Engine', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('Declare operator action...')).toBeInTheDocument();
+      expect(screen.getByLabelText('Dynamic Story Input')).toBeInTheDocument();
     });
     expect(screen.queryByTestId('tactical-stage-viewport')).not.toBeInTheDocument();
   });

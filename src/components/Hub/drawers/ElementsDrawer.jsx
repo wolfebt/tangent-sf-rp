@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useStory } from '../../../context/CampaignContext';
+import { useCampaignElements, useStoryActions } from '../../../context/CampaignContext';
 import { AudioService } from '../../../services/audioService';
 import { Database, X, Plus, Search, Trash2, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 
 export const ElementsDrawer = ({ onClose, onOpenDrawer }) => {
   const navigate = useNavigate();
-  const { elementsCatalog, deleteSavedElement } = useStory();
+  const { elementsCatalog } = useCampaignElements();
+  const { deleteSavedElement } = useStoryActions();
 
   const [elementSearch, setElementSearch] = useState('');
   const [elementTypeFilter, setElementTypeFilter] = useState('Species');

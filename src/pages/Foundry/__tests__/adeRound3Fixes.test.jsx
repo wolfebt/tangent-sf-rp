@@ -131,9 +131,11 @@ vi.mock('../../../engine/state/VolatileSharder', () => {
   return { useEngineStore: hook };
 });
 
-vi.mock('../../../context/CampaignContext', () => ({
-  useCampaign: () => ({
+vi.mock('../../../context/CampaignContext', () => {
+  const state = () => ({
     universeState: { id: 'proj_r3', projectName: 'Round 3 Ops', maps: [] },
+    maps: [],
+    allMaps: [],
     activeStoryId: 'proj_r3',
     updateMap: mockUpdateMap,
     deleteMap: vi.fn(),
@@ -141,9 +143,19 @@ vi.mock('../../../context/CampaignContext', () => ({
     isDirty: false,
     syncStatus: 'idle',
     lastSavedAt: null
-  }),
-  formatExportFilename: (name) => `${name || 'export'}.json`
-}));
+  });
+  return {
+    useCampaign: state,
+    useStory: state,
+    useStoryActions: state,
+    useCampaignStorage: state,
+    useCampaignScenarios: state,
+    useCampaignElements: state,
+    useCampaignMaps: state,
+    useCampaignLayers: state,
+    formatExportFilename: (name) => `${name || 'export'}.json`
+  };
+});
 
 vi.mock('../../../context/ToastContext', () => ({
   showToast: vi.fn()

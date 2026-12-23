@@ -14,6 +14,7 @@ import { useFolio } from './FolioContext';
 import { useDBM } from './DBMContext';
 import { useCampaign } from './CampaignContext';
 import { useAuth } from './AuthContext';
+import { useAdeStore } from '../pages/Foundry/store/adeStore';
 import { getEnrichedSkillData } from '../data/skillsData';
 import { getEnrichedFeatureData } from '../data/featuresData';
 import { getEnrichedTraitData } from '../data/speciesTraitsData';
@@ -86,10 +87,13 @@ export const ContextMenuProvider = ({ children }) => {
     window.dispatchEvent(new CustomEvent('open-bastion-drawer', { detail: { prompt: prefillPrompt } }));
   }, [closeContextMenu]);
 
-  // 4. Open AIME Workspace
+  // 4. Open AIME Workspace inside ADE Glass-Cockpit
   const openAimeWorkspace = useCallback((prefillPrompt = '') => {
     closeContextMenu();
-    navigate(`/foundry/aime${prefillPrompt ? `?prompt=${encodeURIComponent(prefillPrompt)}` : ''}`);
+    if (prefillPrompt) {
+      useAdeStore.getState().setPendingAimePrefillPrompt?.(prefillPrompt);
+    }
+    navigate('/foundry?view=scenarios&tab=brainstorm');
   }, [navigate, closeContextMenu]);
 
   // 5. Execute BASTION Tactical AI Action

@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { useStageStore } from '../stageStore';
 import { useElementAssets } from '../../assetContracts';
-import { useStory } from '../../../../context/CampaignContext';
+import { useCampaignMaps } from '../../../../context/CampaignContext';
 import { AudioService } from '../../../../services/audioService';
 import { showConfirm } from '../../../../context/ConfirmContext';
 import { v4 as uuidv4 } from 'uuid';
@@ -28,13 +28,13 @@ import { v4 as uuidv4 } from 'uuid';
 export default function AnchorsTab() {
   const { stageManifest, addAnchor, updateAnchor, removeAnchor } = useStageStore();
   const { list: elementsList } = useElementAssets();
-  const { allMaps: contextAllMaps, mapsCatalog, universeState } = useStory();
+  const { allMaps: contextAllMaps, mapsCatalog, maps: projectMaps } = useCampaignMaps();
   const mapsList =
     Array.isArray(contextAllMaps) && contextAllMaps.length > 0
       ? contextAllMaps
       : [
-          ...(universeState?.maps || []),
-          ...((mapsCatalog || []).filter(cm => !(universeState?.maps || []).some(pm => pm.id === cm.id)))
+          ...(projectMaps || []),
+          ...((mapsCatalog || []).filter(cm => !(projectMaps || []).some(pm => pm.id === cm.id)))
         ];
   const boundMap = mapsList.find(m => m.id === stageManifest.mapId) || mapsList[0] || null;
   const boundMapWidth = Number(boundMap?.width) > 0 ? Number(boundMap.width) : 2400;
@@ -189,8 +189,17 @@ export default function AnchorsTab() {
                     {boundElems.length > 0 && (
                       <div className="flex flex-wrap gap-1 pt-1">
                         {boundElems.map(el => (
-                          <span key={el.id} className="text-[9px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">
-                            {el.title}
+                          <span key={el.id} className="inline-flex items-center gap-1 text-[9px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">
+                            <span>{el.title}</span>
+                            {['up', 'side', 'down'].includes(el.layerDirection) && (
+                              <span
+                                data-testid={`anchor-layer-badge-${el.layerDirection}`}
+                                title={`Inherited from ${el.sourceLayerTitle || 'Mounted Layer'}`}
+                                className="px-1 rounded bg-indigo-950/90 text-indigo-300 border border-indigo-500/40 text-[8px] font-bold uppercase"
+                              >
+                                {el.layerDirection.toUpperCase()}
+                              </span>
+                            )}
                           </span>
                         ))}
                       </div>
@@ -403,11 +412,14 @@ export default function AnchorsTab() {
                   }}
                   className="w-full h-24 bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-slate-100"
                 >
-                  {elementsList.map(elem => (
-                    <option key={elem.id} value={elem.id}>
-                      {elem.title} ({elem.type})
-                    </option>
-                  ))}
+                  {elementsList.map(elem => {
+                    const isInherited = ['up', 'side', 'down'].includes(elem.layerDirection);
+                    return (
+                      <option key={elem.id} value={elem.id}>
+                        {elem.title} ({elem.type}){isInherited ? ` [${elem.layerDirection.toUpperCase()}${elem.sourceLayerTitle ? `: ${elem.sourceLayerTitle}` : ''}]` : ''}
+                      </option>
+                    );
+                  })}
                 </select>
                 <p className="text-[9px] text-slate-500">Hold Ctrl/Cmd to select multiple elements</p>
               </div>

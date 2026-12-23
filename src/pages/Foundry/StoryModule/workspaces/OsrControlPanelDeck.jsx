@@ -27,11 +27,11 @@ import { AudioService } from '../../../../services/audioService';
 import { generateContent } from '../../../../services/aimeService';
 import { rollDice } from '../../../../services/diceService';
 import { useFolio } from '../../../../context/FolioContext';
-import { useStory } from '../../../../context/CampaignContext';
+import { useCampaignStorage } from '../../../../context/CampaignContext';
 import { useAdeStore } from '../../store/adeStore';
 
 export default function OsrControlPanelDeck({ activeNode, updateStory, guidanceGems = '', isStoryReadOnly: propIsReadOnly }) {
-  const { isStoryReadOnly: ctxReadOnly = false } = useStory() || {};
+  const { isStoryReadOnly: ctxReadOnly = false } = useCampaignStorage() || {};
   const perspectiveMode = useAdeStore((state) => state.perspectiveMode || 'architect');
   const isStoryReadOnly = propIsReadOnly ?? ctxReadOnly;
   const isOperatorMode = perspectiveMode === 'operator';

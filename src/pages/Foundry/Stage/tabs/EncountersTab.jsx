@@ -19,13 +19,14 @@ import OsrControlPanelDeck from '../../StoryModule/workspaces/OsrControlPanelDec
 import { useStageStore } from '../stageStore';
 import { useStoryAssets, useElementAssets } from '../../assetContracts';
 import { normalizeElementType } from '../../ElementForge/elementSchemas';
-import { useStory } from '../../../../context/CampaignContext';
+import { useCampaignScenarios, useStoryActions } from '../../../../context/CampaignContext';
 
 export default function EncountersTab() {
   const { stageManifest, addEncounter, updateEncounter, removeEncounter } = useStageStore();
   const { list: scenariosList } = useStoryAssets();
   const { list: elementsList } = useElementAssets();
-  const { updateStory, universeState } = useStory();
+  const { creativeState } = useCampaignScenarios();
+  const { updateStory } = useStoryActions();
 
   const [editingEncounterId, setEditingEncounterId] = useState(null);
   const [encName, setEncName] = useState('');
@@ -284,7 +285,7 @@ export default function EncountersTab() {
         <OsrControlPanelDeck
           activeNode={boundScenario}
           updateStory={updateStory}
-          guidanceGems={universeState?.creativeState?.gems || []}
+          guidanceGems={creativeState?.gems || []}
         />
       ) : (
         <div className="p-8 text-center border border-dashed border-slate-800 rounded-2xl bg-slate-900/20 space-y-2">

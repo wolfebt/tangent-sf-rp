@@ -8,12 +8,22 @@ import { useAdeStore } from './store/adeStore';
 import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import { ErrorBoundary } from '../../components/UI/ErrorBoundary';
 
-const Dashboard = lazyWithRetry(() => import('./Dashboard/Dashboard'));
 const MapMaker = lazyWithRetry(() => import('./MapMaker/MapMaker'));
-const AIME = lazyWithRetry(() => import('./AIME/AIME'));
 const PlayerSpectatorView = lazyWithRetry(() => import('./MapMaker/PlayerSpectatorView'));
 const ADEStage = lazyWithRetry(() => import('../../components/VTT/TripartiteStageView'));
 const StoryModule = lazyWithRetry(() => import('./StoryModule/StoryModule'));
+
+const AimeRouteRedirect = () => {
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const prompt = params.get('prompt');
+  React.useEffect(() => {
+    if (prompt) {
+      useAdeStore.getState().setPendingAimePrefillPrompt?.(prompt);
+    }
+  }, [prompt]);
+  return <Navigate to="/foundry?view=scenarios&tab=brainstorm" replace />;
+};
 
 const VttOptionsRedirect = () => {
   const location = useLocation();
@@ -115,12 +125,12 @@ const FoundryAppInner = () => {
               <Route path="graph" element={<FoundryRouteRedirect view="scenarios" tab="graph" />} />
               <Route path="tactical" element={<FoundryRouteRedirect view="stage" tab="encounters" />} />
               <Route path="control-panel" element={<FoundryRouteRedirect view="stage" tab="encounters" />} />
-              <Route path="catalog" element={<Dashboard />} />
+              <Route path="catalog" element={<FoundryRouteRedirect view="catalog" />} />
               <Route path="map" element={<MapMaker />} />
               <Route path="map-maker" element={<MapMaker />} />
               <Route path="map-maker-legacy" element={<MapMaker />} />
               <Route path="vtt-options" element={<VttOptionsRedirect />} />
-              <Route path="aime" element={<AIME />} />
+              <Route path="aime" element={<AimeRouteRedirect />} />
               <Route path="view/:mapId" element={<PlayerSpectatorView />} />
               <Route path="spectator/:mapId" element={<PlayerSpectatorView />} />
               <Route path="*" element={<Navigate to="/foundry" replace />} />
