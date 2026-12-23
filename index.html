@@ -181,6 +181,49 @@
         <div class="preboot-sub">CONNECTING TO TERRAN DATA NET SATELLITE ARRAYS...</div>
       </div>
     </div>
+    <script>
+      (function () {
+        var RELOAD_KEY = 'tangent_boot_asset_reload';
+        var COOLDOWN_MS = 30000;
+        var recovering = false;
+        window.addEventListener('error', function (event) {
+          if (recovering || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
+          var target = event && event.target;
+          if (!target || !target.tagName) return;
+          var tag = String(target.tagName).toUpperCase();
+          var assetUrl = '';
+          if (tag === 'SCRIPT') {
+            assetUrl = target.src || '';
+          } else if (tag === 'LINK' && String(target.rel || '').toLowerCase() === 'modulepreload') {
+            assetUrl = target.href || '';
+          }
+          if (!assetUrl || assetUrl.indexOf('/assets/') === -1) return;
+          try {
+            var last = parseInt(sessionStorage.getItem(RELOAD_KEY) || '0', 10);
+            var now = Date.now();
+            if (last && now - last < COOLDOWN_MS) return;
+            sessionStorage.setItem(RELOAD_KEY, String(now));
+          } catch (e) {
+            return;
+          }
+          recovering = true;
+          var doReload = function () {
+            window.location.reload();
+          };
+          if (typeof caches !== 'undefined' && caches.keys) {
+            caches.keys().then(function (keys) {
+              return Promise.all(
+                keys
+                  .filter(function (k) { return k.indexOf('workbox-precache') !== -1; })
+                  .map(function (k) { return caches.delete(k); })
+              );
+            }).then(doReload, doReload);
+          } else {
+            doReload();
+          }
+        }, true);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

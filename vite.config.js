@@ -183,11 +183,30 @@ export default defineConfig(({ command, mode }) => {
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
-        globPatterns: ['**/*.{html,ico,png,svg,jpg,jpeg,webp}'],
+        globPatterns: ['**/*.{ico,png,svg,jpg,jpeg,webp}'],
         maximumFileSizeToCacheInBytes: 10000000,
-        navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api/, /^\/__(.*)/, /^\/getLiveKitToken/, /^\/geminiProxy/, /^\/geminiImageProxy/],
+        navigateFallback: null,
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
         runtimeCaching: [
+          {
+            urlPattern: ({ request, url }) =>
+              request.mode === 'navigate' &&
+              !/^\/(api\/|__|getLiveKitToken|geminiProxy|geminiImageProxy)/.test(url.pathname),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'html-navigation-cache',
+              networkTimeoutSeconds: 5,
+              expiration: {
+                maxEntries: 8,
+                maxAgeSeconds: 60 * 60 * 24 * 7
+              },
+              cacheableResponse: {
+                statuses: [200]
+              }
+            }
+          },
           {
             urlPattern: /\/data\/compendium(?:Seed|_seed_v6)\.json$/i,
             handler: 'StaleWhileRevalidate',
