@@ -29,6 +29,7 @@ const MOCK_MANIFEST = {
       displayName: 'Human Base',
       unityCategory: 'Characters',
       assetQualityTier: 'hero_sculpted',
+      artPass: 'hero_authored',
       primaryFbxPath: 'Assets/_Tangent/Art/Characters/char_human_base_LOD0.fbx',
       webGlbUrl: '/models-3d/char_human_base.glb',
       lod0Triangles: 22450
@@ -156,6 +157,9 @@ describe('Track E: FolioFilesMenu & hero_sculpted 3D Manifest Parity', () => {
     const badge = await screen.findByTestId('turntable-quality-badge');
     expect(badge.textContent).toMatch(/Hero Sculpted/i);
 
+    const artPassBadge = await screen.findByTestId('turntable-artpass-badge');
+    expect(artPassBadge.textContent).toMatch(/Hero Authored/i);
+
     fireEvent.click(screen.getByRole('button', { name: /Link 3D Assets/i }));
 
     const select = await screen.findByLabelText(/Pick From Manifest/i);
@@ -166,7 +170,7 @@ describe('Track E: FolioFilesMenu & hero_sculpted 3D Manifest Parity', () => {
       expect(optgroups[1].getAttribute('label')).toBe('Environment');
     });
 
-    const charOption = screen.getByRole('option', { name: /Human Base.*\[hero_sculpted\].*22450 tris/i });
+    const charOption = screen.getByRole('option', { name: /Human Base.*\[hero_sculpted\].*\[hero_authored\].*22450 tris/i });
     expect(charOption).toBeTruthy();
 
     fireEvent.change(select, { target: { value: 'char_human_base' } });

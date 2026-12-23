@@ -362,6 +362,7 @@ export default function Universal3dTurntable({
   }, [resolved.entry, manifestEntries, incomingModel.assetId, incomingModel.glbUrl]);
 
   const isHeroSculpted = matchedManifestEntry?.assetQualityTier === 'hero_sculpted';
+  const isHeroAuthored = matchedManifestEntry?.artPass === 'hero_authored';
 
   const manifestGroups = useMemo(() => {
     const grouped = new Map();
@@ -424,6 +425,14 @@ export default function Universal3dTurntable({
               className="text-[10px] font-mono font-bold uppercase px-2 py-1 rounded-lg border bg-cyan-950/70 text-cyan-300 border-cyan-500/40"
             >
               Hero Sculpted
+            </span>
+          )}
+          {isHeroAuthored && (
+            <span
+              data-testid="turntable-artpass-badge"
+              className="text-[10px] font-mono font-bold uppercase px-2 py-1 rounded-lg border bg-amber-950/70 text-amber-300 border-amber-500/40"
+            >
+              Hero Authored
             </span>
           )}
           <span
@@ -659,6 +668,7 @@ export default function Universal3dTurntable({
                       <option key={entry.assetId || entry.canonicalId} value={entry.assetId}>
                         {entry.displayName || entry.assetId} ({entry.assetId})
                         {entry.assetQualityTier === 'hero_sculpted' ? ' [hero_sculpted]' : ''}
+                        {entry.artPass === 'hero_authored' ? ' [hero_authored]' : ''}
                         {entry.lod0Triangles ? ` · ${entry.lod0Triangles} tris` : ''}
                       </option>
                     ))}
