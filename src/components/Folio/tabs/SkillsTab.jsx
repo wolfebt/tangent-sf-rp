@@ -4,7 +4,7 @@ import { useFolioStats } from '../../../context/folio/FolioStatsContext';
 import { useFolioVitals } from '../../../context/folio/FolioVitalsContext';
 import { useDice } from '../../../context/DiceContext';
 import { useAuth } from '../../../context/AuthContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { Dices, Zap, Plus, Lock, Sparkles, ChevronDown, ChevronUp, Edit3, Database } from 'lucide-react';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import {
@@ -36,7 +36,7 @@ import { SkillsModifiersPane } from './skills/SkillsModifiersPane';
 
 const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal }) => {
   const { isAdmin } = useAuth() || {};
-  const { dbData } = useDBM() || {};
+  const { dbData } = useDBMCatalog() || {};
   const {
     characterData,
     updateField,

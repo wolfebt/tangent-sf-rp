@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo, useRef } from 'react';
 import { db, auth } from '../../firebase';
 import { collectionGroup, query, where, getDoc, getDocs, doc, setDoc } from 'firebase/firestore';
 import { useFolioIdentity, DEFAULT_CHARACTER } from './FolioIdentityContext';
@@ -6,8 +6,7 @@ import { useFolioStats } from './FolioStatsContext';
 import { enrichItemWithModifiers } from '../../engines/tangentModifierEngine';
 import { createAttackFromWeapon, createArmorFromItem } from '../../utils/combatUtils';
 import { attachCreatorTag } from '../../utils/creatorUtils';
-import { sanitizeFirestoreData } from '../../utils/firestoreUtils';
-import { unpackPersonaFromCloud } from '../../utils/personaCloudPayload';
+import { packPersonaForCloud, unpackPersonaFromCloud } from '../../utils/personaCloudPayload';
 import { showToast } from '../ToastContext';
 
 const EMPTY_COMPANIONS = Object.freeze([]);
@@ -50,16 +49,20 @@ export const FolioInventorySliceProvider = ({ children }) => {
     setPersonaRoster, 
     setIsReadOnly, 
     setActiveTab,
-    saveCurrentToRoster 
+    saveCurrentToRoster,
+    isReadOnly,
+    isGuest
   } = useFolioIdentity();
   const characterData = (rawCharacterData && typeof rawCharacterData === 'object') ? rawCharacterData : DEFAULT_CHARACTER;
   
   const { getAttrTotal, computedModifiers } = useFolioStats();
 
   const [publicCatalog, setPublicCatalog] = useState([]);
+  const publicCatalogFetchPromiseRef = useRef(null);
 
   // Add Item Handler with automatic synchronization between Inventory and Active Combat
   const handleAddItem = useCallback((key, item) => {
+    if (isReadOnly) return;
     const finalItem = ['features', 'traits', 'hindrances', 'disadvantages'].includes(key)
       ? enrichItemWithModifiers(item)
       : item;
@@ -192,6 +195,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
 
   // Omnicortex DBM Cross-Module Item Importer: Add Item to Inventory
   const addItemToInventory = useCallback((item) => {
+    if (isReadOnly) return;
     if (!item || !item.name) return;
     const rawCat = (item.category || item.categoryKey || 'gear').toLowerCase();
     
@@ -330,6 +334,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
 
   // Omnicortex DBM Cross-Module Power Importer: Add Ability / Power
   const addAbility = useCallback((ability) => {
+    if (isReadOnly) return;
     if (!ability || !ability.name) return;
     const rawType = (ability.type || ability.category || ability.categoryKey || 'special_abilities').toLowerCase();
     
@@ -374,6 +379,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
 
   // Update Item Handler (by index)
   const handleUpdateItem = useCallback((key, index, item) => {
+    if (isReadOnly) return;
     setCharacterData((prev) => {
       const currentList = Array.isArray(prev[key]) ? [...prev[key]] : [];
       if (index >= 0 && index < currentList.length) {
@@ -392,6 +398,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
 
   // Delete / Remove Item Handler (by index or predicate/id)
   const handleDeleteItem = useCallback((key, indexOrId) => {
+    if (isReadOnly) return;
     setCharacterData((prev) => {
       const currentList = Array.isArray(prev[key]) ? [...prev[key]] : [];
       let nextList;
@@ -417,6 +424,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
 
   // Companion and Cohort handlers
   const handleAddCompanion = useCallback((companion) => {
+    if (isReadOnly) return;
     if (!companion) return;
     const newCompanion = {
       id: companion.id || `comp_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
@@ -473,6 +481,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const handleUpdateCompanion = useCallback((companionId, updates) => {
+    if (isReadOnly) return;
     if (!companionId) return;
     setCharacterData(prev => {
       const nextState = {
@@ -487,6 +496,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const handleDeleteCompanion = useCallback((companionId) => {
+    if (isReadOnly) return;
     if (!companionId) return;
     setCharacterData(prev => {
       const nextState = {
@@ -499,6 +509,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const handleToggleDeployCompanion = useCallback((companionId) => {
+    if (isReadOnly) return;
     if (!companionId) return;
     setCharacterData(prev => {
       const nextState = {
@@ -529,6 +540,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
 
   // Public Persona Visibility & Cloning
   const togglePersonaVisibility = useCallback(async (docId, targetIsPublic) => {
+    if (isReadOnly || !auth?.currentUser) return;
     const user = auth.currentUser;
     const currentDocId = characterData['character-doc-id'];
 
@@ -567,38 +579,56 @@ export const FolioInventorySliceProvider = ({ children }) => {
     if (user) {
       try {
         const docRef = doc(db, `users/${user.uid}/personas`, docId);
-        await setDoc(docRef, sanitizeFirestoreData(updated), { merge: true });
+        const cloudPayload = packPersonaForCloud(updated, { docId, ownerUid: user.uid });
+        await setDoc(docRef, cloudPayload, { merge: true });
       } catch (err) {
         console.warn('Failed to update persona visibility in cloud:', err);
       }
     }
-  }, [characterData, personaRoster, setCharacterData, setPersonaRoster]);
+  }, [characterData, personaRoster, setCharacterData, setPersonaRoster, isReadOnly]);
 
   const loadPublicPersonas = useCallback(async () => {
     if (!db) return [];
-    try {
-      const q = query(collectionGroup(db, 'personas'), where('isPublic', '==', true));
-      const snap = await getDocs(q);
-      const items = snap.docs.map(d => {
-        const data = unpackPersonaFromCloud(d.data() || {});
-        const resolvedOwner = data.ownerUid || d.ref?.parent?.parent?.id || '';
-        return {
-          ...data,
-          'character-doc-id': d.id,
-          id: d.id,
-          ownerUid: resolvedOwner
-        };
-      });
-      setPublicCatalog(items);
-      return items;
-    } catch (e) {
-      // Silently tolerate offline or unauthenticated catalog reads
-      return [];
+    if (publicCatalogFetchPromiseRef.current) {
+      return publicCatalogFetchPromiseRef.current;
     }
+    const fetchPromise = (async () => {
+      try {
+        const q = query(collectionGroup(db, 'personas'), where('isPublic', '==', true));
+        const snap = await getDocs(q);
+        const items = snap.docs.map(d => {
+          const data = unpackPersonaFromCloud(d.data() || {});
+          const resolvedOwner = data.ownerUid || d.ref?.parent?.parent?.id || '';
+          return {
+            ...data,
+            'character-doc-id': d.id,
+            id: d.id,
+            ownerUid: resolvedOwner
+          };
+        });
+        setPublicCatalog(items);
+        return items;
+      } catch (e) {
+        // Silently tolerate offline or unauthenticated catalog reads
+        return [];
+      } finally {
+        publicCatalogFetchPromiseRef.current = null;
+      }
+    })();
+    publicCatalogFetchPromiseRef.current = fetchPromise;
+    return fetchPromise;
   }, []);
 
   const clonePublicPersona = useCallback(async (targetOrOwnerUid = null, maybeDocId = null) => {
-    const user = auth?.currentUser;
+    if (!auth?.currentUser || isGuest) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        text: 'Sign in to clone public personas to your roster.'
+      });
+      return null;
+    }
+    const user = auth.currentUser;
     const isEvent = Boolean(
       targetOrOwnerUid && (
         typeof targetOrOwnerUid.preventDefault === 'function' ||
@@ -682,18 +712,7 @@ export const FolioInventorySliceProvider = ({ children }) => {
     }
     showToast({ type: 'success', text: `Successfully cloned "${name}" to your local operator roster.` });
     return cloned;
-  }, [characterData, publicCatalog, saveCurrentToRoster, setActiveTab, setCharacterData, setIsReadOnly]);
-
-  // Load public catalog on mount
-  useEffect(() => {
-    let isMounted = true;
-    loadPublicPersonas().then((items) => {
-      if (!isMounted && items) {
-        // Component unmounted before completion; no-op
-      }
-    });
-    return () => { isMounted = false; };
-  }, [loadPublicPersonas]);
+  }, [characterData, publicCatalog, saveCurrentToRoster, setActiveTab, setCharacterData, setIsReadOnly, isGuest]);
 
   const value = useMemo(() => ({
     handleAddItem,

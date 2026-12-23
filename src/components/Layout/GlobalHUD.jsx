@@ -463,6 +463,8 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
             togglePersonaNetworkEngaged={folio.togglePersonaNetworkEngaged}
             handleOpenGuide={handleOpenGuide}
             confirm={confirm}
+            isReadOnly={Boolean(folio.isReadOnly || !currentUser)}
+            isGuest={!currentUser}
           />
         </div>
       );

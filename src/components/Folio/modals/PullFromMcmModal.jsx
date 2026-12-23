@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useStory } from '../../../context/CampaignContext';
 import { showToast } from '../../../context/ToastContext';
@@ -102,7 +102,7 @@ export const PullFromMcmModal = ({
   onClose,
   onPulledCharacter
 }) => {
-  const { dbData, saveEntry } = useDBM() || { dbData: {} };
+  const { dbData, saveEntry } = useDBMCatalog() || { dbData: {} };
   const {
     importMcmCharacterToFolio,
     exportCurrentCharacterToMcm,

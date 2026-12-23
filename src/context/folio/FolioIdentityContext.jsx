@@ -4,6 +4,7 @@ import { collection, collectionGroup, doc, getDoc, getDocs, onSnapshot, query, s
 import { onAuthStateChanged } from 'firebase/auth';
 
 const EMPTY_TRACKED_MODS = Object.freeze([]);
+const EMPTY_ROSTER = Object.freeze([]);
 import { useDBMCatalog } from '../DBMContext';
 import { attachCreatorTag } from '../../utils/creatorUtils';
 import { packPersonaForCloud, unpackPersonaFromCloud } from '../../utils/personaCloudPayload';
@@ -113,7 +114,10 @@ export const DEFAULT_IDENTITY_FALLBACK = {
   allowPlayerOverride: false,
   isPlayerOverride: false,
   isFolioLockedOut: false,
-  isReadOnly: false,
+  isReadOnly: true,
+  isGuest: true,
+  canModify: false,
+  authResolved: false,
   setIsReadOnly: () => {},
   lockPersona: () => {},
   unlockPersona: () => {},
@@ -139,7 +143,9 @@ export const useFolioIdentity = () => {
 
 export const FolioIdentitySliceProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(auth?.currentUser || null);
-  const [activeTab, setActiveTab] = useState('identity');
+  const [authResolved, setAuthResolved] = useState(Boolean(auth?.currentUser));
+  const prevAuthUidRef = useRef(auth?.currentUser?.uid || null);
+  const [activeTab, setActiveTab] = useState(() => (auth?.currentUser ? 'identity' : 'catalog'));
   const [viewMode, setViewMode] = useState('builder'); // 'builder' | 'play' | 'preview'
   const isCharacterSelected = Boolean(activeTab && activeTab !== 'catalog');
   const setIsCharacterSelected = useCallback((selected) => {
@@ -157,6 +163,11 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     isReadOnlyRef.current = resolved;
     setIsReadOnlyState(resolved);
   }, []);
+  const isGuest = !currentUser;
+  const effectiveIsReadOnly = Boolean(isReadOnly || isGuest);
+  const canModify = Boolean(currentUser && !isReadOnly);
+  const effectiveIsReadOnlyRef = useRef(effectiveIsReadOnly);
+  effectiveIsReadOnlyRef.current = effectiveIsReadOnly;
 
   const dbContext = useDBMCatalog() || {};
   const dbData = dbContext.dbData || {};
@@ -230,9 +241,54 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [personaRoster]);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, u => setCurrentUser(u));
+    const unsub = onAuthStateChanged(auth, (u) => {
+      const prevUid = prevAuthUidRef.current;
+      const nextUid = u?.uid || null;
+      setCurrentUser(u);
+      setAuthResolved(true);
+      if (prevUid && !nextUid) {
+        if (cloudSaveTimeoutRef.current) {
+          clearTimeout(cloudSaveTimeoutRef.current);
+          cloudSaveTimeoutRef.current = null;
+        }
+        pendingCloudWritesRef.current.clear();
+        isInitialCloudSyncCompleteRef.current = false;
+        const freshId = `char_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+        const blankChar = sanitizeSubAttributes({
+          ...DEFAULT_CHARACTER,
+          'character-doc-id': freshId,
+          id: freshId,
+          ownerUid: ''
+        });
+        setPersonaRoster([]);
+        personaRosterRef.current = [];
+        setCharacterData(blankChar);
+        characterDataRef.current = blankChar;
+        setIsReadOnly(false);
+        setActiveTab('catalog');
+        setViewMode('builder');
+        setCloudSaveStatus('idle');
+        setLastSavedTime(null);
+        try {
+          localStorage.removeItem('personaFolioData');
+          localStorage.removeItem('tangent_folio_character');
+          localStorage.removeItem('personaRoster');
+          localStorage.removeItem('tangent_folio_roster');
+          if (typeof sessionStorage !== 'undefined') {
+            sessionStorage.removeItem('personaFolioData');
+          }
+        } catch (e) {}
+        if (typeof StorageService?.removeItem === 'function') {
+          StorageService.removeItem('personaFolioData');
+          StorageService.removeItem('personaRoster');
+        } else {
+          StorageService.setItem('personaRoster', []);
+        }
+      }
+      prevAuthUidRef.current = nextUid;
+    });
     return () => unsub();
-  }, []);
+  }, [setCloudSaveStatus, setLastSavedTime, setIsReadOnly]);
 
   // ─────────────────────────────────────────────────────────────
   // CLOUD SYNC: Realtime Multi-Device Persona & Tombstone Engine
@@ -500,6 +556,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [currentUser]);
 
   const performSave = useCallback((rawTarget) => {
+    if (effectiveIsReadOnlyRef.current) return;
     if (!rawTarget || typeof rawTarget !== 'object') return;
     const docId = rawTarget['character-doc-id'] || rawTarget.id;
     if (!docId) return;
@@ -551,7 +608,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
   useEffect(() => {
     if (pendingSaveTick <= 0) return;
-    if (isReadOnlyRef.current) return;
+    if (effectiveIsReadOnlyRef.current) return;
     performSave(characterDataRef.current);
   }, [pendingSaveTick, performSave]);
 
@@ -567,7 +624,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       )
     );
     if (isEvent) return;
-    if (isReadOnlyRef.current && !overrideData) return;
+    if (effectiveIsReadOnlyRef.current) return;
 
     if (overrideData && typeof overrideData === 'object') {
       performSave(overrideData);
@@ -581,7 +638,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
   // Auto-heal legacy baked species modifiers, residual archetype attributes, polluted skill keys, and corrupted trait slugs/descriptions on live state / HMR reload
   useEffect(() => {
-    if (!characterData) return;
+    if (!characterData || effectiveIsReadOnlyRef.current) return;
     if (characterData._needsCloudHealSave) {
       const { _needsCloudHealSave, ...cleanHealed } = sanitizeCharacterSkills(characterData, dbData?.skills);
       const finalized = { ...cleanHealed, _attrHealedV3: true, _traitsHealedV1: true, _skillsCanonicalizedV1: true };
@@ -608,7 +665,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData, triggerSave, dbData?.skills]);
 
   const updateField = useCallback((field, value) => {
-    if (isReadOnlyRef.current) return;
+    if (effectiveIsReadOnlyRef.current) return;
     setCharacterData(prev => {
       // 1. If updating identity selection
       if (['char-species', 'char-archetype', 'char-occu', 'char-secondary-occu', 'char-origin', 'char-secondary-origin', 'char-faction'].includes(field)) {
@@ -688,7 +745,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [dbData, triggerSave]);
 
   const updateFields = useCallback((updates = {}) => {
-    if (isReadOnlyRef.current) return;
+    if (effectiveIsReadOnlyRef.current) return;
     if (!updates || typeof updates !== 'object') return;
     setCharacterData(prev => {
       const PILLAR_ORDER = [
@@ -759,7 +816,15 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
   // Roster methods
   const saveCurrentToRoster = useCallback(async (charToSave = null) => {
-    if (!charToSave && isReadOnlyRef.current) {
+    if (!auth?.currentUser) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        message: 'Sign in required to create or modify personas.'
+      });
+      return null;
+    }
+    if (!charToSave && effectiveIsReadOnlyRef.current) {
       showToast({
         type: 'info',
         title: 'Read-Only Persona',
@@ -904,6 +969,14 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [personaRoster, characterData, dbData?.skills]);
 
   const deleteRosterCharacter = useCallback(async (docIdOrChar) => {
+    if (!auth?.currentUser) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        message: 'Sign in required to create or modify personas.'
+      });
+      return;
+    }
     if (!docIdOrChar) return;
     const targetObj = typeof docIdOrChar === 'object' ? docIdOrChar : null;
     const rawId = targetObj ? (targetObj['character-doc-id'] || targetObj.id || targetObj['char-id'] || targetObj['doc-id']) : docIdOrChar.toString().trim();
@@ -1021,6 +1094,14 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [personaRoster]);
 
   const duplicateRosterCharacter = useCallback((docId) => {
+    if (!auth?.currentUser) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        message: 'Sign in required to create or modify personas.'
+      });
+      return;
+    }
     const found = personaRoster.find(p => p['character-doc-id'] === docId || p.id === docId);
     if (!found) return;
     const newId = `char_${Date.now()}`;
@@ -1043,6 +1124,14 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [personaRoster]);
 
   const togglePersonaNetworkEngaged = useCallback(async (docId, forceValue) => {
+    if (!auth?.currentUser) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        message: 'Sign in required to create or modify personas.'
+      });
+      return null;
+    }
     const user = auth.currentUser;
     const currentDocId = characterData['character-doc-id'] || characterData.id;
 
@@ -1120,6 +1209,14 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData]);
 
   const handleNewCharacter = useCallback(() => {
+    if (!auth?.currentUser) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        message: 'Sign in required to create or modify personas.'
+      });
+      return null;
+    }
     const docId = `char_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const blank = sanitizeSubAttributes({
       ...DEFAULT_CHARACTER,
@@ -1178,6 +1275,14 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData]);
 
   const handleLoadLocal = useCallback(async (importedInput) => {
+    if (!auth?.currentUser) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        message: 'Sign in required to create or modify personas.'
+      });
+      return null;
+    }
     if (!importedInput) return null;
     try {
       let rawPayload = importedInput;
@@ -1262,6 +1367,12 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   const handleLoadCloud = useCallback(async (targetOrOwnerUid = null, maybeDocId = null) => {
     const applyLoadedPersona = (rawDoc, resolvedDocId, resolvedOwnerUid = '') => {
       if (!rawDoc || typeof rawDoc !== 'object') return null;
+      const currentUid = auth?.currentUser?.uid || null;
+      if (!currentUid && !rawDoc.isPublic) {
+        showToast({ type: 'info', title: 'Sign In Required', message: 'Sign in required to view private personas.' });
+        setCloudSaveStatus('idle');
+        return null;
+      }
       const sanitized = sanitizeSubAttributes(sanitizeCharacterSkills({
         ...DEFAULT_CHARACTER,
         ...rawDoc,
@@ -1270,9 +1381,9 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         ownerUid: resolvedOwnerUid || rawDoc.ownerUid || ''
       }));
 
-      const currentUid = auth?.currentUser?.uid || null;
       const effectiveOwner = sanitized.ownerUid || resolvedOwnerUid || '';
       const isForeignPublic = Boolean(
+        !currentUid ||
         (effectiveOwner && effectiveOwner !== 'local' && effectiveOwner !== currentUid) ||
         (sanitized.isPublic && !currentUid)
       );
@@ -1442,6 +1553,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData]);
 
   const updateRosterCharacterNote = useCallback((docId, note) => {
+    if (effectiveIsReadOnlyRef.current) return;
     setPersonaRoster(prev => {
       const next = prev.map(p => (p['character-doc-id'] === docId || p.id === docId) ? { ...p, rosterNote: note } : p);
       StorageService.setItem('personaRoster', next);
@@ -1454,6 +1566,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, []);
 
   const updateRosterPersonaFields = useCallback((docId, patch) => {
+    if (effectiveIsReadOnlyRef.current) return false;
     if (!docId || !patch || typeof patch !== 'object') return false;
     const cleanId = String(docId).replace(/^folio_/, '');
     const nowIso = new Date().toISOString();
@@ -1499,6 +1612,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
 
   // Identity Transitions
   const applySpeciesAdjustments = useCallback((spName) => {
+    if (effectiveIsReadOnlyRef.current) return;
     setCharacterData(prev => {
       const transitioned = applySpeciesTransition(prev, spName, dbData);
       triggerSave(transitioned);
@@ -1507,6 +1621,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [dbData, triggerSave]);
 
   const applyArchetypeChassis = useCallback((archName) => {
+    if (effectiveIsReadOnlyRef.current) return;
     setCharacterData(prev => {
       const transitioned = applyArchetypeTransition(prev, archName, dbData, { applyPreBuild: true });
       triggerSave(transitioned);
@@ -1515,6 +1630,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [dbData, triggerSave]);
 
   const applyOccupationAdjustments = useCallback((occuName) => {
+    if (effectiveIsReadOnlyRef.current) return;
     setCharacterData(prev => {
       const transitioned = applyOccupationTransition(prev, occuName, dbData);
       triggerSave(transitioned);
@@ -1523,6 +1639,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [dbData, triggerSave]);
 
   const applyOriginAdjustments = useCallback((origName) => {
+    if (effectiveIsReadOnlyRef.current) return;
     setCharacterData(prev => {
       const transitioned = applyOriginTransition(prev, origName, dbData);
       triggerSave(transitioned);
@@ -1531,6 +1648,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [dbData, triggerSave]);
 
   const applyFactionAdjustments = useCallback((facName) => {
+    if (effectiveIsReadOnlyRef.current) return;
     setCharacterData(prev => {
       const transitioned = applyFactionTransition(prev, facName, dbData);
       triggerSave(transitioned);
@@ -1539,6 +1657,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [dbData, triggerSave]);
 
   const applyIdentitySelection = useCallback((field, val, options = {}) => {
+    if (effectiveIsReadOnlyRef.current) return;
     setCharacterData(prev => {
       const transitioned = applyIdentityFieldTransition(prev, field, val, dbData, options);
       triggerSave(transitioned);
@@ -1547,6 +1666,14 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [dbData, triggerSave]);
 
   const applyGuidedCharacter = useCallback(async (draft) => {
+    if (!auth?.currentUser) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        message: 'Sign in required to create or modify personas.'
+      });
+      return null;
+    }
     if (!draft) return null;
     const canonicalizedDraft = { ...draft };
     const canonicalPillarFields = [
@@ -1579,6 +1706,14 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [saveCurrentToRoster, setIsReadOnly, dbData]);
 
   const importMcmCharacterToFolio = useCallback(async (mcmEntry, options = {}) => {
+    if (!auth?.currentUser) {
+      showToast({
+        type: 'info',
+        title: 'Sign In Required',
+        message: 'Sign in required to create or modify personas.'
+      });
+      return null;
+    }
     if (!mcmEntry) return null;
     const converted = convertMcmToFolioPersona(mcmEntry, {
       targetFolio: true,
@@ -1638,6 +1773,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   // Listen for cross-module MCM -> Folio import events & pending localStorage handoffs
   useEffect(() => {
     const consumePendingMcmImport = async () => {
+      if (!auth?.currentUser) return;
       try {
         const pendingRaw = localStorage.getItem('tangent_pending_folio_import');
         if (!pendingRaw) return;
@@ -1662,6 +1798,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     consumePendingMcmImport();
 
     const handleMcmImportEvent = async (e) => {
+      if (!auth?.currentUser) return;
       const detail = e?.detail;
       if (!detail || !detail.persona) return;
       try {
@@ -1708,6 +1845,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, []);
 
   const lockPersona = useCallback(() => {
+    if (effectiveIsReadOnlyRef.current) return false;
     updateFields({
       is_locked: true,
       locked_at: new Date().toISOString(),
@@ -1719,6 +1857,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [updateFields]);
 
   const unlockPersona = useCallback(() => {
+    if (effectiveIsReadOnlyRef.current) return;
     updateFields({
       is_locked: false,
       folio_phase: 'development'
@@ -1728,6 +1867,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [updateFields]);
 
   const togglePersonaVttLock = useCallback(async (docId, forceValue) => {
+    if (effectiveIsReadOnlyRef.current) return;
     const user = auth.currentUser;
     const currentDocId = characterData['character-doc-id'] || characterData.id;
 
@@ -1805,16 +1945,19 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData, updateField]);
 
   const setPersonaAllowPlayerOverride = useCallback((allow) => {
+    if (effectiveIsReadOnlyRef.current) return;
     const val = Boolean(allow);
     updateField('player_override', val);
     updateField('allow_player_override', val);
   }, [updateField]);
 
   const clonePersonaVariant = useCallback((label = 'Variant') => {
+    if (effectiveIsReadOnlyRef.current) return;
     duplicateRosterCharacter(characterData['character-doc-id']);
   }, [duplicateRosterCharacter, characterData]);
 
   const recordTrackedModification = useCallback((mod) => {
+    if (effectiveIsReadOnlyRef.current) return;
     const list = characterData.tracked_modifications || [];
     const entry = {
       ...mod,
@@ -1829,6 +1972,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData, updateField]);
 
   const reviewTrackedModification = useCallback((modId, status) => {
+    if (effectiveIsReadOnlyRef.current) return;
     const list = (characterData.tracked_modifications || []).map(m =>
       m.id === modId ? { ...m, status, reviewStatus: status, reviewedAt: new Date().toISOString() } : m
     );
@@ -1836,6 +1980,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData, updateField]);
 
   const revertTrackedModification = useCallback((modId) => {
+    if (effectiveIsReadOnlyRef.current) return;
     const target = (characterData.tracked_modifications || []).find(m => m.id === modId);
     const prevVal = target?.oldValue !== undefined ? target.oldValue : target?.previousValue;
     if (target && target.field && prevVal !== undefined) {
@@ -1846,6 +1991,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
   }, [characterData, updateField]);
 
   const applyVTTStatusConditions = useCallback((conditions) => {
+    if (effectiveIsReadOnlyRef.current) return;
     if (Array.isArray(conditions)) {
       const cleaned = Array.from(
         new Set(conditions.map((c) => String(c || '').trim()).filter(Boolean))
@@ -1859,6 +2005,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       updateField('active_conditions', merged);
     }
   }, [updateField, characterData?.active_conditions]);
+
+  const effectivePersonaRoster = currentUser ? personaRoster : EMPTY_ROSTER;
 
   const value = useMemo(() => ({
     characterData,
@@ -1874,8 +2022,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     setViewMode,
     isCharacterSelected,
     setIsCharacterSelected,
-    personaRoster,
-    roster: personaRoster,
+    personaRoster: effectivePersonaRoster,
+    roster: effectivePersonaRoster,
     saveCurrentToRoster,
     switchRosterCharacter,
     deleteRosterCharacter,
@@ -1905,7 +2053,10 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     allowPlayerOverride,
     isPlayerOverride,
     isFolioLockedOut,
-    isReadOnly,
+    isReadOnly: effectiveIsReadOnly,
+    isGuest,
+    canModify,
+    authResolved,
     setIsReadOnly,
     lockPersona,
     unlockPersona,
@@ -1928,7 +2079,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     setViewMode,
     isCharacterSelected,
     setIsCharacterSelected,
-    personaRoster,
+    effectivePersonaRoster,
     saveCurrentToRoster,
     switchRosterCharacter,
     deleteRosterCharacter,
@@ -1958,7 +2109,10 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     allowPlayerOverride,
     isPlayerOverride,
     isFolioLockedOut,
-    isReadOnly,
+    effectiveIsReadOnly,
+    isGuest,
+    canModify,
+    authResolved,
     setIsReadOnly,
     lockPersona,
     unlockPersona,

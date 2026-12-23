@@ -251,8 +251,8 @@ describe('Persona Folio Workflow Repairs', () => {
     expect(screen.getByTestId('is-readonly').textContent).toBe('false');
   });
 
-  it('loadPublicPersonas is exposed on useFolio() and refreshes publicCatalog', async () => {
-    hoisted.getDocsMock.mockResolvedValueOnce({ docs: [] }).mockResolvedValueOnce({
+  it('loadPublicPersonas is exposed on useFolio() and refreshes publicCatalog lazily', async () => {
+    hoisted.getDocsMock.mockResolvedValueOnce({
       docs: [
         {
           id: 'pub_doc_1',
@@ -269,6 +269,7 @@ describe('Persona Folio Workflow Repairs', () => {
     );
 
     expect(typeof latestFolio.loadPublicPersonas).toBe('function');
+    expect(hoisted.getDocsMock).not.toHaveBeenCalled();
 
     await act(async () => {
       const items = await latestFolio.loadPublicPersonas();
@@ -276,6 +277,7 @@ describe('Persona Folio Workflow Repairs', () => {
       expect(items[0].ownerUid).toBe('owner_remote');
     });
 
+    expect(hoisted.getDocsMock).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('public-count').textContent).toBe('1');
   });
 
@@ -365,6 +367,10 @@ describe('Persona Folio Workflow Repairs', () => {
         <FolioProbe />
       </FolioProvider>
     );
+
+    await act(async () => {
+      await latestFolio.loadPublicPersonas();
+    });
 
     await waitFor(() => {
       expect(screen.getByTestId('public-count').textContent).toBe('1');

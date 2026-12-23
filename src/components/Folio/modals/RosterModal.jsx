@@ -23,10 +23,12 @@ export const RosterModal = ({
   onLoadPublicGallery,
   publicCatalog = [],
   onSelectPublicPersona,
-  onClonePublicPersona
+  onClonePublicPersona,
+  isGuest = false,
+  onSignIn = null
 }) => {
   const confirm = useConfirm();
-  const [catalogTab, setCatalogTab] = useState('my-roster'); // 'my-roster' | 'public-gallery'
+  const [catalogTab, setCatalogTab] = useState(isGuest ? 'public-gallery' : 'my-roster'); // 'my-roster' | 'public-gallery'
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('card'); // 'card' | 'table'
   const [editingNoteDocId, setEditingNoteDocId] = useState(null);
@@ -34,6 +36,19 @@ export const RosterModal = ({
   const [deleteConfirmDocId, setDeleteConfirmDocId] = useState(null);
   const [deleteConfirmName, setDeleteConfirmName] = useState('');
   const [isFetchingPublic, setIsFetchingPublic] = useState(false);
+
+  React.useEffect(() => {
+    if (isGuest && catalogTab !== 'public-gallery') {
+      setCatalogTab('public-gallery');
+    }
+  }, [isGuest, catalogTab]);
+
+  React.useEffect(() => {
+    if (isOpen && (isGuest || catalogTab === 'public-gallery') && publicCatalog.length === 0 && onLoadPublicGallery) {
+      setIsFetchingPublic(true);
+      Promise.resolve(onLoadPublicGallery()).finally(() => setIsFetchingPublic(false));
+    }
+  }, [isOpen, isGuest, catalogTab, publicCatalog.length, onLoadPublicGallery]);
 
   if (!isOpen) return null;
 
@@ -149,38 +164,54 @@ export const RosterModal = ({
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            {onOpenPullFromMcm && (
-              <button
-                onClick={() => {
-                  onClose();
-                  onOpenPullFromMcm();
-                }}
-                className="px-3 py-1.5 bg-purple-950 hover:bg-purple-900 border border-purple-500/60 text-purple-200 rounded text-xs font-bold uppercase shadow transition-colors flex items-center gap-1 cursor-pointer"
-                title="Pull an NPC or Persona from the Modular Character Matrix (MCM)"
-              >
-                <span>🧬</span> Pull from MCM
-              </button>
+            {isGuest ? (
+              onSignIn && (
+                <button
+                  onClick={() => {
+                    onSignIn();
+                    onClose();
+                  }}
+                  className="px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded text-xs font-bold uppercase shadow transition-colors flex items-center gap-1 cursor-pointer"
+                >
+                  <span>✨</span> Sign In to Create Personas
+                </button>
+              )
+            ) : (
+              <>
+                {onOpenPullFromMcm && (
+                  <button
+                    onClick={() => {
+                      onClose();
+                      onOpenPullFromMcm();
+                    }}
+                    className="px-3 py-1.5 bg-purple-950 hover:bg-purple-900 border border-purple-500/60 text-purple-200 rounded text-xs font-bold uppercase shadow transition-colors flex items-center gap-1 cursor-pointer"
+                    title="Pull an NPC or Persona from the Modular Character Matrix (MCM)"
+                  >
+                    <span>🧬</span> Pull from MCM
+                  </button>
+                )}
+                {onGuidedCreator && (
+                  <button
+                    onClick={() => {
+                      onClose();
+                      onGuidedCreator();
+                    }}
+                    className="px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded text-xs font-bold uppercase shadow transition-colors flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>✨</span> Guided Creator
+                  </button>
+                )}
+                <button
+                  onClick={() => {
+                    onNewCharacter();
+                    onClose();
+                  }}
+                  className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded text-xs font-bold uppercase shadow transition-colors flex items-center gap-1"
+                >
+                  <span>+</span> New Folio
+                </button>
+              </>
             )}
-            {onGuidedCreator && (
-              <button
-                onClick={() => {
-                  onClose();
-                  onGuidedCreator();
-                }}
-                className="px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded text-xs font-bold uppercase shadow transition-colors flex items-center gap-1 cursor-pointer"
-              >
-                <span>✨</span> Guided Creator
-              </button>
-            )}
-            <button
-              onClick={() => {
-                onNewCharacter();
-                onClose();
-              }}
-              className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded text-xs font-bold uppercase shadow transition-colors flex items-center gap-1"
-            >
-              <span>+</span> New Folio
-            </button>
             <button onClick={onClose} className="text-slate-400 hover:text-white font-bold ml-2 text-lg px-2">
               ✕
             </button>
@@ -190,16 +221,18 @@ export const RosterModal = ({
         {/* Tab Switcher & Filter Bar */}
         <div className="bg-slate-950/90 px-3 sm:px-6 py-1.5 sm:py-2 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0">
           <div className="flex items-center gap-1 sm:gap-2">
-            <button
-              onClick={() => handleTabSwitch('my-roster')}
-              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wider transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
-                catalogTab === 'my-roster'
-                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/60 shadow-[0_0_10px_rgba(34,211,238,0.2)]'
-                  : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
-              }`}
-            >
-              <span>👥</span> My Roster ({personaRoster.length})
-            </button>
+            {!isGuest && (
+              <button
+                onClick={() => handleTabSwitch('my-roster')}
+                className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wider transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
+                  catalogTab === 'my-roster'
+                    ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/60 shadow-[0_0_10px_rgba(34,211,238,0.2)]'
+                    : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
+                }`}
+              >
+                <span>👥</span> My Roster ({personaRoster.length})
+              </button>
+            )}
             <button
               onClick={() => handleTabSwitch('public-gallery')}
               className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wider transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${

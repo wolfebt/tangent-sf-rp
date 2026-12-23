@@ -84,7 +84,8 @@ export const FolioSidebar = ({
   viewMode = 'builder',
   setViewMode,
   onClose,
-  isMobileOpen = false
+  isMobileOpen = false,
+  isReadOnly = false
 }) => {
   const { isLocked, isPlayerOverride } = useFolioIdentity() || {};
   
@@ -244,7 +245,7 @@ export const FolioSidebar = ({
             type="button"
             onClick={() => {
               AudioService.playTerminalBeep(1150, 0.02);
-              if (onSave) onSave();
+              if (onSave && !isReadOnly) onSave();
               setActiveTab('catalog');
               setHoveredItem(null);
               if (onClose) onClose();

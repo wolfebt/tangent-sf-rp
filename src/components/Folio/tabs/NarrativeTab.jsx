@@ -4,7 +4,7 @@ import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useFolioStats } from '../../../context/folio/FolioStatsContext';
 import { useFolioInventory } from '../../../context/folio/FolioInventoryContext';
 import { useStory } from '../../../context/CampaignContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import ChatParser from '../../UI/ChatParser';
 import { FOLIO_NARRATIVE_SECTIONS } from '../../../utils/personaBridge';
 import { buildUnifiedAdeCatalog } from '../../../utils/cortexAdeAssetBridge';
@@ -85,7 +85,7 @@ const NarrativeTab = ({ initialSubTab = null }) => {
   const { derivedStats, getAttrTotal, computedModifiers } = useFolioStats();
   const { publicCatalog } = useFolioInventory();
   const storyCtx = useStory() || {};
-  const dbmCtx = useDBM() || {};
+  const dbmCtx = useDBMCatalog() || {};
   const isSheetLocked = Boolean(isLocked && !isPlayerOverride);
 
   const [activeTabId, setActiveTabId] = useState(initialSubTab || 'profile');

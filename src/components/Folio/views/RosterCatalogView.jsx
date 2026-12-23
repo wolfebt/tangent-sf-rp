@@ -21,10 +21,12 @@ export const RosterCatalogView = ({
   onLoadPublicGallery,
   publicCatalog = [],
   onSelectPublicPersona,
-  onClonePublicPersona
+  onClonePublicPersona,
+  isGuest = false,
+  onSignIn = null
 }) => {
   const { toast } = useToast();
-  const [catalogTab, setCatalogTab] = useState('my-roster'); // 'my-roster' | 'public-gallery'
+  const [catalogTab, setCatalogTab] = useState(isGuest ? 'public-gallery' : 'my-roster'); // 'my-roster' | 'public-gallery'
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('card'); // 'card' | 'table'
   const [editingNoteDocId, setEditingNoteDocId] = useState(null);
@@ -32,6 +34,19 @@ export const RosterCatalogView = ({
   const [deleteConfirmDocId, setDeleteConfirmDocId] = useState(null);
   const [deleteConfirmName, setDeleteConfirmName] = useState('');
   const [isFetchingPublic, setIsFetchingPublic] = useState(false);
+
+  React.useEffect(() => {
+    if (isGuest && catalogTab !== 'public-gallery') {
+      setCatalogTab('public-gallery');
+    }
+  }, [isGuest, catalogTab]);
+
+  React.useEffect(() => {
+    if ((isGuest || catalogTab === 'public-gallery') && publicCatalog.length === 0 && onLoadPublicGallery) {
+      setIsFetchingPublic(true);
+      Promise.resolve(onLoadPublicGallery()).finally(() => setIsFetchingPublic(false));
+    }
+  }, [isGuest, catalogTab, publicCatalog.length, onLoadPublicGallery]);
 
   const handleTabSwitch = (tab) => {
     AudioService.playTerminalBeep(1150, 0.02);
@@ -110,7 +125,9 @@ export const RosterCatalogView = ({
                 </span>
               </h1>
               <p className="text-xs text-slate-400 font-mono">
-                Select a persona to inspect or edit their folio, create a new persona, or explore the public gallery.
+                {isGuest
+                  ? 'Public read-only gallery. Sign in to create, edit, or clone persona folios.'
+                  : 'Select a persona to inspect or edit their folio, create a new persona, or explore the public gallery.'}
               </p>
             </div>
           </div>
@@ -118,46 +135,64 @@ export const RosterCatalogView = ({
 
         {/* Action Buttons */}
         <div className="flex items-center gap-2 shrink-0 flex-wrap">
-          {onOpenPullFromMcm && (
-            <button
-              type="button"
-              onClick={() => {
-                AudioService.playTerminalBeep(1200, 0.03);
-                onOpenPullFromMcm();
-              }}
-              className="px-3 py-2 bg-purple-950/90 hover:bg-purple-900 border border-purple-500/60 text-purple-200 hover:text-white text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-[0_0_15px_rgba(168,85,247,0.25)] flex items-center gap-1.5 cursor-pointer"
-              title="Pull an NPC or Persona from the Modular Character Matrix (MCM) into your Folio Roster"
-            >
-              <span>🧬</span>
-              <span>Pull from MCM</span>
-            </button>
-          )}
+          {isGuest ? (
+            onSignIn && (
+              <button
+                type="button"
+                onClick={() => {
+                  AudioService.playTerminalBeep(1200, 0.03);
+                  onSignIn();
+                }}
+                className="px-3.5 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-[0_0_15px_rgba(34,211,238,0.3)] flex items-center gap-1.5 cursor-pointer"
+              >
+                <Sparkles size={14} />
+                <span>Sign In to Create Personas</span>
+              </button>
+            )
+          ) : (
+            <>
+              {onOpenPullFromMcm && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    AudioService.playTerminalBeep(1200, 0.03);
+                    onOpenPullFromMcm();
+                  }}
+                  className="px-3 py-2 bg-purple-950/90 hover:bg-purple-900 border border-purple-500/60 text-purple-200 hover:text-white text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-[0_0_15px_rgba(168,85,247,0.25)] flex items-center gap-1.5 cursor-pointer"
+                  title="Pull an NPC or Persona from the Modular Character Matrix (MCM) into your Folio Roster"
+                >
+                  <span>🧬</span>
+                  <span>Pull from MCM</span>
+                </button>
+              )}
 
-          {onGuidedCreator && (
-            <button
-              type="button"
-              onClick={() => {
-                AudioService.playTerminalBeep(1200, 0.03);
-                onGuidedCreator();
-              }}
-              className="px-3 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-[0_0_15px_rgba(34,211,238,0.3)] flex items-center gap-1.5 cursor-pointer"
-            >
-              <Sparkles size={14} />
-              <span>Guided Creator</span>
-            </button>
-          )}
+              {onGuidedCreator && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    AudioService.playTerminalBeep(1200, 0.03);
+                    onGuidedCreator();
+                  }}
+                  className="px-3 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-[0_0_15px_rgba(34,211,238,0.3)] flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Sparkles size={14} />
+                  <span>Guided Creator</span>
+                </button>
+              )}
 
-          <button
-            type="button"
-            onClick={() => {
-              AudioService.playTerminalBeep(1200, 0.03);
-              onNewCharacter();
-            }}
-            className="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 hover:text-white text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
-          >
-            <Plus size={14} />
-            <span>New Blank Folio</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  AudioService.playTerminalBeep(1200, 0.03);
+                  onNewCharacter();
+                }}
+                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 hover:text-white text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+              >
+                <Plus size={14} />
+                <span>New Blank Folio</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -165,21 +200,23 @@ export const RosterCatalogView = ({
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 py-3 border-b border-slate-800/80 shrink-0">
         {/* Gallery / Roster Tabs */}
         <div className="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800 self-stretch sm:self-auto">
-          <button
-            type="button"
-            onClick={() => handleTabSwitch('my-roster')}
-            className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-              catalogTab === 'my-roster'
-                ? 'bg-cyan-950 border border-cyan-400/80 text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.3)]'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-            }`}
-          >
-            <Users size={13} />
-            <span>My Personas</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300">
-              {personaRoster.length}
-            </span>
-          </button>
+          {!isGuest && (
+            <button
+              type="button"
+              onClick={() => handleTabSwitch('my-roster')}
+              className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                catalogTab === 'my-roster'
+                  ? 'bg-cyan-950 border border-cyan-400/80 text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.3)]'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+              }`}
+            >
+              <Users size={13} />
+              <span>My Personas</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300">
+                {personaRoster.length}
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -247,7 +284,7 @@ export const RosterCatalogView = ({
             <p className="text-xs text-slate-600 mt-1 max-w-sm">
               {searchQuery ? `No folios match "${searchQuery}".` : catalogTab === 'my-roster' ? 'Your persona roster is currently empty. Click Guided Creator or New Blank Folio to begin.' : 'No public folios loaded yet.'}
             </p>
-            {catalogTab === 'my-roster' && (
+            {!isGuest && catalogTab === 'my-roster' && (
               <button
                 type="button"
                 onClick={onNewCharacter}
@@ -459,15 +496,17 @@ export const RosterCatalogView = ({
                           <span>Inspect</span>
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => onClonePublicPersona && onClonePublicPersona(char)}
-                          className="py-1.5 px-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-cyan-600 hover:bg-cyan-500 text-white transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
-                          title="Clone to My Personas"
-                        >
-                          <Copy size={12} />
-                          <span>Clone</span>
-                        </button>
+                        {!isGuest && (
+                          <button
+                            type="button"
+                            onClick={() => onClonePublicPersona && onClonePublicPersona(char)}
+                            className="py-1.5 px-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-cyan-600 hover:bg-cyan-500 text-white transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
+                            title="Clone to My Personas"
+                          >
+                            <Copy size={12} />
+                            <span>Clone</span>
+                          </button>
+                        )}
                       </>
                     )}
                   </div>
@@ -596,13 +635,24 @@ export const RosterCatalogView = ({
                                 </button>
                               </>
                             ) : (
-                              <button
-                                type="button"
-                                onClick={() => onClonePublicPersona && onClonePublicPersona(char)}
-                                className="px-2.5 py-1 bg-purple-950 hover:bg-purple-900 border border-purple-500/50 text-purple-300 text-[10.5px] font-bold rounded-lg uppercase cursor-pointer flex items-center gap-1"
-                              >
-                                <Copy size={11} /> Clone
-                              </button>
+                              <div className="flex items-center justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectPublicPersona && onSelectPublicPersona(char)}
+                                  className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-[10.5px] font-bold rounded-lg uppercase cursor-pointer flex items-center gap-1"
+                                >
+                                  <Eye size={11} /> Inspect
+                                </button>
+                                {!isGuest && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onClonePublicPersona && onClonePublicPersona(char)}
+                                    className="px-2.5 py-1 bg-purple-950 hover:bg-purple-900 border border-purple-500/50 text-purple-300 text-[10.5px] font-bold rounded-lg uppercase cursor-pointer flex items-center gap-1"
+                                  >
+                                    <Copy size={11} /> Clone
+                                  </button>
+                                )}
+                              </div>
                             )}
                           </div>
                         </td>

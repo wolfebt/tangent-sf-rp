@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AlertCircle, ArrowRight, X } from 'lucide-react';
 import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useFolioStats } from '../../../context/folio/FolioStatsContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { findCanonicalCatalogItem } from '../../../engines/tangentIdentityEngine';
 import { extractNameList } from '../utils/identityStatusHelpers';
 
@@ -151,7 +151,7 @@ function computeRemainingForPool(pool = {}, alloc = {}, catalogItem = null, pill
 export const UnspentPoolBanner = ({ className = '' }) => {
   const { characterData } = useFolioIdentity();
   const { economyBreakdown } = useFolioStats();
-  const dbm = useDBM();
+  const dbm = useDBMCatalog();
   const dbData = dbm?.dbData || {};
   const [dismissedKey, setDismissedKey] = useState(null);
 

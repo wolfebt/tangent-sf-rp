@@ -33,8 +33,11 @@ export const FolioFilesMenu = ({
   handleExportAsStoryElement,
   togglePersonaNetworkEngaged,
   handleOpenGuide,
-  confirm
+  confirm,
+  isReadOnly = false,
+  isGuest = false
 }) => {
+  const isReadOnlyMode = Boolean(isReadOnly || isGuest);
   const [isOpen, setIsOpen] = useState(false);
   const [menuPos, setMenuPos] = useState({ top: 0, right: 8 });
   const buttonRef = useRef(null);
@@ -124,6 +127,8 @@ export const FolioFilesMenu = ({
         className="w-60 max-h-[80vh] overflow-y-auto bg-[#161b22] border border-cyan-500/50 rounded-xl shadow-2xl p-1.5 text-xs flex flex-col gap-0.5 backdrop-blur-md"
       >
         {/* Sync & Lifecycle */}
+        {!isReadOnlyMode && (
+        <>
         <button
           type="button"
           role="menuitem"
@@ -285,6 +290,8 @@ export const FolioFilesMenu = ({
 
         {/* Export, Print & Import */}
         <div className="border-t border-slate-800 my-0.5" />
+        </>
+        )}
 
         <button
           type="button"
@@ -298,6 +305,8 @@ export const FolioFilesMenu = ({
           <span>Preview / Print Folio</span>
         </button>
 
+        {!isReadOnlyMode && (
+        <>
         <button
           type="button"
           role="menuitem"
@@ -395,6 +404,8 @@ export const FolioFilesMenu = ({
           </span>
           <span className="text-[9px] text-purple-400 font-mono">MATRIX</span>
         </button>
+        </>
+        )}
 
         <button
           type="button"
@@ -412,6 +423,8 @@ export const FolioFilesMenu = ({
           <span>User Guide &amp; Manual</span>
         </button>
 
+        {!isReadOnlyMode && (
+        <>
         <div className="border-t border-slate-800 my-0.5" />
 
         <button
@@ -437,6 +450,8 @@ export const FolioFilesMenu = ({
           <Trash2 size={13} className="text-red-400 shrink-0" />
           <span>Delete Operator</span>
         </button>
+        </>
+        )}
       </div>,
       document.body
     )

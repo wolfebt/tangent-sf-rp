@@ -77,7 +77,7 @@ vi.mock('../../../context/DBMContext', () => {
   const mockSaveEntry = vi.fn();
   return {
     useDBM: () => ({ dbData: mockDbData, saveEntry: mockSaveEntry }),
-    useDBMCatalog: () => ({ dbData: mockDbData }),
+    useDBMCatalog: () => ({ dbData: mockDbData, saveEntry: mockSaveEntry }),
     useDBMSync: () => ({ saveEntry: mockSaveEntry })
   };
 });

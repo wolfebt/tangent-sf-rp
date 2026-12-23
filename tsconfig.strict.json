@@ -75,6 +75,8 @@
     "src/components/VTT/stage/useStageRaycast.ts",
     "src/components/VTT/stage/useStageTools.ts",
     "src/components/VTT/stage/useStageTriggerEngine.ts",
-    "src/components/VTT/stage/useAttachedMacroRunner.ts"
+    "src/components/VTT/stage/useAttachedMacroRunner.ts",
+    "src/components/VTT/folio/ConnectedFolioTab.tsx",
+    "src/components/VTT/PersonaLogModal.tsx"
   ]
 }

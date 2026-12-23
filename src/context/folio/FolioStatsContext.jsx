@@ -120,7 +120,7 @@ export const useFolioStats = () => {
 };
 
 export const FolioStatsSliceProvider = ({ children }) => {
-  const { characterData: rawCharacterData, setCharacterData, triggerSave } = useFolioIdentity();
+  const { characterData: rawCharacterData, setCharacterData, triggerSave, isReadOnly } = useFolioIdentity();
   const characterData = (rawCharacterData && typeof rawCharacterData === 'object') ? rawCharacterData : DEFAULT_CHARACTER;
   const dbContext = useDBMCatalog() || {};
   const dbData = dbContext.dbData || {};
@@ -327,6 +327,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
 
   // Identity Pool Allocation Helpers (Skills, Features, Attributes)
   const allocatePoolSkillRank = useCallback((poolKey, skillName, newRank, delta, maxSP = 20) => {
+    if (isReadOnly) return;
     if (!skillName || !poolKey) return;
     const sNameLower = skillName.trim().toLowerCase();
 
@@ -431,9 +432,10 @@ export const FolioStatsSliceProvider = ({ children }) => {
       triggerSave?.(reconciled);
       return reconciled;
     });
-  }, [setCharacterData, triggerSave, dbData.skills]);
+  }, [setCharacterData, triggerSave, dbData.skills, isReadOnly]);
 
   const togglePoolTrait = useCallback((poolKey, traitName, traitDetail = {}, maxTraits = 2) => {
+    if (isReadOnly) return;
     if (!traitName || !poolKey) return;
     const cleanTitle = normalizeTraitName(traitName);
 
@@ -554,6 +556,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const removePoolTrait = useCallback((poolKey, traitName) => {
+    if (isReadOnly) return;
     if (!traitName || !poolKey) return;
     const cleanTitle = normalizeTraitName(traitName);
 
@@ -619,6 +622,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const togglePoolFeature = useCallback((poolKey, featureName, featureDetail = {}, maxFeatures = 2) => {
+    if (isReadOnly) return;
     if (!featureName || !poolKey) return;
     const cleanTitle = normalizeTraitName(featureName);
 
@@ -691,6 +695,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const removePoolFeature = useCallback((poolKey, featureName) => {
+    if (isReadOnly) return;
     if (!featureName || !poolKey) return;
     const cleanTitle = normalizeTraitName(featureName);
 
@@ -719,6 +724,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const allocatePoolAttribute = useCallback((poolKey, attrId, delta, maxPoints = 1) => {
+    if (isReadOnly) return;
     if (!attrId || !poolKey) return;
     const cleanAttrKey = attrId.startsWith('attr-') ? attrId : `attr-${attrId.toLowerCase()}`;
 
@@ -777,6 +783,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
 
   // Add Custom Skill Handler (max level 30 Stage 6 Pinnacle)
   const handleAddSkill = useCallback((skill) => {
+    if (isReadOnly) return;
     const rankVal = Math.min(30, Math.max(0, parseInt(skill?.rank ?? 1, 10)));
     const effectiveSkills = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
     const resolved = resolveCanonicalOrCortexSkill(skill, effectiveSkills);
@@ -823,6 +830,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
 
   // Delete Custom Skill Handler
   const handleDeleteSkill = useCallback((skillId) => {
+    if (isReadOnly) return;
     const effectiveSkills = (dbData.skills && dbData.skills.length > 0) ? dbData.skills : ALL_CANONICAL_SKILLS;
     setCharacterData((prev) => {
       const next = { ...prev };
@@ -868,6 +876,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
 
   // Specialization Handlers (max level 10)
   const handleAddSpecialization = useCallback((spec) => {
+    if (isReadOnly) return;
     const rankVal = Math.min(10, Math.max(0, parseInt(spec.rank ?? 1, 10)));
     const newSpec = {
       id: spec.id || `spec_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
@@ -889,6 +898,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const handleUpdateSpecialization = useCallback((specId, field, value) => {
+    if (isReadOnly) return;
     setCharacterData((prev) => {
       const current = Array.isArray(prev.specializations) ? prev.specializations : [];
       const next = {
@@ -912,6 +922,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const handleDeleteSpecialization = useCallback((specId) => {
+    if (isReadOnly) return;
     setCharacterData((prev) => {
       const current = Array.isArray(prev.specializations) ? prev.specializations : [];
       const next = {
@@ -924,6 +935,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const updateTraitSkillSelection = useCallback((traitOrName, selectionPayload = {}) => {
+    if (isReadOnly) return;
     if (!traitOrName) return;
     const rawId = typeof traitOrName === 'object' ? String(traitOrName.id || '').trim().toLowerCase() : '';
     const rawName = typeof traitOrName === 'object' ? (traitOrName.name || traitOrName.title || traitOrName.id || '') : String(traitOrName);
@@ -973,6 +985,7 @@ export const FolioStatsSliceProvider = ({ children }) => {
   }, [setCharacterData, triggerSave]);
 
   const updateFeatureSkillSelection = useCallback((featureOrName, selectionPayload = {}) => {
+    if (isReadOnly) return;
     if (!featureOrName) return;
     const rawId = typeof featureOrName === 'object' ? String(featureOrName.id || '').trim().toLowerCase() : '';
     const rawName = typeof featureOrName === 'object' ? (featureOrName.name || featureOrName.title || featureOrName.id || '') : String(featureOrName);

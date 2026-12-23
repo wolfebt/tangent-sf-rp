@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useAuth } from '../../../context/AuthContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { showToast } from '../../../context/ToastContext';
 import { 
   X, ChevronRight, ChevronLeft, Check, Search, Shield, Target, User, Sparkles, BookOpen, 
@@ -101,7 +101,7 @@ export { mergeAndDeduplicateCatalog };
 const GuidedCreatorModal = ({ isOpen, onClose, onCharacterCreated }) => {
   const { applyGuidedCharacter } = useFolioIdentity();
   const { currentUser, userHandle, loginWithGoogle } = useAuth();
-  const dbm = useDBM();
+  const dbm = useDBMCatalog();
   const hasLiveDbmData = Boolean(
     dbm?.dbData &&
     Array.isArray(dbm.dbData.species) &&

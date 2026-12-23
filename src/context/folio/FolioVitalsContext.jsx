@@ -9,6 +9,7 @@ import { useFolioRestRecovery } from './folioRestRecoveryEngine';
 import { useFolioKarma } from './folioKarmaEngine';
 import { DEATH_AND_DYING_RULES, EXPERIENCE_RULES } from '../../engines/tangentConstants';
 import { applyExperienceAward, settleExperienceDebt } from '../../engines/tangentEntityEngines';
+import { packPersonaForCloud } from '../../utils/personaCloudPayload';
 
 export const DEFAULT_VITALS_FALLBACK = {
   updateCharacterHealth: () => {},
@@ -95,6 +96,7 @@ export const FolioVitalsSliceProvider = ({ children }) => {
 
   // Set / Toggle active game state
   const setInActiveGame = useCallback((inGame, details = {}) => {
+    if (isReadOnly) return;
     const isEngaged = Boolean(inGame);
     setActiveGameOverride(isEngaged);
     setCharacterData(prev => {
@@ -129,11 +131,12 @@ export const FolioVitalsSliceProvider = ({ children }) => {
         return c;
       }));
     }
-  }, [characterData, setCharacterData, setPersonaRoster]);
+  }, [characterData, setCharacterData, setPersonaRoster, isReadOnly]);
 
   const toggleActiveGameLock = useCallback((details = {}) => {
+    if (isReadOnly) return;
     setInActiveGame(!isInActiveGame, details);
-  }, [isInActiveGame, setInActiveGame]);
+  }, [isInActiveGame, setInActiveGame, isReadOnly]);
 
   // List of dynamic operational statistics that change during active play
   const isDynamicOperationalStat = useCallback((key) => {
@@ -177,6 +180,7 @@ export const FolioVitalsSliceProvider = ({ children }) => {
 
   // GM Confirmed update to alter statistics during active game
   const applyGMConfirmedUpdate = useCallback((key, value, reason = 'Architect Confirmed Adjustment') => {
+    if (isReadOnly) return;
     const oldVal = characterData?.[key];
     const logEntry = {
       timestamp: new Date().toISOString(),
@@ -195,10 +199,11 @@ export const FolioVitalsSliceProvider = ({ children }) => {
         updatedAt: new Date().toISOString()
       };
     });
-  }, [characterData, setCharacterData]);
+  }, [characterData, setCharacterData, isReadOnly]);
 
   // Health, Vitality, Structure Updaters
   const updateCharacterHealth = useCallback(async (heroId, newHealth) => {
+    if (isReadOnly) return null;
     const targetId = heroId || characterData['character-doc-id'] || characterData.id;
     const clampedHealth = Math.max(0, parseInt(newHealth, 10) || 0);
 
@@ -254,9 +259,10 @@ export const FolioVitalsSliceProvider = ({ children }) => {
         console.warn('Failed to sync character Health to Firestore:', err.message);
       }
     }
-  }, [characterData, setCharacterData, setPersonaRoster]);
+  }, [characterData, setCharacterData, setPersonaRoster, isReadOnly]);
 
   const updateCharacterVitality = useCallback(async (heroId, newVitality) => {
+    if (isReadOnly) return null;
     const targetId = heroId || characterData['character-doc-id'] || characterData.id;
     const clampedVitality = Math.max(0, parseInt(newVitality, 10) || 0);
 
@@ -310,9 +316,10 @@ export const FolioVitalsSliceProvider = ({ children }) => {
         console.warn('Failed to sync character Vitality to Firestore:', err.message);
       }
     }
-  }, [characterData, setCharacterData, setPersonaRoster]);
+  }, [characterData, setCharacterData, setPersonaRoster, isReadOnly]);
 
   const updateCharacterStructure = useCallback(async (heroId, newStructure) => {
+    if (isReadOnly) return null;
     const targetId = heroId || characterData['character-doc-id'] || characterData.id;
     const clampedStructure = Math.max(0, parseInt(newStructure, 10) || 0);
 
@@ -351,16 +358,21 @@ export const FolioVitalsSliceProvider = ({ children }) => {
         console.warn('Failed to sync character Structure to Firestore:', err.message);
       }
     }
-  }, [characterData, setCharacterData, setPersonaRoster]);
+  }, [characterData, setCharacterData, setPersonaRoster, isReadOnly]);
 
   const updateCharacterHp = updateCharacterHealth;
 
+  const guardReadOnly = useCallback((fn) => (...args) => {
+    if (isReadOnly) return null;
+    return fn?.(...args);
+  }, [isReadOnly]);
+
   // Modular Death & Dying Actions
   const {
-    applyCharacterDamage,
-    stabilizeCharacter,
-    advanceCharacterDeathTurn,
-    revivifyCharacter
+    applyCharacterDamage: rawApplyCharacterDamage,
+    stabilizeCharacter: rawStabilizeCharacter,
+    advanceCharacterDeathTurn: rawAdvanceCharacterDeathTurn,
+    revivifyCharacter: rawRevivifyCharacter
   } = useFolioDeathDying({
     personaRoster: personaRoster || [],
     setPersonaRoster,
@@ -373,8 +385,14 @@ export const FolioVitalsSliceProvider = ({ children }) => {
     updateCharacterHealth
   });
 
+  const applyCharacterDamage = useMemo(() => guardReadOnly(rawApplyCharacterDamage), [guardReadOnly, rawApplyCharacterDamage]);
+  const stabilizeCharacter = useMemo(() => guardReadOnly(rawStabilizeCharacter), [guardReadOnly, rawStabilizeCharacter]);
+  const advanceCharacterDeathTurn = useMemo(() => guardReadOnly(rawAdvanceCharacterDeathTurn), [guardReadOnly, rawAdvanceCharacterDeathTurn]);
+  const revivifyCharacter = useMemo(() => guardReadOnly(rawRevivifyCharacter), [guardReadOnly, rawRevivifyCharacter]);
+
   // Experience and AP
   const awardExperience = useCallback(async (heroId, awardDetails = {}, maybeReason) => {
+    if (isReadOnly) return null;
     const targetId = heroId || characterData['character-doc-id'] || characterData.id || 'active';
     const matchesTarget = (c) => {
       if (!c || !targetId) return false;
@@ -415,16 +433,21 @@ export const FolioVitalsSliceProvider = ({ children }) => {
         const docRef = doc(db, `users/${user.uid}/personas`, matchedDocId);
         const snapshot = await getDoc(docRef);
         if (snapshot.exists()) {
-          await setDoc(docRef, { ...snapshot.data(), ...updatedData });
+          const packedPayload = packPersonaForCloud(
+            { ...snapshot.data(), ...updatedData },
+            { docId: matchedDocId, ownerUid: user.uid }
+          );
+          await setDoc(docRef, packedPayload);
         }
       } catch (err) {
         console.warn('Failed to sync award experience to Firestore:', err.message);
       }
     }
     return result;
-  }, [personaRoster, characterData, setPersonaRoster, setCharacterData]);
+  }, [personaRoster, characterData, setPersonaRoster, setCharacterData, isReadOnly]);
 
   const payExperienceDebt = useCallback(async (heroId, amount = 1) => {
+    if (isReadOnly) return null;
     const targetId = heroId || characterData['character-doc-id'] || characterData.id || 'active';
     const target = (personaRoster || []).find(c => c['character-doc-id'] === targetId || c.id === targetId) ||
       (characterData['character-doc-id'] === targetId || characterData.id === targetId ? characterData : null);
@@ -451,19 +474,23 @@ export const FolioVitalsSliceProvider = ({ children }) => {
         const docRef = doc(db, `users/${user.uid}/personas`, targetId);
         const snapshot = await getDoc(docRef);
         if (snapshot.exists()) {
-          await setDoc(docRef, { ...snapshot.data(), ...updatedData });
+          const packedPayload = packPersonaForCloud(
+            { ...snapshot.data(), ...updatedData },
+            { docId: targetId, ownerUid: user.uid }
+          );
+          await setDoc(docRef, packedPayload);
         }
       } catch (err) {
         console.warn('Failed to sync XP debt to Firestore:', err.message);
       }
     }
     return result;
-  }, [personaRoster, characterData, setPersonaRoster, setCharacterData]);
+  }, [personaRoster, characterData, setPersonaRoster, setCharacterData, isReadOnly]);
 
   // Rest and Recovery
   const {
-    takeCharacterRest,
-    resetDailyCharacterRests
+    takeCharacterRest: rawTakeCharacterRest,
+    resetDailyCharacterRests: rawResetDailyCharacterRests
   } = useFolioRestRecovery({
     personaRoster: personaRoster || [],
     setPersonaRoster,
@@ -471,18 +498,21 @@ export const FolioVitalsSliceProvider = ({ children }) => {
     setCharacterData
   });
 
+  const takeCharacterRest = useMemo(() => guardReadOnly(rawTakeCharacterRest), [guardReadOnly, rawTakeCharacterRest]);
+  const resetDailyCharacterRests = useMemo(() => guardReadOnly(rawResetDailyCharacterRests), [guardReadOnly, rawResetDailyCharacterRests]);
+
   // Karma & Plot Points
   const {
-    updateCharacterKarma,
-    awardCharacterKarma,
-    resetCharacterKarma,
-    awardPartyKarma,
-    awardPartyExperience,
-    spendKarma,
-    gainKarma,
-    resetKarmaToMax,
-    spendPlotPoint,
-    gainPlotPoint
+    updateCharacterKarma: rawUpdateCharacterKarma,
+    awardCharacterKarma: rawAwardCharacterKarma,
+    resetCharacterKarma: rawResetCharacterKarma,
+    awardPartyKarma: rawAwardPartyKarma,
+    awardPartyExperience: rawAwardPartyExperience,
+    spendKarma: rawSpendKarma,
+    gainKarma: rawGainKarma,
+    resetKarmaToMax: rawResetKarmaToMax,
+    spendPlotPoint: rawSpendPlotPoint,
+    gainPlotPoint: rawGainPlotPoint
   } = useFolioKarma({
     personaRoster: personaRoster || [],
     setPersonaRoster,
@@ -492,6 +522,17 @@ export const FolioVitalsSliceProvider = ({ children }) => {
     awardExperience,
     triggerSave
   });
+
+  const updateCharacterKarma = useMemo(() => guardReadOnly(rawUpdateCharacterKarma), [guardReadOnly, rawUpdateCharacterKarma]);
+  const awardCharacterKarma = useMemo(() => guardReadOnly(rawAwardCharacterKarma), [guardReadOnly, rawAwardCharacterKarma]);
+  const resetCharacterKarma = useMemo(() => guardReadOnly(rawResetCharacterKarma), [guardReadOnly, rawResetCharacterKarma]);
+  const awardPartyKarma = useMemo(() => guardReadOnly(rawAwardPartyKarma), [guardReadOnly, rawAwardPartyKarma]);
+  const awardPartyExperience = useMemo(() => guardReadOnly(rawAwardPartyExperience), [guardReadOnly, rawAwardPartyExperience]);
+  const spendKarma = useMemo(() => guardReadOnly(rawSpendKarma), [guardReadOnly, rawSpendKarma]);
+  const gainKarma = useMemo(() => guardReadOnly(rawGainKarma), [guardReadOnly, rawGainKarma]);
+  const resetKarmaToMax = useMemo(() => guardReadOnly(rawResetKarmaToMax), [guardReadOnly, rawResetKarmaToMax]);
+  const spendPlotPoint = useMemo(() => guardReadOnly(rawSpendPlotPoint), [guardReadOnly, rawSpendPlotPoint]);
+  const gainPlotPoint = useMemo(() => guardReadOnly(rawGainPlotPoint), [guardReadOnly, rawGainPlotPoint]);
 
   const value = useMemo(() => ({
     updateCharacterHealth,

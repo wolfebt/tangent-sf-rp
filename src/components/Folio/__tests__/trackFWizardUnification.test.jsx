@@ -31,7 +31,8 @@ vi.mock('../../../context/AuthContext', () => ({
   })
 }));
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => ({})
+  useDBM: () => ({}),
+  useDBMCatalog: () => ({})
 }));
 vi.mock('../../../context/CampaignContext', () => ({
   useCampaign: () => ({})

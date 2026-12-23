@@ -56,13 +56,15 @@ const CONTENT = {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         {[
           { step: '1. Concept & Identity', desc: 'Persona name, general archetype concept, personality style, and motivation.' },
-          { step: '2. Species Lineage', desc: 'Select biological species. Automatically applies inherent attribute modifiers and racial traits.' },
-          { step: '3. Origin & Faction', desc: 'Choose your home faction or syndicate, granting thematic starting skills.' },
-          { step: '4. Occupation & Career', desc: 'Select your persona role (Commando, Hacker, Psion, Medic, Tech-Priest, Smuggler).' },
-          { step: '5. Core Attributes', desc: 'Distribute points across STR, AGI, STA, INT, WIS, CHA with real-time CP budget deduction.' },
-          { step: '6. Technology Level (TL)', desc: 'Set starting gear tier from TL3 (Modern) to TL7 (High Cybernetic / Meta-Tech).' },
-          { step: '7. Skills & Features', desc: 'Allocate background proficiencies, special talents, and optional flaws for CP rebates.' },
-          { step: '8. Review & Finalize', desc: 'Inspect full persona folio preview and commit directly to your active roster.' },
+          { step: '2. Species', desc: 'Select biological species. Automatically applies inherent attribute modifiers and species traits.' },
+          { step: '3. Origin & Faction', desc: 'Choose your background origin and faction affiliation, granting thematic starting skills and traits.' },
+          { step: '4. Occupation', desc: 'Select your persona career and training package (Commando, Hacker, Psion, Medic, Smuggler, etc.).' },
+          { step: '5. Core Stats', desc: 'Distribute points across STR, AGI, STA, INT, WIS, CHA with real-time CP budget deduction.' },
+          { step: '6. Setting Tiers', desc: 'Set campaign Tech Level (TL 0–5) and Meta Level (ML 0–5) baselines for gear and metaphysics.' },
+          { step: '7. Traits & Features', desc: 'Allocate background traits, general features, and optional hindrances for CP rebates.' },
+          { step: '8. Skills', desc: 'Allocate background skill packages and point-buy proficiencies.' },
+          { step: '9. Property', desc: 'Equip starting weaponry, armoring, gear, mecha, and assets.' },
+          { step: '10. Review', desc: 'Inspect the full persona folio preview and commit directly to your active roster.' },
         ].map(s => (
           <div key={s.step} className="bg-slate-800/50 border border-slate-700/60 rounded-xl p-3">
             <div className="font-bold text-amber-300 font-mono uppercase mb-1">{s.step}</div>

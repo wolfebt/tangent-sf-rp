@@ -204,7 +204,6 @@ export default defineConfig(({ command, mode }) => {
             return 'folio-rules-modals';
           }
           if (cleanId.includes('src/components/Folio/modals/')) return 'folio-modals';
-          if (cleanId.includes('src/components/Folio/tabs/')) return 'folio-tabs';
         }
       }
     }

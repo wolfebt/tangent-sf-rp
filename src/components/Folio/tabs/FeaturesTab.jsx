@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useFolioInventory } from '../../../context/folio/FolioInventoryContext';
 import { useAuth } from '../../../context/AuthContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { useDice } from '../../../context/DiceContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { AudioService } from '../../../services/audioService';
@@ -257,7 +257,7 @@ export const FeaturesTab = ({
   const { characterData, updateField } = useFolioIdentity();
   const { handleAddItem, handleUpdateItem, handleDeleteItem } = useFolioInventory();
   const { isAdmin } = useAuth() || {};
-  const { dbData } = useDBM() || {};
+  const { dbData } = useDBMCatalog() || {};
   const { openDiceRoller } = useDice();
   
   const handleOpenFeatureDataset = useCallback((feat, itemIndex = null) => {

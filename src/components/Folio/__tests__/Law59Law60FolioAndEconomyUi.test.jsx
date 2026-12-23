@@ -1,10 +1,10 @@
 /**
  * @file Law59Law60FolioAndEconomyUi.test.jsx
  * @description Vitest regression suite covering recent LAW-44, LAW-59, and LAW-60 UI & sheet revisions:
- *   1. PassivePerceptionRadarModal: LAW-44 Meta Sense = 10 + WIS + Attune (strictly excluding INT).
- *   2. CostEconomyWidget: Canonical Ꞓ Credits symbol (never legacy Cr) and CP/BP dual sync.
- *   3. PrintFolio: LAW-44 Meta Perception printed as WIS + Attune (excluding INT).
- *   4. CompanionsTab: LAW-59 Companion Capacity scaling = 40 CP * Stage.
+ *   1. CostEconomyWidget: Canonical Ꞓ Credits symbol (never legacy Cr) and CP/BP dual sync.
+ *   2. PrintFolio: LAW-44 Meta Perception printed as WIS + Attune (excluding INT).
+ *   3. CompanionsTab: LAW-59 Companion Capacity scaling = 40 CP * Stage.
+ *   (PassivePerceptionRadarModal test removed after dead component pruning in Batch C1.)
  */
 
 import React from 'react';
@@ -49,6 +49,11 @@ vi.mock('../../../context/ConfirmContext', () => ({
   useConfirm: () => vi.fn(async () => true)
 }));
 
+vi.mock('../../../context/DBMContext', () => ({
+  useDBM: () => ({ dbData: {} }),
+  useDBMCatalog: () => ({ dbData: {} })
+}));
+
 vi.mock('../../../services/audioService', () => ({
   AudioService: {
     playTerminalBeep: vi.fn(),
@@ -56,7 +61,6 @@ vi.mock('../../../services/audioService', () => ({
   }
 }));
 
-import PassivePerceptionRadarModal from '../../RulesAssistant/PassivePerceptionRadarModal.jsx';
 import { CostEconomyWidget } from '../../DBM/widgets/CostEconomyWidget.jsx';
 import PrintFolio from '../print/PrintFolio.jsx';
 import { CompanionsTab } from '../tabs/CompanionsTab.jsx';
@@ -72,62 +76,6 @@ describe('LAW-44 / LAW-59 / LAW-60 Folio, Radar & Economy UI Revisions', () => {
 
   afterEach(() => {
     cleanup();
-  });
-
-  it('1. PassivePerceptionRadarModal enforces LAW-44 Meta Sense (10 + WIS + Attune, excluding INT) and hazard evaluation', () => {
-    hoisted.folioState.personaRoster = [
-      {
-        id: 'op-1',
-        'char-name': 'Kaelen Voss',
-        species: 'Human',
-        'attr-wisdom-total': 3,
-        'attr-intellect-total': 5,
-        'skill-mental-alertness-rank': 4,
-        'skill-meta-attune-rank': 2,
-        'skill-mental-technology-rank': 3,
-        'skill-social-insight-rank': 1
-      }
-    ];
-
-    const onBroadcastToChat = vi.fn();
-    render(
-      <PassivePerceptionRadarModal
-        isOpen={true}
-        onClose={vi.fn()}
-        onBroadcastToChat={onBroadcastToChat}
-      />
-    );
-
-    // Physical Alertness = 10 + WIS(3) + INT(5) + Alert(4) = 22
-    const alertnessLabel = screen.getByText('Alertness');
-    expect(alertnessLabel.nextElementSibling).toHaveTextContent('22');
-
-    // Meta Sense (LAW-44) = 10 + WIS(3) + Attune(2) = 15 (INT +5 excluded!)
-    const metaLabel = screen.getByText('Meta Sense');
-    expect(metaLabel.nextElementSibling).toHaveTextContent('15');
-    expect(metaLabel.nextElementSibling).not.toHaveTextContent('20');
-
-    // Tech Scan = 10 + WIS(3) + INT(5) + Tech(3) = 21
-    const techLabel = screen.getByText('Tech Scan');
-    expect(techLabel.nextElementSibling).toHaveTextContent('21');
-
-    // Social Insight = 10 + WIS(3) + INT(5) + Insight(1) = 19
-    const insightLabel = screen.getByText('Insight');
-    expect(insightLabel.nextElementSibling).toHaveTextContent('19');
-
-    // Default testDC is 15 -> Detected (+7 margin for trap/physical Alertness 22)
-    expect(screen.getByText('Detected (+7)')).toBeInTheDocument();
-
-    // Switch hazard selector to tech_signal -> Tech Scan (21) - 15 = +6 margin
-    const hazardSelect = screen.getByRole('combobox');
-    fireEvent.change(hazardSelect, { target: { value: 'tech_signal' } });
-    expect(screen.getByText('Detected (+6)')).toBeInTheDocument();
-
-    // Broadcast detection whispers secret detail
-    fireEvent.click(screen.getByTitle('Whisper secret detail to CommLink chat'));
-    expect(onBroadcastToChat).toHaveBeenCalledTimes(1);
-    expect(onBroadcastToChat.mock.calls[0][0]).toContain('Kaelen Voss');
-    expect(onBroadcastToChat.mock.calls[0][0]).toContain('Score 21');
   });
 
   it('2. CostEconomyWidget displays canonical Credits symbol (Ꞓ) instead of Cr and syncs CP/BP', () => {

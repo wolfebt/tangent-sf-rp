@@ -13,13 +13,21 @@ import {
 } from '../FolioIdentityContext';
 import { FolioProvider, useFolio } from '../../FolioContext';
 
+const hoisted = vi.hoisted(() => ({
+  authUser: null
+}));
+
 vi.mock('firebase/auth', () => ({
   onAuthStateChanged: vi.fn(() => () => {})
 }));
 
 vi.mock('../../../firebase', () => ({
   db: null,
-  auth: { currentUser: null },
+  auth: {
+    get currentUser() {
+      return hoisted.authUser;
+    }
+  },
   isFirestoreQuotaExhausted: () => false,
   handleFirestoreQuotaError: () => false
 }));
@@ -56,6 +64,7 @@ describe('FolioSyncStatusContext isolation & updateRosterPersonaFields', () => {
   beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();
+    hoisted.authUser = null;
   });
 
   it('updates sync status readers without re-rendering FolioIdentity or useFolio facade consumers', () => {
@@ -127,6 +136,7 @@ describe('FolioSyncStatusContext isolation & updateRosterPersonaFields', () => {
   });
 
   it('updateRosterPersonaFields updates matching personaRoster entry and active characterData', () => {
+    hoisted.authUser = { uid: 'user_sync_test', displayName: 'SyncOperator' };
     const activeChar = {
       'character-doc-id': 'p_alpha',
       'char-name': 'Vesper',

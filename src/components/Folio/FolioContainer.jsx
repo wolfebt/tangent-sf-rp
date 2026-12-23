@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog } from '../../context/DBMContext';
 import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useFolioStats } from '../../context/folio/FolioStatsContext';
 import { useFolioInventory } from '../../context/folio/FolioInventoryContext';
@@ -13,7 +13,6 @@ import { Toast } from '../UI/Toast';
 import { useToast, showToast } from '../../context/ToastContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { FolioSidebar } from './FolioSidebar';
-import MediaTab from './tabs/MediaTab';
 import AddSkillModal from './modals/AddSkillModal';
 import ConfirmationModal from './modals/ConfirmationModal';
 import { attachCreatorTag } from '../../utils/creatorUtils';
@@ -38,6 +37,7 @@ const CombatTab = lazyWithRetry(() => import('./tabs/CombatTab'));
 const CompanionsTab = lazyWithRetry(() => import('./tabs/CompanionsTab'));
 const PropertyTab = lazyWithRetry(() => import('./tabs/PropertyTab'));
 const NarrativeTab = lazyWithRetry(() => import('./tabs/NarrativeTab'));
+const MediaTab = lazyWithRetry(() => import('./tabs/MediaTab'));
 const OtherTab = lazyWithRetry(() => import('./tabs/OtherTab'));
 const TacticalPlayView = lazyWithRetry(() => import('./views/TacticalPlayView'));
 const CustomSelectorModal = lazyWithRetry(() => import('./modals/CustomSelectorModal'));
@@ -48,9 +48,7 @@ const PullFromMcmModal = lazyWithRetry(() => import('./modals/PullFromMcmModal')
 const PrintFolio = lazyWithRetry(() => import('./print/PrintFolio'));
 const EconomyModal = lazyWithRetry(() => import('./modals/EconomyModal'));
 const RosterModal = lazyWithRetry(() => import('./modals/RosterModal'));
-const BastionDrawer = lazyWithRetry(() => import('./BastionDrawer'));
 const FolioGuideModal = lazyWithRetry(() => import('./FolioGuideModal'));
-const UserSettingsModal = lazyWithRetry(() => import('../UserSettingsModal'));
 const TrackedModificationsModal = lazyWithRetry(() => import('./modals/TrackedModificationsModal'));
 const PreviewModal = lazyWithRetry(() => import('./modals/PreviewModal'));
 
@@ -58,11 +56,10 @@ const FolioContainer = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { currentUser, userHandle, confirmLogout, loginWithGoogle } = useAuth();
-  const { dbData } = useDBM() || {};
+  const { dbData } = useDBMCatalog() || {};
   const confirm = useConfirm();
   const { openDiceRoller, isDiceOpen, closeDiceRoller } = useDice();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   // Modal States
   const [isEconomyOpen, setIsEconomyOpen] = useState(false);
@@ -76,8 +73,6 @@ const FolioContainer = () => {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const [isBastionOpen, setIsBastionOpen] = useState(false);
-  const [isFileMenuOpen, setIsFileMenuOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [isGuidedCreatorOpen, setIsGuidedCreatorOpen] = useState(false);
   const [isPullFromMcmOpen, setIsPullFromMcmOpen] = useState(false);
@@ -89,6 +84,7 @@ const FolioContainer = () => {
   const lastObservedSearchRef = useRef(null);
   const pendingNavSearchRef = useRef(null);
   const lastLoadedShareRef = useRef(null);
+  const hasTriggeredPublicLoadRef = useRef(false);
 
   const {
     activeTab: rawActiveTab,
@@ -162,9 +158,34 @@ const FolioContainer = () => {
     isReadOnly: vitalsIsReadOnly
   } = useFolioVitals() || {};
 
-  const isReadOnly = Boolean(identityIsReadOnly ?? vitalsIsReadOnly);
+  const isReadOnly = Boolean(identityIsReadOnly ?? vitalsIsReadOnly ?? !currentUser);
+  const isGuest = !currentUser;
 
   const activeTab = (typeof rawActiveTab === 'string' && rawActiveTab) ? rawActiveTab : 'identity';
+
+  // Ensure guests land on Public Gallery unless inspecting an explicit public share link
+  useEffect(() => {
+    if (!currentUser && activeTab !== 'catalog') {
+      const params = new URLSearchParams(location.search);
+      const hasShareParams = Boolean(params.get('user') && params.get('id'));
+      if (!hasShareParams && !characterData?.isPublic) {
+        setActiveTab?.('catalog');
+      }
+    }
+  }, [currentUser, activeTab, location.search, characterData?.isPublic, setActiveTab]);
+
+  // Lazily fetch Public Gallery personas when Folio catalog/roster opens or a guest arrives
+  useEffect(() => {
+    if (
+      (activeTab === 'catalog' || isRosterOpen || !currentUser) &&
+      (!publicCatalog || publicCatalog.length === 0) &&
+      !hasTriggeredPublicLoadRef.current &&
+      typeof loadPublicPersonas === 'function'
+    ) {
+      hasTriggeredPublicLoadRef.current = true;
+      loadPublicPersonas();
+    }
+  }, [activeTab, isRosterOpen, currentUser, publicCatalog, loadPublicPersonas]);
 
   const [isTrackedModsOpen, setIsTrackedModsOpen] = useState(false);
   const [isPrintRequested, setIsPrintRequested] = useState(false);
@@ -476,16 +497,18 @@ const FolioContainer = () => {
   }, [characterData, deleteRosterCharacter, handleReturnToCatalog]);
 
   const handleOpenAddSkillModal = useCallback((mode = 'skill', skillsList = []) => {
+    if (!currentUser || isReadOnly) return;
     setAddSkillModalMode(mode);
     setAvailableSkillsForModal(skillsList);
     setIsAddSkillOpen(true);
-  }, []);
+  }, [currentUser, isReadOnly]);
 
   // Open Asset Modal helper
   const handleOpenAssetModal = useCallback((key, title, mode = 'create', itemIndex = null, initialData = null) => {
+    if (!currentUser || isReadOnly) return;
     setAssetModalConfig({ key, title, mode, itemIndex, initialData });
     setIsAssetModalOpen(true);
-  }, []);
+  }, [currentUser, isReadOnly]);
 
   // Handle Save / Select from Asset Modal
   const handleSaveAssetItem = useCallback((key, data, index = null) => {
@@ -801,9 +824,10 @@ const FolioContainer = () => {
 
   // Open Selector Modal helper
   const handleOpenSelectorModal = useCallback((key, title, browsePath, filterCategory = null, filterCategoryExclude = null) => {
+    if (!currentUser || isReadOnly) return;
     setSelectorConfig({ key, title, browsePath, filterCategory, filterCategoryExclude });
     setIsSelectorOpen(true);
-  }, []);
+  }, [currentUser, isReadOnly]);
 
   const handleSelectItem = useCallback((key, value) => {
     if (key.startsWith('char-')) {
@@ -918,20 +942,6 @@ const FolioContainer = () => {
     }
   }, [clonePublicPersona, handleSelectTab]);
 
-  const handleCloudLoadPrompt = async () => {
-    const res = await confirm({
-      title: 'Load Persona from Cloud',
-      message: 'Enter Persona Document ID to load from Terran Net cloud vault:',
-      inputLabel: 'Persona Document ID',
-      inputValue: characterData['character-doc-id'] || '',
-      confirmLabel: 'Load Persona'
-    });
-    const docId = typeof res === 'object' ? res?.value : (typeof res === 'string' ? res : '');
-    if (docId && docId.trim()) {
-      handleLoadCloud(docId.trim());
-    }
-  };
-
   // Wire Top-level GlobalHUD header custom events to Folio modal state
   useEffect(() => {
     const handleOpenEconomy = () => setIsEconomyOpen(true);
@@ -941,15 +951,36 @@ const FolioContainer = () => {
     };
     const handleOpenRoster = () => setIsRosterOpen(true);
     const handleOpenGuide = () => setIsGuideOpen(true);
-    const handleOpenNewChar = () => setIsConfirmOpen(true);
-    const handleOpenGuidedCreator = () => setIsGuidedCreatorOpen(true);
-    const handleOpenPullFromMcm = () => setIsPullFromMcmOpen(true);
-    const handleOpenDeleteChar = () => setIsDeleteConfirmOpen(true);
-    const handleOpenClearChar = () => setIsConfirmOpen(true);
+    const handleOpenNewChar = () => {
+      if (!currentUser || isReadOnly) return;
+      setIsConfirmOpen(true);
+    };
+    const handleOpenGuidedCreator = () => {
+      if (!currentUser || isReadOnly) return;
+      setIsGuidedCreatorOpen(true);
+    };
+    const handleOpenPullFromMcm = () => {
+      if (!currentUser || isReadOnly) return;
+      setIsPullFromMcmOpen(true);
+    };
+    const handleOpenDeleteChar = () => {
+      if (!currentUser || isReadOnly) return;
+      setIsDeleteConfirmOpen(true);
+    };
+    const handleOpenClearChar = () => {
+      if (!currentUser || isReadOnly) return;
+      setIsConfirmOpen(true);
+    };
     const handleOpenPreview = () => setIsPreviewOpen(true);
-    const handleTriggerLoadLocal = () => fileInputRef.current?.click();
+    const handleTriggerLoadLocal = () => {
+      if (!currentUser || isReadOnly) return;
+      fileInputRef.current?.click();
+    };
 
-    const handleTriggerSave = () => handleManualSave();
+    const handleTriggerSave = () => {
+      if (!currentUser || isReadOnly) return;
+      handleManualSave();
+    };
 
     const handleExportCanonicalSchema = () => {
       try {
@@ -978,6 +1009,7 @@ const FolioContainer = () => {
     };
 
     const handleOpenAssetEvent = (e) => {
+      if (!currentUser || isReadOnly) return;
       const { key = 'skills', title = 'Asset Matrix', mode = 'edit', itemIndex = null, initialData = null } = e.detail || {};
       setIsSelectorOpen(false);
       handleOpenAssetModal(key, title, mode, itemIndex, initialData);
@@ -1030,7 +1062,7 @@ const FolioContainer = () => {
       window.removeEventListener('open-folio-asset', handleOpenAssetEvent);
       window.removeEventListener('navigate-folio-tab', handleNavigateFolioTab);
     };
-  }, [handleManualSave, handleOpenAssetModal, handleReturnToCatalog, handleSelectTab, characterData, derivedStats, economyBreakdown, computedModifiers]);
+  }, [currentUser, isReadOnly, handleManualSave, handleOpenAssetModal, handleReturnToCatalog, handleSelectTab, characterData, derivedStats, economyBreakdown, computedModifiers]);
 
   const handleSwitchToBuilder = useCallback(() => {
     setViewMode('builder');
@@ -1057,8 +1089,9 @@ const FolioContainer = () => {
   }, [handleSelectTab]);
 
   const handleOpenMetaphysicsModalCb = useCallback(() => {
+    if (!currentUser || isReadOnly) return;
     setIsMetaphysicsOpen(true);
-  }, []);
+  }, [currentUser, isReadOnly]);
 
   const handleNavigateTabCb = useCallback((tabId) => {
     handleSelectTab(tabId);
@@ -1139,27 +1172,42 @@ const FolioContainer = () => {
             onSave={handleManualSave}
             onClose={() => setIsSidebarOpen(false)}
             isMobileOpen={isSidebarOpen}
+            isReadOnly={isReadOnly}
           />
         )}
 
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col h-full overflow-hidden bg-transparent min-w-0">
-          {/* Public Read-Only Banner */}
-        {isReadOnly && (
+        {/* Public Read-Only Banner */}
+        {isReadOnly && activeTab !== 'catalog' && (
           <div className="bg-amber-950/90 border-b border-amber-500/50 px-4 py-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-amber-200 shrink-0 shadow-lg">
             <div className="flex items-center gap-2">
               <span className="text-base animate-pulse">🌐</span>
               <span>
-                <strong>PUBLIC READ-ONLY VIEW:</strong> Persona Folio by <strong className="text-amber-400">{characterData.authorHandle || characterData['char-name'] || 'Community Creator'}</strong>.
+                <strong>PUBLIC READ-ONLY VIEW:</strong>{' '}
+                {isGuest
+                  ? `Viewing public persona by ${characterData.authorHandle || characterData['char-name'] || 'Community Creator'}. Guests may only view public personas.`
+                  : <>Persona Folio by <strong className="text-amber-400">{characterData.authorHandle || characterData['char-name'] || 'Community Creator'}</strong>.</>}
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={() => clonePublicPersona()}
-                className="px-3 py-1 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded uppercase shadow text-[11px] transition-colors flex items-center gap-1"
-              >
-                <span>➕</span> Clone to My Roster
-              </button>
+              {isGuest ? (
+                <button
+                  type="button"
+                  onClick={() => loginWithGoogle?.()}
+                  className="px-3 py-1 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded uppercase shadow text-[11px] transition-colors cursor-pointer"
+                >
+                  Sign In to Create / Clone
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => clonePublicPersona()}
+                  className="px-3 py-1 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded uppercase shadow text-[11px] transition-colors flex items-center gap-1 cursor-pointer"
+                >
+                  <span>➕</span> Clone to My Roster
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -1238,6 +1286,8 @@ const FolioContainer = () => {
               publicCatalog={publicCatalog}
               onSelectPublicPersona={handleInspectPublicPersona}
               onClonePublicPersona={handleClonePublicPersonaFromCatalog}
+              isGuest={isGuest}
+              onSignIn={loginWithGoogle}
             />
           ) : (
             <React.Suspense
@@ -1441,6 +1491,8 @@ const FolioContainer = () => {
               handleClonePublicPersonaFromCatalog(ownerUid, docId);
               setIsRosterOpen(false);
             }}
+            isGuest={isGuest}
+            onSignIn={loginWithGoogle}
           />
         )}
         {isPullFromMcmOpen && (
@@ -1476,12 +1528,6 @@ const FolioContainer = () => {
               }
               handleSelectTab('identity', createdDocId);
             }}
-          />
-        )}
-        {isSettingsOpen && (
-          <UserSettingsModal
-            isOpen={isSettingsOpen}
-            onClose={() => setIsSettingsOpen(false)}
           />
         )}
         {isMetaphysicsOpen && (

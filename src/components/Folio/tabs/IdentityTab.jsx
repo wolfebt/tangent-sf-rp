@@ -5,7 +5,7 @@ import Folio3dPreviewCard from '../Folio3dPreviewCard';
 import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useFolioStats } from '../../../context/folio/FolioStatsContext';
 import { useAuth } from '../../../context/AuthContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { showConfirm } from '../../../context/ConfirmContext';
 import { extractCreatorInfo } from '../../../utils/creatorUtils';
 import { db } from '../../../firebase';
@@ -122,7 +122,7 @@ const IdentityTab = ({ onOpenSelectorModal, onOpenAssetModal, onReturnToCatalog 
     if (setActiveTab) setActiveTab('catalog');
   };
 
-  const dbm = useDBM();
+  const dbm = useDBMCatalog();
   const dbData = dbm?.dbData;
   const isSheetLocked = Boolean(isLocked && !isPlayerOverride);
 

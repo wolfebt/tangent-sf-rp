@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useFolioInventory } from '../../../context/folio/FolioInventoryContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { useConfirm } from '../../../context/ConfirmContext';
 import { AudioService } from '../../../services/audioService';
 import {
@@ -83,7 +83,7 @@ export const CompanionsTab = () => {
     handleToggleDeployCompanion,
     handleAddItem
   } = useFolioInventory();
-  const { dbData = {} } = useDBM() || {};
+  const { dbData = {} } = useDBMCatalog() || {};
   const confirm = useConfirm();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
