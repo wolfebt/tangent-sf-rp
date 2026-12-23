@@ -2,7 +2,7 @@ import React, { startTransition } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { GuidanceRail } from '../UI/GuidanceRail';
 import { WelcomeBriefing } from '../Hub/WelcomeBriefing';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { loadCompendiumCatalog } from '../../context/DBMContext';
 import { useGroup } from '../../context/GroupContext';
 import { useChat } from '../../context/ChatContext';
@@ -27,7 +27,7 @@ export const GlobalSideRail = () => {
   const location = useLocation();
 
   // Telemetry Contexts
-  const folio = useFolio() || {};
+  const folio = useFolioIdentity() || {};
   const { groups = [], pendingInvites = [] } = useGroup() || {};
   const { 
     totalUnreadCount = 0, 

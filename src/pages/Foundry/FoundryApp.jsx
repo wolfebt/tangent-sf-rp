@@ -1,6 +1,5 @@
 import React, { Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import AppShell from '../../components/Layout/AppShell';
 import { useCampaign } from '../../context/CampaignContext';
 import SyncConflictModal from '../../components/StoryFoundry/SyncConflictModal';
 import CommandPaletteModal from './StoryModule/CommandPaletteModal';
@@ -87,7 +86,8 @@ const FoundryAppInner = () => {
   
   return (
     <>
-      <AppShell>
+      <div className="flex flex-col h-full w-full tangent-grid-bg text-slate-100 overflow-hidden font-sans relative">
+        <div className="flex-1 overflow-hidden relative h-full w-full">
         <ErrorBoundary>
           <Suspense
             fallback={
@@ -137,7 +137,8 @@ const FoundryAppInner = () => {
             </Routes>
           </Suspense>
         </ErrorBoundary>
-      </AppShell>
+        </div>
+      </div>
       <SyncConflictModal
         isOpen={!!syncConflict}
         conflictData={syncConflict}

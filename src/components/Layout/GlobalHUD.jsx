@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, Suspense } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { 
   Compass, 
@@ -29,7 +29,6 @@ import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useFolioStats } from '../../context/folio/FolioStatsContext';
 import { useFolioVitals } from '../../context/folio/FolioVitalsContext';
 import { useFolioSyncStatus } from '../../context/folio/FolioSyncStatusContext';
-import { useStory } from '../../context/CampaignContext';
 import { useGroup } from '../../context/GroupContext';
 import { useDice } from '../../context/DiceContext';
 import { useAudio } from '../../context/AudioContext';
@@ -37,12 +36,14 @@ import { useToast } from '../../context/ToastContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { AudioService } from '../../services/audioService';
 import { getEffectiveUserHandle } from '../../utils/personaValidationUtils';
-import { UserSettingsModal } from '../UserSettingsModal';
-import { ComprehensiveUserGuideModal } from '../UI/ComprehensiveUserGuideModal';
-import { GameGroupModal } from '../Squads/SquadModal';
+import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import { TwoD10Icon } from '../UI/TwoD10Icon';
 import { BastionStarburstIcon } from '../UI/BastionStarburstIcon';
 import { FolioFilesMenu } from '../Folio/FolioFilesMenu';
+
+const UserSettingsModal = lazyWithRetry(() => import('../UserSettingsModal').then(m => ({ default: m.UserSettingsModal || m.default })));
+const ComprehensiveUserGuideModal = lazyWithRetry(() => import('../UI/ComprehensiveUserGuideModal').then(m => ({ default: m.ComprehensiveUserGuideModal || m.default })));
+const GameGroupModal = lazyWithRetry(() => import('../Squads/SquadModal').then(m => ({ default: m.GameGroupModal || m.SquadModal || m.default })));
 
 const formatSavedTime = (val) => {
   if (!val) return '';
@@ -150,7 +151,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
     } else if (toggleDiceRoller) {
       toggleDiceRoller();
     } else {
-      window.dispatchEvent(new CustomEvent('toggle-dice-roller'));
+      window.dispatchEvent(new CustomEvent('toggle-dice-dock'));
     }
   };
 
@@ -261,7 +262,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
       } else if (key === 'x' || code === 'KeyX') {
         e.preventDefault();
         AudioService.playTerminalBeep(1150, 0.02);
-        navigate('/codex');
+        navigate('/dbm');
       } else if (key === 'a' || code === 'KeyA') {
         e.preventDefault();
         AudioService.playTerminalBeep(1150, 0.02);
@@ -916,28 +917,40 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
       )}
 
       {/* Global Settings Modal */}
-      <UserSettingsModal
-        isOpen={isSettingsOpen}
-        initialTab={settingsInitialTab}
-        onClose={() => {
-          setIsSettingsOpen(false);
-          setSettingsInitialTab('identity');
-        }}
-      />
+      {isSettingsOpen && (
+        <Suspense fallback={null}>
+          <UserSettingsModal
+            isOpen={isSettingsOpen}
+            initialTab={settingsInitialTab}
+            onClose={() => {
+              setIsSettingsOpen(false);
+              setSettingsInitialTab('identity');
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Comprehensive System User Guide Modal */}
-      <ComprehensiveUserGuideModal
-        isOpen={isGuideOpen}
-        onClose={() => setIsGuideOpen(false)}
-        initialTab={guideInitialTab}
-      />
+      {isGuideOpen && (
+        <Suspense fallback={null}>
+          <ComprehensiveUserGuideModal
+            isOpen={isGuideOpen}
+            onClose={() => setIsGuideOpen(false)}
+            initialTab={guideInitialTab}
+          />
+        </Suspense>
+      )}
 
       {/* Global Team Management Modal */}
-      <GameGroupModal
-        isOpen={isTeamModalOpen}
-        onClose={() => setIsTeamModalOpen(false)}
-        initialTab="roster"
-      />
+      {isTeamModalOpen && (
+        <Suspense fallback={null}>
+          <GameGroupModal
+            isOpen={isTeamModalOpen}
+            onClose={() => setIsTeamModalOpen(false)}
+            initialTab="roster"
+          />
+        </Suspense>
+      )}
 
       <input
         type="file"

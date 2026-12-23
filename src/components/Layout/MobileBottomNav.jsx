@@ -9,12 +9,9 @@ import {
   BookOpen
 } from 'lucide-react';
 import { TwoD10Icon } from '../UI/TwoD10Icon';
-import { useFolio } from '../../context/FolioContext';
-import { useStory } from '../../context/CampaignContext';
-import { useGroup } from '../../context/GroupContext';
 import { useChat } from '../../context/ChatContext';
 import { useDice } from '../../context/DiceContext';
-import { useDBM, loadCompendiumCatalog } from '../../context/DBMContext';
+import { loadCompendiumCatalog } from '../../context/DBMContext';
 import { AudioService } from '../../services/audioService';
 
 const NAV_ITEMS = [
@@ -47,15 +44,11 @@ export const MobileBottomNav = () => {
   const navigate = useNavigate();
 
   // Telemetry contexts for real-time badges & actions (must be called unconditionally before early return)
-  const { personaRoster = [], roster = [] } = useFolio() || {};
-  const { universeState, mapsCatalog } = useStory() || {};
-  const { 
-    totalUnreadCount = 0, 
-    hasNewOperatorLogins = false, 
-    newOperatorLogins = [], 
-    clearNewOperatorLogins 
+  const {
+    totalUnreadCount = 0,
+    hasNewOperatorLogins = false,
+    clearNewOperatorLogins
   } = useChat() || {};
-  const { groups = [], pendingInvites = [] } = useGroup() || {};
   const { isDiceOpen, toggleDiceRoller } = useDice() || {};
 
   // Hide on spectator / projector routes
@@ -79,8 +72,6 @@ export const MobileBottomNav = () => {
 
   const activeId = getActiveId();
 
-  const getBadge = () => null;
-
   return (
     <nav
       aria-label="Mobile Navigation"
@@ -90,7 +81,6 @@ export const MobileBottomNav = () => {
         const isDice = item.id === 'dice';
         const isDiceActive = isDice && !!isDiceOpen;
         const isActive = isDice ? isDiceActive : activeId === item.id;
-        const badge = getBadge(item.id);
         const Icon = item.icon;
         const activeStyle = COLOR_ACTIVE[item.color] || COLOR_ACTIVE.cyan;
         const isNetworkItem = item.id === 'network';

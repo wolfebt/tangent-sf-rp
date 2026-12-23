@@ -142,9 +142,10 @@ if (typeof window !== 'undefined' && !isLocalhost && firebaseConfig.measurementI
 export const loginWithGoogle = async () => {
   const provider = new GoogleAuthProvider();
   try {
-    await signInWithPopup(auth, provider);
+    return await signInWithPopup(auth, provider);
   } catch (error) {
     console.error("Error signing in with Google", error);
+    throw error;
   }
 };
 
@@ -152,7 +153,18 @@ export const logout = async () => {
   try {
     setInMemoryFirebaseIdToken('');
     if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem('firebaseIdToken');
+      [
+        'firebaseIdToken',
+        'userHandle',
+        'handleSet',
+        'emailOptIn',
+        'userContactInfo',
+        'aiPlatform',
+        'customEndpoint',
+        'omnicortex_admin_override'
+      ].forEach((key) => {
+        localStorage.removeItem(key);
+      });
     }
     await signOut(auth);
   } catch (error) {

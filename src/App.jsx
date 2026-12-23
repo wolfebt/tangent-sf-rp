@@ -7,20 +7,38 @@ import { SquadProvider, GroupProvider } from './context/SquadContext';
 import { ChatProvider } from './context/ChatContext';
 import { VoiceChatProvider } from './context/VoiceChatContext';
 import { VoiceCommsBar } from './components/Chat/VoiceCommsBar';
-import { DiceProvider } from './context/DiceContext';
+import { DiceProvider, useDice } from './context/DiceContext';
 import { ContextMenuProvider } from './context/ContextMenuContext';
 import { BastionProvider } from './context/BastionContext';
 import { GlobalHUD } from './components/Layout/GlobalHUD';
 import { GlobalSideRail } from './components/Layout/GlobalSideRail';
 import { MobileBottomNav } from './components/Layout/MobileBottomNav';
-import { DiceRollerDock } from './components/UI/DiceRollerDock';
-import { CommLinkDock } from './components/UI/CommLinkDock';
 import { ErrorBoundary } from './components/UI/ErrorBoundary';
 import { RingedPlanetLogo } from './components/UI/RingedPlanetLogo';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { routeLoaders } from './utils/routeLoaders';
 
 const BastionDrawer = lazyWithRetry(() => import('./components/Folio/BastionDrawer'));
+const DiceRollerDock = lazyWithRetry(() => import('./components/UI/DiceRollerDock').then(m => ({ default: m.DiceRollerDock || m.default })));
+const CommLinkDock = lazyWithRetry(() => import('./components/UI/CommLinkDock').then(m => ({ default: m.CommLinkDock || m.default })));
+
+const LazyDiceRollerDockHost = () => {
+  const { isDiceOpen } = useDice() || {};
+  const [hasOpened, setHasOpened] = useState(false);
+
+  useEffect(() => {
+    if (isDiceOpen && !hasOpened) {
+      setHasOpened(true);
+    }
+  }, [isDiceOpen, hasOpened]);
+
+  if (!isDiceOpen && !hasOpened) return null;
+  return (
+    <Suspense fallback={null}>
+      <DiceRollerDock />
+    </Suspense>
+  );
+};
 
 // Lazy Loaded Top-Level Routes for Optimal Bundle Performance (Resilient to Deployment Chunk Changes)
 const Dashboard = lazyWithRetry(routeLoaders.home);
@@ -240,7 +258,7 @@ export function App() {
                       <MobileBottomNav />
 
                       {/* Persistent Overlay Docks & Command Palette */}
-                      <DiceRollerDock />
+                      <LazyDiceRollerDockHost />
 
                       {isBastionOpen && (
                         <Suspense fallback={null}>
@@ -251,10 +269,14 @@ export function App() {
                         </Suspense>
                       )}
 
-                      <CommLinkDock
-                        isOpen={isCommsDockOpen}
-                        onClose={() => setIsCommsDockOpen(false)}
-                      />
+                      {isCommsDockOpen && (
+                        <Suspense fallback={null}>
+                          <CommLinkDock
+                            isOpen={isCommsDockOpen}
+                            onClose={() => setIsCommsDockOpen(false)}
+                          />
+                        </Suspense>
+                      )}
                     </div>
                   </ContextMenuProvider>
                   </BastionProvider>

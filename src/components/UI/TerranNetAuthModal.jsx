@@ -20,7 +20,10 @@ export const TerranNetAuthModal = ({ isOpen, onClose }) => {
       if (onClose) onClose();
     } catch (err) {
       console.error('Terran Data Net Authentication Failed:', err);
-      setErrorMessage(err?.message || 'Authentication uplink interrupted. Please verify connection.');
+      const msg = err?.code === 'auth/popup-closed-by-user'
+        ? 'Sign-in popup was closed before completing authentication.'
+        : (err?.message || 'Authentication uplink interrupted. Please verify connection.');
+      setErrorMessage(msg);
       AudioService.playTerminalBeep(450, 0.1);
     } finally {
       setIsAuthenticating(false);

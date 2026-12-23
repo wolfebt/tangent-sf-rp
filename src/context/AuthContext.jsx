@@ -183,9 +183,22 @@ export const AuthProvider = ({ children }) => {
       } else {
         setCustomClaims({});
         setHasAdminClaim(false);
+        setUserHandle('');
+        setEmailOptIn(null);
+        setIsHandleModalOpen(false);
+        setAdminOverride(false);
         setInMemoryFirebaseIdToken('');
         try {
-          localStorage.removeItem('firebaseIdToken');
+          [
+            'firebaseIdToken',
+            'userHandle',
+            'handleSet',
+            'emailOptIn',
+            'userContactInfo',
+            'aiPlatform',
+            'customEndpoint',
+            'omnicortex_admin_override'
+          ].forEach((key) => localStorage.removeItem(key));
         } catch {}
       }
       setLoading(false);
