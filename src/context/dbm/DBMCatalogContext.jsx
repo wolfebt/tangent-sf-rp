@@ -5,7 +5,14 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { categoryConfig } from '../../components/DBM/categoryConfig';
 import { commitChunkedBatches, sanitizeFirestoreData } from '../../utils/firestoreUtils';
 import { validateDbmEntry } from '../../utils/dbmValidators';
-import { SPECIES_LINEAGES, resolveSpeciesLineageName } from '../../data/speciesData';
+import {
+  HEAVY_SEED_CAT_KEYS,
+  getHeavySeedSync,
+  getSpeciesLineagesSync,
+  resolveSpeciesLineageNameSafe,
+  isHeavySeedsReady as checkHeavySeedsReady,
+  loadAllHeavyOmnicortexSeeds
+} from '../../utils/omnicortexSeedLoader.js';
 import {
   loadCompendiumCatalog,
   getOmnicortexCustomEntries,
@@ -17,6 +24,7 @@ import {
   removeOmnicortexTombstones,
   removeScopedOmnicortexTombstone,
   clearOmnicortexTombstones,
+  filterInitialData,
   mergeSeedsWithDocs
 } from '../../utils/omnicortexPersistence.js';
 import {
@@ -43,8 +51,10 @@ export const DBMCatalogProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [loadError, setLoadError] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
+  const [isHeavySeedsReady, setIsHeavySeedsReady] = useState(() => checkHeavySeedsReady());
 
   const latestDbDataRef = useRef(dbData);
+  const rawSnapshotDocsRef = useRef({});
   useEffect(() => {
     latestDbDataRef.current = dbData;
   }, [dbData]);
@@ -98,6 +108,7 @@ export const DBMCatalogProvider = ({ children }) => {
             if (cancelled) return;
             const tombstones = getOmnicortexTombstones();
             const rawDocs = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
+            rawSnapshotDocsRef.current[catK] = rawDocs;
             const items = hydrateSectionItemsWithFallback(
               mergeSeedsWithDocs(rawDocs, catK, tombstones),
               catK
@@ -168,6 +179,40 @@ export const DBMCatalogProvider = ({ children }) => {
     return seed;
   }, []);
 
+  const ensureHeavySeedsLoaded = useCallback(async () => {
+    const loaded = await loadAllHeavyOmnicortexSeeds();
+    if (!loaded) return false;
+    const tombstones = getOmnicortexTombstones();
+    const syncedSet = new Set(SYNCED_CAT_KEYS);
+    setDbData(prev => {
+      const next = { ...prev };
+      for (const k of HEAVY_SEED_CAT_KEYS) {
+        if (syncedSet.has(k)) {
+          const rawDocs = rawSnapshotDocsRef.current[k] || [];
+          next[k] = hydrateSectionItemsWithFallback(
+            mergeSeedsWithDocs(rawDocs, k, tombstones),
+            k
+          );
+        } else {
+          const seeded = filterInitialData(getHeavySeedSync(k), k);
+          next[k] = seeded.length > 0 ? seeded : (prev[k] || []);
+        }
+      }
+      return next;
+    });
+    setIsHeavySeedsReady(true);
+    return true;
+  }, []);
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      /^\/(dbm|codex|folio|roster|foundry|ade|stage|vtt)/i.test(window.location.pathname || '')
+    ) {
+      ensureHeavySeedsLoaded();
+    }
+  }, [ensureHeavySeedsLoaded]);
+
   // Safe Save Entry with Local Persistence, Schema Validation & Cloud Sync
   const saveEntry = useCallback(async (rawPayload, key) => {
     if (!rawPayload || !key) {
@@ -182,12 +227,17 @@ export const DBMCatalogProvider = ({ children }) => {
     payload.id = docId;
 
     if (key === 'species') {
-      const activeLineages = latestDbDataRef.current?.species_lineage || SPECIES_LINEAGES;
-      payload.parent_species = resolveSpeciesLineageName(payload, activeLineages) || payload.parent_species;
+      const activeLineages = latestDbDataRef.current?.species_lineage?.length
+        ? latestDbDataRef.current.species_lineage
+        : getSpeciesLineagesSync();
+      payload.parent_species = resolveSpeciesLineageNameSafe(payload, activeLineages) || payload.parent_species;
     } else if (key === 'species_lineage') {
-      const prevLineages = latestDbDataRef.current?.species_lineage || SPECIES_LINEAGES;
+      const speciesLineageSeeds = getSpeciesLineagesSync();
+      const prevLineages = latestDbDataRef.current?.species_lineage?.length
+        ? latestDbDataRef.current.species_lineage
+        : speciesLineageSeeds;
       const prevLin = prevLineages.find(l => (l.id || '').toString().toLowerCase() === docId.toString().toLowerCase());
-      const seedLin = SPECIES_LINEAGES.find(l => (l.id || '').toString().toLowerCase() === docId.toString().toLowerCase());
+      const seedLin = speciesLineageSeeds.find(l => (l.id || '').toString().toLowerCase() === docId.toString().toLowerCase());
       payload.aliases = Array.from(new Set([
         ...(seedLin?.aliases || []),
         ...(prevLin?.aliases || []),
@@ -231,7 +281,7 @@ export const DBMCatalogProvider = ({ children }) => {
       if (key === 'species_lineage') {
         const customSpeciesMap = getOmnicortexCustomEntries()['species'] || {};
         const updatedSpecies = (prev.species || []).map(sp => {
-          const resolvedParent = resolveSpeciesLineageName(sp, updated) || sp.parent_species;
+          const resolvedParent = resolveSpeciesLineageNameSafe(sp, updated) || sp.parent_species;
           if (sp.parent_species === resolvedParent && (!sp.lineage || sp.lineage === resolvedParent)) {
             return sp;
           }
@@ -489,7 +539,7 @@ export const DBMCatalogProvider = ({ children }) => {
       const updatedList = [...updatedExisting, ...newItems];
       if (key === 'species_lineage') {
         const updatedSpecies = (prev.species || []).map(sp => {
-          const resolvedParent = resolveSpeciesLineageName(sp, updatedList) || sp.parent_species;
+          const resolvedParent = resolveSpeciesLineageNameSafe(sp, updatedList) || sp.parent_species;
           if (sp.parent_species === resolvedParent && (!sp.lineage || sp.lineage === resolvedParent)) {
             return sp;
           }
@@ -553,9 +603,11 @@ export const DBMCatalogProvider = ({ children }) => {
     dbData,
     isLoading,
     loadError,
+    isHeavySeedsReady,
+    ensureHeavySeedsLoaded,
     ensureCompendiumLoaded,
     loadCompendiumCatalog
-  }), [dbData, isLoading, loadError, ensureCompendiumLoaded]);
+  }), [dbData, isLoading, loadError, isHeavySeedsReady, ensureHeavySeedsLoaded, ensureCompendiumLoaded]);
 
   const syncValue = useMemo(() => ({
     toastMessage,

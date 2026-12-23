@@ -18,22 +18,9 @@ import {
   convertPersonaElementToFolio
 } from './cortexAdeAssetBridge.js';
 import { stripTransientLayerFields } from './narrativeLayerGraph.js';
+import { sanitizeElementDocId } from './elementIdUtils.js';
 
-/**
- * Sanitizes an ADE element document ID so untrusted imported IDs cannot inject
- * Firestore collection/document path separators or parent segments.
- */
-export function sanitizeElementDocId(rawId) {
-  const cleaned = String(rawId || '')
-    .trim()
-    .replace(/\.\.+/g, '_')
-    .replace(/[/\\]+/g, '_')
-    .replace(/\s+/g, '_');
-  if (!cleaned || cleaned === '.' || cleaned === '..') {
-    return `elem_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-  }
-  return cleaned;
-}
+export { sanitizeElementDocId };
 
 /**
  * Persists an ADE element to its canonical store(s) and syncs module pins cleanly.

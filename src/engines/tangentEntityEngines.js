@@ -47,7 +47,7 @@ import {
   EXPERIENCE_RULES
 } from './tangentConstants.js';
 
-import { DEFAULT_SPECIES } from '../data/speciesData.js';
+import { getHeavySeedSync } from '../utils/omnicortexSeedLoader.js';
 import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias } from '../data/skillsData.js';
 import { DEFAULT_SPECIES_TRAITS } from '../data/speciesTraitsData.js';
 import { DEFAULT_FEATURES } from '../data/featuresData.js';
@@ -312,8 +312,9 @@ export function calculateSpeciesBP(params = {}) {
     : (params.movementModes || params.movement_modes || params.movement || ['normal']);
   let attributes = {};
   let skillBundles = params.skillBundles ?? params.skill_bundles ?? 0;
-  const canonicalSeed = (!params.isCustom && !params.is_custom && Array.isArray(DEFAULT_SPECIES))
-    ? DEFAULT_SPECIES.find(
+  const defaultSpecies = getHeavySeedSync('species');
+  const canonicalSeed = (!params.isCustom && !params.is_custom && Array.isArray(defaultSpecies))
+    ? defaultSpecies.find(
         s =>
           (params.id && String(s.id).toLowerCase().trim() === String(params.id).toLowerCase().trim()) ||
           (params.name && String(s.name).toLowerCase().trim() === String(params.name).toLowerCase().trim())
@@ -918,7 +919,7 @@ export function calculateFullSpeciesCost(speciesInput, dbData = {}) {
   // Resolve species object
   let speciesObj = speciesInput;
   if (typeof speciesInput === 'string') {
-    const list = (dbData.species && dbData.species.length > 0) ? dbData.species : DEFAULT_SPECIES;
+    const list = (dbData.species && dbData.species.length > 0) ? dbData.species : getHeavySeedSync('species');
     const query = speciesInput.trim().toLowerCase();
     speciesObj = list.find(s => {
       const sName = (s.name || '').toLowerCase().trim();

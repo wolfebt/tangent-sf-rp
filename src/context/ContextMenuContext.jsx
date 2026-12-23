@@ -11,8 +11,6 @@ import { useAdeStore } from '../pages/Foundry/store/adeStore';
 import { getEnrichedSkillData } from '../data/skillsData';
 import { getEnrichedFeatureData } from '../data/featuresData';
 import { getEnrichedTraitData } from '../data/speciesTraitsData';
-import { getEnrichedInvocationData } from '../data/invocationsData';
-import { getEnrichedAugmentationData } from '../data/augmentationsData';
 import { getEnrichedHindranceData } from '../data/speciesDisadvantagesData';
 
 const ContextMenuContext = globalThis.__TANGENT_CONTEXT_MENU_CONTEXT__ || (globalThis.__TANGENT_CONTEXT_MENU_CONTEXT__ = createContext(null));
@@ -318,8 +316,9 @@ export const ContextMenuProvider = ({ children }) => {
           }
         }));
       },
-      openInvocationDataset: (invData) => {
+      openInvocationDataset: async (invData) => {
         closeContextMenu();
+        const { getEnrichedInvocationData } = await import('../data/invocationsData');
         const enriched = getEnrichedInvocationData(invData);
         window.dispatchEvent(new CustomEvent('open-folio-asset', {
           detail: {
@@ -330,8 +329,9 @@ export const ContextMenuProvider = ({ children }) => {
           }
         }));
       },
-      openAugmentationDataset: (augData) => {
+      openAugmentationDataset: async (augData) => {
         closeContextMenu();
+        const { getEnrichedAugmentationData } = await import('../data/augmentationsData');
         const enriched = getEnrichedAugmentationData(augData);
         window.dispatchEvent(new CustomEvent('open-folio-asset', {
           detail: {

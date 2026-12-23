@@ -5,28 +5,19 @@
 // ═══════════════════════════════════════════════════════════
 
 import { StorageService } from '../services/storageService.js';
-import { DEFAULT_ARCHETYPES } from '../data/archetypesData.js';
-import { DEFAULT_SPECIES, SPECIES_LINEAGES, resolveSpeciesLineageName } from '../data/speciesData.js';
 import { DEFAULT_SPECIES_TYPES } from '../data/speciesTypesData.js';
-import { DEFAULT_OCCUPATIONS } from '../data/occupationsData.js';
-import { DEFAULT_ORIGINS } from '../data/originsData.js';
-import { DEFAULT_FACTIONS } from '../data/factionsData.js';
 import { DEFAULT_FEATURES } from '../data/featuresData.js';
 import { ALL_SPECIES_TRAITS, ALL_PILLAR_TRAITS, ALL_CANONICAL_TRAITS } from '../data/speciesTraitsData.js';
 import { ALL_CANONICAL_SKILLS } from '../data/skillsData.js';
 import { DEFAULT_SPECIES_DISADVANTAGES } from '../data/speciesDisadvantagesData.js';
-import { DEFAULT_WEAPONRY } from '../data/weaponryData.js';
-import { DEFAULT_ARMORING } from '../data/armoringData.js';
-import { DEFAULT_GEAR } from '../data/gearData.js';
-import { DEFAULT_MECHA } from '../data/mechaData.js';
-import { DEFAULT_ARCHITECTURE } from '../data/architectureData.js';
-import { DEFAULT_OTHER_PROPERTY } from '../data/otherPropertyData.js';
-import { DEFAULT_AUGMENTATIONS } from '../data/augmentationsData.js';
-import { DEFAULT_INVOCATIONS } from '../data/invocationsData.js';
-import { DEFAULT_SYNTHESIS } from '../data/synthesisData.js';
 import { DEFAULT_PHILOSOPHIES, RETIRED_LEGACY_PHILOSOPHY_IDS } from '../data/philosophiesData.js';
 import { DEFAULT_SPECIES_SIZES } from '../data/speciesSizeData.js';
 import { DEFAULT_SPECIES_MOVEMENT } from '../data/speciesMovementData.js';
+import {
+  getHeavySeedSync,
+  getSpeciesLineagesSync,
+  resolveSpeciesLineageNameSafe
+} from './omnicortexSeedLoader.js';
 import {
   DEFAULT_AUGMENTATION_TYPES,
   DEFAULT_BODY_LOCATIONS,
@@ -363,7 +354,8 @@ export const getActiveSpeciesLineages = (overrideLineages = null) => {
       customById.set(String(entry.id).toLowerCase().trim(), entry);
     }
   });
-  const baseLineages = SPECIES_LINEAGES.map(seed => {
+  const lineageSeeds = getSpeciesLineagesSync();
+  const baseLineages = lineageSeeds.map(seed => {
     const sId = String(seed.id).toLowerCase().trim();
     if (customById.has(sId)) {
       const custom = customById.get(sId);
@@ -372,7 +364,7 @@ export const getActiveSpeciesLineages = (overrideLineages = null) => {
     }
     return seed;
   });
-  const seedIds = new Set(SPECIES_LINEAGES.map(s => String(s.id).toLowerCase().trim()));
+  const seedIds = new Set(lineageSeeds.map(s => String(s.id).toLowerCase().trim()));
   Object.values(customLineagesMap).forEach(entry => {
     if (entry && entry.id && !seedIds.has(String(entry.id).toLowerCase().trim())) {
       baseLineages.push(entry);
@@ -1153,7 +1145,8 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
         }
       }
 
-      if ((catKey === 'factions' || catKey === 'char-faction') && Array.isArray(DEFAULT_SYNTHESIS)) {
+      const synthesisSeeds = (catKey === 'factions' || catKey === 'char-faction') ? getHeavySeedSync('synthesis') : null;
+      if ((catKey === 'factions' || catKey === 'char-faction') && Array.isArray(synthesisSeeds) && synthesisSeeds.length > 0) {
         const v5Id = (doc.v5_id || '').toString().toLowerCase().trim();
         const fidCandidates = new Set([docId, ...(v5Id ? [v5Id] : [])]);
         if (fidCandidates.has('faction-auluran-clans')) fidCandidates.add('faction-auluran');
@@ -1174,9 +1167,9 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
           fidCandidates.add('faction-dracon-dynasty');
           fidCandidates.add('faction-dynasty');
         }
-        const archMatches = DEFAULT_SYNTHESIS.filter(s => s?.synthesis_type === 'faction_architecture' && fidCandidates.has(s.faction_id));
-        const attireMatches = DEFAULT_SYNTHESIS.filter(s => s?.synthesis_type === 'faction_attire' && fidCandidates.has(s.faction_id));
-        const sceneryMatches = DEFAULT_SYNTHESIS.filter(s => s?.synthesis_type === 'origin_scenery' && fidCandidates.has(s.faction_id));
+        const archMatches = synthesisSeeds.filter(s => s?.synthesis_type === 'faction_architecture' && fidCandidates.has(s.faction_id));
+        const attireMatches = synthesisSeeds.filter(s => s?.synthesis_type === 'faction_attire' && fidCandidates.has(s.faction_id));
+        const sceneryMatches = synthesisSeeds.filter(s => s?.synthesis_type === 'origin_scenery' && fidCandidates.has(s.faction_id));
 
         if (!enriched.architecture && archMatches.length > 0) {
           enriched.architecture = archMatches.map(s => s.description).filter(Boolean).join('\n');
@@ -1358,7 +1351,7 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
     const activeLineages = getActiveSpeciesLineages();
     items = items.map(item => {
       if (!item || typeof item !== 'object') return item;
-      const resolvedParent = resolveSpeciesLineageName(item, activeLineages) || item.parent_species || 'Independent Xenotypes';
+      const resolvedParent = resolveSpeciesLineageNameSafe(item, activeLineages) || item.parent_species || 'Independent Xenotypes';
       if (item.parent_species === resolvedParent && (!item.lineage || item.lineage === resolvedParent)) {
         return item;
       }
@@ -1375,29 +1368,29 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
 
 export const getFallbackSeedForCategory = (catK) => {
   if (catK === 'compendium' || catK === 'rules_codex') return getCachedCompendiumSeed();
-  if (catK === 'archetypes' || catK === 'char-archetype') return DEFAULT_ARCHETYPES;
-  if (catK === 'species' || catK === 'char-species') return DEFAULT_SPECIES;
-  if (catK === 'species_lineage' || catK === 'species_lineages') return SPECIES_LINEAGES;
+  if (catK === 'archetypes' || catK === 'char-archetype') return getHeavySeedSync('archetypes');
+  if (catK === 'species' || catK === 'char-species') return getHeavySeedSync('species');
+  if (catK === 'species_lineage' || catK === 'species_lineages') return getSpeciesLineagesSync();
   if (catK === 'species_type') return DEFAULT_SPECIES_TYPES;
   if (catK === 'species_size') return DEFAULT_SPECIES_SIZES;
   if (catK === 'species_movement') return DEFAULT_SPECIES_MOVEMENT;
-  if (catK === 'occupations' || catK === 'char-occu') return DEFAULT_OCCUPATIONS;
-  if (catK === 'origins' || catK === 'char-origin') return DEFAULT_ORIGINS;
-  if (catK === 'factions' || catK === 'char-faction') return DEFAULT_FACTIONS;
+  if (catK === 'occupations' || catK === 'char-occu') return getHeavySeedSync('occupations');
+  if (catK === 'origins' || catK === 'char-origin') return getHeavySeedSync('origins');
+  if (catK === 'factions' || catK === 'char-faction') return getHeavySeedSync('factions');
   if (catK === 'features') return DEFAULT_FEATURES;
   if (catK === 'trait' || catK === 'species_traits') return ALL_SPECIES_TRAITS;
   if (catK === 'traits') return ALL_PILLAR_TRAITS;
   if (catK === 'skills') return ALL_CANONICAL_SKILLS;
   if (catK === 'disadvantages') return DEFAULT_SPECIES_DISADVANTAGES;
-  if (catK === 'weaponry' || catK === 'weapons') return DEFAULT_WEAPONRY;
-  if (catK === 'armoring' || catK === 'armor') return DEFAULT_ARMORING;
-  if (catK === 'gear' || catK === 'equipment') return DEFAULT_GEAR;
-  if (catK === 'mecha') return DEFAULT_MECHA;
-  if (catK === 'architecture') return DEFAULT_ARCHITECTURE;
-  if (catK === 'other' || catK === 'other_property') return DEFAULT_OTHER_PROPERTY;
-  if (catK === 'augmentations') return DEFAULT_AUGMENTATIONS;
-  if (catK === 'invocations') return DEFAULT_INVOCATIONS;
-  if (catK === 'synthesis') return DEFAULT_SYNTHESIS;
+  if (catK === 'weaponry' || catK === 'weapons') return getHeavySeedSync('weaponry');
+  if (catK === 'armoring' || catK === 'armor') return getHeavySeedSync('armoring');
+  if (catK === 'gear' || catK === 'equipment') return getHeavySeedSync('gear');
+  if (catK === 'mecha') return getHeavySeedSync('mecha');
+  if (catK === 'architecture') return getHeavySeedSync('architecture');
+  if (catK === 'other' || catK === 'other_property') return getHeavySeedSync('other');
+  if (catK === 'augmentations') return getHeavySeedSync('augmentations');
+  if (catK === 'invocations') return getHeavySeedSync('invocations');
+  if (catK === 'synthesis') return getHeavySeedSync('synthesis');
 
   // Supporting & Developer Reference Categories
   if (catK === 'disciplines' || catK === 'discipline') return DEFAULT_DISCIPLINES;

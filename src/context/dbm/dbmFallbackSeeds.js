@@ -4,28 +4,15 @@
 // initial dbData builder extracted from DBMContext.jsx.
 // ═══════════════════════════════════════════════════════════
 
-import { DEFAULT_ARCHETYPES } from '../../data/archetypesData';
-import { DEFAULT_SPECIES, SPECIES_LINEAGES } from '../../data/speciesData';
 import { DEFAULT_SPECIES_TYPES } from '../../data/speciesTypesData';
-import { DEFAULT_OCCUPATIONS } from '../../data/occupationsData';
-import { DEFAULT_ORIGINS } from '../../data/originsData';
-import { DEFAULT_FACTIONS } from '../../data/factionsData';
 import { DEFAULT_FEATURES } from '../../data/featuresData';
 import { ALL_SPECIES_TRAITS, ALL_PILLAR_TRAITS } from '../../data/speciesTraitsData';
 import { ALL_CANONICAL_SKILLS } from '../../data/skillsData';
 import { DEFAULT_SPECIES_DISADVANTAGES } from '../../data/speciesDisadvantagesData';
-import { DEFAULT_WEAPONRY } from '../../data/weaponryData';
-import { DEFAULT_ARMORING } from '../../data/armoringData';
-import { DEFAULT_GEAR } from '../../data/gearData';
-import { DEFAULT_MECHA } from '../../data/mechaData';
-import { DEFAULT_ARCHITECTURE } from '../../data/architectureData';
-import { DEFAULT_OTHER_PROPERTY } from '../../data/otherPropertyData';
-import { DEFAULT_AUGMENTATIONS } from '../../data/augmentationsData';
-import { DEFAULT_INVOCATIONS } from '../../data/invocationsData';
-import { DEFAULT_SYNTHESIS } from '../../data/synthesisData';
 import { DEFAULT_PHILOSOPHIES } from '../../data/philosophiesData';
 import { DEFAULT_SPECIES_SIZES } from '../../data/speciesSizeData';
 import { DEFAULT_SPECIES_MOVEMENT } from '../../data/speciesMovementData';
+import { getHeavySeedSync, getSpeciesLineagesSync } from '../../utils/omnicortexSeedLoader.js';
 import {
   DEFAULT_AUGMENTATION_TYPES,
   DEFAULT_BODY_LOCATIONS,
@@ -409,29 +396,29 @@ export const hydrateSectionItemsWithFallback = (items, catKey) => {
 export const buildInitialDbData = () => {
   const initial = {
     compendium: filterInitialData(getFallbackSeedForCategory('compendium'), 'compendium'),
-    archetypes: filterInitialData(DEFAULT_ARCHETYPES, 'archetypes'),
-    species: filterInitialData(DEFAULT_SPECIES, 'species'),
-    species_lineage: filterInitialData(SPECIES_LINEAGES, 'species_lineage'),
+    archetypes: filterInitialData(getHeavySeedSync('archetypes'), 'archetypes'),
+    species: filterInitialData(getHeavySeedSync('species'), 'species'),
+    species_lineage: filterInitialData(getSpeciesLineagesSync(), 'species_lineage'),
     species_type: filterInitialData(DEFAULT_SPECIES_TYPES, 'species_type'),
     species_size: filterInitialData(DEFAULT_SPECIES_SIZES, 'species_size'),
     species_movement: filterInitialData(DEFAULT_SPECIES_MOVEMENT, 'species_movement'),
-    occupations: filterInitialData(DEFAULT_OCCUPATIONS, 'occupations'),
-    origins: filterInitialData(DEFAULT_ORIGINS, 'origins'),
-    factions: filterInitialData(DEFAULT_FACTIONS, 'factions'),
+    occupations: filterInitialData(getHeavySeedSync('occupations'), 'occupations'),
+    origins: filterInitialData(getHeavySeedSync('origins'), 'origins'),
+    factions: filterInitialData(getHeavySeedSync('factions'), 'factions'),
     features: filterInitialData(DEFAULT_FEATURES, 'features'),
     trait: filterInitialData(ALL_SPECIES_TRAITS, 'trait'),
     traits: filterInitialData(ALL_PILLAR_TRAITS, 'traits'),
     skills: filterInitialData(ALL_CANONICAL_SKILLS, 'skills'),
     disadvantages: filterInitialData(DEFAULT_SPECIES_DISADVANTAGES, 'disadvantages'),
-    weaponry: filterInitialData(DEFAULT_WEAPONRY, 'weaponry'),
-    armoring: filterInitialData(DEFAULT_ARMORING, 'armoring'),
-    gear: filterInitialData(DEFAULT_GEAR, 'gear'),
-    mecha: filterInitialData(DEFAULT_MECHA, 'mecha'),
-    architecture: filterInitialData(DEFAULT_ARCHITECTURE, 'architecture'),
-    other: filterInitialData(DEFAULT_OTHER_PROPERTY, 'other'),
-    augmentations: filterInitialData(DEFAULT_AUGMENTATIONS, 'augmentations'),
-    invocations: filterInitialData(DEFAULT_INVOCATIONS, 'invocations'),
-    synthesis: filterInitialData(DEFAULT_SYNTHESIS, 'synthesis'),
+    weaponry: filterInitialData(getHeavySeedSync('weaponry'), 'weaponry'),
+    armoring: filterInitialData(getHeavySeedSync('armoring'), 'armoring'),
+    gear: filterInitialData(getHeavySeedSync('gear'), 'gear'),
+    mecha: filterInitialData(getHeavySeedSync('mecha'), 'mecha'),
+    architecture: filterInitialData(getHeavySeedSync('architecture'), 'architecture'),
+    other: filterInitialData(getHeavySeedSync('other'), 'other'),
+    augmentations: filterInitialData(getHeavySeedSync('augmentations'), 'augmentations'),
+    invocations: filterInitialData(getHeavySeedSync('invocations'), 'invocations'),
+    synthesis: filterInitialData(getHeavySeedSync('synthesis'), 'synthesis'),
     augmentation_type: filterInitialData(DEFAULT_AUGMENTATION_TYPES, 'augmentation_type'),
     body_location: filterInitialData(DEFAULT_BODY_LOCATIONS, 'body_location'),
     disciplines: filterInitialData(DEFAULT_DISCIPLINES, 'disciplines'),

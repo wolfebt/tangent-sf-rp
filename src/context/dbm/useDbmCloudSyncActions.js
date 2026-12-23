@@ -3,16 +3,17 @@ import { db } from '../../firebase';
 import { collection, doc, deleteDoc, getDocs } from 'firebase/firestore';
 import { categoryConfig } from '../../components/DBM/categoryConfig';
 import { commitChunkedBatches } from '../../utils/firestoreUtils';
-import { DEFAULT_SPECIES, SPECIES_LINEAGES, resolveSpeciesLineageName } from '../../data/speciesData';
 import { DEFAULT_SPECIES_TYPES } from '../../data/speciesTypesData';
-import { DEFAULT_OCCUPATIONS } from '../../data/occupationsData';
-import { DEFAULT_ORIGINS } from '../../data/originsData';
-import { DEFAULT_FACTIONS } from '../../data/factionsData';
 import { ALL_SPECIES_TRAITS, ALL_PILLAR_TRAITS } from '../../data/speciesTraitsData';
 import { DEFAULT_SPECIES_DISADVANTAGES } from '../../data/speciesDisadvantagesData';
-import { DEFAULT_INVOCATIONS } from '../../data/invocationsData';
 import { DEFAULT_SPECIES_SIZES } from '../../data/speciesSizeData';
 import { DEFAULT_SPECIES_MOVEMENT } from '../../data/speciesMovementData';
+import {
+  getHeavySeedSync,
+  getSpeciesLineagesSync,
+  resolveSpeciesLineageNameSafe,
+  loadAllHeavyOmnicortexSeeds
+} from '../../utils/omnicortexSeedLoader.js';
 import {
   loadCompendiumCatalog,
   removeOmnicortexCustomEntry,
@@ -68,6 +69,9 @@ export const useDbmCloudSyncActions = ({ setDbData, latestDbDataRef, showToast, 
   // Sync all Canonical Species to Firestore Cloud
   const syncCanonicalSpecies = useCallback(async () => {
     try {
+      await loadAllHeavyOmnicortexSeeds();
+      const DEFAULT_SPECIES = getHeavySeedSync('species');
+      const SPECIES_LINEAGES = getSpeciesLineagesSync();
       showToast({ type: 'info', title: 'Syncing...', text: `Syncing ${DEFAULT_SPECIES.length} canonical species to cloud...` });
       const activeLineages = latestDbDataRef.current?.species_lineage?.length
         ? latestDbDataRef.current.species_lineage
@@ -78,7 +82,7 @@ export const useDbmCloudSyncActions = ({ setDbData, latestDbDataRef, showToast, 
         removeOmnicortexCustomEntry('species', item.id);
         return {
           ...item,
-          parent_species: resolveSpeciesLineageName(item, activeLineages) || item.parent_species,
+          parent_species: resolveSpeciesLineageNameSafe(item, activeLineages) || item.parent_species,
           updatedAt: new Date().toISOString()
         };
       });
@@ -117,6 +121,8 @@ export const useDbmCloudSyncActions = ({ setDbData, latestDbDataRef, showToast, 
   // Sync all Canonical Factions to Firestore Cloud
   const syncCanonicalFactions = useCallback(async () => {
     try {
+      await loadAllHeavyOmnicortexSeeds();
+      const DEFAULT_FACTIONS = getHeavySeedSync('factions');
       showToast({ type: 'info', title: 'Syncing...', text: `Syncing ${DEFAULT_FACTIONS.length} canonical factions to cloud...` });
 
       const canonicalIdentifiers = DEFAULT_FACTIONS.flatMap(f => [
@@ -179,6 +185,8 @@ export const useDbmCloudSyncActions = ({ setDbData, latestDbDataRef, showToast, 
   // Sync all Canonical Origins to Firestore Cloud
   const syncCanonicalOrigins = useCallback(async () => {
     try {
+      await loadAllHeavyOmnicortexSeeds();
+      const DEFAULT_ORIGINS = getHeavySeedSync('origins');
       showToast({ type: 'info', title: 'Syncing...', text: `Syncing ${DEFAULT_ORIGINS.length} canonical origins to cloud...` });
       const operations = DEFAULT_ORIGINS.map(item => ({
         ref: doc(db, 'origins', item.id),
@@ -210,6 +218,8 @@ export const useDbmCloudSyncActions = ({ setDbData, latestDbDataRef, showToast, 
   // Sync all Canonical Occupations to Firestore Cloud
   const syncCanonicalOccupations = useCallback(async () => {
     try {
+      await loadAllHeavyOmnicortexSeeds();
+      const DEFAULT_OCCUPATIONS = getHeavySeedSync('occupations');
       showToast({ type: 'info', title: 'Syncing...', text: `Syncing ${DEFAULT_OCCUPATIONS.length} canonical occupations to cloud...` });
       const operations = DEFAULT_OCCUPATIONS.map(item => ({
         ref: doc(db, 'occupations', item.id),
@@ -241,6 +251,8 @@ export const useDbmCloudSyncActions = ({ setDbData, latestDbDataRef, showToast, 
   // Sync all Canonical Invocations to Firestore Cloud
   const syncCanonicalInvocations = useCallback(async () => {
     try {
+      await loadAllHeavyOmnicortexSeeds();
+      const DEFAULT_INVOCATIONS = getHeavySeedSync('invocations');
       showToast({ type: 'info', title: 'Syncing...', text: `Syncing ${DEFAULT_INVOCATIONS.length} canonical invocations to cloud...` });
       const operations = DEFAULT_INVOCATIONS.map(item => ({
         ref: doc(db, 'invocations', item.id),
@@ -304,6 +316,9 @@ export const useDbmCloudSyncActions = ({ setDbData, latestDbDataRef, showToast, 
         text: 'Syncing complete Canonical Species Matrix (Types, Sizes, Movement, Traits, Disadvantages, Species) to cloud...'
       });
 
+      await loadAllHeavyOmnicortexSeeds();
+      const DEFAULT_SPECIES = getHeavySeedSync('species');
+      const SPECIES_LINEAGES = getSpeciesLineagesSync();
       const operations = [];
 
       const activeLineages = latestDbDataRef.current?.species_lineage?.length
@@ -370,7 +385,7 @@ export const useDbmCloudSyncActions = ({ setDbData, latestDbDataRef, showToast, 
           ref: doc(db, 'species', item.id),
           data: {
             ...item,
-            parent_species: resolveSpeciesLineageName(item, activeLineages) || item.parent_species,
+            parent_species: resolveSpeciesLineageNameSafe(item, activeLineages) || item.parent_species,
             updatedAt: new Date().toISOString()
           },
           merge: true

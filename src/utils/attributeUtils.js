@@ -9,8 +9,7 @@
  * Sub-Attributes (Attribute Checks): Might, Reflex, Fortitude, Reason/Logic, Willpower, Etiquette
  */
 
-import { DEFAULT_ARCHETYPES } from '../data/archetypesData.js';
-import { DEFAULT_SPECIES } from '../data/speciesData.js';
+import { getHeavySeedSync } from './omnicortexSeedLoader.js';
 
 export const PRIMARY_TO_SUB_ATTR = {
   'attr-strength': 'attr-might',
@@ -122,14 +121,14 @@ export const sanitizeSubAttributes = (charData) => {
   const archName = String(result['char-archetype'] || '').trim();
   if (archName && !result._attrHealedV3) {
     const archLower = archName.toLowerCase();
-    const archObj = DEFAULT_ARCHETYPES.find(a =>
+    const archObj = getHeavySeedSync('archetypes').find(a =>
       (a.name || '').toLowerCase() === archLower ||
       (a.id || '').toLowerCase() === archLower
     );
     const spName = String(result['char-species'] || '').trim();
     const spLower = spName.toLowerCase();
     const spObj = spName
-      ? DEFAULT_SPECIES.find(s =>
+      ? getHeavySeedSync('species').find(s =>
           (s.name || '').toLowerCase() === spLower ||
           (s.title || '').toLowerCase() === spLower ||
           (s.id || '').toLowerCase() === spLower

@@ -1,8 +1,3 @@
-import { DEFAULT_ARCHETYPES } from '../data/archetypesData.js';
-import { DEFAULT_SPECIES } from '../data/speciesData.js';
-import { DEFAULT_OCCUPATIONS } from '../data/occupationsData.js';
-import { DEFAULT_ORIGINS } from '../data/originsData.js';
-import { DEFAULT_FACTIONS } from '../data/factionsData.js';
 import { findCanonicalCatalogItem } from '../engines/tangentIdentityEngine.js';
 
 /**

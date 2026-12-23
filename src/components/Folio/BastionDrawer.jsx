@@ -5,7 +5,7 @@ import remarkGfm from 'remark-gfm';
 import DraggablePanel from '../Tactical/panels/DraggablePanel';
 import { useAuth } from '../../context/AuthContext';
 import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
-import { useDBMNav } from '../../context/DBMContext';
+import { useDBMNav, useDBMCatalog } from '../../context/DBMContext';
 import { useCampaign } from '../../context/CampaignContext';
 import { useBastion } from '../../context/BastionContext';
 import { BastionRoleAndGroupBar } from '../Bastion/BastionRoleAndGroupBar';
@@ -155,6 +155,10 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   const isGuest = !currentUser;
   const { characterData, updateField, applyGuidedCharacter } = useFolioIdentity() || {};
   const dbmContext = useDBMNav() || {};
+  const { ensureHeavySeedsLoaded } = useDBMCatalog() || {};
+  useEffect(() => {
+    if (isOpen) ensureHeavySeedsLoaded?.();
+  }, [isOpen, ensureHeavySeedsLoaded]);
   const campaignContext = useCampaign() || {};
   const bastionCtx = useBastion() || {};
   const {

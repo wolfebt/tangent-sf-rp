@@ -10,12 +10,11 @@
  * 6. Human-as-Sculptor oversight protocol (staged pending deltas)
  */
 
-import { getGeminiApiKey, fetchGeminiContent } from './bastionService.js';
-
 /**
  * Attempts to fetch content from Local LLM / geminiProxy / Google Generative AI API via BASTION transport
  */
 export async function callGeminiApi(apiKey, requestBody, options = {}) {
+  const { getGeminiApiKey, fetchGeminiContent } = await import('./bastionService.js');
   const resolvedKey = apiKey || getGeminiApiKey();
   return fetchGeminiContent(resolvedKey, requestBody, options);
 }

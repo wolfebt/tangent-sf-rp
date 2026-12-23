@@ -35,6 +35,7 @@ const OperativeCockpit = OperativeCockpitRail as unknown as React.ComponentType<
 const ArchitectConsole = ArchitectConsoleRail as unknown as React.ComponentType<any>;
 import type { StageViewProps } from './StageView';
 import { useCampaign } from '../../context/CampaignContext';
+import { useDBMCatalog } from '../../context/DBMContext';
 import { useAuth } from '../../context/AuthContext';
 import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useBastion } from '../../context/BastionContext';
@@ -97,6 +98,10 @@ export const TripartiteStageView: React.FC<TripartiteStageViewProps> = ({
   const isFoundryRoute = normalizedPath.startsWith('/foundry');
 
   const isCommandPaletteOpen = useAdeStore((s) => Boolean(s.modals?.commandPalette));
+  const { ensureHeavySeedsLoaded } = (useDBMCatalog() as any) || {};
+  useEffect(() => {
+    ensureHeavySeedsLoaded?.();
+  }, [ensureHeavySeedsLoaded]);
   const setAdeModal = useAdeStore((s) => s.setModal);
   const setAdeView = useAdeStore((s) => s.setActiveView);
   const setStoryTab = useAdeStore((s) => s.setStoryWorkspaceTab);

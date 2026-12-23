@@ -1,4 +1,4 @@
-import { DEFAULT_SPECIES } from '../data/speciesData.js';
+import { getHeavySeedSync } from './omnicortexSeedLoader.js';
 
 export const META_KEY_ABILITY_OPTIONS = Object.freeze([
   {
@@ -66,12 +66,12 @@ function getMentalModifierSums(speciesObj = {}) {
  * (Wisdom default per LAW-44, or Intellect / Charisma based on Species metaphysical traits,
  * lineage, and innate mental attribute affinities).
  */
-export function getSpeciesRecommendedMetaKeyAbility(speciesOrName, speciesCatalog = DEFAULT_SPECIES) {
+export function getSpeciesRecommendedMetaKeyAbility(speciesOrName, speciesCatalog = null) {
   if (!speciesOrName) {
     return formatKeyResult('attr-wisdom', 'Canonical Default (LAW-44 Wisdom)');
   }
 
-  const catalog = Array.isArray(speciesCatalog) && speciesCatalog.length > 0 ? speciesCatalog : DEFAULT_SPECIES;
+  const catalog = Array.isArray(speciesCatalog) && speciesCatalog.length > 0 ? speciesCatalog : getHeavySeedSync('species');
   let speciesObj = null;
   if (typeof speciesOrName === 'object') {
     speciesObj = speciesOrName;
@@ -141,7 +141,7 @@ export function getSpeciesRecommendedMetaKeyAbility(speciesOrName, speciesCatalo
  * Resolves the active Key Ability (`attr-wisdom`, `attr-intellect`, `attr-charisma`) for Attune &
  * Metafocus checks, honoring explicit player overrides first and falling back to species guidance.
  */
-export function resolveAttuneKeyAttribute(characterData = {}, speciesCatalog = DEFAULT_SPECIES) {
+export function resolveAttuneKeyAttribute(characterData = {}, speciesCatalog = null) {
   const speciesRef = characterData?.['char-species'] || characterData?.species || '';
   const recommended = getSpeciesRecommendedMetaKeyAbility(speciesRef, speciesCatalog);
 

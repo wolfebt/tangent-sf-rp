@@ -7,7 +7,7 @@ import { StorageService } from '../../services/storageService';
 import { createDefaultCronicleState, applyCronicleDelta, applyBatchDeltas, cloneToWorkingCopy } from '../../services/cronicleService.js';
 import { initCronicleVttBridge } from '../../services/cronicleVttBridge.js';
 import { showToast } from '../ToastContext';
-import { sanitizeElementDocId } from '../../utils/adeElementPersistence';
+import { sanitizeElementDocId } from '../../utils/elementIdUtils';
 import { useAdeStore, evaluateConditionExpression } from '../../pages/Foundry/store/adeStore';
 import {
   DEFAULT_NARRATIVE_LAYERS,

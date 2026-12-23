@@ -8,7 +8,7 @@ import { StorageService } from '../../services/storageService';
 import { offloadElementBinaryFields } from '../../services/adeMediaStorageService';
 import { normalizeElementType } from '../../pages/Foundry/ElementForge/elementSchemas';
 import { showToast } from '../ToastContext';
-import { sanitizeElementDocId } from '../../utils/adeElementPersistence';
+import { sanitizeElementDocId } from '../../utils/elementIdUtils';
 import { stripTransientLayerFields, resolveLayeredElementsCatalog } from '../../utils/narrativeLayerGraph.js';
 import { flattenTree } from '../../utils/scenarioTreeEngine.js';
 import { resolveProjectId } from './campaignConstants';

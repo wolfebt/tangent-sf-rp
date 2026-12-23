@@ -13,10 +13,8 @@ import {
   SPECIES_TRAITS_ELITE
 } from '../data/speciesTraitsData.js';
 import { DEFAULT_SPECIES_DISADVANTAGES } from '../data/speciesDisadvantagesData.js';
-import { DEFAULT_AUGMENTATIONS } from '../data/augmentationsData.js';
 import { ALL_CANONICAL_SKILLS } from '../data/skillsData.js';
-import { DEFAULT_SPECIES } from '../data/speciesData.js';
-import { DEFAULT_ARCHETYPES } from '../data/archetypesData.js';
+import { getHeavySeedSync } from '../utils/omnicortexSeedLoader.js';
 import { resolveAttuneKeyAttribute } from '../utils/metaKeyAbility.js';
 
 // Mapping of common check / save names to canonical keys
@@ -504,7 +502,7 @@ export function resolveCanonicalCatalogItem(raw) {
   if (dis) return dis;
 
   // Search Augmentations
-  const aug = DEFAULT_AUGMENTATIONS.find(a => {
+  const aug = getHeavySeedSync('augmentations').find(a => {
     const aId = (a.id || '').toLowerCase();
     const aName = (a.name || '').toLowerCase();
     return aId === clean || aName === clean || aName.replace(/[-_]/g, ' ') === normalized;
@@ -1475,13 +1473,15 @@ export function getSkillCheckBreakdown(skill, characterData = {}, dbData = {}, e
   const allTraits = [...(Array.isArray(characterData.traits) ? characterData.traits : [])];
   const rawSpeciesVal = characterData?.['char-species'] || characterData?.species || '';
   const speciesRef = rawSpeciesVal ? String(rawSpeciesVal).toLowerCase() : '';
-  const speciesObj = speciesRef && Array.isArray(DEFAULT_SPECIES)
-    ? DEFAULT_SPECIES.find(s => (s.id || '').toLowerCase() === speciesRef || (s.name || '').toLowerCase() === speciesRef)
+  const speciesSeeds = speciesRef ? getHeavySeedSync('species') : [];
+  const speciesObj = speciesRef && Array.isArray(speciesSeeds)
+    ? speciesSeeds.find(s => (s.id || '').toLowerCase() === speciesRef || (s.name || '').toLowerCase() === speciesRef)
     : null;
   const rawArchetypeVal = characterData?.['char-archetype'] || characterData?.archetype || '';
   const archetypeRef = rawArchetypeVal ? String(rawArchetypeVal).toLowerCase() : '';
-  const archetypeObj = archetypeRef && Array.isArray(DEFAULT_ARCHETYPES)
-    ? DEFAULT_ARCHETYPES.find(a => (a.id || '').toLowerCase() === archetypeRef || (a.name || '').toLowerCase() === archetypeRef)
+  const archetypeSeeds = archetypeRef ? getHeavySeedSync('archetypes') : [];
+  const archetypeObj = archetypeRef && Array.isArray(archetypeSeeds)
+    ? archetypeSeeds.find(a => (a.id || '').toLowerCase() === archetypeRef || (a.name || '').toLowerCase() === archetypeRef)
     : null;
   const speciesInherentTraits = speciesObj ? (speciesObj.inherent_traits || speciesObj.species_traits || speciesObj.traits || []) : [];
   const archetypeSigTraits = archetypeObj ? (archetypeObj.signature_traits || archetypeObj.traits || archetypeObj.signature_features || []) : [];

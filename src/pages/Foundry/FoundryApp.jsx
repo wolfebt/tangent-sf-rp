@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useCampaign } from '../../context/CampaignContext';
+import { useDBMCatalog } from '../../context/DBMContext';
 import { useFolioInventory } from '../../context/folio/FolioInventoryContext';
 import SyncConflictModal from '../../components/StoryFoundry/SyncConflictModal';
 import CommandPaletteModal from './StoryModule/CommandPaletteModal';
@@ -69,10 +70,12 @@ const FoundryAppInner = () => {
   const setStoryTab = useAdeStore((s) => s.setStoryWorkspaceTab);
   const setStageTab = useAdeStore((s) => s.setStageWorkspaceTab);
   const { loadPublicPersonas } = useFolioInventory() || {};
+  const { ensureHeavySeedsLoaded } = useDBMCatalog() || {};
 
   React.useEffect(() => {
     loadPublicPersonas?.();
-  }, [loadPublicPersonas]);
+    ensureHeavySeedsLoaded?.();
+  }, [loadPublicPersonas, ensureHeavySeedsLoaded]);
 
   // StoryModule mounts FoundryModalHost which already renders CommandPaletteModal on /foundry, /foundry/ade, /foundry/story
   const normalizedPath = (location.pathname || '').replace(/\/+$/, '');

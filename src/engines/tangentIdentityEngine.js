@@ -9,11 +9,7 @@
  * - Faction (benefits, social strengths, hindrances/disadvantages, allegiance traits)
  */
 
-import { DEFAULT_SPECIES } from '../data/speciesData.js';
-import { DEFAULT_ARCHETYPES } from '../data/archetypesData.js';
-import { DEFAULT_OCCUPATIONS } from '../data/occupationsData.js';
-import { DEFAULT_ORIGINS } from '../data/originsData.js';
-import { DEFAULT_FACTIONS } from '../data/factionsData.js';
+import { getHeavySeedSync } from '../utils/omnicortexSeedLoader.js';
 import {
   ALL_CANONICAL_SKILLS,
   resolveCanonicalSkillAlias,
@@ -841,19 +837,19 @@ const extractCatalogParenAliases = (str) => {
 const getCatalogListForKey = (colKey, dbData = {}) => {
   switch (colKey) {
     case 'species':
-      return (dbData.species && dbData.species.length > 0) ? dbData.species : DEFAULT_SPECIES;
+      return (dbData.species && dbData.species.length > 0) ? dbData.species : getHeavySeedSync('species');
     case 'archetypes':
     case 'archetype':
-      return (dbData.archetypes && dbData.archetypes.length > 0) ? dbData.archetypes : DEFAULT_ARCHETYPES;
+      return (dbData.archetypes && dbData.archetypes.length > 0) ? dbData.archetypes : getHeavySeedSync('archetypes');
     case 'occupations':
     case 'occupation':
-      return (dbData.occupations && dbData.occupations.length > 0) ? dbData.occupations : DEFAULT_OCCUPATIONS;
+      return (dbData.occupations && dbData.occupations.length > 0) ? dbData.occupations : getHeavySeedSync('occupations');
     case 'origins':
     case 'origin':
-      return (dbData.origins && dbData.origins.length > 0) ? dbData.origins : DEFAULT_ORIGINS;
+      return (dbData.origins && dbData.origins.length > 0) ? dbData.origins : getHeavySeedSync('origins');
     case 'factions':
     case 'faction':
-      return (dbData.factions && dbData.factions.length > 0) ? dbData.factions : DEFAULT_FACTIONS;
+      return (dbData.factions && dbData.factions.length > 0) ? dbData.factions : getHeavySeedSync('factions');
     default:
       return dbData[colKey] || [];
   }

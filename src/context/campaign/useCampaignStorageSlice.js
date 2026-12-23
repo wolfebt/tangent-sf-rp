@@ -11,7 +11,7 @@ import { normalizeElementType } from '../../pages/Foundry/ElementForge/elementSc
 import { createDefaultCronicleState } from '../../services/cronicleService.js';
 import { showToast } from '../ToastContext';
 import { showConfirm } from '../ConfirmContext';
-import { sanitizeElementDocId } from '../../utils/adeElementPersistence';
+import { sanitizeElementDocId } from '../../utils/elementIdUtils';
 import { useAdeStore } from '../../pages/Foundry/store/adeStore';
 import {
   DEFAULT_CREATIVE_STATE,
