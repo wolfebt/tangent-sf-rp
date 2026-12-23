@@ -35,6 +35,7 @@ export const NetworkPage = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
+  const { currentUser, openAuthModal } = useAuth() || {};
 
   // Route & View Management
   const initialViewParam = searchParams.get('view');
@@ -221,6 +222,36 @@ export const NetworkPage = () => {
       return next;
     });
   }, [effectiveActiveSquad?.channelId, activeChannelId, selectChannel, setSearchParams]);
+
+  if (!currentUser) {
+    return (
+      <div className="h-full w-full flex flex-col items-center justify-center tangent-grid-bg text-slate-100 font-sans p-6 select-none">
+        <div className="max-w-md w-full p-6 rounded-2xl bg-[#0d1117]/95 border border-cyan-500/40 backdrop-blur-xl shadow-[0_0_40px_rgba(6,182,212,0.2)] space-y-4 text-center">
+          <div className="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 flex items-center justify-center mx-auto">
+            <Radio size={22} />
+          </div>
+          <div className="space-y-1.5">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold">
+              TERRAN DATA NETWORK // AUTHENTICATION REQUIRED
+            </div>
+            <h1 className="text-base font-mono font-bold uppercase tracking-wider text-white">
+              Sign In to Access Commlink &amp; Squads
+            </h1>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              HoloNet frequencies, Direct Whispers, Tactical Squads, and Live Voice Comms require an authenticated Operator account.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => openAuthModal?.()}
+            className="w-full py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-[0_0_16px_rgba(34,211,238,0.3)]"
+          >
+            Sign In to Terran Data Network
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="h-full w-full flex flex-col tangent-grid-bg text-slate-100 font-sans overflow-hidden select-none">

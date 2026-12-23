@@ -102,8 +102,8 @@ vi.mock('../AuthContext', () => ({
   })
 }));
 
-vi.mock('../FolioContext', () => ({
-  useFolio: () => ({
+vi.mock('../folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => ({
     activePersona: { id: 'p-1', name: 'Nyx', species: 'Human', role: 'Ghost' }
   })
 }));

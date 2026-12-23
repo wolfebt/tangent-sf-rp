@@ -13,49 +13,27 @@ import {
   isPersonaEmptyTemplate, 
   getEffectiveUserHandle 
 } from '../utils/personaValidationUtils';
+import {
+  isTeamChannel,
+  isStandardChannel,
+  getChannelAddressingMode
+} from './chat/chatHelpers';
 import { showToast } from './ToastContext';
 
 const ChatContext = globalThis.__TANGENT_CHAT_CONTEXT__ || (globalThis.__TANGENT_CHAT_CONTEXT__ = createContext({}));
+const ChatTelemetryContext = globalThis.__TANGENT_CHAT_TELEMETRY_CONTEXT__ || (globalThis.__TANGENT_CHAT_TELEMETRY_CONTEXT__ = createContext({}));
 
 export const useChat = () => {
   const context = useContext(ChatContext);
   return context || {};
 };
 
-export const isTeamChannel = (channel) => {
-  if (!channel) return false;
-  return channel.type === 'group' || 
-         Boolean(channel.groupId) || 
-         (typeof channel.id === 'string' && channel.id.startsWith('group_')) || 
-         (Array.isArray(channel.characterMembers) && channel.characterMembers.length > 0);
+export const useChatTelemetry = () => {
+  const context = useContext(ChatTelemetryContext);
+  return context || {};
 };
 
-export const isStandardChannel = (channel) => {
-  if (!channel) return false;
-  return channel.type === 'public' || 
-         (typeof channel.id === 'string' && channel.id.startsWith('public_')) ||
-         channel.type === 'standard' ||
-         (typeof channel.id === 'string' && channel.id.startsWith('standard_'));
-};
-
-export const getChannelAddressingMode = (channel) => {
-  if (!channel) return 'operator';
-  if (channel.addressingMode === 'persona' || channel.addressingMode === 'operator') {
-    if (isTeamChannel(channel)) return 'persona';
-    return channel.addressingMode;
-  }
-  if (isTeamChannel(channel)) return 'persona';
-  if (channel.type === 'direct' || (typeof channel.id === 'string' && channel.id.startsWith('dm_'))) {
-    if (channel.recipientType === 'character' || Boolean(channel.targetPersona) || (typeof channel.id === 'string' && channel.id.startsWith('dm_char_'))) {
-      return 'persona';
-    }
-    return 'operator';
-  }
-  if (channel.type === 'persona_log' || (typeof channel.id === 'string' && channel.id.startsWith('persona_log_'))) {
-    return 'persona';
-  }
-  return 'operator';
-};
+export { isTeamChannel, isStandardChannel, getChannelAddressingMode };
 
 export const ChatProvider = ({ children }) => {
   const { currentUser, userHandle, openAuthModal } = useAuth() || {};
@@ -329,8 +307,9 @@ export const ChatProvider = ({ children }) => {
     }
   }, [activeChannelId, channelPersonaOverrides, squadEnrolledPersona, folioActivePersona, currentUserCharacters, selectedPersona]);
 
-  // Initialize default channels in Firestore once an authenticated user is connected or on mount
+  // Initialize default channels in Firestore once an authenticated user is connected
   useEffect(() => {
+    if (!currentUser) return;
     ChatService.initDefaultChannels();
   }, [currentUser]);
 
@@ -566,8 +545,13 @@ export const ChatProvider = ({ children }) => {
     lastReadTimestampsRef.current = lastReadTimestamps;
   }, [lastReadTimestamps]);
 
-  // Subscribe to channels visible to current user
+  // Subscribe to channels visible to current user (gated behind authentication)
   useEffect(() => {
+    if (!currentUser) {
+      setChannels(DEFAULT_PUBLIC_CHANNELS);
+      setUnreadCounts({});
+      return;
+    }
     const unsubscribe = ChatService.subscribeToUserChannels(currentUser, (updatedChannels) => {
       // Merge with default public channels if firestore is still populating
       const combined = [...updatedChannels];
@@ -614,8 +598,16 @@ export const ChatProvider = ({ children }) => {
     };
   }, [currentUser?.uid]);
 
-  // Real-time listener for entire network directory and presence (detects new operator logins)
+  // Real-time listener for entire network directory and presence (gated behind authentication)
   useEffect(() => {
+    if (!currentUser) {
+      setUserDirectory([]);
+      initialPresenceReceivedRef.current = false;
+      knownOnlineUsersRef.current = new Set();
+      setHasNewOperatorLogins(false);
+      setNewOperatorLogins([]);
+      return;
+    }
     const unsubscribe = ChatService.subscribeToUsersPresence(currentUser?.uid, (users) => {
       setUserDirectory(users);
 
@@ -664,9 +656,20 @@ export const ChatProvider = ({ children }) => {
     }
   }, [currentUser]);
 
-  // Subscribe to active channel messages (with pagination reset & deduped notifications)
+  // Subscribe to active channel messages (gated behind auth + active Network route or open CommLinkDock)
+  const isNetworkSurfaceActive = Boolean(
+    isCommsDockOpen ||
+    location.pathname.startsWith('/network') ||
+    location.pathname.startsWith('/comms') ||
+    location.pathname.startsWith('/chat')
+  );
+
   useEffect(() => {
-    if (!activeChannelId) return;
+    if (!currentUser || !activeChannelId || !isNetworkSurfaceActive) {
+      setLiveMessages([]);
+      setLoadingMessages(false);
+      return;
+    }
 
     setOlderMessages([]);
     setHasMoreMessages(false);
@@ -714,7 +717,7 @@ export const ChatProvider = ({ children }) => {
     return () => {
       if (unsubscribe) unsubscribe();
     };
-  }, [activeChannelId, currentUser, markChannelAsRead]);
+  }, [activeChannelId, currentUser, isNetworkSurfaceActive, markChannelAsRead]);
 
   // Merge paginated older messages with live snapshot stream (deduplicated by ID)
   const messages = useMemo(() => {
@@ -1816,7 +1819,31 @@ export const ChatProvider = ({ children }) => {
     return ChatService.resolveDmDisplayName(channel, currentUser?.uid);
   }, [currentUser?.uid]);
 
-  const value = {
+  const clearNewOperatorLoginsRef = useRef(clearNewOperatorLogins);
+  clearNewOperatorLoginsRef.current = clearNewOperatorLogins;
+
+  const telemetryValue = useMemo(() => ({
+    totalUnreadCount,
+    unreadCounts,
+    hasUnseenMessages,
+    hasNewOperatorLogins,
+    newOperatorLogins,
+    clearNewOperatorLogins,
+    isCommsDockOpen,
+    setIsCommsDockOpen,
+    toggleCommsDock
+  }), [
+    totalUnreadCount,
+    unreadCounts,
+    hasUnseenMessages,
+    hasNewOperatorLogins,
+    newOperatorLogins,
+    clearNewOperatorLogins,
+    isCommsDockOpen,
+    toggleCommsDock
+  ]);
+
+  const value = useMemo(() => ({
     channels,
     publicChannels,
     directChannels,
@@ -1905,12 +1932,89 @@ export const ChatProvider = ({ children }) => {
     currentUserCharacters,
     allUserPersonas,
     togglePersonaNetworkEngaged
-  };
+  }), [
+    channels,
+    publicChannels,
+    directChannels,
+    playerDirectChannels,
+    characterDirectChannels,
+    teamChannels,
+    groupChannels,
+    directSortMode,
+    activeNavTab,
+    activeFreqBranch,
+    activeRosterBranch,
+    broadcastToVtt,
+    pendingCharacterNotes,
+    charactersDirectory,
+    allNetworkPersonas,
+    onlineOperators,
+    offlineOperators,
+    onlinePersonas,
+    offlinePersonas,
+    personaLogChannels,
+    customChannels,
+    activeChannel,
+    activeChannelId,
+    activeChannelGroup,
+    isCurrentChannelArchitect,
+    squadEnrolledPersona,
+    selectChannel,
+    getChannelDisplayName,
+    messages,
+    loadingMessages,
+    hasMoreMessages,
+    loadingOlderMessages,
+    loadOlderMessages,
+    isCommsDockOpen,
+    toggleCommsDock,
+    unreadCounts,
+    totalUnreadCount,
+    hasUnseenMessages,
+    hasNewOperatorLogins,
+    newOperatorLogins,
+    clearNewOperatorLogins,
+    markChannelAsRead,
+    effectiveUserDirectory,
+    refreshUserDirectory,
+    speakingMode,
+    selectedPersona,
+    selectPersonaForChannel,
+    manualPresenceStatus,
+    setManualPresenceStatus,
+    customStatusMessage,
+    setCustomStatusMessage,
+    currentActivity,
+    replyingToMessage,
+    notifyTyping,
+    activeTypingUsers,
+    toggleMessageReaction,
+    pulseDocketBlockToChat,
+    sendMessage,
+    sendDiceRoll,
+    startDirectMessage,
+    createNewChannel,
+    renameChannel,
+    updateChannel,
+    addChannelMember,
+    removeChannelMember,
+    deleteChannel,
+    clearChannelMessages,
+    isCurrentTeamChannel,
+    isCurrentStandardChannel,
+    channelAddressingMode,
+    activeChannelUsers,
+    currentUserCharacters,
+    allUserPersonas,
+    togglePersonaNetworkEngaged
+  ]);
 
   return (
-    <ChatContext.Provider value={value}>
-      {children}
-    </ChatContext.Provider>
+    <ChatTelemetryContext.Provider value={telemetryValue}>
+      <ChatContext.Provider value={value}>
+        {children}
+      </ChatContext.Provider>
+    </ChatTelemetryContext.Provider>
   );
 };
 

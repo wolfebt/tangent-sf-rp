@@ -24,8 +24,16 @@ export const CommLinkDock = ({ isOpen, onClose }) => {
     messages, 
     loadingMessages, 
     activeNavTab, 
-    setActiveNavTab 
+    setActiveNavTab,
+    setIsCommsDockOpen
   } = useChat();
+
+  // Keep ChatContext.isCommsDockOpen in sync with App.jsx dock mount lifecycle
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    setIsCommsDockOpen?.(true);
+    return () => setIsCommsDockOpen?.(false);
+  }, [isOpen, setIsCommsDockOpen]);
 
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isTeamModalOpen, setIsTeamModalOpen] = useState(false);

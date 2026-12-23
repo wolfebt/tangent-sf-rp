@@ -5,7 +5,7 @@ import { WelcomeBriefing } from '../Hub/WelcomeBriefing';
 import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { loadCompendiumCatalog } from '../../context/DBMContext';
 import { useGroup } from '../../context/GroupContext';
-import { useChat } from '../../context/ChatContext';
+import { useChatTelemetry } from '../../context/ChatContext';
 import { AudioService } from '../../services/audioService';
 import { prefetchRoute } from '../../utils/routeLoaders';
 import {
@@ -34,7 +34,7 @@ export const GlobalSideRail = () => {
     hasNewOperatorLogins = false, 
     newOperatorLogins = [], 
     clearNewOperatorLogins 
-  } = useChat() || {};
+  } = useChatTelemetry() || {};
 
   const inviteCount = pendingInvites?.length || 0;
 

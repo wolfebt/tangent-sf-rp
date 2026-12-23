@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from './AuthContext';
-import { useFolio } from './FolioContext';
+import { useFolioIdentity } from './folio/FolioIdentityContext';
 import { SquadService } from '../services/squadService';
 import { AudioService } from '../services/audioService';
 
@@ -15,8 +15,8 @@ export const useGroup = useSquad;
 
 export const SquadProvider = ({ children }) => {
   const { currentUser } = useAuth();
-  const folio = useFolio() || {};
-  const { activePersona, personaRoster, roster } = folio;
+  const { activePersona, personaRoster } = useFolioIdentity() || {};
+  const roster = personaRoster;
 
   const [groups, setGroups] = useState([]);
   const [activeGroupId, setActiveGroupId] = useState(null);
@@ -25,8 +25,14 @@ export const SquadProvider = ({ children }) => {
   const [reviewingInvite, setReviewingInvite] = useState(null);
   const [loadingGroups, setLoadingGroups] = useState(true);
 
-  // Subscribe to user groups
+  // Subscribe to user groups (gated behind authentication)
   useEffect(() => {
+    if (!currentUser) {
+      setGroups([]);
+      setActiveGroupId(null);
+      setLoadingGroups(false);
+      return;
+    }
     setLoadingGroups(true);
     const unsubscribe = SquadService.subscribeToUserGroups(currentUser, (userGroups) => {
       setGroups(userGroups);

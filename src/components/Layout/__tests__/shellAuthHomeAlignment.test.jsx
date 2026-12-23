@@ -40,7 +40,8 @@ vi.mock('../../../context/AuthContext', () => ({
 }));
 
 vi.mock('../../../context/ChatContext', () => ({
-  useChat: () => ({ totalUnreadCount: 0, toggleCommsDock: vi.fn() })
+  useChat: () => ({ totalUnreadCount: 0, toggleCommsDock: vi.fn() }),
+  useChatTelemetry: () => ({ totalUnreadCount: 0, toggleCommsDock: vi.fn() })
 }));
 
 vi.mock('../../../context/DBMContext', () => ({

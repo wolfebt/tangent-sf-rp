@@ -9,7 +9,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { TwoD10Icon } from '../UI/TwoD10Icon';
-import { useChat } from '../../context/ChatContext';
+import { useChatTelemetry } from '../../context/ChatContext';
 import { useDice } from '../../context/DiceContext';
 import { loadCompendiumCatalog } from '../../context/DBMContext';
 import { AudioService } from '../../services/audioService';
@@ -48,7 +48,7 @@ export const MobileBottomNav = () => {
     totalUnreadCount = 0,
     hasNewOperatorLogins = false,
     clearNewOperatorLogins
-  } = useChat() || {};
+  } = useChatTelemetry() || {};
   const { isDiceOpen, toggleDiceRoller } = useDice() || {};
 
   // Hide on spectator / projector routes

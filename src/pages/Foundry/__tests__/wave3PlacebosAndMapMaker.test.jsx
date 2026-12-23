@@ -185,7 +185,8 @@ vi.mock('../../../context/ConfirmContext', () => ({
 }));
 
 vi.mock('../../../context/ChatContext', () => ({
-  useChat: () => hoisted.chatState
+  useChat: () => hoisted.chatState,
+  useChatTelemetry: () => hoisted.chatState
 }));
 
 vi.mock('../../../context/GroupContext', () => ({

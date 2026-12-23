@@ -109,7 +109,7 @@ test.describe('Tangent SF RP — Enterprise Smoke & Health Suite', () => {
 
     const main = page.locator('main').first();
     await expect(main).toBeVisible();
-    await expect(main.getByText(/HOLONET FREQUENCIES|DIRECT WHISPERS|#general-holonet/i).first()).toBeVisible({ timeout: 10000 });
+    await expect(main.getByText(/TERRAN DATA NETWORK|AUTHENTICATION REQUIRED|Sign In/i).first()).toBeVisible({ timeout: 10000 });
   });
 
   test('7. Story Foundry (ADE) & Route Redirect Integrity', async ({ page }) => {

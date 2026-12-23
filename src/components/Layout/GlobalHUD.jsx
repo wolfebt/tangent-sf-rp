@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { useAdeStore } from '../../pages/Foundry/store/adeStore';
 import { useAuth } from '../../context/AuthContext';
-import { useChat } from '../../context/ChatContext';
+import { useChatTelemetry } from '../../context/ChatContext';
 import { useDBMSync, loadCompendiumCatalog } from '../../context/DBMContext';
 import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useFolioStats } from '../../context/folio/FolioStatsContext';
@@ -85,7 +85,7 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
   const { toast } = useToast();
   const confirm = useConfirm();
   const { currentUser, userHandle, openAuthModal, confirmLogout, isAdmin } = useAuth();
-  const { totalUnreadCount, toggleCommsDock } = useChat();
+  const { totalUnreadCount, toggleCommsDock } = useChatTelemetry();
   const { handleImportMasterJSON } = useDBMSync() || {};
   const folioIdentity = useFolioIdentity() || {};
   const folioStats = useFolioStats() || {};

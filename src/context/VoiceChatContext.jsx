@@ -1,11 +1,18 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Room, RoomEvent, Track } from 'livekit-client';
 import { generateLiveKitToken, getLiveKitServerUrl, isLiveKitConfigured } from '../services/livekitTokenService';
 import { AudioService } from '../services/audioService';
 import { useAuth } from './AuthContext';
-import { useFolio } from './FolioContext';
+import { useFolioIdentity } from './folio/FolioIdentityContext';
 import { showToast } from './ToastContext';
 import { getEffectiveUserHandle } from '../utils/personaValidationUtils';
+
+let livekitModulePromise = null;
+const loadLiveKitClient = () => {
+  if (!livekitModulePromise) {
+    livekitModulePromise = import('livekit-client');
+  }
+  return livekitModulePromise;
+};
 
 const VoiceChatContext = globalThis.__TANGENT_VOICE_CONTEXT__ || (globalThis.__TANGENT_VOICE_CONTEXT__ = createContext(null));
 
@@ -16,8 +23,7 @@ export const useVoiceChat = () => {
 
 export const VoiceChatProvider = ({ children }) => {
   const { currentUser, userHandle } = useAuth() || {};
-  const folio = useFolio() || {};
-  const { activePersona } = folio;
+  const { activePersona } = useFolioIdentity() || {};
 
   const roomRef = useRef(null);
   const audioElementsRef = useRef(new Map()); // trackSid -> HTMLAudioElement
@@ -65,8 +71,9 @@ export const VoiceChatProvider = ({ children }) => {
   }, []);
 
   const refreshAudioDevices = useCallback(async () => {
-    if (typeof Room?.getLocalDevices !== 'function') return { inputs: [], outputs: [] };
     try {
+      const { Room } = await loadLiveKitClient();
+      if (typeof Room?.getLocalDevices !== 'function') return { inputs: [], outputs: [] };
       const [inputs, outputs] = await Promise.all([
         Room.getLocalDevices('audioinput').catch(() => []),
         Room.getLocalDevices('audiooutput').catch(() => [])
@@ -121,7 +128,7 @@ export const VoiceChatProvider = ({ children }) => {
     if (!lp) return false;
     try {
       const micPub =
-        (typeof lp.getTrackPublication === 'function' && lp.getTrackPublication(Track.Source.Microphone)) ||
+        (typeof lp.getTrackPublication === 'function' && lp.getTrackPublication('microphone')) ||
         (lp.audioTrackPublications && Array.from(lp.audioTrackPublications.values())[0]);
 
       if (micPub) {
@@ -274,6 +281,7 @@ export const VoiceChatProvider = ({ children }) => {
         metadata
       });
 
+      const { Room, RoomEvent, Track } = await loadLiveKitClient();
       const serverUrl = getLiveKitServerUrl();
       room = new Room({
         adaptiveStream: true,
