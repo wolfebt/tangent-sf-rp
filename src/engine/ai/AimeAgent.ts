@@ -183,7 +183,7 @@ ${context.omnicortexLore ? `Lore Excerpt: ${context.omnicortexLore}` : ''}
 
     // Fallback to VertexAIGateway when SSE streaming yielded no chunks or threw offline
     const response = await VertexAIGateway.generateContent(assembledPrompt, {
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.8-flash',
       systemInstruction,
       temperature: 0.8
     });

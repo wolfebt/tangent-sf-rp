@@ -281,19 +281,22 @@ export function resolveBastionSessionState({
   );
 
   // Determine whether the user genuinely holds Architect authority in this session/workspace.
-  // Security guardrail: if the user is strictly enrolled as an Operator in a foreign-owned campaign/group
-  // without cloud admin privileges, they cannot escalate to Architect.
+  // Security guardrail: unauthenticated guests (!uid) are strictly Operator-only on all routes,
+  // and users enrolled strictly as Operators in a foreign-owned campaign/group without cloud admin
+  // privileges cannot escalate to Architect.
   let hasArchitectAuthority = false;
-  if (Boolean(authState?.hasCloudAdminAccess) || ownsUniverse) {
-    hasArchitectAuthority = true;
-  } else if (foreignOwnedUniverse || isStoryReadOnly) {
-    hasArchitectAuthority = false;
-  } else if (architectGroups.length > 0) {
-    hasArchitectAuthority = true;
-  } else if (operatorOnlyGroups.length > 0) {
-    hasArchitectAuthority = false;
-  } else if (isAuthArchitect || isArchitectStudioRoute) {
-    hasArchitectAuthority = true;
+  if (uid) {
+    if (Boolean(authState?.hasCloudAdminAccess) || ownsUniverse) {
+      hasArchitectAuthority = true;
+    } else if (foreignOwnedUniverse || isStoryReadOnly) {
+      hasArchitectAuthority = false;
+    } else if (architectGroups.length > 0) {
+      hasArchitectAuthority = true;
+    } else if (operatorOnlyGroups.length > 0) {
+      hasArchitectAuthority = false;
+    } else if (isAuthArchitect || isArchitectStudioRoute) {
+      hasArchitectAuthority = true;
+    }
   }
 
   // Base role before Development Operator Preview override

@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { generateSelectiveFields } from '../../services/bastionService';
+import { useAuth } from '../../context/AuthContext';
 import { useBastion } from '../../context/BastionContext';
 import { useCampaign } from '../../context/CampaignContext';
 import { ELEMENT_SCHEMAS } from '../../pages/Foundry/ElementForge/elementSchemas';
@@ -159,6 +160,8 @@ function findScenarioNode(nodes, targetId) {
  * into the single unified BASTION drawer.
  */
 export const BastionWorkspaceFieldGenerator = ({ mode = 'dbm', explicitSurface = null }) => {
+  const { currentUser } = useAuth() || {};
+  const isGuest = !currentUser;
   const { activeSurface, sessionState } = useBastion();
   const campaignContext = useCampaign() || {};
   const surface = explicitSurface || activeSurface || {};
@@ -283,6 +286,10 @@ export const BastionWorkspaceFieldGenerator = ({ mode = 'dbm', explicitSurface =
   const clearAll = () => setSelectedFields({});
 
   const applyGeneratedPayload = (generatedMap) => {
+    if (isGuest) {
+      setGenStatus({ error: 'Sign in to synthesize or modify workspace assets.' });
+      return;
+    }
     if (!generatedMap || Object.keys(generatedMap).length === 0) return;
 
     if (isFoundryMode) {
@@ -334,6 +341,10 @@ export const BastionWorkspaceFieldGenerator = ({ mode = 'dbm', explicitSurface =
   };
 
   const handleGenerate = async () => {
+    if (isGuest) {
+      setGenStatus({ error: 'Sign in to synthesize or modify workspace assets.' });
+      return;
+    }
     let fieldsToGen = Object.keys(selectedFields).filter((k) => selectedFields[k]);
     if (fieldsToGen.length === 0) {
       setGenStatus({ error: 'Select at least one field to synthesize.' });

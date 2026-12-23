@@ -7,7 +7,9 @@
 export const ALLOWED_ARTIST_IMAGE_MODELS = [
   'imagen-3.0-generate-002',
   'imagen-3.0-fast-generate-001',
-  'gemini-2.5-flash-image-preview'
+  'gemini-2.5-flash-image-preview',
+  'gemini-2.5-flash-image',
+  'gemini-3.1-flash-image'
 ] as const;
 
 export type ArtistImageModel = (typeof ALLOWED_ARTIST_IMAGE_MODELS)[number];
@@ -41,14 +43,7 @@ export function buildImageProxyUrl(): string {
       : '';
   if (envUrl) return envUrl;
 
-  const projectId =
-    typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_FIREBASE_PROJECT_ID
-      ? String((import.meta as any).env.VITE_FIREBASE_PROJECT_ID).trim()
-      : '';
-  if (projectId) {
-    return `https://us-central1-${projectId}.cloudfunctions.net/geminiImageProxy`;
-  }
-  return '/api/geminiImageProxy';
+  return '/geminiImageProxy';
 }
 
 export async function generateConceptArt(

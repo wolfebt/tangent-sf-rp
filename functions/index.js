@@ -364,6 +364,7 @@ const MAX_PROXY_OUTPUT_TOKENS = 8192;
 const MAX_PROXY_BODY_BYTES = 512 * 1024;
 const ALLOWED_GEMINI_MODELS = new Set([
   'gemini-3.8-flash',
+  'gemini-3.5-flash',
   'gemini-3.5-flash-lite',
   'gemini-3.8-pro',
   'gemini-2.5-flash',
@@ -605,7 +606,9 @@ exports.geminiProxy = onRequest({ region: 'us-central1', invoker: 'public', secr
 const ALLOWED_IMAGE_MODELS = new Set([
   'imagen-3.0-generate-002',
   'imagen-3.0-fast-generate-001',
-  'gemini-2.5-flash-image-preview'
+  'gemini-2.5-flash-image-preview',
+  'gemini-2.5-flash-image',
+  'gemini-3.1-flash-image'
 ]);
 const ALLOWED_IMAGE_ASPECT_RATIOS = new Set(['1:1', '16:9', '9:16', '4:3', '3:4']);
 

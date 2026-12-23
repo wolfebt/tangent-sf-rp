@@ -21,7 +21,15 @@ import { auth } from '../../firebase.js';
 import { getFreshFirebaseIdToken } from '../../utils/firebaseTokenStore.js';
 
 export interface AIRequestOptions {
-  model?: 'gemini-2.5-flash' | 'gemini-2.5-flash-lite' | 'gemini-2.5-pro' | 'gemini-2.0-flash';
+  model?:
+    | 'gemini-3.8-flash'
+    | 'gemini-3.5-flash'
+    | 'gemini-3.5-flash-lite'
+    | 'gemini-3.8-pro'
+    | 'gemini-2.5-flash'
+    | 'gemini-2.5-flash-lite'
+    | 'gemini-2.5-pro'
+    | 'gemini-2.0-flash';
   temperature?: number;
   maxOutputTokens?: number;
   responseMimeType?: 'text/plain' | 'application/json';
@@ -84,9 +92,9 @@ class VertexAIGatewayService {
   }
 
   private normalizeModelName(model?: string): string {
-    const raw = (model || 'gemini-2.5-flash').trim();
-    if (raw === 'gemini-1.5-flash') return 'gemini-2.5-flash';
-    if (raw === 'gemini-1.5-pro') return 'gemini-2.5-pro';
+    const raw = (model || 'gemini-3.8-flash').trim();
+    if (raw === 'gemini-1.5-flash') return 'gemini-3.8-flash';
+    if (raw === 'gemini-1.5-pro') return 'gemini-3.8-pro';
     return raw;
   }
 

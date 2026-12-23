@@ -82,6 +82,14 @@
     "src/pages/Foundry/MapMaker/components/TileSynthesizerModal.tsx",
     "src/pages/Foundry/MapMaker/components/VttExportTab.tsx",
     "src/pages/Foundry/Stage/stageTypes.ts",
-    "src/components/StoryFoundry/MobileTacticalBlocker.tsx"
+    "src/components/StoryFoundry/MobileTacticalBlocker.tsx",
+    "src/engine/ai/AimeAgent.ts",
+    "src/engine/ai/BastionAgent.ts",
+    "src/engine/ai/DBMFunctionRegistry.ts",
+    "src/engine/ai/VertexAIGateway.ts",
+    "src/services/aimeTierRouter.ts",
+    "src/services/aimeVttSchemaService.ts",
+    "src/engine/math/DiceASTParser.ts",
+    "src/engine/network/LiveKitClient.ts"
   ]
 }

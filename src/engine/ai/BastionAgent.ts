@@ -206,7 +206,7 @@ Rules:
     };
 
     const response = await VertexAIGateway.generateContent(prompt, {
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.8-flash',
       systemInstruction: TANGENT_AXIOMS_FULL,
       temperature: 0.2,
       responseMimeType: 'application/json',

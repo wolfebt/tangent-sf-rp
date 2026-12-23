@@ -48,19 +48,9 @@ export {
  * adhering to Tangent Science Fantasy Roleplaying Game (SFF RPG) system guidelines.
  */
 
-/**
- * Redacts any Gemini API key or AIza* secret token from diagnostic/error messages
- * so keys are never leaked in console logs, UI toasts, or error reports.
- */
-export const redactGeminiSecret = (text, activeKey = '') => {
-  let clean = String(text || '');
-  if (activeKey && typeof activeKey === 'string' && activeKey.trim().length >= 8) {
-    clean = clean.split(activeKey.trim()).join('[REDACTED_KEY]');
-  }
-  return clean
-    .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED_GEMINI_KEY]')
-    .replace(/AQ\.[0-9A-Za-z._-]{20,}/g, '[REDACTED_GEMINI_KEY]');
-};
+import { redactGeminiSecret } from '../utils/secretRedaction.js';
+
+export { redactGeminiSecret };
 
 export const getGeminiApiKey = () => {
   const localKey = (typeof localStorage !== 'undefined' ? localStorage.getItem('geminiApiKey') : '') || '';

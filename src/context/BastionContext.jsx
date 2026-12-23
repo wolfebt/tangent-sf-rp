@@ -4,12 +4,13 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { useCampaign } from './CampaignContext';
-import { useFolio } from './FolioContext';
+import { useFolioIdentity } from './folio/FolioIdentityContext';
 import { useSquad } from './SquadContext';
 import {
   DEFAULT_PREVIEW_CONFIG,
@@ -20,7 +21,7 @@ import {
   BACKGROUND_TRAIT_POLICIES,
   DEFAULT_BACKGROUND_TRAIT_POLICY,
   resolveBackgroundTraitPolicy,
-} from '../services/bastionCharacterEngine';
+} from '../constants/backgroundTraitPolicies';
 
 const PREVIEW_STORAGE_KEY = 'bastion_preview_config_v1';
 const THREADS_STORAGE_KEY = 'tangent_bastion_threads_v2';
@@ -99,9 +100,12 @@ export const BastionProvider = ({
 }) => {
   const auth = useAuth() || {};
   const campaign = useCampaign() || {};
-  const folio = useFolio() || {};
+  const folio = useFolioIdentity() || {};
   const squad = useSquad() || {};
   const location = useLocation();
+  const uid = auth.currentUser?.uid || null;
+  const isGuest = !uid;
+  const prevUidRef = useRef(uid);
 
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalOpen;
@@ -120,19 +124,31 @@ export const BastionProvider = ({
 
   const [activeDrawerTab, setActiveDrawerTab] = useState('chat');
   const [queuedPrompt, setQueuedPrompt] = useState(null);
-  const [previewConfig, setPreviewConfigState] = useState(loadPreviewConfig);
-  const [traitPolicyId, setTraitPolicyState] = useState(loadTraitPolicyId);
-  const [customDirectives, setCustomDirectivesState] = useState(loadCustomDirectives);
-  const [safetyBoundaries, setSafetyBoundariesState] = useState(loadSafetyBoundaries);
+  const [previewConfig, setPreviewConfigState] = useState(() =>
+    isGuest ? { ...DEFAULT_PREVIEW_CONFIG } : loadPreviewConfig()
+  );
+  const [traitPolicyId, setTraitPolicyState] = useState(() =>
+    isGuest ? DEFAULT_BACKGROUND_TRAIT_POLICY : loadTraitPolicyId()
+  );
+  const [customDirectives, setCustomDirectivesState] = useState(() =>
+    isGuest ? '' : loadCustomDirectives()
+  );
+  const [safetyBoundaries, setSafetyBoundariesState] = useState(() =>
+    isGuest ? { ...DEFAULT_SAFETY_BOUNDARIES } : loadSafetyBoundaries()
+  );
 
   const setCustomDirectives = useCallback((nextValue) => {
-    const resolved =
-      typeof nextValue === 'function' ? nextValue(customDirectives) : String(nextValue || '');
-    setCustomDirectivesState(resolved);
-    try {
-      localStorage.setItem(DIRECTIVES_STORAGE_KEY, resolved);
-    } catch {}
-  }, [customDirectives]);
+    setCustomDirectivesState((prev) => {
+      const resolved =
+        typeof nextValue === 'function' ? nextValue(prev) : String(nextValue || '');
+      if (!isGuest) {
+        try {
+          localStorage.setItem(DIRECTIVES_STORAGE_KEY, resolved);
+        } catch {}
+      }
+      return resolved;
+    });
+  }, [isGuest]);
 
   const setSafetyBoundaries = useCallback((updater) => {
     setSafetyBoundariesState((prev) => {
@@ -140,20 +156,24 @@ export const BastionProvider = ({
         ...DEFAULT_SAFETY_BOUNDARIES,
         ...(typeof updater === 'function' ? updater(prev) : updater || {}),
       };
-      try {
-        localStorage.setItem(SAFETY_STORAGE_KEY, JSON.stringify(next));
-      } catch {}
+      if (!isGuest) {
+        try {
+          localStorage.setItem(SAFETY_STORAGE_KEY, JSON.stringify(next));
+        } catch {}
+      }
       return next;
     });
-  }, []);
+  }, [isGuest]);
 
   const setTraitPolicy = useCallback((nextPolicyId) => {
     const resolved = resolveBackgroundTraitPolicy(nextPolicyId);
     setTraitPolicyState(resolved.id);
-    try {
-      localStorage.setItem(TRAIT_POLICY_STORAGE_KEY, resolved.id);
-    } catch {}
-  }, []);
+    if (!isGuest) {
+      try {
+        localStorage.setItem(TRAIT_POLICY_STORAGE_KEY, resolved.id);
+      } catch {}
+    }
+  }, [isGuest]);
 
   const activeTraitPolicy = useMemo(
     () => resolveBackgroundTraitPolicy(traitPolicyId),
@@ -164,13 +184,44 @@ export const BastionProvider = ({
   const [registeredSurfaces, setRegisteredSurfaces] = useState({});
 
   // Scoped conversation threads keyed by resolveBastionThreadKey(sessionState)
-  const [threadsByKey, setThreadsByKey] = useState(loadThreadsByKey);
+  const [threadsByKey, setThreadsByKey] = useState(() =>
+    isGuest ? {} : loadThreadsByKey()
+  );
 
   useEffect(() => {
+    if (isGuest) return;
     try {
       localStorage.setItem(THREADS_STORAGE_KEY, JSON.stringify(threadsByKey));
     } catch {}
-  }, [threadsByKey]);
+  }, [threadsByKey, isGuest]);
+
+  // Wipe private session state & caches on logout; hydrate from storage on sign-in
+  useEffect(() => {
+    const prevUid = prevUidRef.current;
+    prevUidRef.current = uid;
+    if (prevUid && !uid) {
+      setThreadsByKey({});
+      setCustomDirectivesState('');
+      setSafetyBoundariesState({ ...DEFAULT_SAFETY_BOUNDARIES });
+      setTraitPolicyState(DEFAULT_BACKGROUND_TRAIT_POLICY);
+      setPreviewConfigState({ ...DEFAULT_PREVIEW_CONFIG });
+      setQueuedPrompt(null);
+      setActiveDrawerTab('chat');
+      setOpen(false);
+      try {
+        localStorage.removeItem(THREADS_STORAGE_KEY);
+        localStorage.removeItem(DIRECTIVES_STORAGE_KEY);
+        localStorage.removeItem(SAFETY_STORAGE_KEY);
+        sessionStorage.removeItem(PREVIEW_STORAGE_KEY);
+      } catch {}
+    } else if (!prevUid && uid) {
+      setThreadsByKey(loadThreadsByKey());
+      setCustomDirectivesState(loadCustomDirectives());
+      setSafetyBoundariesState(loadSafetyBoundaries());
+      setTraitPolicyState(loadTraitPolicyId());
+      setPreviewConfigState(loadPreviewConfig());
+    }
+  }, [uid, setOpen]);
 
   const setPreviewConfig = useCallback((updater) => {
     setPreviewConfigState((prev) => {
@@ -178,12 +229,14 @@ export const BastionProvider = ({
         ...DEFAULT_PREVIEW_CONFIG,
         ...(typeof updater === 'function' ? updater(prev) : updater),
       };
-      try {
-        sessionStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(next));
-      } catch {}
+      if (!isGuest) {
+        try {
+          sessionStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(next));
+        } catch {}
+      }
       return next;
     });
-  }, []);
+  }, [isGuest]);
 
   const toggleOperatorPreview = useCallback(
     (forceValue) => {

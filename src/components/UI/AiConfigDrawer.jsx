@@ -13,7 +13,7 @@ import {
   Globe
 } from 'lucide-react';
 import { AudioService } from '../../services/audioService';
-import { redactGeminiSecret } from '../../services/bastionService';
+import { redactGeminiSecret } from '../../utils/secretRedaction';
 import { auth } from '../../firebase';
 import { getFreshFirebaseIdToken } from '../../utils/firebaseTokenStore';
 

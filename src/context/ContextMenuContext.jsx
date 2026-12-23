@@ -3,13 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ContextMenu } from '../components/UI/ContextMenu/ContextMenu';
 import { AiActionModal } from '../components/UI/ContextMenu/AiActionModal';
 import { resolveContextMenu } from '../components/UI/ContextMenu/resolvers';
-import { 
-  sendBastionChatMessage, 
-  generateSelectiveFields, 
-  fetchGeminiContent, 
-  getGeminiApiKey 
-} from '../services/bastionService';
-import { AIME_SYSTEM_PROMPT, generateContent } from '../services/aimeService';
 import { useFolio } from './FolioContext';
 import { useDBM } from './DBMContext';
 import { useCampaign } from './CampaignContext';
@@ -127,10 +120,14 @@ export const ContextMenuProvider = ({ children }) => {
     });
 
     try {
+      const { generateSelectiveFields, sendBastionChatMessage } = await import('../services/bastionService');
       let generatedResult = '';
       let rawGeneratedFields = null;
 
       if (isAutofill && targetEntry) {
+        if (!isSignedIn) {
+          throw new Error('Sign in to autofill or modify entries.');
+        }
         const candidateFields = ['description', 'mechanic', 'guide', 'note'];
         const missingFields = candidateFields.filter(f => {
           const val = targetEntry[f];
@@ -156,11 +153,12 @@ export const ContextMenuProvider = ({ children }) => {
         generatedResult = rawGeneratedFields;
       } else {
         const activeBastionSession = globalThis.__TANGENT_BASTION_SESSION__ || null;
-        // On /folio or /vtt, default to 'operator' ("you") when no explicit Architect session is active
-        const fallbackRouteRole =
-          location.pathname.startsWith('/folio') || location.pathname.startsWith('/vtt')
-            ? (activeBastionSession?.effectiveRole || 'operator')
-            : (activeBastionSession?.effectiveRole || 'architect');
+        // Guests are strictly Operator-only ("you"); on /folio or /vtt also default to 'operator'
+        const fallbackRouteRole = !isSignedIn
+          ? 'operator'
+          : (location.pathname.startsWith('/folio') || location.pathname.startsWith('/vtt')
+              ? (activeBastionSession?.effectiveRole || 'operator')
+              : (activeBastionSession?.effectiveRole || 'architect'));
         const response = await sendBastionChatMessage({
           prompt,
           role: fallbackRouteRole,
@@ -174,7 +172,7 @@ export const ContextMenuProvider = ({ children }) => {
         ...prev,
         isLoading: false,
         result: generatedResult,
-        onApply: (applyTarget || isAutofill) ? (res) => {
+        onApply: (isSignedIn && (applyTarget || isAutofill)) ? (res) => {
           if (applyTarget === 'bio' && folioContext?.updateIdentity) {
             folioContext.updateIdentity('concept', res);
           } else if (isAutofill && dbmContext?.saveEntry && targetEntry) {
@@ -191,7 +189,7 @@ export const ContextMenuProvider = ({ children }) => {
         error: err.message || 'BASTION connection error'
       }));
     }
-  }, [closeContextMenu, closeAiModal, openBastionDrawer, location.pathname, dbmContext, folioContext]);
+  }, [closeContextMenu, closeAiModal, openBastionDrawer, location.pathname, dbmContext, folioContext, isSignedIn]);
 
   // 6. Execute AIME Narrative AI Action
   const executeAimePrompt = useCallback(async ({
@@ -220,10 +218,15 @@ export const ContextMenuProvider = ({ children }) => {
     });
 
     try {
+      const [{ getGeminiApiKey }, { generateContent }] = await Promise.all([
+        import('../services/bastionService'),
+        import('../services/aimeService')
+      ]);
       const apiKey = getGeminiApiKey();
       const generatedText = await generateContent({
         prompt,
         context,
+        role: isSignedIn ? undefined : 'operator',
         apiKey
       });
 
@@ -231,7 +234,7 @@ export const ContextMenuProvider = ({ children }) => {
         ...prev,
         isLoading: false,
         result: generatedText || 'No response generated.',
-        onApply: applyTarget ? (res) => {
+        onApply: (isSignedIn && applyTarget) ? (res) => {
           if (applyTarget === 'selection') {
             window.dispatchEvent(new CustomEvent('aime-replace-selection', { detail: { text: res } }));
           }
@@ -245,7 +248,7 @@ export const ContextMenuProvider = ({ children }) => {
         error: err.message || 'AIME connection error'
       }));
     }
-  }, [closeContextMenu, closeAiModal, openAimeWorkspace]);
+  }, [closeContextMenu, closeAiModal, openAimeWorkspace, isSignedIn]);
 
   // 7. Core Dispatcher / Menu Opener
   const openContextMenu = useCallback((contextConfig) => {

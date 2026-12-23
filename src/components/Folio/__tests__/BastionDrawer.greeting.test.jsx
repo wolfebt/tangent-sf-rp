@@ -18,11 +18,18 @@ const mockBastionState = {
 vi.mock('react-router-dom', () => ({
   useLocation: () => ({ pathname: '/folio', search: '' }),
 }));
+vi.mock('../../../context/AuthContext', () => ({
+  useAuth: () => ({ currentUser: { uid: 'test-user' } }),
+}));
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ characterData: null, updateField: vi.fn(), applyGuidedCharacter: vi.fn() }),
 }));
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => ({ characterData: null, updateField: vi.fn(), applyGuidedCharacter: vi.fn() }),
+}));
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({}),
+  useDBMNav: () => ({}),
   useDBMCatalog: () => ({}),
   useDBMSync: () => ({}),
 }));

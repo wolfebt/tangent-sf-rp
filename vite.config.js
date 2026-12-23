@@ -137,7 +137,7 @@ export default defineConfig(({ command, mode }) => {
           const cleanId = id.replace(/\\/g, '/');
           if (cleanId.includes('node_modules/pixi.js') || cleanId.includes('@pixi/')) return 'vendor-pixi';
           if (cleanId.includes('node_modules/three')) return 'vendor-three';
-          if (cleanId.includes('node_modules/firebase/')) return 'vendor-firebase';
+          if (cleanId.includes('node_modules/firebase/') || cleanId.includes('node_modules/@firebase/')) return 'vendor-firebase';
           if (cleanId.includes('node_modules/livekit-client')) return 'vendor-livekit';
           if (cleanId.includes('node_modules/lucide-react')) return 'vendor-icons';
           if (cleanId.includes('node_modules/react/') || cleanId.includes('node_modules/react-dom/') || cleanId.includes('node_modules/react-router')) return 'vendor-react';

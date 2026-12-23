@@ -23,15 +23,23 @@ vi.mock('../../../context/FolioContext', () => ({
     applyGuidedCharacter: vi.fn()
   })
 }));
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => ({
+    characterData: { 'char-name': 'Kestrel', 'tech-level': 3 },
+    updateField: vi.fn(),
+    applyGuidedCharacter: vi.fn()
+  })
+}));
 vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => ({
-    currentUser: null,
+    currentUser: { uid: 'test-user' },
     userHandle: 'tester',
     loginWithGoogle: vi.fn()
   })
 }));
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({}),
+  useDBMNav: () => ({}),
   useDBMCatalog: () => ({})
 }));
 vi.mock('../../../context/CampaignContext', () => ({

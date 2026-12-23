@@ -665,7 +665,7 @@ export async function extractNarrativeDeltas({
   prose,
   cronicle,
   apiKey = '',
-  model = 'gemini-2.5-flash'
+  model = 'gemini-3.8-flash'
 }) {
   if (!prose || !prose.trim()) return [];
 

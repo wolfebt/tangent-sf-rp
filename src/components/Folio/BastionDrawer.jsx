@@ -3,8 +3,9 @@ import { useLocation } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import DraggablePanel from '../Tactical/panels/DraggablePanel';
+import { useAuth } from '../../context/AuthContext';
 import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMNav } from '../../context/DBMContext';
 import { useCampaign } from '../../context/CampaignContext';
 import { useBastion } from '../../context/BastionContext';
 import { BastionRoleAndGroupBar } from '../Bastion/BastionRoleAndGroupBar';
@@ -150,8 +151,10 @@ export function buildDefaultBastionGreeting(sessionState) {
 
 const BastionDrawer = ({ isOpen, onClose }) => {
   const location = useLocation();
+  const { currentUser } = useAuth() || {};
+  const isGuest = !currentUser;
   const { characterData, updateField, applyGuidedCharacter } = useFolioIdentity() || {};
-  const dbmContext = useDBM() || {};
+  const dbmContext = useDBMNav() || {};
   const campaignContext = useCampaign() || {};
   const bastionCtx = useBastion() || {};
   const {
@@ -173,8 +176,20 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   } = bastionCtx;
 
   const [localTab, setLocalTab] = useState('chat');
-  const activeTab = activeDrawerTab || localTab;
-  const setActiveTab = setActiveDrawerTab || setLocalTab;
+  const rawActiveTab = activeDrawerTab || localTab;
+  const activeTab = isGuest && rawActiveTab === 'generator' ? 'chat' : rawActiveTab;
+  const setActiveTab = useCallback(
+    (nextTab) => {
+      if (isGuest && nextTab === 'generator') {
+        if (setActiveDrawerTab) setActiveDrawerTab('chat');
+        else setLocalTab('chat');
+        return;
+      }
+      if (setActiveDrawerTab) setActiveDrawerTab(nextTab);
+      else setLocalTab(nextTab);
+    },
+    [isGuest, setActiveDrawerTab]
+  );
 
   const [isMinimized, setIsMinimized] = useState(false);
   const [openToolProofs, setOpenToolProofs] = useState({});
@@ -369,6 +384,10 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   const activeTraitPolicyId = traitPolicy?.id;
 
   const handleOpenInGuidedCreator = () => {
+    if (isGuest) {
+      setGenStatus({ error: 'Sign in to synthesize or modify assets.' });
+      return;
+    }
     const payload = synthesizedResult?.character
       ? synthesizedResult.character
       : (genPrompt.trim() ? { conceptPrompt: genPrompt.trim() } : null);
@@ -392,6 +411,10 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   };
 
   const handleSynthesizePersona = async () => {
+    if (isGuest) {
+      setGenStatus({ error: 'Sign in to synthesize or modify assets.' });
+      return;
+    }
     if (!genPrompt.trim()) {
       setGenStatus({ error: 'Please enter a persona concept or theme before synthesizing.' });
       return;
@@ -420,6 +443,10 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   };
 
   const handleApplySynthesizedPersona = async () => {
+    if (isGuest) {
+      setGenStatus({ error: 'Sign in to synthesize or modify assets.' });
+      return;
+    }
     if (!synthesizedResult?.character || !applyGuidedCharacter) return;
     setIsGenerating(true);
     try {
@@ -507,7 +534,9 @@ const BastionDrawer = ({ isOpen, onClose }) => {
 
       if (synth.success) {
         const { pillars, character, allocationsReport } = synth;
-        const framingNote = sessionState?.isArchitect
+        const framingNote = isGuest
+          ? `*(Sign in to apply builds to a Persona Folio.)*`
+          : sessionState?.isArchitect
           ? `*(Open **⚡ Generator** tab so we can inspect or apply this 5-pillar build).*`
           : `*(Open **⚡ Generator** tab to inspect or apply this build to your Folio).*`;
         const replyText =
@@ -765,6 +794,10 @@ const BastionDrawer = ({ isOpen, onClose }) => {
   };
 
   const handleGenerate = async () => {
+    if (isGuest) {
+      setGenStatus({ error: 'Sign in to synthesize or modify assets.' });
+      return;
+    }
     let fieldsToGen = Object.keys(selectedFields).filter(k => selectedFields[k]);
     if (fieldsToGen.length === 0) {
       setGenStatus({ error: 'Please select at least one persona field to generate.' });
@@ -896,16 +929,18 @@ const BastionDrawer = ({ isOpen, onClose }) => {
             >
               💬 Chatbot
             </button>
-            <button
-              className={`flex-1 py-1.5 text-xs font-bold uppercase tracking-wider rounded transition-all ${
-                activeTab === 'generator'
-                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/50 shadow-[0_0_8px_rgba(34,211,238,0.3)]'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
-              }`}
-              onClick={() => setActiveTab('generator')}
-            >
-              ⚡ Generator
-            </button>
+            {!isGuest && (
+              <button
+                className={`flex-1 py-1.5 text-xs font-bold uppercase tracking-wider rounded transition-all ${
+                  activeTab === 'generator'
+                    ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/50 shadow-[0_0_8px_rgba(34,211,238,0.3)]'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                }`}
+                onClick={() => setActiveTab('generator')}
+              >
+                ⚡ Generator
+              </button>
+            )}
             <button
               className={`flex-1 py-1.5 text-xs font-bold uppercase tracking-wider rounded transition-all ${
                 activeTab === 'directives'
@@ -1185,7 +1220,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
           )}
 
           {/* Tab 2: Context-Adaptive Workspace Field Generator & 5-Pillar Persona Synthesizer */}
-          {activeTab === 'generator' && (
+          {!isGuest && activeTab === 'generator' && (
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden text-xs bg-[#0d1117]/80">
               <div className="p-3 pb-2.5 border-b border-slate-800/80 space-y-2.5 shrink-0 bg-[#0d1117]/95">
                 {generatorMode !== 'workspace' && (
@@ -1675,9 +1710,15 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                     6. Shared Custom Directives &amp; Tabletop Safety
                   </span>
                   <span className="text-[9px] font-mono text-slate-500">
-                    Synced across all workspaces
+                    {isGuest ? 'Read-only for guests' : 'Synced across all workspaces'}
                   </span>
                 </div>
+
+                {isGuest && (
+                  <p className="text-[10px] font-mono text-amber-300/90 bg-amber-950/40 border border-amber-500/30 rounded px-2 py-1">
+                    Sign in to save custom directives &amp; safety boundaries across sessions.
+                  </p>
+                )}
 
                 <div className="space-y-1">
                   <label className="text-[10px] font-mono text-slate-300 block">
@@ -1687,6 +1728,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                   </label>
                   <textarea
                     rows={2}
+                    disabled={isGuest}
                     value={customDirectives || ''}
                     onChange={(e) => setCustomDirectives?.(e.target.value)}
                     placeholder={
@@ -1694,7 +1736,7 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                         ? 'Optional campaign notes or formatting preferences we want BASTION to honor...'
                         : 'Optional tone or formatting preferences you want BASTION to honor...'
                     }
-                    className="w-full px-2 py-1.5 rounded bg-slate-900 border border-slate-700/80 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/70"
+                    className="w-full px-2 py-1.5 rounded bg-slate-900 border border-slate-700/80 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/70 disabled:opacity-60 disabled:cursor-not-allowed"
                   />
                 </div>
 
@@ -1705,10 +1747,11 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                     </label>
                     <input
                       type="text"
+                      disabled={isGuest}
                       value={safetyBoundaries?.lines || ''}
                       onChange={(e) => setSafetyBoundaries?.({ lines: e.target.value })}
                       placeholder="Comma-separated hard boundaries..."
-                      className="w-full px-2 py-1 rounded bg-slate-900 border border-rose-900/60 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500/70"
+                      className="w-full px-2 py-1 rounded bg-slate-900 border border-rose-900/60 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500/70 disabled:opacity-60 disabled:cursor-not-allowed"
                     />
                   </div>
                   <div className="space-y-1">
@@ -1717,23 +1760,25 @@ const BastionDrawer = ({ isOpen, onClose }) => {
                     </label>
                     <input
                       type="text"
+                      disabled={isGuest}
                       value={safetyBoundaries?.veils || ''}
                       onChange={(e) => setSafetyBoundaries?.({ veils: e.target.value })}
                       placeholder="Comma-separated veiled topics..."
-                      className="w-full px-2 py-1 rounded bg-slate-900 border border-amber-900/60 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/70"
+                      className="w-full px-2 py-1 rounded bg-slate-900 border border-amber-900/60 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/70 disabled:opacity-60 disabled:cursor-not-allowed"
                     />
                   </div>
                 </div>
 
-                <label className="flex items-center justify-between gap-2 pt-1 text-[10px] font-mono text-slate-300 cursor-pointer">
+                <label className={`flex items-center justify-between gap-2 pt-1 text-[10px] font-mono text-slate-300 ${isGuest ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}>
                   <span>
                     Enable <strong>[X]</strong> X-Card Immediate Pause (zero questions asked)
                   </span>
                   <input
                     type="checkbox"
+                    disabled={isGuest}
                     checked={safetyBoundaries?.xCardEnabled !== false}
                     onChange={(e) => setSafetyBoundaries?.({ xCardEnabled: e.target.checked })}
-                    className="accent-rose-500 cursor-pointer"
+                    className="accent-rose-500 cursor-pointer disabled:cursor-not-allowed"
                   />
                 </label>
               </div>

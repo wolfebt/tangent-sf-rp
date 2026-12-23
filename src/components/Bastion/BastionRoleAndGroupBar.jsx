@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Eye, Users, Shield, Sparkles, UserCheck } from 'lucide-react';
 import { useBastion } from '../../context/BastionContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { extractGroupPersonas } from '../../services/bastionSessionService';
 
 /**
@@ -20,7 +20,7 @@ export const BastionRoleAndGroupBar = ({ compact = false, onRoleChange }) => {
     setTraitPolicy,
     availableTraitPolicies,
   } = useBastion();
-  const folio = useFolio() || {};
+  const folio = useFolioIdentity() || {};
 
   const safeSession = sessionState || {
     effectiveRole: 'operator',

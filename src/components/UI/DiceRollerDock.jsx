@@ -31,6 +31,7 @@ import {
 import { TwoD10Icon } from './TwoD10Icon';
 import { rollDice, targetDCs, parseDiceExpression, calculateRollOdds } from '../../services/diceService';
 import { AudioService } from '../../services/audioService';
+import { useAuth } from '../../context/AuthContext';
 import { useChat } from '../../context/ChatContext';
 import { useDice } from '../../context/DiceContext';
 import { useSquad } from '../../context/SquadContext';
@@ -52,6 +53,10 @@ const PRESET_DICE = [
 ];
 
 export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => {
+  const { currentUser } = useAuth() || {};
+  const uid = currentUser?.uid || null;
+  const isGuest = !uid;
+  const prevUidRef = useRef(uid);
   const { isDiceOpen, closeDiceRoller, diceConfig } = useDice();
   const isOpen = propIsOpen !== undefined ? propIsOpen : isDiceOpen;
   const onClose = propOnClose || closeDiceRoller;
@@ -85,6 +90,7 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
 
   const [customExpr, setCustomExpr] = useState('2d10');
   const [history, setHistory] = useState(() => {
+    if (isGuest) return [];
     try {
       const stored = localStorage.getItem(STORAGE_KEY_HISTORY);
       return stored ? JSON.parse(stored) : [];
@@ -93,6 +99,7 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
     }
   });
   const [latestRoll, setLatestRoll] = useState(() => {
+    if (isGuest) return null;
     try {
       const stored = localStorage.getItem(STORAGE_KEY_LATEST);
       return stored ? JSON.parse(stored) : null;
@@ -421,8 +428,9 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
   const [saveNotification, setSaveNotification] = useState('');
   const saveNotificationTimerRef = useRef(null);
 
-  // User-saved custom dice strings with all adjustments noted (persisted in localStorage)
+  // User-saved custom dice strings with all adjustments noted (persisted in localStorage for signed-in users only)
   const [savedDiceStrings, setSavedDiceStrings] = useState(() => {
+    if (isGuest) return [];
     try {
       const stored = localStorage.getItem('tangent_saved_dice_strings');
       if (!stored) return [];
@@ -436,6 +444,44 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
       return [];
     }
   });
+
+  // Wipe private dice history/broadcast state on logout; hydrate on sign-in
+  useEffect(() => {
+    const prevUid = prevUidRef.current;
+    prevUidRef.current = uid;
+    if (prevUid && !uid) {
+      setHistory([]);
+      setLatestRoll(null);
+      setSavedDiceStrings([]);
+      setBroadcastToChat(false);
+      setIsBroadcastMenuOpen(false);
+      try {
+        localStorage.removeItem(STORAGE_KEY_HISTORY);
+        localStorage.removeItem(STORAGE_KEY_LATEST);
+      } catch {}
+    } else if (!prevUid && uid) {
+      try {
+        const h = localStorage.getItem(STORAGE_KEY_HISTORY);
+        if (h) setHistory(JSON.parse(h));
+        const l = localStorage.getItem(STORAGE_KEY_LATEST);
+        if (l) setLatestRoll(JSON.parse(l));
+        const s = localStorage.getItem('tangent_saved_dice_strings');
+        if (s) {
+          const parsed = JSON.parse(s);
+          if (Array.isArray(parsed)) {
+            setSavedDiceStrings(parsed.filter(p => p.id !== 'preset-1' && p.id !== 'preset-2'));
+          }
+        }
+      } catch {}
+    }
+  }, [uid]);
+
+  // Enforce silent-only mode for guests
+  useEffect(() => {
+    if (isGuest && broadcastToChat) {
+      setBroadcastToChat(false);
+    }
+  }, [isGuest, broadcastToChat]);
 
   // Cleanup save notification timer on unmount
   useEffect(() => {
@@ -667,10 +713,12 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
     ].slice(0, 20);
 
     setSavedDiceStrings(updated);
-    try {
-      localStorage.setItem('tangent_saved_dice_strings', JSON.stringify(updated));
-    } catch (e) {
-      console.warn('Failed to save dice string to localStorage:', e);
+    if (!isGuest) {
+      try {
+        localStorage.setItem('tangent_saved_dice_strings', JSON.stringify(updated));
+      } catch (e) {
+        console.warn('Failed to save dice string to localStorage:', e);
+      }
     }
 
     AudioService.playTerminalBeep(1400, 0.04);
@@ -733,10 +781,12 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
   const handleDeleteSavedString = (id) => {
     const updated = savedDiceStrings.filter(s => s.id !== id);
     setSavedDiceStrings(updated);
-    try {
-      localStorage.setItem('tangent_saved_dice_strings', JSON.stringify(updated));
-    } catch (e) {
-      console.warn('Failed to update saved dice strings in localStorage:', e);
+    if (!isGuest) {
+      try {
+        localStorage.setItem('tangent_saved_dice_strings', JSON.stringify(updated));
+      } catch (e) {
+        console.warn('Failed to update saved dice strings in localStorage:', e);
+      }
     }
   };
 
@@ -855,11 +905,13 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
     setLatestRoll(rollEntry);
     setHistory(prev => {
       const updated = [rollEntry, ...prev].slice(0, 30);
-      try {
-        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(updated));
-        localStorage.setItem(STORAGE_KEY_LATEST, JSON.stringify(rollEntry));
-      } catch (e) {
-        console.warn('Failed to save dice history to localStorage:', e);
+      if (!isGuest) {
+        try {
+          localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(updated));
+          localStorage.setItem(STORAGE_KEY_LATEST, JSON.stringify(rollEntry));
+        } catch (e) {
+          console.warn('Failed to save dice history to localStorage:', e);
+        }
       }
       return updated;
     });
@@ -871,7 +923,7 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
       }
     }, 60);
 
-    if (broadcastToChat && sendDiceRoll) {
+    if (!isGuest && broadcastToChat && sendDiceRoll) {
       setHasUsedBroadcast(true);
       try {
         const targetChan = overrideConfig?.targetChannelId || selectedChannelId || activeChannelId;
@@ -1089,15 +1141,19 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
                   <div className="bg-slate-950/90 p-1 rounded-lg border border-slate-800 grid grid-cols-2 gap-1 font-mono text-[10.5px] font-bold">
                     <button
                       type="button"
+                      disabled={isGuest}
                       onClick={() => {
+                        if (isGuest) return;
                         setBroadcastToChat(true);
                         setHasUsedBroadcast(true);
                         AudioService.playTerminalBeep(1300, 0.03);
                       }}
-                      className={`py-1.5 px-2 rounded flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                        broadcastToChat
-                          ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/80 shadow-[0_0_10px_rgba(6,182,212,0.4)]'
-                          : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent'
+                      className={`py-1.5 px-2 rounded flex items-center justify-center gap-1.5 transition-all ${
+                        isGuest
+                          ? 'text-slate-600 bg-slate-900/40 border border-transparent cursor-not-allowed opacity-60'
+                          : broadcastToChat
+                          ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/80 shadow-[0_0_10px_rgba(6,182,212,0.4)] cursor-pointer'
+                          : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent cursor-pointer'
                       }`}
                     >
                       <Radio size={12} className={broadcastToChat ? 'text-cyan-400 animate-pulse' : 'text-slate-500'} />
@@ -1121,7 +1177,12 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
                   </div>
                 </div>
 
-                {/* 2. Channel List: Topped with Current Squad */}
+                {/* 2. Channel List: Topped with Current Squad (authenticated only) */}
+                {isGuest ? (
+                  <div className="pt-1.5 border-t border-slate-800/80 px-1 text-[10px] font-mono text-amber-300/90 leading-relaxed">
+                    Guest Mode: local silent rolls only. Sign in to broadcast rolls to Network frequencies.
+                  </div>
+                ) : (
                 <div className="space-y-1 pt-1 border-t border-slate-800/80">
                   <div className="flex items-center justify-between text-[9.5px] font-mono text-slate-400 uppercase tracking-wider px-1">
                     <span>Target Frequency:</span>
@@ -1327,6 +1388,7 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
                     )}
                   </div>
                 </div>
+                )}
               </div>
             )}
           </div>

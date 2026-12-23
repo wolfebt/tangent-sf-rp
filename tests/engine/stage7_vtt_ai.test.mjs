@@ -275,7 +275,7 @@ async function withMockAiEnv({ fetchImpl, localStorageData = {}, firebaseToken =
 }
 
 test('Phase 6: VertexAIGateway 4-tier transport, executeWithTools multi-turn loop, and mandated simulation', async () => {
-  // 1. Tier 2 Cloud Proxy: markdown fence stripping & gemini-1.5-flash -> gemini-2.5-flash normalization
+  // 1. Tier 2 Cloud Proxy: markdown fence stripping & gemini-1.5-flash -> gemini-3.8-flash normalization
   await withMockAiEnv(
     {
       fetchImpl: async () => ({
@@ -302,7 +302,7 @@ test('Phase 6: VertexAIGateway 4-tier transport, executeWithTools multi-turn loo
       assert.equal(res.provider, 'cloud_proxy');
       assert.deepEqual(res.data, { tacticalStatus: 'nominal', sectorThreat: 3 });
       const sentBody = JSON.parse(calls[0].init.body);
-      assert.equal(sentBody.model, 'gemini-2.5-flash');
+      assert.equal(sentBody.model, 'gemini-3.8-flash');
     }
   );
 
