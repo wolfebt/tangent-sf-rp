@@ -99,14 +99,14 @@ export function usePcgCanvasPreview(params: any) {
             }
 
             if (useMarchingSquares && floorBitmasks && floorBitmasks8) {
-              const b4 = floorBitmasks[r][c];
-              const b8 = floorBitmasks8[r][c];
+              const b4 = floorBitmasks[r]?.[c] ?? 0;
+              const b8 = floorBitmasks8[r]?.[c] ?? 0;
               const pts = MarchingSquaresAutoTiler.getMarchingPolygonPoints(x, y, cellPx, cellPx, b4, b8, 0.5);
               if (pts.length >= 4) {
                 ctx.beginPath();
-                ctx.moveTo(pts[0], pts[1]);
+                ctx.moveTo(pts[0] ?? 0, pts[1] ?? 0);
                 for (let i = 2; i < pts.length; i += 2) {
-                  ctx.lineTo(pts[i], pts[i + 1]);
+                  ctx.lineTo(pts[i] ?? 0, pts[i + 1] ?? 0);
                 }
                 ctx.closePath();
                 ctx.fill();
@@ -121,8 +121,8 @@ export function usePcgCanvasPreview(params: any) {
 
               // Smooth Marching Squares boundary contour (Wall perimeter)
               if (sectorBitmasks && sectorBitmasks8) {
-                const sb4 = sectorBitmasks[r][c];
-                const sb8 = sectorBitmasks8[r][c];
+                const sb4 = sectorBitmasks[r]?.[c] ?? 0;
+                const sb8 = sectorBitmasks8[r]?.[c] ?? 0;
                 if (sb4 !== 15 || sb8 !== 255) {
                   const wallContours = MarchingSquaresAutoTiler.getMarchingContourLines(x, y, cellPx, cellPx, sb4, sb8, 0.5);
                   if (wallContours.length > 0) {
@@ -130,8 +130,8 @@ export function usePcgCanvasPreview(params: any) {
                     ctx.lineWidth = 2;
                     ctx.beginPath();
                     for (const seg of wallContours) {
-                      ctx.moveTo(seg[0], seg[1]);
-                      ctx.lineTo(seg[2], seg[3]);
+                      ctx.moveTo(seg[0] ?? 0, seg[1] ?? 0);
+                      ctx.lineTo(seg[2] ?? 0, seg[3] ?? 0);
                     }
                     ctx.stroke();
                   }

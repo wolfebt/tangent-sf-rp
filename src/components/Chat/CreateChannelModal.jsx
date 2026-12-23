@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useChat } from '../../context/ChatContext';
 import { useAuth } from '../../context/AuthContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { AudioService } from '../../services/audioService';
 import { getEffectiveUserHandle } from '../../utils/personaValidationUtils';
 
@@ -26,7 +26,7 @@ export const CreateChannelModal = ({ isOpen, onClose }) => {
     refreshUserDirectory 
   } = useChat();
   const { currentUser, loginWithGoogle } = useAuth();
-  const folio = useFolio() || {};
+  const folio = useFolioIdentity() || {};
   const { personaRoster = [], roster = [] } = folio;
 
   const [activeTab, setActiveTab] = useState('channel'); // 'channel' | 'direct' | 'group'

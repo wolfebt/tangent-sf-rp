@@ -21,7 +21,7 @@ interface State {
 }
 
 export class WidgetErrorBoundary extends Component<Props, State> {
-  public state: State = {
+  public override state: State = {
     hasError: false,
     error: null,
     errorInfo: null
@@ -31,7 +31,7 @@ export class WidgetErrorBoundary extends Component<Props, State> {
     return { hasError: true, error, errorInfo: null };
   }
 
-  public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+  public override componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error(`[WidgetErrorBoundary] Crash in widget [${this.props.widgetId}]:`, error, errorInfo);
     this.setState({ errorInfo });
   }
@@ -43,7 +43,7 @@ export class WidgetErrorBoundary extends Component<Props, State> {
     }
   };
 
-  public render() {
+  public override render() {
     if (this.state.hasError) {
       return (
         <div className="w-full h-full min-h-[160px] p-4 bg-slate-950/95 border border-red-500/50 rounded-xl flex flex-col justify-between font-mono text-xs text-red-200 shadow-2xl backdrop-blur-md">

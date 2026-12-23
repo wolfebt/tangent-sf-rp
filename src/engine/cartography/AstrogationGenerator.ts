@@ -50,6 +50,7 @@ export class AstrogationGenerator {
     while (activeList.length > 0) {
       const activeIndex = Math.floor(Math.random() * activeList.length);
       const currentStar = activeList[activeIndex];
+      if (!currentStar) break;
       let pointFound = false;
 
       for (let i = 0; i < 30; i++) {
@@ -87,8 +88,9 @@ export class AstrogationGenerator {
   private insertToGrid(star: StarSystem, grid: (StarSystem | null)[][], cellSize: number) {
     const gridX = Math.floor(star.x / cellSize);
     const gridY = Math.floor(star.y / cellSize);
-    if (gridX >= 0 && gridX < grid.length && gridY >= 0 && gridY < grid[0].length) {
-      grid[gridX][gridY] = star;
+    const row = grid[gridX];
+    if (row && gridY >= 0 && gridY < row.length) {
+      row[gridY] = star;
     }
   }
 
@@ -108,8 +110,10 @@ export class AstrogationGenerator {
     const searchRadius = 2;
 
     for (let i = Math.max(0, gridX - searchRadius); i <= Math.min(grid.length - 1, gridX + searchRadius); i++) {
-      for (let j = Math.max(0, gridY - searchRadius); j <= Math.min(grid[0].length - 1, gridY + searchRadius); j++) {
-        const neighbor = grid[i][j];
+      const row = grid[i];
+      if (!row) continue;
+      for (let j = Math.max(0, gridY - searchRadius); j <= Math.min(row.length - 1, gridY + searchRadius); j++) {
+        const neighbor = row[j];
         if (neighbor) {
           const dx = neighbor.x - x;
           const dy = neighbor.y - y;
@@ -132,12 +136,16 @@ export class AstrogationGenerator {
     const mstLanes: Hyperlane[] = [];
     
     for (let i = 0; i < stars.length; i++) {
+      const si = stars[i];
+      if (!si) continue;
       for (let j = i + 1; j < stars.length; j++) {
-        const dx = stars[i].x - stars[j].x;
-        const dy = stars[i].y - stars[j].y;
+        const sj = stars[j];
+        if (!sj) continue;
+        const dx = si.x - sj.x;
+        const dy = si.y - sj.y;
         allEdges.push({
-          sourceId: stars[i].id,
-          targetId: stars[j].id,
+          sourceId: si.id,
+          targetId: sj.id,
           distance: Math.sqrt(dx * dx + dy * dy)
         });
       }
@@ -149,8 +157,9 @@ export class AstrogationGenerator {
     stars.forEach(star => { parent[star.id] = star.id; });
 
     const find = (i: string): string => {
-      if (parent[i] === i) return i;
-      return find(parent[i]);
+      const p = parent[i];
+      if (!p || p === i) return i;
+      return find(p);
     };
 
     const union = (i: string, j: string) => {

@@ -29,7 +29,7 @@ export class MultiDeckManager {
   constructor(customDecks?: DeckLevel[]) {
     if (customDecks && customDecks.length > 0) {
       this.decks = customDecks;
-      this.activeDeckId = this.decks[0].id;
+      this.activeDeckId = this.decks[0]!.id;
     }
   }
 
@@ -38,7 +38,7 @@ export class MultiDeckManager {
   }
 
   public getActiveDeck(): DeckLevel {
-    return this.decks.find(d => d.id === this.activeDeckId) || this.decks[0];
+    return this.decks.find(d => d.id === this.activeDeckId) ?? this.decks[0]!;
   }
 
   public setActiveDeck(deckId: string) {
@@ -89,10 +89,11 @@ export class MultiDeckManager {
    */
   public getDeckForElevation(elevationFt: number): DeckLevel {
     for (let i = this.decks.length - 1; i >= 0; i--) {
-      if (elevationFt >= this.decks[i].elevationFt - 1) {
-        return this.decks[i];
+      const deck = this.decks[i];
+      if (deck && elevationFt >= deck.elevationFt - 1) {
+        return deck;
       }
     }
-    return this.decks[0];
+    return this.decks[0]!;
   }
 }

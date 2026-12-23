@@ -66,7 +66,7 @@ export interface StageBreadcrumbTabsProps {
   onToggle3D?: () => void;
   activeStageTab?: 'map' | 'tree' | 'architect';
   onSelectStageTab?: (tab: 'map' | 'tree' | 'architect') => void;
-  onSwitchToWeaver?: () => void;
+  onSwitchToWeaver?: (() => void) | undefined;
   onOpenAudioMixer?: () => void;
   onOpenHandoutPush?: () => void;
   isArchitectRole?: boolean;

@@ -17,17 +17,17 @@ import {
 export interface CatalogNodeItemProps {
   id: string;
   title: string;
-  subtitle?: string;
-  badge?: string;
+  subtitle?: string | undefined;
+  badge?: string | undefined;
   icon: React.ReactNode;
-  iconColor?: string;
-  isVisibleToPlayers?: boolean;
-  isSelected?: boolean;
-  dragPayload?: Record<string, any>;
-  onClick?: () => void;
-  onToggleVisibility?: () => void;
-  onSpawn?: () => void;
-  onDelete?: () => void;
+  iconColor?: string | undefined;
+  isVisibleToPlayers?: boolean | undefined;
+  isSelected?: boolean | undefined;
+  dragPayload?: Record<string, any> | undefined;
+  onClick?: (() => void) | undefined;
+  onToggleVisibility?: (() => void) | undefined;
+  onSpawn?: (() => void) | undefined;
+  onDelete?: (() => void) | undefined;
 }
 
 export const CatalogNodeItem: React.FC<CatalogNodeItemProps> = ({

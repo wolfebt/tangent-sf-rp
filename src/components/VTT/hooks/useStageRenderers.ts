@@ -502,7 +502,12 @@ export function useStageRenderers({
         g.stroke({ width: 3.5, color, alpha: 0.95 });
 
         // Draw 4 corner points
-        [[minX, minY], [maxX, minY], [maxX, maxY], [minX, maxY]].forEach(([cx, cy]) => {
+        ([
+          [minX, minY],
+          [maxX, minY],
+          [maxX, maxY],
+          [minX, maxY]
+        ] as Array<[number, number]>).forEach(([cx, cy]) => {
           g.circle(cx, cy, 4.5);
           g.fill({ color: 0xffffff });
           g.stroke({ width: 1.5, color });
@@ -519,10 +524,12 @@ export function useStageRenderers({
         g.fill({ color });
 
         // Draw previously chained vertices
-        if (wallChainPoints.length > 1) {
-          g.moveTo(wallChainPoints[0].x, wallChainPoints[0].y);
+        const chainStart = wallChainPoints[0];
+        if (wallChainPoints.length > 1 && chainStart) {
+          g.moveTo(chainStart.x, chainStart.y);
           for (let i = 1; i < wallChainPoints.length; i++) {
-            g.lineTo(wallChainPoints[i].x, wallChainPoints[i].y);
+            const pt = wallChainPoints[i];
+            if (pt) g.lineTo(pt.x, pt.y);
           }
           g.stroke({ width: 3.5, color, alpha: 0.6 });
         }
@@ -533,9 +540,15 @@ export function useStageRenderers({
         : 0x10b981;
       const strokeW = activeDesignTool === 'pencil' ? pencilWidth : terrainBrushWidth;
 
-      g.moveTo(currentStrokePoints[0], currentStrokePoints[1]);
+      const s0 = currentStrokePoints[0] ?? 0;
+      const s1 = currentStrokePoints[1] ?? 0;
+      g.moveTo(s0, s1);
       for (let i = 2; i < currentStrokePoints.length; i += 2) {
-        g.lineTo(currentStrokePoints[i], currentStrokePoints[i+1]);
+        const px = currentStrokePoints[i];
+        const py = currentStrokePoints[i + 1];
+        if (px !== undefined && py !== undefined) {
+          g.lineTo(px, py);
+        }
       }
       g.stroke({ width: strokeW, color, cap: 'round', join: 'round', alpha: 0.8 });
     }

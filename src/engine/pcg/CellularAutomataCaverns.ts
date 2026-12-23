@@ -21,26 +21,27 @@ export class CellularAutomataCaverns {
     // 1. Initialize random grid
     let grid: boolean[][] = [];
     for (let r = 0; r < height; r++) {
-      grid[r] = [];
+      const row: boolean[] = [];
       for (let c = 0; c < width; c++) {
         // Force edges to be solid rock
         if (r === 0 || r === height - 1 || c === 0 || c === width - 1) {
-          grid[r][c] = false;
+          row[c] = false;
         } else {
           // true = floor, false = wall
-          grid[r][c] = randomFn() > fillProbability;
+          row[c] = randomFn() > fillProbability;
         }
       }
+      grid[r] = row;
     }
 
     // 2. Run smoothing iterations (standard 4-5 rule)
     for (let iter = 0; iter < smoothIterations; iter++) {
       const nextGrid: boolean[][] = [];
       for (let r = 0; r < height; r++) {
-        nextGrid[r] = [];
+        const nextRow: boolean[] = [];
         for (let c = 0; c < width; c++) {
           if (r === 0 || r === height - 1 || c === 0 || c === width - 1) {
-            nextGrid[r][c] = false;
+            nextRow[c] = false;
             continue;
           }
 
@@ -48,13 +49,14 @@ export class CellularAutomataCaverns {
 
           // If surrounded by 5 or more walls, become a wall
           if (wallCount >= 5) {
-            nextGrid[r][c] = false;
+            nextRow[c] = false;
           } else if (wallCount <= 3) {
-            nextGrid[r][c] = true;
+            nextRow[c] = true;
           } else {
-            nextGrid[r][c] = grid[r][c];
+            nextRow[c] = grid[r]?.[c] ?? false;
           }
         }
+        nextGrid[r] = nextRow;
       }
       grid = nextGrid;
     }
@@ -77,7 +79,7 @@ export class CellularAutomataCaverns {
         const nr = row + dr;
         if (nc < 0 || nc >= width || nr < 0 || nr >= height) {
           count++; // Out of bounds counts as wall
-        } else if (!grid[nr][nc]) {
+        } else if (!grid[nr]?.[nc]) {
           count++;
         }
       }

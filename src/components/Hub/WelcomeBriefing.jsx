@@ -12,8 +12,8 @@ import {
   CornerDownLeft
 } from 'lucide-react';
 import { AudioService } from '../../services/audioService';
-import { useFolio } from '../../context/FolioContext';
-import { useDBM, loadCompendiumCatalog } from '../../context/DBMContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
+import { useDBMCatalog, loadCompendiumCatalog } from '../../context/DBMContext';
 import { useStory } from '../../context/CampaignContext';
 import { useGroup } from '../../context/GroupContext';
 import { useChat } from '../../context/ChatContext';
@@ -29,8 +29,8 @@ export const WelcomeBriefing = ({ onDismiss, isMobile = false, docked = false })
   const navigate = useNavigate();
 
   // Telemetry & data for live metrics and platform search
-  const { personaRoster = [], roster = [], setActiveTab, switchRosterCharacter } = useFolio() || {};
-  const dbContext = useDBM() || {};
+  const { personaRoster = [], roster = [], setActiveTab, switchRosterCharacter } = useFolioIdentity() || {};
+  const dbContext = useDBMCatalog() || {};
   const dbData = dbContext.dbData || {};
   const { universeState, mapsCatalog, elementsCatalog } = useStory() || {};
   const { groups = [] } = useGroup() || {};

@@ -13,7 +13,7 @@ import {
   Unlock,
   FileEdit
 } from 'lucide-react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useGroup } from '../../../context/GroupContext';
 import { getEffectiveUserHandle } from '../../../utils/personaValidationUtils';
 
@@ -35,7 +35,7 @@ export const SquadRosterTab = ({
   const { 
     characterData = {}, 
     togglePersonaNetworkEngaged 
-  } = useFolio() || {};
+  } = useFolioIdentity() || {};
 
   const { 
     togglePersonaPlayLock,

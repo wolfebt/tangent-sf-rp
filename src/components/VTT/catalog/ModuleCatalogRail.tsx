@@ -27,7 +27,7 @@ export interface CategoryRailItem {
   sublabel: string;
   icon: React.ReactNode;
   color: string;
-  badgeCount?: number;
+  badgeCount?: number | undefined;
 }
 
 export interface ModuleCatalogRailProps {

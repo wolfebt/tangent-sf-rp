@@ -37,22 +37,24 @@ export class SemanticZoneMask {
 
   public setFlag(col: number, row: number, flag: SemanticFlag): void {
     if (!this.isInBounds(col, row)) return;
-    this.buffer[this.getIndex(col, row)] |= flag;
+    const idx = this.getIndex(col, row);
+    this.buffer[idx] = (this.buffer[idx] ?? 0) | flag;
   }
 
   public clearFlag(col: number, row: number, flag: SemanticFlag): void {
     if (!this.isInBounds(col, row)) return;
-    this.buffer[this.getIndex(col, row)] &= ~flag;
+    const idx = this.getIndex(col, row);
+    this.buffer[idx] = (this.buffer[idx] ?? 0) & ~flag;
   }
 
   public hasFlag(col: number, row: number, flag: SemanticFlag): boolean {
     if (!this.isInBounds(col, row)) return false;
-    return (this.buffer[this.getIndex(col, row)] & flag) !== 0;
+    return ((this.buffer[this.getIndex(col, row)] ?? 0) & flag) !== 0;
   }
 
   public getMask(col: number, row: number): number {
     if (!this.isInBounds(col, row)) return SemanticFlag.WALL;
-    return this.buffer[this.getIndex(col, row)];
+    return this.buffer[this.getIndex(col, row)] ?? SemanticFlag.WALL;
   }
 
   /**

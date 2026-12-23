@@ -25,7 +25,7 @@ import { AudioService } from '../../services/audioService';
 import { CodexIngestionEngine } from './CodexIngestionEngine';
 import { getDatasetByKey } from './codexPromptRegistry';
 import { getSynthesizerProfile } from './codexSynthesizerConfig';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog } from '../../context/DBMContext';
 import {
   ALL_SPECIES_TRAITS,
   SPECIES_TRAITS_BASIC,
@@ -77,7 +77,7 @@ export const CodexAiSynthesizerModal = ({
   initialDatasetKey = null,
   initialMode = 'synthesize'
 }) => {
-  const { dbData } = useDBM() || {};
+  const { dbData } = useDBMCatalog() || {};
   const resolvedDatasetKey = initialDatasetKey || matrix?.ingestionKey || matrix?.targetCollection || matrix?.id || 'compendium';
   const dataset = getDatasetByKey(resolvedDatasetKey);
   const profile = useMemo(

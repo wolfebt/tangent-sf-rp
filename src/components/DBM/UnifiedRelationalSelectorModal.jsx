@@ -3,7 +3,7 @@ import { db, auth } from '../../firebase';
 import { collection, getDocs, setDoc, doc } from 'firebase/firestore';
 import { categoryConfig } from './categoryConfig';
 import { VirtualizedList } from './VirtualizedList';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog, useDBMSync } from '../../context/DBMContext';
 import { mergeSeedsWithDocs, deduplicateOmnicortexItems } from '../../utils/omnicortexPersistence';
 import {
   ALL_CANONICAL_SKILLS,
@@ -176,9 +176,10 @@ export const UnifiedRelationalSelectorModal = ({
     ? rawFieldLabel
     : (fieldDef?.label || (typeof fieldKey === 'string' ? fieldKey.toUpperCase() : 'Items'));
 
-  const dbContext = useDBM() || {};
-  const activeDbData = (dbData && Object.keys(dbData).length > 0) ? dbData : (dbContext.dbData || dbContext.activeDbData || {});
-  const activeSaveEntry = saveEntry || dbContext.saveEntry || dbContext.activeSaveEntry;
+  const dbCatalog = useDBMCatalog() || {};
+  const dbSync = useDBMSync() || {};
+  const activeDbData = (dbData && Object.keys(dbData).length > 0) ? dbData : (dbCatalog.dbData || dbCatalog.activeDbData || {});
+  const activeSaveEntry = saveEntry || dbSync.saveEntry || dbSync.activeSaveEntry;
 
   const [items, setItems] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');

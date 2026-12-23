@@ -23,7 +23,7 @@ import {
   Cloud
 } from 'lucide-react';
 import { useCampaign } from '../../context/CampaignContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useAdeStore } from '../../pages/Foundry/store/adeStore';
 import { cloneCampaignWorkingCopies } from '../../services/cronicleService.js';
 import { generateContent } from '../../services/aimeService.js';
@@ -141,7 +141,7 @@ export default function DynamicStoryWorkspace({
   } = campaign;
 
   // Read-only Persona Folio bridge (zero writes to global Folio or OmniCortex DBM)
-  const folio = useFolio() || {};
+  const folio = useFolioIdentity() || {};
   const folioOperatives = useMemo(() => {
     const list =
       Array.isArray(folio.roster) && folio.roster.length > 0

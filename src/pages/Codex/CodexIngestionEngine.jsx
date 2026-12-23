@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog, useDBMSync } from '../../context/DBMContext';
 import { categoryConfig } from '../../components/DBM/categoryConfig';
 import { 
   OMNICORTEX_DATASETS, 
@@ -54,7 +54,8 @@ export const CodexIngestionEngine = ({
   onApplyEntry = null,
   onClose = null
 }) => {
-  const { dbData, saveEntry } = useDBM() || {};
+  const { dbData } = useDBMCatalog() || {};
+  const { saveEntry } = useDBMSync() || {};
 
   // State: Dataset & Intake Modes
   const [selectedDatasetKey, setSelectedDatasetKey] = useState(initialDatasetKey);

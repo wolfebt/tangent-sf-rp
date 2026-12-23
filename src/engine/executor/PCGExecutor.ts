@@ -201,6 +201,7 @@ export class PCGExecutor {
             continue;
           }
           const unit = candidates[Math.floor(this.rng() * candidates.length)];
+          if (!unit) continue;
           const [uW, uH] = unit.dimensions;
           const [minC, minR, maxC, maxR] = zone;
 
@@ -261,6 +262,7 @@ export class PCGExecutor {
           while (placedCount < maxLimit && attempts < maxAttempts) {
             attempts++;
             const unit = candidates[Math.floor(this.rng() * candidates.length)];
+            if (!unit) continue;
             const [uW, uH] = unit.dimensions;
 
             let c: number;
@@ -291,8 +293,8 @@ export class PCGExecutor {
               entityCounter++;
               let rotation = 0;
               if (unit.scatter_rules?.allow_rotation) {
-                const rotations = [0, 90, 180, 270];
-                rotation = rotations[Math.floor(this.rng() * rotations.length)];
+                const rotations = [0, 90, 180, 270] as const;
+                rotation = rotations[Math.floor(this.rng() * rotations.length)] ?? 0;
               }
 
               let scale = 1.0;
@@ -316,7 +318,7 @@ export class PCGExecutor {
                 scale,
                 zIndexLayer: unit.vtt_properties.z_index_layer,
                 isCover,
-                coverRating: isCover ? 'half' : undefined
+                ...(isCover ? { coverRating: 'half' as const } : {})
               });
 
               mask.fillRect(c, r, c + uW - 1, r + uH - 1, isCover ? SemanticFlag.COVER : SemanticFlag.FLOOR);
@@ -558,7 +560,7 @@ export class PCGExecutor {
 
             // If barricaded, also place physical cover right at or adjacent to the doorway inside
             if (isBarricaded) {
-              const neighborOffsets = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+              const neighborOffsets: Array<[number, number]> = [[0, 1], [0, -1], [1, 0], [-1, 0]];
               for (const [dx, dy] of neighborOffsets) {
                 const nc = c + dx;
                 const nr = r + dy;
@@ -668,7 +670,7 @@ export class PCGExecutor {
       success: true,
       totalPlaced: placedEntities.length,
       placedEntities,
-      atmosphere: scriptPayload.atmosphere_lighting,
+      ...(scriptPayload.atmosphere_lighting ? { atmosphere: scriptPayload.atmosphere_lighting } : {}),
       lights,
       doors,
       bulkheadScorches,
@@ -702,7 +704,8 @@ export class PCGExecutor {
   ): typeof grid {
     const rows = grid.length;
     if (rows === 0) return grid;
-    const cols = grid[0].length;
+    const cols = grid[0]?.length ?? 0;
+    if (cols === 0) return grid;
 
     // Clone grid
     const next = grid.map(row => row.map(cell => ({ ...cell })));
@@ -710,11 +713,12 @@ export class PCGExecutor {
     // 1. Apply Doors
     for (const d of report.doors) {
       if (d.row >= 0 && d.row < rows && d.col >= 0 && d.col < cols) {
-        if (!next[d.row][d.col].isFrozen) {
-          next[d.row][d.col].isFloor = true;
-          next[d.row][d.col].isDoor = true;
-          next[d.row][d.col].doorType = d.doorType === 'airlock' ? 'airlock' : 'bulkhead';
-          next[d.row][d.col].isBarricaded = d.isBarricaded;
+        const cell = next[d.row]?.[d.col];
+        if (cell && !cell.isFrozen) {
+          cell.isFloor = true;
+          cell.isDoor = true;
+          cell.doorType = d.doorType === 'airlock' ? 'airlock' : 'bulkhead';
+          cell.isBarricaded = d.isBarricaded;
         }
       }
     }
@@ -722,10 +726,11 @@ export class PCGExecutor {
     // 2. Apply Lights
     for (const lt of report.lights) {
       if (lt.row >= 0 && lt.row < rows && lt.col >= 0 && lt.col < cols) {
-        if (!next[lt.row][lt.col].isFrozen) {
-          next[lt.row][lt.col].isLight = true;
-          next[lt.row][lt.col].lightColor = lt.color;
-          next[lt.row][lt.col].lightAnimation = lt.animation;
+        const cell = next[lt.row]?.[lt.col];
+        if (cell && !cell.isFrozen) {
+          cell.isLight = true;
+          cell.lightColor = lt.color;
+          cell.lightAnimation = lt.animation;
         }
       }
     }
@@ -733,9 +738,10 @@ export class PCGExecutor {
     // 3. Apply Bulkhead Scorches
     for (const sc of report.bulkheadScorches) {
       if (sc.row >= 0 && sc.row < rows && sc.col >= 0 && sc.col < cols) {
-        if (!next[sc.row][sc.col].isFrozen) {
-          next[sc.row][sc.col].isBreach = true;
-          next[sc.row][sc.col].isCarbonScoring = true;
+        const cell = next[sc.row]?.[sc.col];
+        if (cell && !cell.isFrozen) {
+          cell.isBreach = true;
+          cell.isCarbonScoring = true;
         }
       }
     }
@@ -746,10 +752,11 @@ export class PCGExecutor {
       const r = entity.row;
       const c = entity.col;
       if (r >= 0 && r < rows && c >= 0 && c < cols) {
-        if (!next[r][c].isFrozen) {
-          next[r][c].isProp = true;
-          next[r][c].propName = entity.unit_name;
-          next[r][c].propCategory = entity.isCover ? 'cover' : entity.category;
+        const cell = next[r]?.[c];
+        if (cell && !cell.isFrozen) {
+          cell.isProp = true;
+          cell.propName = entity.unit_name;
+          cell.propCategory = entity.isCover ? 'cover' : entity.category;
         }
       }
     }

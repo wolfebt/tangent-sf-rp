@@ -39,7 +39,7 @@ import {
 } from 'lucide-react';
 import { useCampaign, useStory } from '../../../context/CampaignContext';
 import { useDBMCatalog } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useConfirm } from '../../../context/ConfirmContext';
 import { useEngineStore } from '../../../engine/state/VolatileSharder.ts';
 import { AudioService } from '../../../services/audioService';
@@ -115,7 +115,7 @@ export const ArchitectAssetCockpit = ({
   const { universeState, activeMapId, updateMap } = useCampaign();
   const { elementsCatalog } = useStory();
   const { dbData } = useDBMCatalog() || { dbData: {} };
-  const { roster, personaRoster, savedPersonas } = useFolio();
+  const { roster, personaRoster, savedPersonas } = useFolioIdentity();
 
   // Internal Cockpit Sub-Tab: 'library' (Asset Library) vs 'inspector' (Selected Asset Edit Details)
   const [cockpitSubTab, setCockpitSubTab] = useState('inspector');

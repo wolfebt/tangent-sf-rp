@@ -310,7 +310,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
 
         // Inside hull boundary check
         if (distFromCenterY < maxHalfWidth && c >= ssHullArmor && c < cols - ssHullArmor && r >= ssHullArmor && r < rows - ssHullArmor) {
-          grid[r][c].isFloor = true;
+          const cell = grid[r]?.[c];
+          if (cell) cell.isFloor = true;
         }
       }
     }
@@ -343,7 +344,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
     for (let c = ssHullArmor + 1; c < cols - ssHullArmor - 2; c++) {
       for (let w = 0; w < ssCorridorWidth; w++) {
         const r = midY - Math.floor(ssCorridorWidth / 2) + w;
-        if (r >= 0 && r < rows) grid[r][c].isFloor = true;
+        const cell = r >= 0 && r < rows ? grid[r]?.[c] : undefined;
+        if (cell) cell.isFloor = true;
       }
     }
 
@@ -352,27 +354,28 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
       // Hollow room interior
       for (let r = comp.y1 + roomMargin; r <= comp.y2 - roomMargin; r++) {
         for (let c = comp.x1 + roomMargin; c <= comp.x2 - roomMargin; c++) {
-          if (r >= 0 && r < rows && c >= 0 && c < cols) {
-            grid[r][c].isFloor = true;
-          }
+          const cell = r >= 0 && r < rows && c >= 0 && c < cols ? grid[r]?.[c] : undefined;
+          if (cell) cell.isFloor = true;
         }
       }
 
       // Add room doorway to spinal corridor or adjacent hallway
       const doorCol = Math.floor((comp.x1 + comp.x2) / 2);
       const doorRow = comp.y1;
-      if (doorRow >= 0 && doorRow < rows && doorCol >= 0 && doorCol < cols) {
-        grid[doorRow][doorCol].isFloor = true;
-        grid[doorRow][doorCol].isDoor = true;
-        grid[doorRow][doorCol].doorType = 'bulkhead';
+      const doorCell = doorRow >= 0 && doorRow < rows && doorCol >= 0 && doorCol < cols ? grid[doorRow]?.[doorCol] : undefined;
+      if (doorCell) {
+        doorCell.isFloor = true;
+        doorCell.isDoor = true;
+        doorCell.doorType = 'bulkhead';
       }
 
       // Place central light in room
       const centerCol = Math.floor((comp.x1 + comp.x2) / 2);
       const centerRow = Math.floor((comp.y1 + comp.y2) / 2);
-      if (centerRow >= 0 && centerRow < rows && centerCol >= 0 && centerCol < cols) {
-        grid[centerRow][centerCol].isLight = true;
-        grid[centerRow][centerCol].lightColor = '#38bdf8';
+      const centerCell = centerRow >= 0 && centerRow < rows && centerCol >= 0 && centerCol < cols ? grid[centerRow]?.[centerCol] : undefined;
+      if (centerCell) {
+        centerCell.isLight = true;
+        centerCell.lightColor = '#38bdf8';
       }
     }
 
@@ -391,10 +394,11 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
 
     for (const pos of airlockPositions) {
       if (airlocksPlaced >= ssAirlockCount) break;
-      if (pos.r >= 0 && pos.r < rows && pos.c >= 0 && pos.c < cols) {
-        grid[pos.r][pos.c].isFloor = true;
-        grid[pos.r][pos.c].isDoor = true;
-        grid[pos.r][pos.c].doorType = 'airlock';
+      const airlockCell = pos.r >= 0 && pos.r < rows && pos.c >= 0 && pos.c < cols ? grid[pos.r]?.[pos.c] : undefined;
+      if (airlockCell) {
+        airlockCell.isFloor = true;
+        airlockCell.isDoor = true;
+        airlockCell.doorType = 'airlock';
         airlocksPlaced++;
       }
     }
@@ -423,8 +427,9 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
     let floorCount = 0;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const isF = boolGrid[r][c];
-        grid[r][c].isFloor = isF;
+        const isF = boolGrid[r]?.[c] ?? false;
+        const cell = grid[r]?.[c];
+        if (cell) cell.isFloor = isF;
         if (isF) floorCount++;
       }
     }
@@ -436,11 +441,12 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        if (!grid[r][c].isFloor) continue;
+        const cell = grid[r]?.[c];
+        if (!cell?.isFloor) continue;
         const dist = Math.hypot(c - midX, r - midY);
         if (dist < maxRadius && rng() < caLiquidRatio) {
-          grid[r][c].isLiquid = true;
-          grid[r][c].liquidType = caLiquidType;
+          cell.isLiquid = true;
+          cell.liquidType = caLiquidType;
         }
       }
     }
@@ -448,10 +454,11 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
     // Scatter stalagmites / bio-hazards
     for (let r = 1; r < rows - 1; r++) {
       for (let c = 1; c < cols - 1; c++) {
-        if (grid[r][c].isFloor && !grid[r][c].isLiquid && rng() < (caScatterDensity / 100) * 0.15) {
-          grid[r][c].isProp = true;
-          grid[r][c].propName = caLiquidType === 'slime' ? 'Bio-Chitin Spire' : 'Crystalline Stalagmite';
-          grid[r][c].propCategory = 'prop';
+        const cell = grid[r]?.[c];
+        if (cell && cell.isFloor && !cell.isLiquid && rng() < (caScatterDensity / 100) * 0.15) {
+          cell.isProp = true;
+          cell.propName = caLiquidType === 'slime' ? 'Bio-Chitin Spire' : 'Crystalline Stalagmite';
+          cell.propCategory = 'prop';
         }
       }
     }
@@ -459,9 +466,10 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
     // Add glowing bioluminescent lights near liquids
     for (let r = 2; r < rows - 2; r += 4) {
       for (let c = 2; c < cols - 2; c += 4) {
-        if (grid[r][c].isLiquid && rng() < 0.4) {
-          grid[r][c].isLight = true;
-          grid[r][c].lightColor = caLiquidType === 'magma' ? '#f97316' : caLiquidType === 'acid' ? '#84cc16' : '#06b6d4';
+        const cell = grid[r]?.[c];
+        if (cell?.isLiquid && rng() < 0.4) {
+          cell.isLight = true;
+          cell.lightColor = caLiquidType === 'magma' ? '#f97316' : caLiquidType === 'acid' ? '#84cc16' : '#06b6d4';
         }
       }
     }
@@ -490,7 +498,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        grid[r][c].isFloor = boolGrid[r][c];
+        const cell = grid[r]?.[c];
+        if (cell) cell.isFloor = boolGrid[r]?.[c] ?? false;
       }
     }
 
@@ -498,22 +507,22 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
     let chambersLeft = dwChambers;
     for (let r = 3; r < rows - 3; r += 4) {
       for (let c = 3; c < cols - 3; c += 4) {
-        if (chambersLeft > 0 && grid[r][c].isFloor && rng() < 0.25) {
+        const cell = grid[r]?.[c];
+        if (chambersLeft > 0 && cell?.isFloor && rng() < 0.25) {
           const roomW = Math.floor(3 + rng() * 3);
           const roomH = Math.floor(3 + rng() * 3);
           for (let dy = -roomH; dy <= roomH; dy++) {
             for (let dx = -roomW; dx <= roomW; dx++) {
               const cr = r + dy;
               const cc = c + dx;
-              if (cr >= 1 && cr < rows - 1 && cc >= 1 && cc < cols - 1) {
-                grid[cr][cc].isFloor = true;
-              }
+              const target = cr >= 1 && cr < rows - 1 && cc >= 1 && cc < cols - 1 ? grid[cr]?.[cc] : undefined;
+              if (target) target.isFloor = true;
             }
           }
 
           // Light in center of chamber
-          grid[r][c].isLight = true;
-          grid[r][c].lightColor = '#f59e0b';
+          cell.isLight = true;
+          cell.lightColor = '#f59e0b';
           chambersLeft--;
         }
       }
@@ -548,25 +557,26 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
           // Carve room
           for (let r = startY + 1; r < startY + mSize - 1; r++) {
             for (let c = startX + 1; c < startX + mSize - 1; c++) {
-              if (r < rows - 1 && c < cols - 1) {
-                grid[r][c].isFloor = true;
-              }
+              const cell = r < rows - 1 && c < cols - 1 ? grid[r]?.[c] : undefined;
+              if (cell) cell.isFloor = true;
             }
           }
 
           // Module lighting
           const cX = Math.floor(startX + mSize / 2);
           const cY = Math.floor(startY + mSize / 2);
-          if (cY < rows && cX < cols) {
-            grid[cY][cX].isLight = true;
-            grid[cY][cX].lightColor = '#38bdf8';
+          const centerCell = cY < rows && cX < cols ? grid[cY]?.[cX] : undefined;
+          if (centerCell) {
+            centerCell.isLight = true;
+            centerCell.lightColor = '#38bdf8';
           }
 
           // Blast door at module exit
-          if (opBlastDoors && startY + mSize - 1 < rows) {
-            grid[startY + mSize - 1][cX].isFloor = true;
-            grid[startY + mSize - 1][cX].isDoor = true;
-            grid[startY + mSize - 1][cX].doorType = 'bulkhead';
+          const doorCell = opBlastDoors && startY + mSize - 1 < rows ? grid[startY + mSize - 1]?.[cX] : undefined;
+          if (doorCell) {
+            doorCell.isFloor = true;
+            doorCell.isDoor = true;
+            doorCell.doorType = 'bulkhead';
           }
         }
       }
@@ -577,7 +587,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
       const cy = Math.floor(2 + my * mSize + mSize / 2);
       if (cy < rows - 1) {
         for (let c = 2; c < cols - 2; c++) {
-          grid[cy][c].isFloor = true;
+          const cell = grid[cy]?.[c];
+          if (cell) cell.isFloor = true;
         }
       }
     }
@@ -597,7 +608,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
 
     for (let r = 0; r < heightCells; r++) {
       for (let c = 0; c < widthCells; c++) {
-        grid[r][c].isFloor = solution.grid[r][c];
+        const cell = grid[r]?.[c];
+        if (cell) cell.isFloor = solution.grid[r]?.[c] ?? false;
       }
     }
 
@@ -605,20 +617,22 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
     for (const room of solution.rooms) {
       const cX = Math.floor(room.bounds.col + room.bounds.width / 2);
       const cY = Math.floor(room.bounds.row + room.bounds.height / 2);
-      if (cY < heightCells && cX < widthCells) {
-        grid[cY][cX].isLight = true;
-        grid[cY][cX].lightColor = '#38bdf8';
-        grid[cY][cX].isProp = true;
-        grid[cY][cX].propName = room.name;
-        grid[cY][cX].propCategory = 'terminal';
+      const centerCell = cY < heightCells && cX < widthCells ? grid[cY]?.[cX] : undefined;
+      if (centerCell) {
+        centerCell.isLight = true;
+        centerCell.lightColor = '#38bdf8';
+        centerCell.isProp = true;
+        centerCell.propName = room.name;
+        centerCell.propCategory = 'terminal';
       }
 
       // Add door on boundary
       const doorCol = room.bounds.col;
       const doorRow = Math.floor(room.bounds.row + room.bounds.height / 2);
-      if (doorRow < heightCells && doorCol < widthCells) {
-        grid[doorRow][doorCol].isDoor = true;
-        grid[doorRow][doorCol].doorType = 'bulkhead';
+      const doorCell = doorRow < heightCells && doorCol < widthCells ? grid[doorRow]?.[doorCol] : undefined;
+      if (doorCell) {
+        doorCell.isDoor = true;
+        doorCell.doorType = 'bulkhead';
       }
     }
 
@@ -761,7 +775,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
     const clickY = e.clientY - rect.top;
 
     const rows = tacticalGrid.length;
-    const cols = tacticalGrid[0].length;
+    const cols = tacticalGrid[0]?.length ?? 0;
+    if (cols === 0) return;
     const cellW = canvas.width / cols;
     const cellH = canvas.height / rows;
 
@@ -786,49 +801,52 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
           const r = centerRow + dy;
           const c = centerCol + dx;
           if (r >= 0 && r < rows && c >= 0 && c < cols) {
+            const row = next[r];
+            const cell = row?.[c];
+            if (!row || !cell) continue;
             switch (activeBrush) {
               case 'carve':
-                if (!next[r][c].isFrozen) next[r][c].isFloor = true;
+                if (!cell.isFrozen) cell.isFloor = true;
                 break;
               case 'wall':
-                if (!next[r][c].isFrozen) {
-                  next[r][c].isFloor = false;
-                  next[r][c].isLiquid = false;
-                  next[r][c].isDoor = false;
-                  next[r][c].isLight = false;
+                if (!cell.isFrozen) {
+                  cell.isFloor = false;
+                  cell.isLiquid = false;
+                  cell.isDoor = false;
+                  cell.isLight = false;
                 }
                 break;
               case 'liquid':
-                if (!next[r][c].isFrozen) {
-                  next[r][c].isFloor = true;
-                  next[r][c].isLiquid = true;
-                  next[r][c].liquidType = caLiquidType || 'water';
+                if (!cell.isFrozen) {
+                  cell.isFloor = true;
+                  cell.isLiquid = true;
+                  cell.liquidType = caLiquidType || 'water';
                 }
                 break;
               case 'door':
-                if (!next[r][c].isFrozen && next[r][c].isFloor) {
-                  next[r][c].isDoor = !next[r][c].isDoor;
-                  next[r][c].doorType = 'bulkhead';
+                if (!cell.isFrozen && cell.isFloor) {
+                  cell.isDoor = !cell.isDoor;
+                  cell.doorType = 'bulkhead';
                 }
                 break;
               case 'light':
-                if (!next[r][c].isFrozen && next[r][c].isFloor) {
-                  next[r][c].isLight = !next[r][c].isLight;
-                  next[r][c].lightColor = '#38bdf8';
+                if (!cell.isFrozen && cell.isFloor) {
+                  cell.isLight = !cell.isLight;
+                  cell.lightColor = '#38bdf8';
                 }
                 break;
               case 'crater':
-                if (!next[r][c].isFrozen) {
-                  next[r][c].isFloor = true;
-                  next[r][c].isBreach = true;
+                if (!cell.isFrozen) {
+                  cell.isFloor = true;
+                  cell.isBreach = true;
                 }
                 break;
               case 'freeze':
-                next[r][c].isFrozen = !next[r][c].isFrozen;
+                cell.isFrozen = !cell.isFrozen;
                 break;
               case 'eraser':
-                if (!next[r][c].isFrozen) {
-                  next[r][c] = { isFloor: false };
+                if (!cell.isFrozen) {
+                  row[c] = { isFloor: false };
                 }
                 break;
             }
@@ -842,6 +860,7 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
   const handleUndo = () => {
     if (undoStack.length === 0) return;
     const previous = undoStack[undoStack.length - 1];
+    if (!previous) return;
     setUndoStack(prev => prev.slice(0, -1));
     setTacticalGrid(previous);
   };
@@ -854,7 +873,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
   const handlePassSmoothing = () => {
     if (tacticalGrid.length === 0) return;
     const rows = tacticalGrid.length;
-    const cols = tacticalGrid[0].length;
+    const cols = tacticalGrid[0]?.length ?? 0;
+    if (cols === 0) return;
 
     setUndoStack(prev => [...prev.slice(-10), tacticalGrid.map(row => row.map(cell => ({ ...cell })))]);
 
@@ -862,18 +882,20 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
       const next = prev.map(row => row.map(cell => ({ ...cell })));
       for (let r = 1; r < rows - 1; r++) {
         for (let c = 1; c < cols - 1; c++) {
-          if (prev[r][c].isFrozen) continue;
+          if (prev[r]?.[c]?.isFrozen) continue;
           let wallNeighbors = 0;
           for (let dy = -1; dy <= 1; dy++) {
             for (let dx = -1; dx <= 1; dx++) {
               if (dy === 0 && dx === 0) continue;
-              if (!prev[r + dy][c + dx].isFloor) wallNeighbors++;
+              if (!prev[r + dy]?.[c + dx]?.isFloor) wallNeighbors++;
             }
           }
+          const target = next[r]?.[c];
+          if (!target) continue;
           if (wallNeighbors >= 5) {
-            next[r][c].isFloor = false;
+            target.isFloor = false;
           } else if (wallNeighbors <= 2) {
-            next[r][c].isFloor = true;
+            target.isFloor = true;
           }
         }
       }
@@ -885,7 +907,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
   const handlePassBreach = () => {
     if (tacticalGrid.length === 0) return;
     const rows = tacticalGrid.length;
-    const cols = tacticalGrid[0].length;
+    const cols = tacticalGrid[0]?.length ?? 0;
+    if (cols === 0) return;
 
     setUndoStack(prev => [...prev.slice(-10), tacticalGrid.map(row => row.map(cell => ({ ...cell })))]);
 
@@ -903,9 +926,10 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
           const r = breachRow + dy;
           const c = breachCol + dx;
           if (r >= 0 && r < rows && c >= 0 && c < cols) {
-            if (Math.hypot(dx, dy) <= radius) {
-              next[r][c].isFloor = true;
-              next[r][c].isBreach = true;
+            const cell = next[r]?.[c];
+            if (cell && Math.hypot(dx, dy) <= radius) {
+              cell.isFloor = true;
+              cell.isBreach = true;
             }
           }
         }
@@ -918,7 +942,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
   const handlePassAutoDoors = () => {
     if (tacticalGrid.length === 0) return;
     const rows = tacticalGrid.length;
-    const cols = tacticalGrid[0].length;
+    const cols = tacticalGrid[0]?.length ?? 0;
+    if (cols === 0) return;
 
     setUndoStack(prev => [...prev.slice(-10), tacticalGrid.map(row => row.map(cell => ({ ...cell })))]);
 
@@ -926,16 +951,17 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
       const next = prev.map(row => row.map(cell => ({ ...cell })));
       for (let r = 2; r < rows - 2; r++) {
         for (let c = 2; c < cols - 2; c++) {
-          if (!prev[r][c].isFloor) continue;
+          if (!prev[r]?.[c]?.isFloor) continue;
 
           // Horizontal chokepoint (walls above and below, floor left and right)
-          const isHorizChoke = !prev[r - 1][c].isFloor && !prev[r + 1][c].isFloor && prev[r][c - 1].isFloor && prev[r][c + 1].isFloor;
+          const isHorizChoke = !prev[r - 1]?.[c]?.isFloor && !prev[r + 1]?.[c]?.isFloor && Boolean(prev[r]?.[c - 1]?.isFloor) && Boolean(prev[r]?.[c + 1]?.isFloor);
           // Vertical chokepoint (walls left and right, floor above and below)
-          const isVertChoke = !prev[r][c - 1].isFloor && !prev[r][c + 1].isFloor && prev[r - 1][c].isFloor && prev[r + 1][c].isFloor;
+          const isVertChoke = !prev[r]?.[c - 1]?.isFloor && !prev[r]?.[c + 1]?.isFloor && Boolean(prev[r - 1]?.[c]?.isFloor) && Boolean(prev[r + 1]?.[c]?.isFloor);
 
-          if (isHorizChoke || isVertChoke) {
-            next[r][c].isDoor = true;
-            next[r][c].doorType = 'bulkhead';
+          const target = next[r]?.[c];
+          if (target && (isHorizChoke || isVertChoke)) {
+            target.isDoor = true;
+            target.doorType = 'bulkhead';
           }
         }
       }
@@ -947,7 +973,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
   const handlePassAutoLights = () => {
     if (tacticalGrid.length === 0) return;
     const rows = tacticalGrid.length;
-    const cols = tacticalGrid[0].length;
+    const cols = tacticalGrid[0]?.length ?? 0;
+    if (cols === 0) return;
 
     setUndoStack(prev => [...prev.slice(-10), tacticalGrid.map(row => row.map(cell => ({ ...cell })))]);
 
@@ -955,9 +982,10 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
       const next = prev.map(row => row.map(cell => ({ ...cell })));
       for (let r = 2; r < rows - 2; r += 5) {
         for (let c = 2; c < cols - 2; c += 5) {
-          if (next[r][c].isFloor && !next[r][c].isLiquid) {
-            next[r][c].isLight = true;
-            next[r][c].lightColor = '#38bdf8';
+          const cell = next[r]?.[c];
+          if (cell && cell.isFloor && !cell.isLiquid) {
+            cell.isLight = true;
+            cell.lightColor = '#38bdf8';
           }
         }
       }
@@ -969,7 +997,8 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
   const handlePassTacticalScatter = () => {
     if (tacticalGrid.length === 0) return;
     const rows = tacticalGrid.length;
-    const cols = tacticalGrid[0].length;
+    const cols = tacticalGrid[0]?.length ?? 0;
+    if (cols === 0) return;
 
     setUndoStack(prev => [...prev.slice(-10), tacticalGrid.map(row => row.map(cell => ({ ...cell })))]);
 
@@ -980,11 +1009,12 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
       const next = prev.map(row => row.map(cell => ({ ...cell })));
       for (let r = 2; r < rows - 2; r++) {
         for (let c = 2; c < cols - 2; c++) {
-          if (next[r][c].isFloor && !next[r][c].isFrozen && !next[r][c].isDoor && !next[r][c].isLight && !next[r][c].isLiquid) {
+          const cell = next[r]?.[c];
+          if (cell && cell.isFloor && !cell.isFrozen && !cell.isDoor && !cell.isLight && !cell.isLiquid) {
             if (scatterRng() < 0.04) {
-              next[r][c].isProp = true;
-              next[r][c].propName = 'Tactical Barricade';
-              next[r][c].propCategory = 'cover';
+              cell.isProp = true;
+              cell.propName = 'Tactical Barricade';
+              cell.propCategory = 'cover';
             }
           }
         }
@@ -1107,7 +1137,7 @@ export const PcgAiStudioTab: React.FC<PcgAiStudioTabProps> = ({
       }
     }
 
-    const total = tacticalGrid.length * tacticalGrid[0].length;
+    const total = tacticalGrid.length * (tacticalGrid[0]?.length ?? 0);
     return {
       totalCells: total,
       walkablePct: total > 0 ? Math.round((floorCount / total) * 100) : 0,

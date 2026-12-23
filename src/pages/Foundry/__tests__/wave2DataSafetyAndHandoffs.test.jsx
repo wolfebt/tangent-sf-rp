@@ -193,6 +193,19 @@ vi.mock('../../../context/DBMContext', () => ({
 ,
   useDBMCatalog: () => hoisted.dbmState}));
 
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => ({
+    roster: hoisted.folioState.roster,
+    characterData: hoisted.folioState.characterData,
+    applyVTTStatusConditions: hoisted.applyVTTStatusConditions,
+    recordTrackedModification: vi.fn(),
+    updateCharacterHealth: hoisted.updateCharacterHealth,
+    updateCharacterVitality: hoisted.updateCharacterVitality,
+    updateCharacterStructure: hoisted.updateCharacterStructure,
+    saveCurrentToRoster: vi.fn()
+  })
+}));
+
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({
     roster: hoisted.folioState.roster,

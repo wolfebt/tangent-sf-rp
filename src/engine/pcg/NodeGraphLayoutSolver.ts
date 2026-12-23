@@ -90,7 +90,8 @@ export class NodeGraphLayoutSolver {
       for (let r = clampedRow; r < clampedRow + h; r++) {
         for (let c = clampedCol; c < clampedCol + w; c++) {
           if (r >= 0 && r < mapHeight && c >= 0 && c < mapWidth) {
-            grid[r][c] = true;
+            const row = grid[r];
+            if (row) row[c] = true;
           }
         }
       }
@@ -125,7 +126,8 @@ export class NodeGraphLayoutSolver {
       const xStart = Math.min(fromCenter[0], toCenter[0]);
       const xEnd = Math.max(fromCenter[0], toCenter[0]);
       for (let c = xStart; c <= xEnd; c++) {
-        grid[fromCenter[1]][c] = true;
+        const row = grid[fromCenter[1]];
+        if (row) row[c] = true;
         hallCells.push([c, fromCenter[1]]);
       }
 
@@ -133,7 +135,8 @@ export class NodeGraphLayoutSolver {
       const yStart = Math.min(fromCenter[1], toCenter[1]);
       const yEnd = Math.max(fromCenter[1], toCenter[1]);
       for (let r = yStart; r <= yEnd; r++) {
-        grid[r][toCenter[0]] = true;
+        const row = grid[r];
+        if (row) row[toCenter[0]] = true;
         hallCells.push([toCenter[0], r]);
       }
 

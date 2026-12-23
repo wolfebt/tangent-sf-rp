@@ -32,10 +32,11 @@ export class WaveFunctionCollapse {
     // 1. Initialize wave matrix with all possible candidates per cell
     const wave: Set<string>[][] = [];
     for (let r = 0; r < height; r++) {
-      wave[r] = [];
+      const row: Set<string>[] = [];
       for (let c = 0; c < width; c++) {
-        wave[r][c] = new Set(prototypes.map(p => p.id));
+        row[c] = new Set(prototypes.map(p => p.id));
       }
+      wave[r] = row;
     }
 
     const protoMap = new Map<string, TilePrototype>(prototypes.map(p => [p.id, p]));
@@ -49,7 +50,8 @@ export class WaveFunctionCollapse {
 
       for (let r = 0; r < height; r++) {
         for (let c = 0; c < width; c++) {
-          const size = wave[r][c].size;
+          const cellSet = wave[r]?.[c];
+          const size = cellSet ? cellSet.size : 0;
           if (size > 1 && size < minEntropy) {
             minEntropy = size;
             minCoord = [c, r];
@@ -61,11 +63,14 @@ export class WaveFunctionCollapse {
       if (!minCoord) break;
 
       const [targetCol, targetRow] = minCoord;
-      const candidates = Array.from(wave[targetRow][targetCol]);
+      const targetRowArr = wave[targetRow];
+      const targetSet = targetRowArr?.[targetCol];
+      if (!targetRowArr || !targetSet) break;
+      const candidates = Array.from(targetSet);
 
       // Weighted random selection
       const chosenId = this.pickWeightedCandidate(candidates, protoMap, randomFn);
-      wave[targetRow][targetCol] = new Set([chosenId]);
+      targetRowArr[targetCol] = new Set([chosenId]);
 
       // Propagate constraints
       this.propagate(targetCol, targetRow, width, height, wave, protoMap);
@@ -74,11 +79,13 @@ export class WaveFunctionCollapse {
     // 3. Format result
     const result: (string | null)[][] = [];
     for (let r = 0; r < height; r++) {
-      result[r] = [];
+      const resRow: (string | null)[] = [];
       for (let c = 0; c < width; c++) {
-        const remaining = Array.from(wave[r][c]);
-        result[r][c] = remaining.length === 1 ? remaining[0] : null;
+        const cellSet = wave[r]?.[c];
+        const remaining = cellSet ? Array.from(cellSet) : [];
+        resRow[c] = remaining.length === 1 ? (remaining[0] ?? null) : null;
       }
+      result[r] = resRow;
     }
 
     return result;
@@ -97,7 +104,7 @@ export class WaveFunctionCollapse {
       threshold -= w;
       if (threshold <= 0) return id;
     }
-    return candidates[0];
+    return candidates[0] ?? '';
   }
 
   private static propagate(
@@ -112,7 +119,9 @@ export class WaveFunctionCollapse {
 
     while (queue.length > 0) {
       const [col, row] = queue.shift()!;
-      const currentCandidates = Array.from(wave[row][col]);
+      const currentSet = wave[row]?.[col];
+      if (!currentSet) continue;
+      const currentCandidates = Array.from(currentSet);
 
       // Check all 4 neighbors
       const neighbors = [
@@ -125,8 +134,8 @@ export class WaveFunctionCollapse {
       for (const n of neighbors) {
         if (n.c < 0 || n.c >= width || n.r < 0 || n.r >= height) continue;
 
-        const neighborSet = wave[n.r][n.c];
-        if (neighborSet.size <= 1) continue; // Already collapsed
+        const neighborSet = wave[n.r]?.[n.c];
+        if (!neighborSet || neighborSet.size <= 1) continue; // Already collapsed
 
         // Calculate allowed sockets in this direction from current candidates
         const allowedSockets = new Set<string>();

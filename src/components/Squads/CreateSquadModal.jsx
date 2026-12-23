@@ -12,14 +12,14 @@ import {
 } from 'lucide-react';
 import { useSquad } from '../../context/SquadContext';
 import { useStory } from '../../context/CampaignContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { AudioService } from '../../services/audioService';
 
 export const CreateSquadModal = ({ isOpen, onClose, onCreated }) => {
   const { createSquad, createGroup } = useSquad() || {};
   const createSquadFn = createSquad || createGroup;
   const { storyCatalog = [], universeState } = useStory() || {};
-  const { personaRoster = [], roster = [], activePersona } = useFolio() || {};
+  const { personaRoster = [], roster = [], activePersona } = useFolioIdentity() || {};
 
   const allPersonas = personaRoster || roster || [];
 

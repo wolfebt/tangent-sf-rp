@@ -258,20 +258,26 @@ export class TacticalCameraRig {
   private onTouchStart = (e: TouchEvent) => {
     if (e.touches.length === 2) {
       e.preventDefault();
-      const [t0, t1] = [e.touches[0], e.touches[1]];
+      const t0 = e.touches[0];
+      const t1 = e.touches[1];
+      if (!t0 || !t1) return;
       this.lastTouchDistance = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
       this.lastTouchMidX = (t0.clientX + t1.clientX) / 2;
       this.lastTouchMidY = (t0.clientY + t1.clientY) / 2;
     } else if (e.touches.length === 1 && this.mode === 'orbit') {
-      this.lastPointerX = e.touches[0].clientX;
-      this.lastPointerY = e.touches[0].clientY;
+      const t0 = e.touches[0];
+      if (!t0) return;
+      this.lastPointerX = t0.clientX;
+      this.lastPointerY = t0.clientY;
     }
   };
 
   private onTouchMove = (e: TouchEvent) => {
     if (e.touches.length === 2) {
       e.preventDefault();
-      const [t0, t1] = [e.touches[0], e.touches[1]];
+      const t0 = e.touches[0];
+      const t1 = e.touches[1];
+      if (!t0 || !t1) return;
       const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
       const midX = (t0.clientX + t1.clientX) / 2;
       const midY = (t0.clientY + t1.clientY) / 2;
@@ -290,10 +296,12 @@ export class TacticalCameraRig {
       this.lastTouchMidY = midY;
     } else if (e.touches.length === 1 && this.mode === 'orbit') {
       e.preventDefault();
-      const dx = e.touches[0].clientX - this.lastPointerX;
-      const dy = e.touches[0].clientY - this.lastPointerY;
-      this.lastPointerX = e.touches[0].clientX;
-      this.lastPointerY = e.touches[0].clientY;
+      const t0 = e.touches[0];
+      if (!t0) return;
+      const dx = t0.clientX - this.lastPointerX;
+      const dy = t0.clientY - this.lastPointerY;
+      this.lastPointerX = t0.clientX;
+      this.lastPointerY = t0.clientY;
       this.desiredTheta -= dx * 0.006;
       this.desiredPhi = THREE.MathUtils.clamp(
         this.desiredPhi - dy * 0.006,

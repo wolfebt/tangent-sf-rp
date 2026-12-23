@@ -31,7 +31,9 @@ const mockDbState = vi.hoisted(() => ({
 }));
 
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => ({ dbData: mockDbState.dbData })
+  useDBM: () => ({ dbData: mockDbState.dbData }),
+  useDBMCatalog: () => ({ dbData: mockDbState.dbData }),
+  useDBMSync: () => ({ dbData: mockDbState.dbData })
 }));
 
 vi.mock('../../../services/audioService', () => ({

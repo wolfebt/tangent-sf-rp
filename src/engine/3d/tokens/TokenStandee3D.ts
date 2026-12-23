@@ -31,7 +31,7 @@ export class TokenStandee3D {
   private renderMode: TokenRenderMode3D;
   private glbCache: GlbAssetCache3D | null;
   private manifest: GlbManifestLike | null;
-  private onAssetReady?: () => void;
+  private onAssetReady?: (() => void) | undefined;
   private textureLoader: THREE.TextureLoader = new THREE.TextureLoader();
   private tokenTextures: Map<string, THREE.Texture> = new Map();
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { OBJECT_TYPES, applyDamageToObject, interactWithObject } from '../../../services/interactiveObjectService';
 import { AudioService } from '../../../services/audioService';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { showConfirm } from '../../../context/ConfirmContext';
 import { VttEventBus } from '../../../utils/vttEventBus';
 
@@ -19,7 +19,7 @@ const InteractiveObjectModal = ({
   scale = 1,
   position = { x: 0, y: 0 }
 }) => {
-  const folio = useFolio() || {};
+  const folio = useFolioIdentity() || {};
   const activeOperative = folio?.characterData || {};
   const activeOperativeName = activeOperative?.name || 'Operator Persona';
 

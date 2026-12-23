@@ -100,7 +100,7 @@ export class Stage3DRendererContext {
     this.renderer.setSize(width, height, false);
     for (let i = 0; i < this.resizeCallbacks.length; i++) {
       try {
-        this.resizeCallbacks[i](width, height);
+        this.resizeCallbacks[i]?.(width, height);
       } catch (err) {
         console.warn('[Stage3DRendererContext] Resize callback error:', err);
       }
@@ -139,7 +139,7 @@ export class Stage3DRendererContext {
 
       for (let i = 0; i < this.renderCallbacks.length; i++) {
         try {
-          this.renderCallbacks[i](delta, elapsed);
+          this.renderCallbacks[i]?.(delta, elapsed);
         } catch (err) {
           console.warn('[Stage3DRendererContext] Render callback error:', err);
         }

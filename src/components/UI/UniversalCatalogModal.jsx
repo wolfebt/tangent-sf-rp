@@ -54,7 +54,7 @@ import {
 } from '../../engines/tangentComplexEngines';
 import { db } from '../../firebase';
 import { collection, onSnapshot } from 'firebase/firestore';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog } from '../../context/DBMContext';
 import { getMatrixIdForAssetKey } from '../../pages/Codex/codexAssetBridge';
 import { DEFAULT_ARCHETYPES } from '../../data/archetypesData';
 import { DEFAULT_SPECIES, SPECIES_LINEAGES, resolveSpeciesLineageName } from '../../data/speciesData';
@@ -316,7 +316,7 @@ export const UniversalCatalogModal = ({
   characterData = null
 }) => {
   // Global DBM context for pre-synced database records
-  const dbm = useDBM();
+  const dbm = useDBMCatalog();
   const dbData = dbm?.dbData;
   const { isAdmin } = useAuth() || {};
   const [cloudItems, setCloudItems] = useState([]);

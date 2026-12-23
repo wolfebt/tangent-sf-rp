@@ -104,8 +104,11 @@ export function compileAssetUnitStamp(
     const left = x - width / 2;
     const top = y - height / 2;
     for (let i = 0; i < pts.length; i++) {
-      const [px1, py1] = pts[i];
-      const [px2, py2] = pts[(i + 1) % pts.length];
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % pts.length];
+      if (!p1 || !p2) continue;
+      const [px1, py1] = p1;
+      const [px2, py2] = p2;
       walls.push({
         id: makeUid('hull'),
         sourceObjectId: sourceId,
@@ -214,20 +217,18 @@ export function compileAssetUnitStamp(
       soundMuffleFactor: wp?.soundMuffleFactor ?? 0.8
     });
 
-    return {
-      target: 'wall',
-      object: imageUrl
-        ? {
-            id: sourceId,
-            unit_id: unit.unit_id,
-            name: unit.name,
-            label: unit.name,
-            category: unit.category,
-            type: 'wall_portal',
-            x,
-            y,
-            width,
-            height,
+    const wallObj = imageUrl
+      ? {
+          id: sourceId,
+          unit_id: unit.unit_id,
+          name: unit.name,
+          label: unit.name,
+          category: unit.category,
+          type: 'wall_portal',
+          x,
+          y,
+          width,
+          height,
             imageUrl,
             visualCustomization: customization,
             stateTextures,
@@ -239,7 +240,11 @@ export function compileAssetUnitStamp(
             script: vp.script?.enabled ? vp.script : undefined,
             assetUnit: unit
           }
-        : undefined,
+        : undefined;
+
+    return {
+      target: 'wall',
+      ...(wallObj ? { object: wallObj } : {}),
       walls,
       lights
     };

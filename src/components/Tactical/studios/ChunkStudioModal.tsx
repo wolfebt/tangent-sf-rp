@@ -139,25 +139,30 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
   const storeTerrainBrushes = useMemo(() => {
     return storeUnits
       .filter((u) => u.category === 'terrain_brush')
-      .map((u) => ({
-        id: u.unit_id,
-        label: u.name,
-        material: u.vtt_properties?.terrain?.material || 'metal_deck',
-        color: '#334155',
-        textureUrl: resolveAssetTexture(u),
-        isLiquid: Boolean(
-          u.vtt_properties?.terrain?.material?.startsWith('water') ||
-          u.vtt_properties?.terrain?.material === 'acid_corrosive' ||
-          u.vtt_properties?.terrain?.material === 'plasma_fluid'
-        ),
-        liquidType:
-          u.vtt_properties?.terrain?.material === 'acid_corrosive'
+      .map((u) => {
+        const texUrl = resolveAssetTexture(u);
+        const mat = u.vtt_properties?.terrain?.material || 'metal_deck';
+        const liqType =
+          mat === 'acid_corrosive'
             ? ('acid' as const)
-            : u.vtt_properties?.terrain?.material?.startsWith('water')
+            : mat.startsWith('water')
               ? ('water' as const)
-              : undefined,
-        movementCost: u.vtt_properties?.terrain?.movementCost ?? 1
-      }));
+              : undefined;
+        return {
+          id: u.unit_id,
+          label: u.name,
+          material: mat,
+          color: '#334155',
+          ...(texUrl ? { textureUrl: texUrl } : {}),
+          isLiquid: Boolean(
+            mat.startsWith('water') ||
+            mat === 'acid_corrosive' ||
+            mat === 'plasma_fluid'
+          ),
+          ...(liqType ? { liquidType: liqType } : {}),
+          movementCost: u.vtt_properties?.terrain?.movementCost ?? 1
+        };
+      });
   }, [storeUnits]);
 
   const allTileBrushes = useMemo(() => {
@@ -202,7 +207,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
     return [...base, ...catalogExtras];
   }, [storeUnits]);
 
-  const [selectedTileBrush, setSelectedTileBrush] = useState<(typeof TILE_PALETTE)[number] & { textureUrl?: string; movementCost?: number }>(TILE_PALETTE[0]);
+  const [selectedTileBrush, setSelectedTileBrush] = useState<(typeof TILE_PALETTE)[number] & { textureUrl?: string; movementCost?: number }>(TILE_PALETTE[0]!);
   const [eraseTileMode, setEraseTileMode] = useState(false);
   const [isChunkTileSynthOpen, setIsChunkTileSynthOpen] = useState(false);
   const [chunkSynthPrompt, setChunkSynthPrompt] = useState('');
@@ -219,7 +224,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
     keepUpright: boolean;
     imageUrl?: string;
     unitId?: string;
-  }>(ASSET_PRESETS[0]);
+  }>(ASSET_PRESETS[0]!);
   const [selectedSocketType, setSelectedSocketType] = useState<(typeof SOCKET_TYPES)[number]>('bulkhead_door');
   const [selectedSocketSpan, setSelectedSocketSpan] = useState<number>(2);
   const [selectedSlotCategory, setSelectedSlotCategory] = useState<(typeof INTERNAL_SLOT_CATEGORIES)[number]>('turret_hardpoint');
@@ -395,6 +400,12 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
 
   const handleSynthesizeChunkTileBrush = (recipe: TileSynthesisRecipe, andFillAll = false) => {
     const texUrl = synthesizeTileDataUrl({ ...recipe, resolution: 128 });
+    const brushLiquidType =
+      recipe.vtt.hazardType === 'acid_corrosive'
+        ? ('acid' as const)
+        : recipe.vtt.hazardType === 'thermal_fire'
+          ? ('magma' as const)
+          : undefined;
     const newBrush = {
       id: `synth_${recipe.id}_${Date.now().toString(36)}`,
       label: `✨ ${recipe.name}`,
@@ -402,12 +413,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
       color: recipe.palette.secondary || recipe.palette.primary,
       textureUrl: texUrl,
       isLiquid: Boolean(recipe.vtt.isLiquid),
-      liquidType:
-        recipe.vtt.hazardType === 'acid_corrosive'
-          ? ('acid' as const)
-          : recipe.vtt.hazardType === 'thermal_fire'
-            ? ('magma' as const)
-            : undefined,
+      ...(brushLiquidType ? { liquidType: brushLiquidType } : {}),
       movementCost: recipe.vtt.movementCost || 1
     };
     setCustomTileBrushes((prev) => [...prev, newBrush]);
@@ -435,7 +441,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
             color: newBrush.color,
             textureUrl: newBrush.textureUrl,
             isLiquid: newBrush.isLiquid,
-            liquidType: newBrush.liquidType,
+            ...(brushLiquidType ? { liquidType: brushLiquidType } : {}),
             movementCost: newBrush.movementCost,
             elevationOffsetFt: 0
           });
@@ -749,7 +755,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
             { dir: 'east', d: 1 - relX }
           ];
           dists.sort((a, b) => a.d - b.d);
-          edge = dists[0].dir;
+          edge = dists[0]!.dir;
         }
       }
 
@@ -795,7 +801,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
           hackDc: wType === 'door' ? 14 : null,
           athleticsDc: 20,
           isSecret: false,
-          cardinalEdge: boundaryCardinal
+          ...(boundaryCardinal ? { cardinalEdge: boundaryCardinal } : {})
         });
 
         const existingIdx = prev.walls.findIndex(
@@ -805,6 +811,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
         );
         if (existingIdx >= 0) {
           const existingWall = prev.walls[existingIdx];
+          if (!existingWall) return prev;
           const nextWalls = [...prev.walls];
           if (existingWall.type === selectedWallType) {
             nextWalls.splice(existingIdx, 1);
@@ -842,6 +849,7 @@ export const ChunkStudioModal: React.FC<ChunkStudioModalProps> = ({
 
         if (containingIdx >= 0) {
           const parentWall = prev.walls[containingIdx];
+          if (!parentWall) return prev;
           const nextWalls = [...prev.walls];
           nextWalls.splice(containingIdx, 1);
           const wa = isHoriz ? Math.min(parentWall.p1.x, parentWall.p2.x) : Math.min(parentWall.p1.y, parentWall.p2.y);

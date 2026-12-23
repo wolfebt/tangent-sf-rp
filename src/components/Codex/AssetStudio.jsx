@@ -91,7 +91,7 @@ import { PlanetaryArchitectGuidance } from './PlanetaryArchitectGuidance';
 import { WorldElementArchitectGuidance } from './WorldElementArchitectGuidance';
 
 // Contexts & Services
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog, useDBMSync } from '../../context/DBMContext';
 import { useAuth } from '../../context/AuthContext';
 import { useFolio } from '../../context/FolioContext';
 import { useStory } from '../../context/CampaignContext';
@@ -280,12 +280,12 @@ export const AssetStudio = ({
   deleteEntry: directDeleteEntry = null,
   dbData: propDbData = null
 }) => {
+  const { dbData: contextDbData } = useDBMCatalog() || {};
   const {
-    dbData: contextDbData,
     saveEntry: contextSaveEntry,
     moveEntry: contextMoveEntry,
     deleteEntry: contextDeleteEntry
-  } = useDBM() || {};
+  } = useDBMSync() || {};
   const { currentUser, isAdmin: authIsAdmin, isGM: authIsGM, userRole } = useAuth() || {};
   const confirm = useConfirm();
   const isAuthorizedRole = Boolean(

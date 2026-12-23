@@ -71,8 +71,9 @@ export class LoSRaycast3D {
     ];
 
     // Calculate 3D distance
+    const centerPt = targetPoints[1]!;
     const distFt = Math.round(
-      (startPos.distanceTo(targetPoints[1]) / unitsPerFt) * 10
+      (startPos.distanceTo(centerPt) / unitsPerFt) * 10
     ) / 10;
 
     let clearRays = 0;

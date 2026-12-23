@@ -110,14 +110,17 @@ export function deployPcgSector(params: any) {
         : null;
 
       for (let r = 0; r < rows; r++) {
+        const gridRow = tacticalGrid[r];
+        if (!gridRow) continue;
         for (let c = 0; c < cols; c++) {
-          const cell = tacticalGrid[r][c];
+          const cell = gridRow[c];
+          if (!cell) continue;
           const x = c * cellSizePx;
           const y = r * cellSizePx;
 
           if (cell.isFloor && layerFlags.terrains) {
-            const bitmask = floorBitmasks[r][c];
-            const bitmask8 = floorBitmasks8 ? floorBitmasks8[r][c] : 0;
+            const bitmask = floorBitmasks[r]?.[c] ?? 0;
+            const bitmask8 = floorBitmasks8?.[r]?.[c] ?? 0;
 
             if (useMarchingSquares) {
               const polyPoints = MarchingSquaresAutoTiler.getMarchingPolygonPoints(
@@ -281,8 +284,8 @@ export function deployPcgSector(params: any) {
           if (layerFlags.walls) {
             if (useMarchingSquares) {
               if (cell.isFloor && sectorBitmasks && sectorBitmasks8) {
-                const sb4 = sectorBitmasks[r][c];
-                const sb8 = sectorBitmasks8[r][c];
+                const sb4 = sectorBitmasks[r]?.[c] ?? 0;
+                const sb8 = sectorBitmasks8[r]?.[c] ?? 0;
                 if (sb4 !== 15 || sb8 !== 255) {
                   const contourSegments = MarchingSquaresAutoTiler.getMarchingContourLines(
                     x,
@@ -295,18 +298,18 @@ export function deployPcgSector(params: any) {
                   );
                   contourSegments.forEach((seg) => {
                     rawWallSegments.push({
-                      p1: [seg[0], seg[1]],
-                      p2: [seg[2], seg[3]],
+                      p1: [seg[0] ?? 0, seg[1] ?? 0],
+                      p2: [seg[2] ?? 0, seg[3] ?? 0],
                       blocksLight: true
                     });
                   });
                 }
               }
             } else if (!cell.isFloor) {
-              if (r > 0 && tacticalGrid[r - 1][c]?.isFloor) {
+              if (r > 0 && tacticalGrid[r - 1]?.[c]?.isFloor) {
                 rawWallSegments.push({ p1: [x, y], p2: [x + cellSizePx, y], blocksLight: true });
               }
-              if (r < rows - 1 && tacticalGrid[r + 1][c]?.isFloor) {
+              if (r < rows - 1 && tacticalGrid[r + 1]?.[c]?.isFloor) {
                 rawWallSegments.push({ p1: [x, y + cellSizePx], p2: [x + cellSizePx, y + cellSizePx], blocksLight: true });
               }
               if (c > 0 && tacticalGrid[r][c - 1]?.isFloor) {

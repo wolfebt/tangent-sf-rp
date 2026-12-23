@@ -286,8 +286,8 @@ export const DashboardOverlay: React.FC<DashboardOverlayProps> = ({
           onClose={() => setIsPersonaLogOpen(false)}
           personaId={(activeToken as any).linked_hero_id || activeToken.character_doc_id || activeToken.id}
           personaName={activeToken.name}
-          species={activeToken.species}
-          archetype={activeToken.archetype}
+          {...(activeToken.species !== undefined ? { species: activeToken.species } : {})}
+          {...(activeToken.archetype !== undefined ? { archetype: activeToken.archetype } : {})}
           techLevel={activeToken.tech_level}
           currentHP={activeToken.current_hp}
           maxHP={activeToken.base_hp}

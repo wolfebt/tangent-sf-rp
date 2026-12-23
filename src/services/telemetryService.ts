@@ -93,7 +93,7 @@ export class TelemetryService {
       category,
       message,
       level,
-      data
+      ...(data !== undefined ? { data } : {})
     };
 
     this.breadcrumbs.push(entry);
@@ -150,11 +150,13 @@ export class TelemetryService {
       screenResolution: typeof window !== 'undefined' ? `${window.screen?.width || 0}x${window.screen?.height || 0}` : 'Unknown',
       viewportSize: typeof window !== 'undefined' ? `${window.innerWidth}x${window.innerHeight}` : 'Unknown',
       userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : 'Unknown',
-      jsHeapMemory: perfMem ? {
-        totalJSHeapSize: perfMem.totalJSHeapSize,
-        usedJSHeapSize: perfMem.usedJSHeapSize,
-        jsHeapSizeLimit: perfMem.jsHeapSizeLimit
-      } : undefined
+      ...(perfMem ? {
+        jsHeapMemory: {
+          totalJSHeapSize: perfMem.totalJSHeapSize,
+          usedJSHeapSize: perfMem.usedJSHeapSize,
+          jsHeapSizeLimit: perfMem.jsHeapSizeLimit
+        }
+      } : {})
     };
 
     this.cachedGPUProfile = profile;
@@ -179,7 +181,7 @@ export class TelemetryService {
       recentBreadcrumbs: [...this.breadcrumbs],
       systemMetrics: {
         online: typeof navigator !== 'undefined' ? navigator.onLine : true,
-        memoryPressure: gpuProfile.jsHeapMemory ? `${Math.round((gpuProfile.jsHeapMemory.usedJSHeapSize || 0) / 1048576)} MB used` : undefined
+        ...(gpuProfile.jsHeapMemory ? { memoryPressure: `${Math.round((gpuProfile.jsHeapMemory.usedJSHeapSize || 0) / 1048576)} MB used` } : {})
       }
     };
 
@@ -200,8 +202,8 @@ export class TelemetryService {
       timestamp: new Date().toISOString(),
       errorName: error.name || 'ReactRenderError',
       errorMessage: error.message || 'Unknown error occurred in component tree',
-      stack: error.stack,
-      componentStack,
+      ...(error.stack !== undefined ? { stack: error.stack } : {}),
+      ...(componentStack !== undefined ? { componentStack } : {}),
       gpuProfile,
       recentBreadcrumbs: [...this.breadcrumbs],
       systemMetrics: {

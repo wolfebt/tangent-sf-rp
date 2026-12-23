@@ -20,13 +20,13 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { useSquad, useGroup } from '../../context/SquadContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useAuth } from '../../context/AuthContext';
 import { AudioService } from '../../services/audioService';
 
 export const SquadInviteConfirmationModal = ({ isOpen, onClose, invite }) => {
   const { acceptInvite, declineInvite } = useSquad();
-  const { personaRoster, roster, activePersona } = useFolio();
+  const { personaRoster, roster, activePersona } = useFolioIdentity();
   const { currentUser } = useAuth();
 
   const allPersonas = personaRoster || roster || [];

@@ -150,7 +150,7 @@ export const ADEScenarioStageDrawer: React.FC<ADEScenarioStageDrawerProps> = ({
         // Emit live milestone progress event across VttEventBus
         VttEventBus.emit('story-foundry-milestone-reached', {
           scenarioId: activeScenario?.id,
-          scenarioTitle: activeScenario?.title,
+          ...(activeScenario?.title !== undefined ? { scenarioTitle: activeScenario.title } : {}),
           beatIndex: idx,
           beatText: beatsList[idx] || '',
           isCompleted: isNowCompleted,
@@ -167,8 +167,8 @@ export const ADEScenarioStageDrawer: React.FC<ADEScenarioStageDrawerProps> = ({
   const handleBroadcastMilestone = () => {
     AudioService.playCriticalChime(true);
     VttEventBus.emit('story-foundry-milestone-reached', {
-      scenarioId: activeScenario?.id,
-      scenarioTitle: activeScenario?.title,
+      ...(activeScenario?.id !== undefined ? { scenarioId: activeScenario.id } : {}),
+      ...(activeScenario?.title !== undefined ? { scenarioTitle: activeScenario.title } : {}),
       timestamp: new Date().toLocaleTimeString()
     });
   };

@@ -102,7 +102,7 @@ export const ModuleCatalogPanel: React.FC<ModuleCatalogPanelProps> = ({
         <CatalogOutliner
           searchQuery={searchQuery}
           activeFilterTag={activeFilterTag}
-          onSelectMap={onSelectMap}
+          {...(onSelectMap !== undefined ? { onSelectMap } : {})}
           isArchitectRole={isArchitectRole}
         />
       </div>

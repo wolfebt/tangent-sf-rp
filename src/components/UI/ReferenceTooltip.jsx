@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import './ReferenceTooltip.css';
 import { useCampaign } from '../../context/CampaignContext';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog } from '../../context/DBMContext';
 import { useAdeStore } from '../../pages/Foundry/store/adeStore';
 import { AudioService } from '../../services/audioService';
 import { resolveHyperlinkTarget } from '../../services/hyperlinkResolver.js';
@@ -51,7 +51,7 @@ const ReferenceTooltip = ({
 
   const navigate = useNavigate();
   const campaignContext = useCampaign();
-  const dbmContext = useDBM();
+  const dbmContext = useDBMCatalog();
 
   const elementsCatalog = campaignContext?.elementsCatalog || [];
   const scenarios = campaignContext?.universeState?.scenarios || [];

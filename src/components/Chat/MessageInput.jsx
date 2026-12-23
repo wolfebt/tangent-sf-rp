@@ -20,7 +20,7 @@ import {
   Crown
 } from 'lucide-react';
 import { useChat } from '../../context/ChatContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useAuth } from '../../context/AuthContext';
 import { showToast } from '../../context/ToastContext';
 import { AudioService } from '../../services/audioService';
@@ -60,7 +60,7 @@ export const MessageInput = ({ isCompact = false }) => {
     isTeamChannel: checkIsTeam,
     isStandardChannel: checkIsStandard
   } = useChat();
-  const { personaRoster, roster, characterData } = useFolio();
+  const { personaRoster, roster, characterData } = useFolioIdentity();
   const { currentUser, userHandle, openAuthModal } = useAuth() || {};
 
   const isTeam = checkIsTeam 

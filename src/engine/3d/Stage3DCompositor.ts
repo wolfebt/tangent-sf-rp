@@ -38,7 +38,7 @@ export class Stage3DCompositor {
   // GLB rendering state
   private renderMode: TokenRenderMode3D = 'miniatures';
   private manifest: GlbManifestLike | null = null;
-  private onAssetReady?: () => void;
+  private onAssetReady?: (() => void) | undefined;
 
   // Scene root containers
   private groundMesh: THREE.Mesh | null = null;
@@ -100,7 +100,7 @@ export class Stage3DCompositor {
     this.tokenStandees.setManifest(manifest);
   }
 
-  public setOnAssetReady(cb?: () => void) {
+  public setOnAssetReady(cb?: (() => void) | undefined) {
     this.onAssetReady = cb;
     this.tokenStandees.setGlbCache(this.glbCache, () => this.onAssetReady?.());
   }
@@ -294,7 +294,7 @@ export class Stage3DCompositor {
 
     if (this.groundMesh) {
       const intersects = this.raycaster.intersectObject(this.groundMesh, false);
-      if (intersects.length > 0) {
+      if (intersects.length > 0 && intersects[0]) {
         return intersects[0].point;
       }
     }
@@ -317,7 +317,7 @@ export class Stage3DCompositor {
     this.raycaster.setFromCamera(new THREE.Vector2(normalizedX, normalizedY), camera);
     const intersects = this.raycaster.intersectObjects(this.tokensGroup.children, true);
 
-    if (intersects.length > 0) {
+    if (intersects.length > 0 && intersects[0]) {
       // Traverse up to find userData.token
       let curr: THREE.Object3D | null = intersects[0].object;
       while (curr) {
@@ -341,7 +341,7 @@ export class Stage3DCompositor {
     this.raycaster.setFromCamera(new THREE.Vector2(normalizedX, normalizedY), camera);
     const intersects = this.raycaster.intersectObjects(this.wallsGroup.children, true);
 
-    if (intersects.length > 0) {
+    if (intersects.length > 0 && intersects[0]) {
       let curr: THREE.Object3D | null = intersects[0].object;
       while (curr) {
         if ((curr as any).userData?.isWall) {

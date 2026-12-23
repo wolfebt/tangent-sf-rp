@@ -29,7 +29,8 @@ export class DrunkardsWalkTunnel {
     row = Math.max(1, Math.min(height - 2, row));
 
     // Carve initial tile
-    grid[row][col] = true;
+    const initRow = grid[row];
+    if (initRow) initRow[col] = true;
     let floorCount = 1;
     const targetFloorCount = Math.floor(width * height * targetFloorRatio);
 
@@ -38,9 +39,10 @@ export class DrunkardsWalkTunnel {
       { dc: 1, dr: 0 },  // East
       { dc: 0, dr: 1 },  // South
       { dc: -1, dr: 0 }  // West
-    ];
+    ] as const;
 
-    let currentDir = directions[Math.floor(randomFn() * directions.length)];
+    const pickDir = () => directions[Math.floor(randomFn() * directions.length)] ?? directions[0];
+    let currentDir: { readonly dc: number; readonly dr: number } = pickDir();
     let steps = 0;
     const maxSteps = targetFloorCount * 10;
 
@@ -49,7 +51,7 @@ export class DrunkardsWalkTunnel {
 
       // Change direction with probability
       if (randomFn() > straightBias) {
-        currentDir = directions[Math.floor(randomFn() * directions.length)];
+        currentDir = pickDir();
       }
 
       const nextCol = col + currentDir.dc;
@@ -60,13 +62,14 @@ export class DrunkardsWalkTunnel {
         col = nextCol;
         row = nextRow;
 
-        if (!grid[row][col]) {
-          grid[row][col] = true;
+        const targetRow = grid[row];
+        if (targetRow && !targetRow[col]) {
+          targetRow[col] = true;
           floorCount++;
         }
       } else {
         // Hit edge, force pick new direction
-        currentDir = directions[Math.floor(randomFn() * directions.length)];
+        currentDir = pickDir();
       }
     }
 

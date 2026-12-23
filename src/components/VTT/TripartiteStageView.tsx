@@ -761,7 +761,7 @@ export const TripartiteStageView: React.FC<TripartiteStageViewProps> = ({
   }, [tokens, targetTokenId]);
 
   if (isMobile) {
-    return <MobileTacticalBlocker operation="vtt" onBack={props.onSwitchToWeaver} />;
+    return <MobileTacticalBlocker operation="vtt" {...(props.onSwitchToWeaver !== undefined ? { onBack: props.onSwitchToWeaver } : {})} />;
   }
 
   // Handle layer toggles
@@ -1015,7 +1015,7 @@ export const TripartiteStageView: React.FC<TripartiteStageViewProps> = ({
             isOpen={true}
             isInline={true}
             onClose={() => setActiveLeftTab('catalog')}
-            activeScenarioId={scenarioIdParam}
+            {...(scenarioIdParam !== undefined ? { activeScenarioId: scenarioIdParam } : {})}
             onDeployElement={handleDeployElementFromDrawer}
             onDeployAllElements={handleDeployAllElementsFromDrawer}
           />

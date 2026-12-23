@@ -15,7 +15,7 @@ import {
   Columns 
 } from 'lucide-react';
 import { ConnectedFolioTab } from '../folio/ConnectedFolioTab';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useCampaign } from '../../../context/CampaignContext';
 import { AudioService } from '../../../services/audioService';
 import { VttEventBus } from '../../../utils/vttEventBus';
@@ -37,7 +37,7 @@ export const StageSplitView: React.FC<StageSplitViewProps> = ({
   activeTab,
   onSelectTab
 }) => {
-  const folio = (useFolio() || {}) as any;
+  const folio = (useFolioIdentity() || {}) as any;
   const { universeState, elementsCatalog } = useCampaign() as any;
   const { personaRoster, characterData } = folio;
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Plus, Award, Users, ShieldAlert, Sparkles, Coins, Wrench } from 'lucide-react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioInventory } from '../../../context/folio/FolioInventoryContext';
 import { useStory } from '../../../context/CampaignContext';
 import { AudioService } from '../../../services/audioService';
 import { showToast } from '../../../context/ToastContext';
@@ -9,8 +10,9 @@ import { showToast } from '../../../context/ToastContext';
  * DBM Transfer Bar component embedded directly inside Asset Studio.
  */
 export const StudioTransferBar = ({ item, categoryKey }) => {
-  const folio = useFolio() || {};
-  const { activeCharacter, activeHeroName, addItemToInventory, addAbility } = folio;
+  const { activeCharacter, characterData } = useFolioIdentity() || {};
+  const activeHeroName = activeCharacter?.name || characterData?.['char-name'] || 'Operator';
+  const { addItemToInventory, addAbility } = useFolioInventory() || {};
   const story = useStory() || {};
   const { universeState, updateScenario, activeScenarioId } = story;
 

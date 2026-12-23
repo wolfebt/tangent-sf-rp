@@ -34,7 +34,7 @@ import {
 import { useSquad } from '../context/SquadContext';
 import { useChat } from '../context/ChatContext';
 import { useAuth } from '../context/AuthContext';
-import { useFolio } from '../context/FolioContext';
+import { useFolioIdentity } from '../context/folio/FolioIdentityContext';
 import { useStory } from '../context/CampaignContext';
 import { useToast } from '../context/ToastContext';
 import { useConfirm } from '../context/ConfirmContext';
@@ -138,7 +138,7 @@ export const SquadsPage = ({
   } = useChat() || {};
 
   const { currentUser, userHandle } = useAuth() || {};
-  const { personaRoster = [], roster = [], activePersona } = useFolio() || {};
+  const { personaRoster = [], roster = [], activePersona } = useFolioIdentity() || {};
   const { storyCatalog = [] } = useStory() || {};
 
   // Sync controlledTab from parent 4-Zone Workstation

@@ -49,7 +49,7 @@ import { DEFAULT_SPECIES_MOVEMENT, getMovementById, SPECIES_MOVEMENT_PACES } fro
 import { getTraitChoiceConfig } from '../../../data/speciesTraitChoices';
 import { TraitChoiceModal } from '../../../components/Codex/TraitChoiceModal';
 import { calculateSpeciesBP, calculateSpeciesCombatModifiers } from '../../../engines/tangentEntityEngines';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import {
   OmnicortexTooltip,
   TraitTooltipCard,
@@ -107,7 +107,7 @@ export const SpeciesTraitSelector = ({
   onTabChange: propOnTabChange,
   hideNavRail = true
 }) => {
-  const dbmContext = useDBM() || {};
+  const dbmContext = useDBMCatalog() || {};
   const dbData = propDbData || dbmContext.dbData || {};
   const dbTraits = useMemo(() => dbData?.trait || dbData?.traits || [], [dbData]);
 

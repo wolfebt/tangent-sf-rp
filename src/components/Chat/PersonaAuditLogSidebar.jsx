@@ -12,7 +12,7 @@ import {
   Zap, 
   RefreshCw 
 } from 'lucide-react';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useChat } from '../../context/ChatContext';
 import { useAuth } from '../../context/AuthContext';
 import { PersonaLogService, ACTION_TYPES } from '../../services/personaLogService';
@@ -25,7 +25,7 @@ import { AudioService } from '../../services/audioService';
  * vitals fluctuations, and combat events.
  */
 export const PersonaAuditLogSidebar = ({ isCompact = false }) => {
-  const { characterData, activePersona, personaRoster = [], roster = [] } = useFolio() || {};
+  const { characterData, activePersona, personaRoster = [], roster = [] } = useFolioIdentity() || {};
   const { selectedPersona } = useChat() || {};
   const { userHandle } = useAuth() || {};
 

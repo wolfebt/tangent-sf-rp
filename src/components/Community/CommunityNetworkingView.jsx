@@ -20,7 +20,7 @@ import {
   Activity
 } from 'lucide-react';
 import { useSquad } from '../../context/SquadContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { AudioService } from '../../services/audioService';
@@ -63,7 +63,7 @@ export const CommunityNetworkingView = ({ onNavigateToSquad, onOpenCreateSquad }
   const effectiveActiveSquad = activeSquad || activeGroup;
   const effectiveSelectSquad = selectSquad || selectGroup;
 
-  const { personaRoster = [], roster = [] } = useFolio() || {};
+  const { personaRoster = [], roster = [] } = useFolioIdentity() || {};
   const myPersonas = personaRoster.length > 0 ? personaRoster : roster;
 
   // Active Tab: 'lfs' (Looking for Squad) | 'lfp' (Looking for Persons) | 'directory' (All Squads & Join Code)

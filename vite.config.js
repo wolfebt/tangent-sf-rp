@@ -133,77 +133,45 @@ export default defineConfig(({ command, mode }) => {
     chunkSizeWarningLimit: 5000,
     rollupOptions: {
       output: {
-        manualChunks: (id) => {
-          const cleanId = id.replace(/\\/g, '/');
-          if (cleanId.includes('node_modules/pixi.js') || cleanId.includes('@pixi/')) return 'vendor-pixi';
-          if (cleanId.includes('node_modules/three')) return 'vendor-three';
-          if (cleanId.includes('node_modules/firebase/') || cleanId.includes('node_modules/@firebase/')) return 'vendor-firebase';
-          if (cleanId.includes('node_modules/livekit-client')) return 'vendor-livekit';
-          if (cleanId.includes('node_modules/lucide-react')) return 'vendor-icons';
-          if (cleanId.includes('node_modules/react/') || cleanId.includes('node_modules/react-dom/') || cleanId.includes('node_modules/react-router')) return 'vendor-react';
-          if (cleanId.includes('node_modules/yjs')) return 'vendor-yjs';
-          if (
-            cleanId.includes('node_modules/react-markdown') ||
-            cleanId.includes('node_modules/remark-gfm') ||
-            cleanId.includes('node_modules/dompurify') ||
-            cleanId.includes('node_modules/micromark') ||
-            cleanId.includes('node_modules/mdast') ||
-            cleanId.includes('node_modules/unist') ||
-            cleanId.includes('node_modules/vfile') ||
-            cleanId.includes('node_modules/hast') ||
-            cleanId.includes('node_modules/property-information') ||
-            cleanId.includes('node_modules/space-separated-tokens') ||
-            cleanId.includes('node_modules/comma-separated-tokens') ||
-            cleanId.includes('node_modules/bail') ||
-            cleanId.includes('node_modules/trough')
-          ) {
-            return 'vendor-markdown';
-          }
-          if (cleanId.includes('node_modules/react-quill-new') || cleanId.includes('node_modules/quill')) return 'vendor-quill';
+        codeSplitting: {
+          groups: [
+            // Priority 35: React core (kept isolated from lower-priority vendor groups)
+            { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom)[\\/]/, priority: 35 },
 
-          // Omnicortex datasets - split into dedicated domain chunks
-          if (cleanId.includes('src/data/compendiumSeed.json')) return 'data-compendium-seed';
-          if (cleanId.includes('src/data/speciesTraitsData')) return 'data-species-traits';
-          if (cleanId.includes('src/data/speciesData')) return 'data-species-catalog';
-          if (cleanId.includes('src/data/featuresData')) return 'data-features';
-          if (cleanId.includes('src/data/factionsData')) return 'data-factions';
-          if (cleanId.includes('src/data/archetypesData')) return 'data-archetypes';
-          if (cleanId.includes('src/data/invocationsData')) return 'data-invocations';
-          if (cleanId.includes('src/data/occupationsData') || cleanId.includes('src/data/originsData')) return 'data-pillars';
-          if (cleanId.includes('src/data/synthesisData')) return 'data-synthesis';
-          if (
-            cleanId.includes('src/data/weaponryData') ||
-            cleanId.includes('src/data/armoringData') ||
-            cleanId.includes('src/data/augmentationsData') ||
-            cleanId.includes('src/data/mechaData') ||
-            cleanId.includes('src/data/gearData') ||
-            cleanId.includes('src/data/architectureData') ||
-            cleanId.includes('src/data/otherPropertyData')
-          ) {
-            return 'data-equipment';
-          }
-          if (cleanId.includes('src/data/skillsData')) return 'data-skills';
-          if (cleanId.includes('src/data/supportingCatalogsData')) return 'data-supporting-catalogs';
-          if (cleanId.includes('src/data/')) return 'data-omnicortex-misc';
+            // Priority 30: Vendor libraries
+            { name: 'vendor-firebase', test: /node_modules[\\/]@?firebase[\\/]/, priority: 30 },
+            { name: 'vendor-pixi', test: /node_modules[\\/](pixi\.js|@pixi)[\\/]/, priority: 30 },
+            { name: 'vendor-three', test: /node_modules[\\/]three[\\/]/, priority: 30 },
+            { name: 'vendor-livekit', test: /node_modules[\\/]livekit-client[\\/]/, priority: 30 },
+            { name: 'vendor-icons', test: /node_modules[\\/]lucide-react[\\/]/, priority: 30 },
+            { name: 'vendor-yjs', test: /node_modules[\\/]yjs[\\/]/, priority: 30 },
+            {
+              name: 'vendor-markdown',
+              test: /node_modules[\\/](react-markdown|remark-gfm|dompurify|micromark|mdast|unist|vfile|hast|property-information|space-separated-tokens|comma-separated-tokens|bail|trough)[\\/]/,
+              priority: 30
+            },
+            { name: 'vendor-quill', test: /node_modules[\\/](react-quill-new|quill)[\\/]/, priority: 30 },
 
-          // Folio & Codex modular chunks
-          if (cleanId.includes('src/components/Codex/') || cleanId.includes('src/pages/Codex/')) return 'vendor-codex-studio';
-          if (cleanId.includes('src/components/Folio/modals/AssetModal')) return 'vendor-codex-studio';
-          if (cleanId.includes('src/components/Folio/modals/CustomSelectorModal') || cleanId.includes('src/components/UI/UniversalCatalogModal')) return 'folio-catalog-selector-modal';
-          if (cleanId.includes('src/components/Folio/modals/GuidedCreatorModal')) return 'folio-creator-modal';
-          if (cleanId.includes('src/components/Folio/modals/EconomyModal')) return 'folio-economy-modal';
-          if (cleanId.includes('src/components/Folio/modals/RosterModal')) return 'folio-roster-modal';
-          if (cleanId.includes('src/components/Folio/BastionDrawer')) return 'folio-bastion-drawer';
-          if (cleanId.includes('src/components/Folio/modals/MetaphysicsModal') || cleanId.includes('src/components/Folio/modals/PerceptionEssenceMovementModal')) return 'folio-metaphysics-modal';
-          if (
-            cleanId.includes('src/components/Folio/modals/DiscreetFateOverrideModal') ||
-            cleanId.includes('src/components/Folio/modals/KarmaCodexModal') ||
-            cleanId.includes('src/components/Folio/modals/ExperienceCodexModal') ||
-            cleanId.includes('src/components/Folio/modals/AugmentationDiagnosticsModal')
-          ) {
-            return 'folio-rules-modals';
-          }
-          if (cleanId.includes('src/components/Folio/modals/')) return 'folio-modals';
+            // Priority 20: Pure static Omnicortex datasets
+            { name: 'data-compendium-seed', test: /src[\\/]data[\\/]compendiumSeed\.json/, priority: 20 },
+            { name: 'data-species-traits', test: /src[\\/]data[\\/]speciesTraitsData/, priority: 20 },
+            { name: 'data-species-catalog', test: /src[\\/]data[\\/]speciesData/, priority: 20 },
+            { name: 'data-features', test: /src[\\/]data[\\/]featuresData/, priority: 20 },
+            { name: 'data-factions', test: /src[\\/]data[\\/]factionsData/, priority: 20 },
+            { name: 'data-archetypes', test: /src[\\/]data[\\/]archetypesData/, priority: 20 },
+            { name: 'data-invocations', test: /src[\\/]data[\\/]invocationsData/, priority: 20 },
+            { name: 'data-pillars', test: /src[\\/]data[\\/](occupationsData|originsData)/, priority: 20 },
+            { name: 'data-synthesis', test: /src[\\/]data[\\/]synthesisData/, priority: 20 },
+            {
+              name: 'data-equipment',
+              test: /src[\\/]data[\\/](weaponryData|armoringData|augmentationsData|mechaData|gearData|architectureData|otherPropertyData)/,
+              priority: 20
+            },
+            { name: 'data-skills', test: /src[\\/]data[\\/]skillsData/, priority: 20 },
+            { name: 'data-supporting-catalogs', test: /src[\\/]data[\\/]supportingCatalogsData/, priority: 20 },
+            // Exclude src/data/chunks/ (imports services/mapChunkCompilerService) and speciesSizeData (imports engines/tangentConstants)
+            { name: 'data-omnicortex-misc', test: /src[\\/]data[\\/](?!chunks[\\/]|speciesSizeData)/, priority: 18 }
+          ]
         }
       }
     }

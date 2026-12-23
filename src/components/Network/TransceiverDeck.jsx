@@ -20,7 +20,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useChat } from '../../context/ChatContext';
 import { useVoiceChat } from '../../context/VoiceChatContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { AudioService } from '../../services/audioService';
 import { getEffectiveUserHandle } from '../../utils/personaValidationUtils';
 
@@ -59,7 +59,7 @@ export const TransceiverDeck = () => {
     setCustomStatusMessage
   } = useChat() || {};
 
-  const { personaRoster = [], roster = [] } = useFolio() || {};
+  const { personaRoster = [], roster = [] } = useFolioIdentity() || {};
 
   const {
     isConnected,

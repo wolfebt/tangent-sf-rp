@@ -18,7 +18,7 @@ import {
   Send
 } from 'lucide-react';
 import { useStory } from '../../context/CampaignContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useChat } from '../../context/ChatContext';
 import { AudioService } from '../../services/audioService';
 import { useConfirm } from '../../context/ConfirmContext';
@@ -28,7 +28,7 @@ export const CommsVttPanel = () => {
   const navigate = useNavigate();
   const confirm = useConfirm();
   const { universeState, mapsCatalog, activeMapId, setActiveMapId } = useStory();
-  const { personaRoster = [], roster = [] } = useFolio();
+  const { personaRoster = [], roster = [] } = useFolioIdentity();
   const { broadcastToVtt, setBroadcastToVtt, sendDiceRoll } = useChat();
 
   const [copiedLink, setCopiedLink] = useState(false);

@@ -181,7 +181,7 @@ export const ChunkGridCanvas: React.FC<any> = ({
                         }`}
                         title={`Place wall on ${edgeOpt} edge of clicked cell`}
                       >
-                        {edgeOpt === 'auto' ? 'Auto' : edgeOpt[0].toUpperCase()}
+                        {edgeOpt === 'auto' ? 'Auto' : (edgeOpt[0] ?? '').toUpperCase()}
                       </button>
                     ))}
                   </div>

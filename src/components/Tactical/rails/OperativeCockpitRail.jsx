@@ -42,7 +42,7 @@ import {
   calculateDamageMitigation,
   CANONICAL_DEFAULT_DEFENSE_CR
 } from '../../../engine/rules/CanonicalCombatMath';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { VttEventBus } from '../../../utils/vttEventBus';
 import { TacticalPlayView } from '../../Folio/views/TacticalPlayView';
 import { useUILayoutStore } from '../../VTT/store/uiLayoutStore';
@@ -346,7 +346,7 @@ export const OperativeCockpitRail = ({
     window.addEventListener('mouseup', onMouseUp);
   };
 
-  const folio = useFolio() || {};
+  const folio = useFolioIdentity() || {};
   const { savedPersonas, characterData } = folio;
 
   // Active Token Resolution

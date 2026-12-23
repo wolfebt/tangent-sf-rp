@@ -83,12 +83,12 @@ export class TerrainMeshBuilder {
     const rightSide: Array<{ x: number; y: number }> = [];
     const count = Math.floor(pts.length / 2);
     for (let i = 0; i < count; i++) {
-      const x = pts[i * 2];
-      const y = pts[i * 2 + 1];
+      const x = pts[i * 2] ?? 0;
+      const y = pts[i * 2 + 1] ?? 0;
       const nextIdx = Math.min(count - 1, i + 1);
       const prevIdx = Math.max(0, i - 1);
-      const dx = pts[nextIdx * 2] - pts[prevIdx * 2];
-      const dy = pts[nextIdx * 2 + 1] - pts[prevIdx * 2 + 1];
+      const dx = (pts[nextIdx * 2] ?? 0) - (pts[prevIdx * 2] ?? 0);
+      const dy = (pts[nextIdx * 2 + 1] ?? 0) - (pts[prevIdx * 2 + 1] ?? 0);
       const len = Math.hypot(dx, dy) || 1;
       const nx = -dy / len;
       const ny = dx / len;
@@ -122,9 +122,12 @@ export class TerrainMeshBuilder {
       if (terrain.closed === false && pts.length >= 4) {
         const halfW = Math.max(4, Number(terrain.strokeWidth || 24) / 2);
         const ribbon = this.buildOpenStrokeRibbon(pts, halfW);
-        shape.moveTo(ribbon[0].x, ribbon[0].y);
+        const first = ribbon[0];
+        if (!first) return null;
+        shape.moveTo(first.x, first.y);
         for (let i = 1; i < ribbon.length; i++) {
-          shape.lineTo(ribbon[i].x, ribbon[i].y);
+          const rp = ribbon[i];
+          if (rp) shape.lineTo(rp.x, rp.y);
         }
         shape.closePath();
       } else if (pts.length >= 6) {

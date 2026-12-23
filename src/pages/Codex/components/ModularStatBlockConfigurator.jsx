@@ -37,7 +37,7 @@ import { calculateNPCCombatBlock } from '../../../engines/tangentEntityEngines';
 import { ALL_CANONICAL_SKILLS, resolveCanonicalSkillAlias } from '../../../data/skillsData';
 import { DEFAULT_SPECIES } from '../../../data/speciesData';
 import { DEFAULT_OCCUPATIONS } from '../../../data/occupationsData';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { useStory } from '../../../context/CampaignContext';
 import { showToast } from '../../../context/ToastContext';
 import {
@@ -69,7 +69,7 @@ const ARCHETYPE_OPTIONS = [
 
 export const ModularStatBlockConfigurator = ({ formData = {}, onChange, stepSection = 'all' }) => {
   const navigate = useNavigate();
-  const { dbData } = useDBM() || {};
+  const { dbData } = useDBMCatalog() || {};
   const storyCtx = useStory() || {};
   const [activeSubTab, setActiveSubTab] = useState('matrix');
 

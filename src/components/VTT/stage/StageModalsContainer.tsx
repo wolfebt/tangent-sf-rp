@@ -227,7 +227,7 @@ export const StageModalsContainer: React.FC<StageModalsContainerProps> = ({
               mapHeightCells={currentMap?.gridHeight || 30}
               gridSize={currentMap?.gridSize || 50}
               terrainRenderMode={terrainRenderMode}
-              onApplyDecorations={handleApplyStageDecorations}
+              {...(handleApplyStageDecorations !== undefined ? { onApplyDecorations: handleApplyStageDecorations } : {})}
               onApplyPcgTerrain={(terrains, replaceExisting) => {
                 handleCommitLandmass({ terrains, replaceExisting });
                 setIsLandmassModalOpen(false);

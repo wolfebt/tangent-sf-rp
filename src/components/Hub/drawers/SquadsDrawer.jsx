@@ -19,7 +19,7 @@ import {
 import { useSquad } from '../../../context/SquadContext';
 import { useChat } from '../../../context/ChatContext';
 import { useAuth } from '../../../context/AuthContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { AudioService } from '../../../services/audioService';
 import { CreateSquadModal } from '../../Squads/CreateSquadModal';
 import { SquadModal } from '../../Squads/SquadModal';
@@ -48,7 +48,7 @@ export const SquadsDrawer = ({ onClose }) => {
 
   const { selectChannel } = useChat() || {};
   const { currentUser } = useAuth() || {};
-  const { personaRoster, roster, activePersona } = useFolio() || {};
+  const { personaRoster, roster, activePersona } = useFolioIdentity() || {};
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isSquadModalOpen, setIsSquadModalOpen] = useState(false);

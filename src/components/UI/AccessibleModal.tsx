@@ -52,7 +52,7 @@ export const AccessibleModal: React.FC<AccessibleModalProps> = ({
           'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
         );
         if (focusable.length > 0) {
-          focusable[0].focus();
+          focusable[0]?.focus();
         } else {
           modalRef.current.focus();
         }
@@ -86,10 +86,10 @@ export const AccessibleModal: React.FC<AccessibleModalProps> = ({
 
         if (e.shiftKey && document.activeElement === firstElement) {
           e.preventDefault();
-          lastElement.focus();
+          lastElement?.focus();
         } else if (!e.shiftKey && document.activeElement === lastElement) {
           e.preventDefault();
-          firstElement.focus();
+          firstElement?.focus();
         }
       }
     };
