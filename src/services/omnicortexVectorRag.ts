@@ -9,6 +9,7 @@ import { BASTION_MECHANICS_DATASET } from '../data/mechanicsData.js';
 import specializedRules from '../data/omnicortexSpecializedRules.json' with { type: 'json' };
 import catalogChunks from '../data/bastionCatalogChunks.json' with { type: 'json' };
 import { getOpfsWorkerManager } from './opfsWorkerManager.ts';
+import { loadCompendiumSeed, loadCompendiumSeedV6 } from '../utils/compendiumSeedLoader.js';
 
 export interface SparseEmbedding {
   i: number[];
@@ -940,7 +941,6 @@ export async function loadCompendiumSeedV6Dataset(): Promise<void> {
   if (!compendiumSeedV6Promise) {
     compendiumSeedV6Promise = (async () => {
       try {
-        const { loadCompendiumSeedV6 } = await import('../utils/compendiumSeedLoader.js');
         const bundle = (await loadCompendiumSeedV6()) as CompendiumSeedV6Bundle | null;
         ingestCompendiumSeedV6(bundle);
       } catch (err) {
@@ -1005,7 +1005,6 @@ export async function loadCompendiumSeedDataset(): Promise<void> {
   if (isCompendiumSeedLoaded) return;
   if (!compendiumSeedPromise) {
     const loadSeedModule = async () => {
-      const { loadCompendiumSeed } = await import('../utils/compendiumSeedLoader.js');
       const data = await loadCompendiumSeed();
       return { default: data };
     };

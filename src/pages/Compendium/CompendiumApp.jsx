@@ -2,27 +2,16 @@ import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { categoryConfig } from '../../components/DBM/categoryConfig';
 import { useAuth } from '../../context/AuthContext';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog, useDBMSync } from '../../context/DBMContext';
 import { useBastion } from '../../context/BastionContext';
 import { DBMWikiView } from '../../components/DBM/DBMWikiView';
 import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import { Toast } from '../../components/UI/Toast';
-import { BreadcrumbNav } from '../../components/UI/BreadcrumbNav';
 import { useToast } from '../../context/ToastContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { confirmTypedDeletion } from '../../utils/confirmationUtils';
-import { sendBastionChatMessage, getGeminiApiKey } from '../../services/bastionService';
 import { AudioService } from '../../services/audioService';
-import {
-  BookOpen,
-  Sparkles,
-  Bot,
-  RefreshCw,
-  Search,
-  Layers,
-  HelpCircle,
-  ArrowLeft
-} from 'lucide-react';
+import { BookOpen, ArrowLeft } from 'lucide-react';
 
 const DBMItemModal = lazyWithRetry(() => import('../../components/DBM/DBMItemModal'));
 
@@ -32,7 +21,8 @@ export const CompendiumApp = () => {
   const [searchParams] = useSearchParams();
   const { currentUser, isAdmin } = useAuth();
   const canModify = Boolean(currentUser && isAdmin);
-  const dbm = useDBM() || {};
+  const { dbData: fullDbData = {}, ensureCompendiumLoaded } = useDBMCatalog() || {};
+  const { saveEntry, deleteEntry, toastMessage, clearToast } = useDBMSync() || {};
   const { toast } = useToast();
   const confirm = useConfirm();
 
@@ -58,83 +48,71 @@ export const CompendiumApp = () => {
     }
   };
 
-  // Consolidate full dbData and actions from global DBMContext
-  const fullDbData = dbm.dbData || {};
-  const { saveEntry, deleteEntry, toastMessage, clearToast } = dbm;
   const currentRulesItems = fullDbData[currentRulesKey] || [];
+  const urlArticleId = searchParams.get('article') || searchParams.get('id') || null;
 
-  // Ensure compendium seed articles are loaded when entering CompendiumApp
+  // Resilient loading / retry state for the on-demand compendiumSeed.json fetch
+  const [compendiumLoading, setCompendiumLoading] = useState(false);
+  const [compendiumError, setCompendiumError] = useState('');
+
+  const loadCompendiumWithState = useCallback(async () => {
+    if (typeof ensureCompendiumLoaded !== 'function') return;
+    setCompendiumLoading(true);
+    setCompendiumError('');
+    try {
+      const result = await ensureCompendiumLoaded();
+      if (Array.isArray(result) && result.length === 0 && currentRulesItems.length === 0) {
+        setCompendiumError('Unable to load the canonical rules compendium. Check your connection and retry.');
+      }
+    } catch (err) {
+      setCompendiumError(err?.message || 'Unable to load the canonical rules compendium.');
+    } finally {
+      setCompendiumLoading(false);
+    }
+  }, [ensureCompendiumLoaded, currentRulesItems.length]);
+
   useEffect(() => {
-    dbm.ensureCompendiumLoaded?.();
-  }, [dbm.ensureCompendiumLoaded]);
+    if (currentRulesItems.length > 0) return;
+    loadCompendiumWithState();
+  }, [ensureCompendiumLoaded]);
 
-  // Item Inspection / Modal State
+  // Redirect legacy ?tab=omnicortex|split to /dbm
+  useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    if (tabParam === 'omnicortex' || tabParam === 'split') {
+      navigate('/dbm', { replace: true });
+    }
+  }, [searchParams, navigate]);
+
+  // Item Inspection / Modal State (opened strictly via explicit Edit/Inspect actions, never ?article= hijack)
   const [selectedItem, setSelectedItem] = useState(null);
   const [activeItemCategoryKey, setActiveItemCategoryKey] = useState(currentRulesKey);
   const [isEntryModalOpen, setIsEntryModalOpen] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [editFormData, setEditFormData] = useState({});
 
-  // Bastion AI Chat Modal State
-  const [isBastionOpen, setIsBastionOpen] = useState(false);
-  const [bastionMessages, setBastionMessages] = useState([
-    { role: 'model', text: 'Hi — what rule, species, item, or lore detail can I help you find?' }
-  ]);
-  const [bastionInput, setBastionInput] = useState('');
-  const [apiKey] = useState(() => getGeminiApiKey());
+  const handleArticleSelect = useCallback((article) => {
+    if (!article?.id) return;
+    const params = new URLSearchParams(location.search);
+    if (params.get('article') === article.id && !params.has('id')) return;
+    params.set('article', article.id);
+    params.delete('id');
+    navigate({ pathname: location.pathname, search: `?${params.toString()}` }, { replace: true });
+  }, [location.pathname, location.search, navigate]);
 
-  // Synchronize active article with URL query parameter (?article=... or ?id=...) and redirect legacy ?tab=omnicortex|split to /dbm
-  useEffect(() => {
-    const tabParam = searchParams.get('tab');
-    if (tabParam === 'omnicortex' || tabParam === 'split') {
-      navigate('/dbm', { replace: true });
-      return;
-    }
-
-    const articleParam = searchParams.get('article') || searchParams.get('id');
-    if (articleParam && currentRulesItems.length > 0) {
-      const match = currentRulesItems.find(
-        a => a.id === articleParam || a.id === articleParam.replace(/-1$/, '') || a.name?.toLowerCase() === articleParam.toLowerCase() || a.title?.toLowerCase() === articleParam.toLowerCase()
-      );
-      if (match && selectedItem?.id !== match.id) {
-        setSelectedItem(match);
-        setActiveItemCategoryKey('compendium');
-        setEditFormData({ ...match });
-        setIsEditMode(canModify);
-        setIsEntryModalOpen(true);
-      }
-    } else if (!articleParam && isEntryModalOpen) {
-      setIsEntryModalOpen(false);
-      setSelectedItem(null);
-    }
-  }, [searchParams, currentRulesItems, selectedItem?.id, isEntryModalOpen, canModify, navigate]);
-
-  // Handle open item for viewing / inspecting
-  const handleOpenItem = (item, catKey = currentRulesKey) => {
+  const handleOpenItem = (item, catKey = currentRulesKey, edit = false) => {
     AudioService.playTerminalBeep(1100, 0.02);
     setSelectedItem(item);
     setActiveItemCategoryKey(catKey);
     setEditFormData(item ? { ...item } : { name: '', description: '' });
-    setIsEditMode(canModify);
+    setIsEditMode(Boolean(edit && canModify));
     setIsEntryModalOpen(true);
-
-    if (item?.id) {
-      const params = new URLSearchParams(location.search);
-      params.set('article', item.id);
-      navigate({ pathname: location.pathname, search: `?${params.toString()}` });
-    }
   };
 
   const handleCloseItem = useCallback(() => {
     setIsEntryModalOpen(false);
     setSelectedItem(null);
-    if (searchParams.get('article') || searchParams.get('id')) {
-      const params = new URLSearchParams(location.search);
-      params.delete('article');
-      params.delete('id');
-      navigate({ pathname: location.pathname, search: `?${params.toString()}` });
-    }
-  }, [searchParams, location.search, location.pathname, navigate]);
+  }, []);
 
   const handleCompendiumBack = useCallback(() => {
     if (isEntryModalOpen || selectedItem) {
@@ -144,30 +122,6 @@ export const CompendiumApp = () => {
     navigate('/');
   }, [isEntryModalOpen, selectedItem, handleCloseItem, navigate]);
 
-  const getCompendiumBreadcrumbs = useCallback(() => {
-    const crumbs = [
-      { label: 'Tangent RP', to: '/' },
-      { 
-        label: 'Compendium Archive', 
-        to: '/compendium',
-        onClick: (isEntryModalOpen || selectedItem) ? () => handleCloseItem() : undefined,
-        active: !isEntryModalOpen && !selectedItem,
-        badge: currentRulesItems?.length ? `${currentRulesItems.length}` : undefined
-      }
-    ];
-
-    if (selectedItem) {
-      crumbs.push({
-        label: selectedItem.name || selectedItem.title || 'Article Dossier',
-        active: true,
-        badge: selectedItem.entry_type || undefined
-      });
-    }
-
-    return crumbs;
-  }, [isEntryModalOpen, selectedItem, currentRulesItems, handleCloseItem]);
-
-  // Handle create new compendium article (for rules)
   const handleCreateNew = async () => {
     if (!canModify) {
       toast({ type: 'warning', text: 'Sign in with Administrator or Architect privileges to create new compendium articles.' });
@@ -212,7 +166,6 @@ export const CompendiumApp = () => {
     }
   };
 
-  // Handle save entry
   const handleSaveEntry = async (closeOnSuccess = false, customPayload = null) => {
     if (!currentUser) {
       toast({ type: 'warning', text: 'You must be signed in to save entries.' });
@@ -233,8 +186,7 @@ export const CompendiumApp = () => {
     const docId = selectedItem?.id || currentData.id || `${targetKey}_${Date.now()}`;
     const payload = { ...currentData, name: currentData.name.trim(), id: docId, updatedAt: new Date().toISOString() };
 
-    const saver = dbm.saveEntry || saveEntry;
-    const success = await saver(payload, targetKey);
+    const success = await saveEntry(payload, targetKey);
     if (success) {
       toast({ type: 'success', text: `Saved "${payload.name}" successfully.` });
       if (closeOnSuccess) {
@@ -245,7 +197,6 @@ export const CompendiumApp = () => {
     }
   };
 
-  // Handle delete entry
   const handleDeleteEntry = async (itemToDelete = selectedItem) => {
     const target = itemToDelete || selectedItem;
     if (!target) return;
@@ -261,8 +212,7 @@ export const CompendiumApp = () => {
     setIsEntryModalOpen(false);
     setSelectedItem(null);
 
-    const deleter = dbm.deleteEntry || deleteEntry;
-    const success = await deleter(target.id, targetKey);
+    const success = await deleteEntry(target.id, targetKey);
     if (!success) {
       toast({ type: 'error', text: 'Delete failed. Check browser console for details.' });
     } else {
@@ -270,41 +220,8 @@ export const CompendiumApp = () => {
     }
   };
 
-  // Send message to Bastion AI
-  const handleSendBastion = async () => {
-    if (!bastionInput.trim()) return;
-    const userPrompt = bastionInput.trim();
-    const userMsg = { role: 'user', text: userPrompt };
-    setBastionMessages(prev => [...prev, userMsg]);
-    setBastionInput('');
-
-    try {
-      const response = await sendBastionChatMessage({
-        prompt: userPrompt,
-        history: bastionMessages,
-        contextData: {
-          activeDatabaseCategory: activeItemCategoryKey || 'compendium',
-          selectedEntryData: editFormData
-        }
-      });
-
-      setBastionMessages(prev => [
-        ...prev,
-        { role: 'model', text: response.text }
-      ]);
-    } catch (err) {
-      console.warn('Bastion API error:', err);
-      setBastionMessages(prev => [
-        ...prev,
-        { role: 'model', text: `🤖 **Bastion Error**: ${err.message}` }
-      ]);
-    }
-  };
-
-  // Config for current active item in modal
   const activeItemConfig = categoryConfig[activeItemCategoryKey] || rulesConfig;
 
-  // Register Compendium workspace context into unified BASTION surface registry
   const { registerSurfaceContext, unregisterSurfaceContext } = useBastion();
   useEffect(() => {
     if (typeof registerSurfaceContext !== 'function') return undefined;
@@ -332,9 +249,8 @@ export const CompendiumApp = () => {
 
   return (
     <div className="flex flex-col h-full w-full tangent-grid-bg text-slate-100 font-sans overflow-hidden select-none">
-      {/* Top Compendium Navigation & Module Switcher Bar */}
+      {/* Top Compendium Navigation Bar */}
       <div className="px-3 sm:px-4 py-2 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-3 shrink-0 backdrop-blur-md">
-        {/* Left: Brand / Title with Quick Back Button */}
         <div className="flex items-center gap-2 sm:gap-2.5">
           <button
             type="button"
@@ -354,7 +270,7 @@ export const CompendiumApp = () => {
               </h1>
             </div>
             <p className="text-[10px] text-slate-400 font-mono hidden sm:block">
-              Canonical rules wiki (Operator, Architect, Gazetteer & Gear) & Platform User Guide.
+              Canonical rules wiki (Operator, Architect, Gazetteer &amp; Gear) &amp; Platform User Guide.
             </p>
           </div>
         </div>
@@ -370,11 +286,16 @@ export const CompendiumApp = () => {
             handleOpenItem={(item, edit) => handleOpenItem(item, 'compendium', edit)}
             isAdmin={canModify}
             handleDeleteEntry={handleDeleteEntry}
+            urlArticleId={urlArticleId}
+            onArticleSelect={handleArticleSelect}
+            isLoading={compendiumLoading}
+            loadError={compendiumError}
+            onRetryLoad={loadCompendiumWithState}
           />
         </div>
       </div>
 
-      {/* Complete Item Detail / Read-Only Dossier Modal */}
+      {/* Complete Item Detail / Edit Dossier Modal */}
       {isEntryModalOpen && (
         <Suspense fallback={null}>
           <DBMItemModal
@@ -390,7 +311,7 @@ export const CompendiumApp = () => {
             onSave={handleSaveEntry}
             onDelete={handleDeleteEntry}
             dbData={fullDbData}
-            saveEntry={dbm.saveEntry || saveEntry}
+            saveEntry={saveEntry}
             devMode={canModify}
             isAdmin={canModify}
           />

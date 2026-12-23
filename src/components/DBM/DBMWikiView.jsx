@@ -2,7 +2,6 @@ import React, { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallba
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useItemInteractions } from '../../utils/interactionUtils';
-import { useDBM } from '../../context/DBMContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { showToast } from '../../context/ToastContext';
 import { 
@@ -238,9 +237,14 @@ export const DBMWikiView = ({
   handleCreateNew,
   currentItems,
   handleOpenItem,
-  isAdmin = true,
+  isAdmin = false,
   handleDeleteEntry,
-  handleDuplicateEntry
+  handleDuplicateEntry,
+  urlArticleId = null,
+  onArticleSelect = null,
+  isLoading = false,
+  loadError = '',
+  onRetryLoad = null
 }) => {
   const confirm = useConfirm();
   const [selectedArticleId, setSelectedArticleId] = useState(() => {
@@ -764,6 +768,7 @@ export const DBMWikiView = ({
     if (!item) return;
 
     setSelectedArticleId(item.id);
+    onArticleSelect?.(item);
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       setIsDrawerOpen(false);
     }
@@ -842,6 +847,27 @@ export const DBMWikiView = ({
       text: `Copied ${bracketStr} to clipboard.`
     });
   };
+
+  // Sync active article when parent URL ?article= / ?id= changes or catalog finishes hydrating
+  useEffect(() => {
+    if (!urlArticleId || !allArticlesFlat || allArticlesFlat.length === 0) return;
+    const rawTarget = String(urlArticleId).trim();
+    const lowerTarget = rawTarget.toLowerCase();
+    const trimmedTarget = rawTarget.replace(/-1$/, '');
+    const matched = allArticlesFlat.find(
+      a => a.id === rawTarget ||
+           a.id === trimmedTarget ||
+           a.name?.toLowerCase() === lowerTarget ||
+           a.title?.toLowerCase() === lowerTarget
+    );
+    if (matched) {
+      setSelectedArticleId(matched.id);
+      const itemSection = resolveArticleSection(matched);
+      if (itemSection && activeTab !== itemSection) {
+        setActiveTab(itemSection);
+      }
+    }
+  }, [urlArticleId, allArticlesFlat]);
 
   // Active selected article object
   const activeArticle = useMemo(() => {
@@ -1619,9 +1645,30 @@ export const DBMWikiView = ({
                 })
               )
             ) : (!currentTabRawArticles || currentTabRawArticles.length === 0) ? (
-              <div className="p-8 text-center text-slate-500 italic text-xs">
-                No articles found in {activeTabTheme?.drawerTitle || 'Compendium'}.
-              </div>
+              isLoading ? (
+                <div className="p-8 text-center text-cyan-300 font-mono text-xs flex flex-col items-center gap-2">
+                  <RefreshCw size={16} className="animate-spin text-cyan-400" />
+                  <span>Loading canonical rules compendium...</span>
+                </div>
+              ) : loadError ? (
+                <div className="p-6 text-center space-y-3 text-xs font-mono">
+                  <div className="text-amber-300">{loadError}</div>
+                  {onRetryLoad && (
+                    <button
+                      type="button"
+                      onClick={onRetryLoad}
+                      className="px-3 py-1.5 rounded-lg bg-sky-950 hover:bg-sky-900 border border-sky-500/60 text-sky-200 font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <RefreshCw size={12} />
+                      <span>Retry</span>
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="p-8 text-center text-slate-500 italic text-xs">
+                  No articles found in {activeTabTheme?.drawerTitle || 'Compendium'}.
+                </div>
+              )
             ) : filteredTabArticles.length === 0 ? (
               <div className="p-6 text-center space-y-3">
                 <div className="text-slate-500 italic text-xs">
