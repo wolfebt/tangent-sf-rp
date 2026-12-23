@@ -21,6 +21,14 @@ vi.mock('../../../context/FolioContext', () => ({
   })
 }));
 
+vi.mock('../../../context/folio/FolioStatsContext', () => ({
+  useFolioStats: () => ({
+    computedModifiers: { skillMods: {} },
+    getAttrTotal: (key) => (key === 'attr-agility' ? 3 : key === 'attr-stamina' ? 2 : 0),
+    getSkillBreakdown: null
+  })
+}));
+
 vi.mock('../../../context/folio/FolioIdentityContext', () => ({
   useFolioIdentity: () => ({
     isLocked: false,

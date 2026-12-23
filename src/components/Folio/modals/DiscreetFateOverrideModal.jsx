@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioVitals } from '../../../context/folio/FolioVitalsContext';
 import { showToast } from '../../../context/ToastContext';
 import PerceptionEssenceMovementModal from './PerceptionEssenceMovementModal';
 
@@ -99,7 +99,7 @@ export const DiscreetFateOverrideModal = ({
     gainPlotPoint,
     awardExperience,
     payExperienceDebt
-  } = useFolio();
+  } = useFolioVitals();
 
   if (!isOpen) return null;
 

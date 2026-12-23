@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useDBM } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useStory } from '../../../context/CampaignContext';
 import { showToast } from '../../../context/ToastContext';
 import { AudioService } from '../../../services/audioService';
@@ -107,7 +107,7 @@ export const PullFromMcmModal = ({
     importMcmCharacterToFolio,
     exportCurrentCharacterToMcm,
     characterData
-  } = useFolio() || {};
+  } = useFolioIdentity() || {};
   const storyCtx = useStory();
   const storyElements = storyCtx?.story?.elementsCatalog || [];
 

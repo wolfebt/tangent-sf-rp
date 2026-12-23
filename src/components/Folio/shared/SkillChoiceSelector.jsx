@@ -1,7 +1,8 @@
 import React from 'react';
 import { SKILL_CATEGORY_SECTIONS } from '../../../data/skillsData';
 import { resolveSkillChoiceModifierOptions, ALL_SKILL_GROUP_KEYS } from '../../../engines/tangentModifierEngine';
-import { useFolio, normalizeTraitName } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioStats, normalizeTraitName } from '../../../context/folio/FolioStatsContext';
 
 /**
  * Reusable interactive Skill / Option Choice selector for Features and Traits
@@ -15,10 +16,11 @@ const SkillChoiceSelector = ({
   compact = false,
   style = {}
 }) => {
-  const folio = useFolio() || {};
-  const characterData = propCharacterData || folio.characterData || {};
-  const updateTraitSkillSelection = folio.updateTraitSkillSelection;
-  const updateFeatureSkillSelection = folio.updateFeatureSkillSelection;
+  const folioIdentity = useFolioIdentity() || {};
+  const folioStats = useFolioStats() || {};
+  const characterData = propCharacterData || folioIdentity.characterData || {};
+  const updateTraitSkillSelection = folioStats.updateTraitSkillSelection;
+  const updateFeatureSkillSelection = folioStats.updateFeatureSkillSelection;
 
   if (!item) return null;
 

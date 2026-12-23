@@ -14,7 +14,8 @@ import {
   Filter,
   Coins
 } from 'lucide-react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
 import { useAuth } from '../../../context/AuthContext';
 import { calculateAugmentationV6Ledger } from '../../../engines/tangentComplexEngines';
 import { getEnrichedAugmentationData } from '../../../data/augmentationsData';
@@ -37,11 +38,8 @@ export const AugmentationsManager = ({
   onOpenSelectorModal,
   onOpenAssetModal
 }) => {
-  const {
-    characterData,
-    updateField,
-    derivedStats
-  } = useFolio();
+  const { characterData, updateField } = useFolioIdentity();
+  const { derivedStats } = useFolioStats();
   const { isAdmin } = useAuth() || {};
 
   const handleOpenAugmentationDataset = useCallback((aug, itemIndex = null) => {

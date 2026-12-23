@@ -37,6 +37,10 @@ vi.mock('../../../context/folio/FolioIdentityContext', () => ({
   useFolioIdentity: () => hoisted.folioState
 }));
 
+vi.mock('../../../context/folio/FolioStatsContext', () => ({
+  useFolioStats: () => hoisted.folioState
+}));
+
 vi.mock('../../../context/folio/FolioInventoryContext', () => ({
   useFolioInventory: () => hoisted.folioState
 }));

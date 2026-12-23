@@ -40,6 +40,14 @@ vi.mock('../../../context/FolioContext', () => ({
   })
 }));
 
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => ({
+    importMcmCharacterToFolio: hoisted.importMcmCharacterToFolioMock,
+    exportCurrentCharacterToMcm: vi.fn(),
+    characterData: {}
+  })
+}));
+
 vi.mock('../../../context/CampaignContext', () => ({
   useStory: () => ({ story: { elementsCatalog: [] } })
 }));

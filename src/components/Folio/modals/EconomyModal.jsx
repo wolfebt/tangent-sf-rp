@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
+import { useFolioVitals } from '../../../context/folio/FolioVitalsContext';
 import { EXPERIENCE_RULES } from '../../../engines/tangentConstants';
 import {
   FeatureMultiselectPulldown,
@@ -36,15 +37,14 @@ const normalizeTraitName = (trait) => {
 
 const EconomyModal = ({ isOpen, onClose, characterData, updateField, economyBreakdown }) => {
   const [activeTab, setActiveTab] = useState('pools'); // 'pools' | 'itemized' | 'experience'
+  const { awardExperience, payExperienceDebt } = useFolioVitals();
   const {
-    awardExperience,
-    payExperienceDebt,
     allocatePoolSkillRank,
     togglePoolTrait,
     removePoolTrait,
     togglePoolFeature,
     removePoolFeature
-  } = useFolio();
+  } = useFolioStats();
 
   // Experience Award Form State
   const [awardAmount, setAwardAmount] = useState(5);

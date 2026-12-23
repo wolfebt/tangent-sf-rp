@@ -1,6 +1,6 @@
 import React from 'react';
 import { extractCreatorInfo } from '../../../utils/creatorUtils';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
 import './printStyles.css';
 import {
   formatHeightWithConversion,
@@ -58,7 +58,7 @@ const PrintFolio = ({ characterData, isScreenPreview = false }) => {
 
   let folioCtx = null;
   try {
-    folioCtx = useFolio();
+    folioCtx = useFolioStats();
   } catch {}
 
   // Attribute totals
