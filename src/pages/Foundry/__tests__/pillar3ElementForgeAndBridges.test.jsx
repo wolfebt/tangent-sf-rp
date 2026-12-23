@@ -81,7 +81,8 @@ vi.mock('../../../context/AuthContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => mockDbmValue
-}));
+,
+  useDBMCatalog: () => mockDbmValue}));
 
 import {
   validateUniverseRules,

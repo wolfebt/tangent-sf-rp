@@ -44,8 +44,8 @@ import { showToast } from '../../../context/ToastContext';
 import DOMPurify from 'dompurify';
 import { downloadElementMarkdownFile } from '../../../services/elementIngestionService.js';
 import { downloadAimeAssetFile, downloadAimeAssetBundle, batchIngestAimeFiles } from '../../../services/aimeAssetFileService.js';
-import { useDBM } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../../context/FolioContext';
 import { pullElementFromOmnicortexDBM } from '../../../utils/storyAssetAdapter.js';
 import {
   ADE_TYPE_TO_CORTEX_COLLECTIONS,
@@ -274,15 +274,17 @@ export const ElementForge = ({ onBackToStory, activeType: propActiveType, onSele
   };
 
   // Omnicortex DBM & Persona Folio Live State
-  const { dbData = EMPTY_OBJ, saveEntry, deleteEntry: dbmDeleteEntry } = useDBM() || EMPTY_OBJ;
+  const { dbData = EMPTY_OBJ, saveEntry, deleteEntry: dbmDeleteEntry } = useDBMCatalog() || EMPTY_OBJ;
   const {
     roster: folioRoster = EMPTY_ARRAY,
     personaRoster = EMPTY_ARRAY,
-    publicPersonas = EMPTY_ARRAY,
-    publicCatalog = EMPTY_ARRAY,
     saveCurrentToRoster,
     switchRosterCharacter
-  } = useFolio() || EMPTY_OBJ;
+  } = useFolioIdentity() || EMPTY_OBJ;
+  const {
+    publicPersonas = EMPTY_ARRAY,
+    publicCatalog = EMPTY_ARRAY
+  } = useFolioInventory() || EMPTY_OBJ;
   const liveFolioRoster = useMemo(
     () => (Array.isArray(folioRoster) && folioRoster.length > 0 ? folioRoster : (Array.isArray(personaRoster) ? personaRoster : EMPTY_ARRAY)),
     [folioRoster, personaRoster]

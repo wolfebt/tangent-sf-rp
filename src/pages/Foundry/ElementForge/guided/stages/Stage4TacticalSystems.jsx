@@ -30,7 +30,7 @@ import {
   calculateCRFromCredits
 } from '../../../../../engines/tangentEconEngine';
 import { ATMOSPHERIC_PRESETS } from '../../../PresetsAndScripts/constants/atmosphericPresets';
-import { useDBM } from '../../../../../context/DBMContext';
+import { useDBMCatalog } from '../../../../../context/DBMContext';
 import { showToast } from '../../../../../context/ToastContext';
 import { AudioService } from '../../../../../services/audioService';
 
@@ -43,7 +43,7 @@ export default function Stage4TacticalSystems({
   onToggleRegisterModifier,
   onOpenAimeGuidance
 }) {
-  const { dbData = {} } = useDBM() || {};
+  const { dbData = {} } = useDBMCatalog() || {};
   const playbook = useMemo(() => getPlaybookForType(draft.type), [draft.type]);
   const fields = draft.fields || {};
   const mcmFields = useMemo(() => ({

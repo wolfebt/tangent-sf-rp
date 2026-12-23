@@ -14,8 +14,8 @@ import {
   useCampaignScenarios,
   useCampaignLayers
 } from '../../context/CampaignContext';
-import { useDBM } from '../../context/DBMContext';
-import { useFolio } from '../../context/FolioContext';
+import { useDBMCatalog } from '../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../context/FolioContext';
 import { buildUnifiedAdeCatalog } from '../../utils/cortexAdeAssetBridge';
 
 /**
@@ -82,8 +82,9 @@ const EMPTY_OBJ = {};
 export function useElementAssets() {
   const navigate = useNavigate();
   const { elementsCatalog } = useCampaignElements() || EMPTY_OBJ;
-  const { dbData = EMPTY_OBJ } = useDBM() || EMPTY_OBJ;
-  const { roster: folioRoster = EMPTY_ARRAY, personaRoster = EMPTY_ARRAY, publicPersonas = EMPTY_ARRAY } = useFolio() || EMPTY_OBJ;
+  const { dbData = EMPTY_OBJ } = useDBMCatalog() || EMPTY_OBJ;
+  const { roster: folioRoster = EMPTY_ARRAY, personaRoster = EMPTY_ARRAY } = useFolioIdentity() || EMPTY_OBJ;
+  const { publicPersonas = EMPTY_ARRAY } = useFolioInventory() || EMPTY_OBJ;
 
   const liveFolio = useMemo(
     () => (Array.isArray(folioRoster) && folioRoster.length > 0 ? folioRoster : (Array.isArray(personaRoster) ? personaRoster : EMPTY_ARRAY)),

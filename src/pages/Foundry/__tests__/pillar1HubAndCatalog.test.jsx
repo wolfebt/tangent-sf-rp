@@ -97,11 +97,14 @@ vi.mock('../../../context/AuthContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: {} })
-}));
+,
+  useDBMCatalog: () => ({ dbData: {} })}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ personaRoster: [], roster: [], switchRosterCharacter: vi.fn() })
-}));
+,
+  useFolioIdentity: () => ({ personaRoster: [], roster: [], switchRosterCharacter: vi.fn() }),
+  useFolioInventory: () => ({ personaRoster: [], roster: [], switchRosterCharacter: vi.fn() })}));
 
 vi.mock('../../../context/ToastContext', () => ({
   useToast: () => ({ toast: hoisted.toastMock }),

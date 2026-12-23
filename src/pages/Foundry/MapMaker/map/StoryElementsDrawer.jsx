@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { useCampaignElements, useCampaignScenarios, useStoryActions } from '../../../../context/CampaignContext';
-import { useDBM } from '../../../../context/DBMContext';
-import { useFolio } from '../../../../context/FolioContext';
+import { useDBMCatalog } from '../../../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../../../context/FolioContext';
 import { buildUnifiedAdeCatalog } from '../../../../utils/cortexAdeAssetBridge';
 import { AudioService } from '../../../../services/audioService';
 import DraggablePanel from '../../../../components/Tactical/panels/DraggablePanel';
@@ -60,8 +60,9 @@ export const StoryElementsDrawer = ({
   const { elementsCatalog, isStoryReadOnly = false } = useCampaignElements();
   const { scenarios } = useCampaignScenarios();
   const { saveElementToCloud, updateSavedElement } = useStoryActions();
-  const { dbData = EMPTY_OBJ } = useDBM() || EMPTY_OBJ;
-  const { roster: folioRoster = EMPTY_ARRAY, personaRoster = EMPTY_ARRAY, publicPersonas = EMPTY_ARRAY } = useFolio() || EMPTY_OBJ;
+  const { dbData = EMPTY_OBJ } = useDBMCatalog() || EMPTY_OBJ;
+  const { roster: folioRoster = EMPTY_ARRAY, personaRoster = EMPTY_ARRAY } = useFolioIdentity() || EMPTY_OBJ;
+  const { publicPersonas = EMPTY_ARRAY } = useFolioInventory() || EMPTY_OBJ;
   const [activeSlot, setActiveSlot] = useState('Scene');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(true);

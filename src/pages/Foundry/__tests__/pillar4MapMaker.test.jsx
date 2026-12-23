@@ -140,7 +140,8 @@ vi.mock('../../../context/CampaignContext', () => {
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: {} })
-}));
+,
+  useDBMCatalog: () => ({ dbData: {} })}));
 
 vi.mock('../../../hooks/useIsMobile', () => ({
   useIsMobile: () => mockIsMobile.value

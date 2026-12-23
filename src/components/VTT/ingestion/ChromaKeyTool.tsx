@@ -49,12 +49,12 @@ export function applyChromaKeyToImageData(
   const outer = tol + fth;
 
   for (let i = 0; i < data.length; i += 4) {
-    const a = data[i + 3];
+    const a = data[i + 3] ?? 0;
     if (a === 0) continue;
 
-    const dr = data[i] - tr;
-    const dg = data[i + 1] - tg;
-    const db = data[i + 2] - tb;
+    const dr = (data[i] ?? 0) - tr;
+    const dg = (data[i + 1] ?? 0) - tg;
+    const db = (data[i + 2] ?? 0) - tb;
     const dist = Math.sqrt(dr * dr + dg * dg + db * db);
 
     if (dist <= tol) {
@@ -161,7 +161,7 @@ export const ChromaKeyTool: React.FC<ChromaKeyToolProps> = ({
         1,
         1
       ).data;
-      setTargetRgb([pixel[0], pixel[1], pixel[2]]);
+      setTargetRgb([pixel[0] ?? 0, pixel[1] ?? 0, pixel[2] ?? 0]);
     } catch {
       // Ignore tainted canvas
     }

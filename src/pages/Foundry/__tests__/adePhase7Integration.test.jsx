@@ -31,7 +31,9 @@ vi.mock('../../../services/audioService', () => ({
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ savedPersonas: [], characterData: null })
-}));
+,
+  useFolioIdentity: () => ({ savedPersonas: [], characterData: null }),
+  useFolioInventory: () => ({ savedPersonas: [], characterData: null })}));
 
 vi.mock('../../../components/VTT/store/uiLayoutStore', () => ({
   useUILayoutStore: () => ({ isLeftWideMode: false, toggleLeftWideMode: vi.fn() })

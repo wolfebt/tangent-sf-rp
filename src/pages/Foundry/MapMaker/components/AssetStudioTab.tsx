@@ -139,7 +139,7 @@ export const AssetStudioTab: React.FC<AssetStudioTabProps> = ({
         text: 'LocalStorage quota exceeded while saving ingested assets. Heavy textures were skipped from disk cache.'
       });
     }
-    if (newUnits.length > 0) {
+    if (newUnits.length > 0 && newUnits[0]) {
       setSelectedUnitId(newUnits[0].unit_id);
     }
   };

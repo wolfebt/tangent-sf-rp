@@ -22,7 +22,7 @@ import {
 import { rollDice } from '../../../../../services/diceService';
 import { AudioService } from '../../../../../services/audioService';
 import { useAdeStore, evaluateConditionExpression } from '../../../store/adeStore';
-import { useFolio } from '../../../../../context/FolioContext';
+import { useFolioIdentity } from '../../../../../context/FolioContext';
 
 export const GraphPlaySimulator = ({
   isActive = false,
@@ -37,7 +37,7 @@ export const GraphPlaySimulator = ({
 }) => {
   const [activeCheckResult, setActiveCheckResult] = useState(null);
   const storyFlags = useAdeStore((s) => s.storyFlags);
-  const { characterData } = useFolio() || {};
+  const { characterData } = useFolioIdentity() || {};
 
   if (!isActive || !currentNode) return null;
 

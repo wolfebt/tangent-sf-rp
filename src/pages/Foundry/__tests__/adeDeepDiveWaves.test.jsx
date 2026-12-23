@@ -67,7 +67,15 @@ vi.mock('../../../context/DBMContext', () => ({
     updateAsset: vi.fn(),
     deleteAsset: vi.fn()
   })
-}));
+,
+  useDBMCatalog: () => ({
+    scenarios: [],
+    personas: [],
+    worldElements: [],
+    addAsset: vi.fn(),
+    updateAsset: vi.fn(),
+    deleteAsset: vi.fn()
+  })}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({
@@ -76,7 +84,19 @@ vi.mock('../../../context/FolioContext', () => ({
     folioList: [],
     saveFolioCharacter: vi.fn()
   })
-}));
+,
+  useFolioIdentity: () => ({
+    mcmPresetsList: [],
+    saveMcmPreset: vi.fn(),
+    folioList: [],
+    saveFolioCharacter: vi.fn()
+  }),
+  useFolioInventory: () => ({
+    mcmPresetsList: [],
+    saveMcmPreset: vi.fn(),
+    folioList: [],
+    saveFolioCharacter: vi.fn()
+  })}));
 
 vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => ({
@@ -187,7 +207,6 @@ import { TheaterSceneViewport } from '../../../components/VTT/stage/TheaterScene
 import CronicleWorkingMemoryTab from '../../../components/StoryFoundry/Cronicle/tabs/CronicleWorkingMemoryTab.jsx';
 import CronicleCalendarTab from '../../../components/StoryFoundry/Cronicle/tabs/CronicleCalendarTab.jsx';
 import ADETopToolbar from '../StoryModule/ADETopToolbar.jsx';
-import InteractiveBookView from '../StoryModule/workspaces/InteractiveBookView.jsx';
 
 describe('ADE Deep-Dive Waves D1-D6 Component & Engine Regression Suite', () => {
   beforeEach(() => {
@@ -390,59 +409,5 @@ describe('ADE Deep-Dive Waves D1-D6 Component & Engine Regression Suite', () => 
     expect(spyPdf).toHaveBeenCalledTimes(1);
     expect(spyGuide).toHaveBeenCalledWith(true);
     expect(spySettings).toHaveBeenCalledWith(true);
-  });
-
-  it('D5.6: InteractiveBookView separates decision text and 2d10 roll into sibling buttons without nesting', () => {
-    const spyAdvance = vi.fn();
-    const spyRoll = vi.fn();
-
-    render(
-      <InteractiveBookView
-        activeScenario={{ title: 'Chapter 1' }}
-        beats={[
-          {
-            id: 'beat_1',
-            beatIndex: 1,
-            protagonistName: 'Operative',
-            text: 'You approach the blast bulkhead.',
-            gate: {
-              options: [
-                {
-                  id: 'opt_1',
-                  text: 'Hack Door',
-                  skillCheck: 'Slicing CR 14'
-                }
-              ]
-            }
-          }
-        ]}
-        activeStreamingText=""
-        isGenerating={false}
-        onAdvanceBeat={spyAdvance}
-        onRollCheck={spyRoll}
-      />
-    );
-
-    const groupEl = screen.getByRole('group');
-    expect(groupEl.tagName.toLowerCase()).not.toBe('button');
-
-    const optionTextBtn = screen.getByText('Hack Door').closest('button');
-    const rollBtn = screen.getByText(/2d10/i).closest('button');
-
-    expect(optionTextBtn).toBeTruthy();
-    expect(rollBtn).toBeTruthy();
-    expect(optionTextBtn).not.toBe(rollBtn);
-    expect(optionTextBtn.contains(rollBtn)).toBe(false);
-    expect(rollBtn.contains(optionTextBtn)).toBe(false);
-
-    fireEvent.click(optionTextBtn);
-    expect(spyAdvance).toHaveBeenCalledTimes(1);
-    expect(spyAdvance).toHaveBeenCalledWith('Hack Door');
-    expect(spyRoll).not.toHaveBeenCalled();
-
-    fireEvent.click(rollBtn);
-    expect(spyRoll).toHaveBeenCalledTimes(1);
-    expect(spyRoll).toHaveBeenCalledWith('Slicing CR 14', 14);
-    expect(spyAdvance).toHaveBeenCalledTimes(1);
   });
 });

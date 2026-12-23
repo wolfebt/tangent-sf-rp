@@ -215,7 +215,9 @@ vi.mock('../../../context/DBMContext', () => ({
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => hoisted.folioState
-}));
+,
+  useFolioIdentity: () => hoisted.folioState,
+  useFolioInventory: () => hoisted.folioState}));
 
 vi.mock('../../../context/folio/FolioIdentityContext', () => ({
   useFolioIdentity: () => hoisted.folioState

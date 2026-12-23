@@ -91,11 +91,14 @@ vi.mock('../../../context/CampaignContext', () => {
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: {} })
-}));
+,
+  useDBMCatalog: () => ({ dbData: {} })}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ roster: [], personaRoster: [], publicPersonas: [] })
-}));
+,
+  useFolioIdentity: () => ({ roster: [], personaRoster: [], publicPersonas: [] }),
+  useFolioInventory: () => ({ roster: [], personaRoster: [], publicPersonas: [] })}));
 
 vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => ({ currentUser: null })

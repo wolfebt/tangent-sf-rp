@@ -26,7 +26,7 @@ import {
 import { AudioService } from '../../../../services/audioService';
 import { generateContent } from '../../../../services/aimeService';
 import { rollDice } from '../../../../services/diceService';
-import { useFolio } from '../../../../context/FolioContext';
+import { useFolioIdentity } from '../../../../context/FolioContext';
 import { useCampaignStorage } from '../../../../context/CampaignContext';
 import { useAdeStore } from '../../store/adeStore';
 
@@ -61,7 +61,7 @@ export default function OsrControlPanelDeck({ activeNode, updateStory, guidanceG
   const [recentRoll, setRecentRoll] = useState(null);
 
   // Folio Party Roster Awareness
-  const { roster = [], characterData } = useFolio();
+  const { roster = [], characterData } = useFolioIdentity();
   const partyOperatives = useMemo(() => {
     const list = [...roster];
     if (characterData && characterData['char-name'] && !list.some(c => c['character-doc-id'] === characterData['character-doc-id'])) {

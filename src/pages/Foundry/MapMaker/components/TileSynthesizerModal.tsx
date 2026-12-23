@@ -17,7 +17,7 @@ import { synthesizeTileRecipeFromPrompt } from '../../../../services/tileAiRecip
 export interface TileSynthesizerModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedUnitName?: string;
+  selectedUnitName?: string | undefined;
   onApplyToSelected?: (
     recipe: TileSynthesisRecipe,
     options: { includeAutoTiles: boolean; includeStateTextures: boolean }

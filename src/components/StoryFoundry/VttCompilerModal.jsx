@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStory } from '../../context/CampaignContext';
-import { useDBM } from '../../context/DBMContext';
+import { useDBMCatalog } from '../../context/DBMContext';
 import { AudioService } from '../../services/audioService';
 import { VttModuleCompiler } from '../../services/vttModuleCompilerService';
 import { compileStage } from '../../pages/Foundry/Stage/vttModuleCompilerService';
@@ -22,7 +22,7 @@ export const VttCompilerModal = ({
 }) => {
   const navigate = useNavigate();
   const { universeState, elementsCatalog, mapsCatalog, galleryModifiers = [], updateMap, isStoryReadOnly = false } = useStory();
-  const { dbData } = useDBM() || { dbData: {} };
+  const { dbData } = useDBMCatalog() || { dbData: {} };
 
   const [compiledResult, setCompiledResult] = useState(null);
   const [isCompiling, setIsCompiling] = useState(false);

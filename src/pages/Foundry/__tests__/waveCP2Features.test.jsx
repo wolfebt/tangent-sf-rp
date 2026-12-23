@@ -57,7 +57,8 @@ vi.mock('../../../services/vttMultiplayerSyncService', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: {} })
-}));
+,
+  useDBMCatalog: () => ({ dbData: {} })}));
 
 vi.mock('../../../context/ToastContext', () => ({
   showToast: vi.fn(),

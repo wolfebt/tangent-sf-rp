@@ -90,7 +90,8 @@ vi.mock('../../../context/CampaignContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: hoisted.dbData })
-}));
+,
+  useDBMCatalog: () => ({ dbData: hoisted.dbData })}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({
@@ -98,7 +99,17 @@ vi.mock('../../../context/FolioContext', () => ({
     personaRoster: hoisted.folioRoster,
     publicPersonas: []
   })
-}));
+,
+  useFolioIdentity: () => ({
+    roster: hoisted.folioRoster,
+    personaRoster: hoisted.folioRoster,
+    publicPersonas: []
+  }),
+  useFolioInventory: () => ({
+    roster: hoisted.folioRoster,
+    personaRoster: hoisted.folioRoster,
+    publicPersonas: []
+  })}));
 
 vi.mock('../../../context/ToastContext', () => ({
   showToast: vi.fn()

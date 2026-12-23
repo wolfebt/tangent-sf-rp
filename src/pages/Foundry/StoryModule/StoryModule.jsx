@@ -9,22 +9,22 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import ScenarioPane from './ScenarioPane';
-import StoryGallery from './workspaces/StoryGallery';
 import ADETopToolbar from './ADETopToolbar';
 import ADENavRail from './ADENavRail';
 import ModuleMissionControl from '../Dashboard/ModuleMissionControl';
-import StageWorkspace from '../Stage/StageWorkspace';
 import FoundryModalHost from './FoundryModalHost';
 import { MobileTacticalBlocker } from '../../../components/StoryFoundry/MobileTacticalBlocker';
 import { useIsMobile } from '../../../hooks/useIsMobile';
+const StoryGallery = React.lazy(() => import('./workspaces/StoryGallery'));
+const StageWorkspace = React.lazy(() => import('../Stage/StageWorkspace'));
 const MapMaker = React.lazy(() => import('../MapMaker/MapMaker'));
 const DynamicStoryWorkspace = React.lazy(() => import('../../../components/dynamicStory/DynamicStoryWorkspace'));
 const WeaverGraphTab = React.lazy(() => import('../Weaver/tabs/WeaverGraphTab'));
 const DashboardCatalogPanel = React.lazy(() => import('../Dashboard/DashboardCatalogPanel'));
 import { useStory } from '../../../context/CampaignContext';
 import { useAuth } from '../../../context/AuthContext';
-import { useDBM } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../../context/FolioContext';
 import { useBastion } from '../../../context/BastionContext';
 import { showToast } from '../../../context/ToastContext';
 import { exportElementMarkdown, exportElementPDF } from './exportUtils';
@@ -87,15 +87,17 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
     clearPendingDeltas,
     isStoryReadOnly = false
   } = useStory();
-  const { currentUser, userHandle, isAdmin = false } = useAuth();
-  const { dbData = {}, saveEntry, deleteEntry } = useDBM() || {};
+  const { currentUser, userHandle, isAdmin = false, loginWithGoogle } = useAuth();
+  const { dbData = {}, saveEntry, deleteEntry } = useDBMCatalog() || {};
   const {
     roster: folioRoster = [],
     personaRoster = [],
-    publicPersonas = [],
-    publicCatalog = [],
     saveCurrentToRoster
-  } = useFolio() || {};
+  } = useFolioIdentity() || {};
+  const {
+    publicPersonas = [],
+    publicCatalog = []
+  } = useFolioInventory() || {};
   const { registerSurfaceContext, unregisterSurfaceContext } = useBastion() || {};
   const isMobile = useIsMobile();
 
@@ -588,6 +590,26 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
         </div>
       )}
 
+      {!currentUser && (
+        <div
+          role="status"
+          className="px-3 py-1.5 bg-amber-950/80 border-b border-amber-500/40 text-amber-200 text-[11px] font-mono flex flex-wrap items-center justify-between gap-2 shrink-0"
+        >
+          <span>
+            <strong>GUEST READ-ONLY MODE:</strong> Browse public stories &amp; elements. Sign in to create, edit, import, or clone projects.
+          </span>
+          {loginWithGoogle && (
+            <button
+              type="button"
+              onClick={() => loginWithGoogle()}
+              className="px-2.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-bold uppercase text-[10px] cursor-pointer transition-colors"
+            >
+              Sign In
+            </button>
+          )}
+        </div>
+      )}
+
       {/* ── MAIN WORKSPACE VIEWPORT ── */}
       <div className="flex-1 flex flex-row overflow-hidden relative">
         {/* Dedicated ADE Studio Guidance Navigation Rail */}
@@ -694,13 +716,21 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
             {isMobile ? (
               <MobileTacticalBlocker operation="vtt" onBack={() => handleSwitchView('scenarios')} />
             ) : (
-              <StageWorkspace
-                initialTab={stageWorkspaceTab || 'setup'}
-                onSwitchView={handleSwitchView}
-                onOpenCompiler={() => setIsCompilerOpen(true)}
-                boundMapId={activeMap?.id || activeMapId}
-                boundStoryId={activeNode?.id || activeScenarioId}
-              />
+              <React.Suspense
+                fallback={
+                  <div className="flex items-center justify-center h-full text-cyan-400 font-mono text-xs">
+                    <span>Loading Tactical Stage Workspace...</span>
+                  </div>
+                }
+              >
+                <StageWorkspace
+                  initialTab={stageWorkspaceTab || 'setup'}
+                  onSwitchView={handleSwitchView}
+                  onOpenCompiler={() => setIsCompilerOpen(true)}
+                  boundMapId={activeMap?.id || activeMapId}
+                  boundStoryId={activeNode?.id || activeScenarioId}
+                />
+              </React.Suspense>
             )}
           </div>
         )}
@@ -708,10 +738,18 @@ export default function StoryModule({ defaultView = 'mission_control', defaultWo
         {/* VIEW 4: STORY ELEMENTS (Element Forge) */}
         {(activeView === 'gallery' || activeView === 'elements') && (
           <div className="flex-1 min-w-0 h-full overflow-hidden">
-            <StoryGallery
-              activeElementType={activeElementType}
-              onSelectElementType={setActiveElementType}
-            />
+            <React.Suspense
+              fallback={
+                <div className="flex items-center justify-center h-full text-amber-300 font-mono text-xs">
+                  <span>Loading Element Forge...</span>
+                </div>
+              }
+            >
+              <StoryGallery
+                activeElementType={activeElementType}
+                onSelectElementType={setActiveElementType}
+              />
+            </React.Suspense>
           </div>
         )}
 

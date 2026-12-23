@@ -39,8 +39,8 @@ import {
   AdeSourceGroupSection
 } from '../../components/AdeSourceGroupSection';
 import { useStory } from '../../../../context/CampaignContext';
-import { useDBM } from '../../../../context/DBMContext';
-import { useFolio } from '../../../../context/FolioContext';
+import { useDBMCatalog } from '../../../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../../../context/FolioContext';
 import { hydrateAdeElement } from '../../../../utils/cortex/cortexToAdeProjector';
 import {
   useUnifiedAdeCatalog,
@@ -68,8 +68,9 @@ export default function ElementsTab({ activeNode, onToggleElementLink }) {
     isStoryReadOnly = false
   } = useStory();
   const parentLayerTarget = layerStack?.up?.[0] || null;
-  const { dbData } = useDBM() || { dbData: {} };
-  const { personaRoster = [], publicCatalog = [] } = useFolio() || {};
+  const { dbData } = useDBMCatalog() || { dbData: {} };
+  const { personaRoster = [] } = useFolioIdentity() || {};
+  const { publicCatalog = [] } = useFolioInventory() || {};
 
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState('All');

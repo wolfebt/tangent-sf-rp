@@ -26,8 +26,8 @@ import {
   List
 } from 'lucide-react';
 import { useStory } from '../../../context/CampaignContext';
-import { useDBM } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
+import { useFolioIdentity } from '../../../context/FolioContext';
 import { useConfirm } from '../../../context/ConfirmContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { buildUnifiedAdeCatalog } from '../../../utils/cortexAdeAssetBridge';
@@ -80,8 +80,8 @@ export const DashboardCatalogPanel = () => {
     deleteMap
   } = useStory();
   
-  const { dbData = {} } = useDBM() || {};
-  const folio = useFolio() || {};
+  const { dbData = {} } = useDBMCatalog() || {};
+  const folio = useFolioIdentity() || {};
   const personaRoster = folio.personaRoster || folio.roster || [];
   const switchRosterCharacter = folio.switchRosterCharacter;
 

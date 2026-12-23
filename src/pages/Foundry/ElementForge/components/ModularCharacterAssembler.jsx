@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useDBM } from '../../../../context/DBMContext';
+import { useDBMCatalog } from '../../../../context/DBMContext';
 import { useAuth } from '../../../../context/AuthContext';
 import { showToast } from '../../../../context/ToastContext';
 import { AudioService } from '../../../../services/audioService';
@@ -81,7 +81,7 @@ export const ModularCharacterAssembler = ({
   folioDerivedStats = null
 }) => {
   const navigate = useNavigate();
-  const { dbData, saveEntry } = useDBM() || { dbData: {} };
+  const { dbData, saveEntry } = useDBMCatalog() || { dbData: {} };
   const { isAdmin = false } = useAuth() || {};
 
   // Live collections from Omnicortex DBM

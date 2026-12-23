@@ -127,11 +127,80 @@ vi.mock('../../../context/FolioContext', () => ({
     updateCharacterStructure: vi.fn(),
     saveCurrentToRoster: vi.fn()
   })
-}));
+,
+  useFolioIdentity: () => ({
+    roster: [
+      {
+        'character-doc-id': 'op_1',
+        'char-name': 'Kira Vale',
+        'char-species': 'Human',
+        'char-archetype': 'Vanguard',
+        current_health: 28,
+        max_health: 30,
+        current_vitality: 25,
+        max_vitality: 30,
+        'current-shields': 15,
+        'max-shields': 15
+      }
+    ],
+    characterData: {
+      'character-doc-id': 'op_1',
+      'char-name': 'Kira Vale',
+      'char-species': 'Human',
+      'char-archetype': 'Vanguard',
+      current_health: 28,
+      max_health: 30,
+      current_vitality: 25,
+      max_vitality: 30,
+      'current-shields': 15,
+      'max-shields': 15
+    },
+    applyVTTStatusConditions: vi.fn(),
+    recordTrackedModification: vi.fn(),
+    updateCharacterHealth: vi.fn(),
+    updateCharacterVitality: vi.fn(),
+    updateCharacterStructure: vi.fn(),
+    saveCurrentToRoster: vi.fn()
+  }),
+  useFolioInventory: () => ({
+    roster: [
+      {
+        'character-doc-id': 'op_1',
+        'char-name': 'Kira Vale',
+        'char-species': 'Human',
+        'char-archetype': 'Vanguard',
+        current_health: 28,
+        max_health: 30,
+        current_vitality: 25,
+        max_vitality: 30,
+        'current-shields': 15,
+        'max-shields': 15
+      }
+    ],
+    characterData: {
+      'character-doc-id': 'op_1',
+      'char-name': 'Kira Vale',
+      'char-species': 'Human',
+      'char-archetype': 'Vanguard',
+      current_health: 28,
+      max_health: 30,
+      current_vitality: 25,
+      max_vitality: 30,
+      'current-shields': 15,
+      'max-shields': 15
+    },
+    applyVTTStatusConditions: vi.fn(),
+    recordTrackedModification: vi.fn(),
+    updateCharacterHealth: vi.fn(),
+    updateCharacterVitality: vi.fn(),
+    updateCharacterStructure: vi.fn(),
+    saveCurrentToRoster: vi.fn()
+  })}));
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: {}, saveEntry: vi.fn() })
-}));
+,
+  useDBMCatalog: () => ({ dbData: {}, saveEntry: vi.fn() })}));
 
 vi.mock('../../../context/ConfirmContext', () => ({
   showConfirm: vi.fn(async () => true)
@@ -199,10 +268,6 @@ vi.mock('../Weaver/WeaverWorkspace', () => ({
 
 vi.mock('../StoryModule/workspaces/OsrControlPanelDeck', () => ({
   default: () => <div data-testid="osr-deck">OsrControlPanelDeck</div>
-}));
-
-vi.mock('../StoryModule/panels/LorebookDossierModal', () => ({
-  default: () => null
 }));
 
 vi.mock('../ElementForge/EditElementModal', () => ({

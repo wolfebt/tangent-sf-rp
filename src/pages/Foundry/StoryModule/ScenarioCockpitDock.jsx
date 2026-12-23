@@ -11,7 +11,7 @@ import { ELEMENT_SCHEMAS, ELEMENT_TYPES, getTypePillStyle, getElementFileExtensi
 import { isHalfPageElement } from './exportUtils';
 import { showToast } from '../../../context/ToastContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
-import { ElementSelectorModal as UnifiedRelationalSelectorModal } from '../ElementForge/ElementSelectorModal';
+const UnifiedRelationalSelectorModal = React.lazy(() => import('../ElementForge/ElementSelectorModal'));
 import { NpcScriptBuilder } from '../ElementForge/components/NpcScriptBuilder';
 import AimeThreeTierStack from '../ElementForge/components/AimeThreeTierStack';
 import { AimeGuidanceButton } from '../../../components/StoryFoundry/AimeGuidanceButton';
@@ -431,6 +431,7 @@ export const ElementFieldsEditor = ({ activeNode, updateStory, elementsCatalog =
       )}
 
       {selectorState && (
+        <React.Suspense fallback={null}>
         <UnifiedRelationalSelectorModal
           isOpen={Boolean(selectorState)}
           onClose={() => setSelectorState(null)}
@@ -444,6 +445,7 @@ export const ElementFieldsEditor = ({ activeNode, updateStory, elementsCatalog =
             setSelectorState(null);
           }}
         />
+        </React.Suspense>
       )}
 
       {isAimeOpen && (

@@ -71,7 +71,9 @@ vi.mock('../../../context/DBMContext', () => ({
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ personaRoster: [], publicCatalog: [] })
-}));
+,
+  useFolioIdentity: () => ({ personaRoster: [], publicCatalog: [] }),
+  useFolioInventory: () => ({ personaRoster: [], publicCatalog: [] })}));
 
 vi.mock('../../../context/ConfirmContext', () => ({
   useConfirm: () => vi.fn(async () => true),
@@ -107,11 +109,6 @@ import ElementsTab, { stripElementMentionFromContent } from '../Weaver/tabs/Elem
 import BrainstormTab from '../Weaver/tabs/BrainstormTab';
 import { discoverSmartLoreSuggestions } from '../Weaver/tabs/assetGraphUtils';
 import TacticalStageViewport from '../StoryModule/panels/TacticalStageViewport';
-import FireteamVitalsBar from '../StoryModule/panels/FireteamVitalsBar';
-import {
-  loadDatabasePersonas,
-  loadDatabaseModifiers
-} from '../StoryModule/interactivePlayService';
 import { TreeNode } from '../StoryModule/ScenarioOutlinerTree';
 
 describe('Pillar 2: WEAVER, Outliner, Graph & Interactive Play', () => {
@@ -344,7 +341,7 @@ describe('Pillar 2: WEAVER, Outliner, Graph & Interactive Play', () => {
     expect(match.type).toBe('custodian_of');
   });
 
-  it('7. TacticalStageViewport enforces readOnly, FireteamVitalsBar exposes Vitality/Strain & Squad controls, and interactivePlayService syncs vitals/conditions', () => {
+  it('7. TacticalStageViewport enforces readOnly', () => {
     render(
       <TacticalStageViewport
         activeNode={{ id: 'sc_1', title: 'Airlock' }}
@@ -355,57 +352,6 @@ describe('Pillar 2: WEAVER, Outliner, Graph & Interactive Play', () => {
     );
     expect(screen.getByRole('button', { name: /Blank Tactical Hex Grid/i })).toBeDisabled();
     expect(screen.getByRole('button', { name: /Derelict Starship/i })).toBeDisabled();
-
-    const onUpdateVitals = vi.fn();
-    const soloOp = {
-      id: 'op_1',
-      name: 'Nadia Cross',
-      species: 'Human',
-      archetype: 'Vanguard',
-      isSynthetic: false,
-      vitals: { health: 25, maxHealth: 30, vitality: 20, maxVitality: 30, shields: 10, maxShields: 15, strain: 2, maxStrain: 12 }
-    };
-    const { rerender } = render(
-      <FireteamVitalsBar
-        partyMode="solo"
-        operatives={[soloOp]}
-        activeOperativeId="op_1"
-        onUpdateOperativeVitals={onUpdateVitals}
-      />
-    );
-    expect(screen.getByText('VITALITY')).toBeInTheDocument();
-    expect(screen.getByText('STRAIN')).toBeInTheDocument();
-    fireEvent.click(screen.getByTitle(/Restore \+5 Vitality/i));
-    expect(onUpdateVitals).toHaveBeenCalledWith('op_1', expect.objectContaining({ vitality: 25 }));
-
-    rerender(
-      <FireteamVitalsBar
-        partyMode="group"
-        operatives={[soloOp]}
-        activeOperativeId="op_1"
-        onUpdateOperativeVitals={onUpdateVitals}
-      />
-    );
-    fireEvent.click(screen.getByTitle(/Damage -5 HP/i));
-    expect(onUpdateVitals).toHaveBeenCalledWith('op_1', expect.objectContaining({ health: 20 }));
-
-    const personas = loadDatabasePersonas({
-      dbArchetypes: [{ id: 'd1', name: 'Aegis Drone', category: 'Synth Drone' }]
-    });
-    const synthOp = personas.find((p) => p.id === 'd1');
-    expect(synthOp).toBeDefined();
-    expect(synthOp.isSynthetic).toBe(true);
-    expect(synthOp.vitals.vitality).toBe(30);
-    expect(synthOp.vitals.structure).toBe(30);
-
-    const mods = loadDatabaseModifiers({
-      activeCharacter: {
-        active_conditions: ['Overheated Thrusters'],
-        tracked_modifications: [{ id: 'tm_1', label: 'Stimulant Rush', value: 2, field: 'attr-reflex' }]
-      }
-    });
-    expect(mods.some((m) => m.name === 'Overheated Thrusters')).toBe(true);
-    expect(mods.some((m) => m.id === 'tm_1' && m.value === 2)).toBe(true);
   });
 
   it('8. ScenarioOutlinerTree TreeNode enforces isReadOnly without ReferenceError', () => {

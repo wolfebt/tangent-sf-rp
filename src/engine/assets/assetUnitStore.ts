@@ -20,7 +20,7 @@ import { TangentPackager } from './TangentPackager.ts';
 export const ASSET_UNITS_STORAGE_KEY = 'tangent_custom_asset_units';
 export const ASSET_UNITS_UPDATED_EVENT = 'tangent-vtt-assets-updated';
 
-const CORE_SEED_UNITS: AssetUnit[] = (coreSeedUnitsJson as AssetUnit[]).map((u) => ({
+const CORE_SEED_UNITS: AssetUnit[] = (coreSeedUnitsJson as unknown as AssetUnit[]).map((u) => ({
   ...u,
   provenance: {
     ...(u.provenance || {}),
@@ -378,7 +378,7 @@ export const useAssetUnitStore = create<AssetUnitStoreState>((set, get) => ({
     return {
       success: true,
       count: validCustom.length,
-      quotaExceeded: persistRes.quotaExceeded
+      ...(persistRes.quotaExceeded !== undefined ? { quotaExceeded: persistRes.quotaExceeded } : {})
     };
   },
 

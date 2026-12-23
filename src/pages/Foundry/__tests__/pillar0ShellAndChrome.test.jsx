@@ -212,7 +212,9 @@ vi.mock('../../../context/DBMContext', () => ({
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ roster: [], personaRoster: [], publicPersonas: [], publicCatalog: [] })
-}));
+,
+  useFolioIdentity: () => ({ roster: [], personaRoster: [], publicPersonas: [], publicCatalog: [] }),
+  useFolioInventory: () => ({ roster: [], personaRoster: [], publicPersonas: [], publicCatalog: [] })}));
 
 import { useAdeStore } from '../store/adeStore';
 import CommandPaletteModal from '../StoryModule/CommandPaletteModal';

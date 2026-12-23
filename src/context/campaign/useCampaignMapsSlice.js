@@ -247,7 +247,7 @@ export function useCampaignMapsSlice(shared, layerStack, otherStoriesStable) {
   }, [isStoryReadOnlyRef, mapsCatalogRef, currentUser, setMapsCatalog]);
 
   const publishSpectatorMap = useCallback(async (mapId, mapOverride = null) => {
-    if (!mapId) return false;
+    if (isStoryReadOnlyRef.current || !currentUser || !mapId) return false;
     const localMaps = universeStateRef.current?.maps || [];
     const catalogMaps = mapsCatalogRef.current || [];
     const inLocalOnly = localMaps.some(m => m.id === mapId) && !catalogMaps.some(m => m.id === mapId);

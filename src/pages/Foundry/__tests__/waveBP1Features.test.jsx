@@ -119,11 +119,14 @@ vi.mock('../../../context/ToastContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => mockDbmValue
-}));
+,
+  useDBMCatalog: () => mockDbmValue}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => mockFolioValue
-}));
+,
+  useFolioIdentity: () => mockFolioValue,
+  useFolioInventory: () => mockFolioValue}));
 
 vi.mock('../../../context/CampaignContext', () => {
   const get = () => ({

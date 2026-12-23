@@ -1,4 +1,5 @@
 import React, { useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { auth } from '../firebase';
 import { normalizeElementType } from '../pages/Foundry/ElementForge/elementSchemas';
 import { TreeHistoryManager } from '../utils/scenarioTreeEngine.js';
 import {
@@ -22,6 +23,8 @@ import { useCampaignScenariosSlice } from './campaign/useCampaignScenariosSlice'
 import { useCampaignStorageSlice } from './campaign/useCampaignStorageSlice';
 
 export { formatExportFilename, LEGACY_DEFAULT_PROJECT_ID, getDefaultProjectId, resolveProjectId };
+
+const EMPTY_ARRAY = Object.freeze([]);
 
 export const useStory = () => useContext(StoryContext) || {};
 export const useCampaign = useStory;
@@ -89,7 +92,7 @@ export const StoryProvider = ({ children }) => {
   const [activeMapId, setActiveMapId] = useState(null);
   const [isDirty, setIsDirty] = useState(false);
   const [isStoryReadOnly, setIsStoryReadOnly] = useState(false);
-  const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser, setCurrentUser] = useState(() => auth?.currentUser || null);
   const [cloudSyncStatus, setCloudSyncStatus] = useState('offline');
   const [saveStatus, setSaveStatus] = useState('idle');
   const [lastSavedTimestamp, setLastSavedTimestamp] = useState(null);
@@ -98,34 +101,45 @@ export const StoryProvider = ({ children }) => {
   const [syncConflict, setSyncConflict] = useState(null);
   const [isLocalOnlyPaused, setIsLocalOnlyPaused] = useState(false);
 
+  const isGuest = !currentUser;
+  const effectiveIsStoryReadOnly = Boolean(isStoryReadOnly || isGuest);
+  const canModifyStory = Boolean(currentUser && !isStoryReadOnly);
+  const effectiveStoryCatalog = currentUser ? storyCatalog : EMPTY_ARRAY;
+  const effectiveAllElementsCatalog = currentUser ? allElementsCatalog : EMPTY_ARRAY;
+  const effectiveMapsCatalog = currentUser ? mapsCatalog : EMPTY_ARRAY;
+
   const isSyncingFromFirestore = useRef(false);
   const lastSyncedCloudUpdatedAtRef = useRef(null);
   const debouncedSaveRef = useRef(null);
   const treeHistoryRef = useRef(new TreeHistoryManager([]));
   const isDirtyRef = useRef(isDirty);
-  const isStoryReadOnlyRef = useRef(isStoryReadOnly);
+  const isStoryReadOnlyRef = useRef(effectiveIsStoryReadOnly);
   const isLocalOnlyPausedRef = useRef(isLocalOnlyPaused);
   const universeStateRef = useRef(universeState);
-  const storyCatalogRef = useRef(storyCatalog);
+  const storyCatalogRef = useRef(effectiveStoryCatalog);
   const publicStoryCatalogRef = useRef(publicStoryCatalog);
-  const mapsCatalogRef = useRef(mapsCatalog);
-  const allElementsCatalogRef = useRef(allElementsCatalog);
+  const mapsCatalogRef = useRef(effectiveMapsCatalog);
+  const allElementsCatalogRef = useRef(effectiveAllElementsCatalog);
   const elementsCatalogRef = useRef([]);
   const currentUserRef = useRef(currentUser);
   const actionsRef = useRef({});
 
-  allElementsCatalogRef.current = allElementsCatalog;
+  isStoryReadOnlyRef.current = effectiveIsStoryReadOnly;
+  allElementsCatalogRef.current = effectiveAllElementsCatalog;
+  storyCatalogRef.current = effectiveStoryCatalog;
+  mapsCatalogRef.current = effectiveMapsCatalog;
+  currentUserRef.current = currentUser;
 
   useEffect(() => {
     isDirtyRef.current = isDirty;
-    isStoryReadOnlyRef.current = isStoryReadOnly;
+    isStoryReadOnlyRef.current = effectiveIsStoryReadOnly;
     isLocalOnlyPausedRef.current = isLocalOnlyPaused;
     universeStateRef.current = universeState;
-    storyCatalogRef.current = storyCatalog;
+    storyCatalogRef.current = effectiveStoryCatalog;
     publicStoryCatalogRef.current = publicStoryCatalog;
-    mapsCatalogRef.current = mapsCatalog;
+    mapsCatalogRef.current = effectiveMapsCatalog;
     currentUserRef.current = currentUser;
-  }, [isDirty, isStoryReadOnly, isLocalOnlyPaused, universeState, storyCatalog, publicStoryCatalog, mapsCatalog, currentUser]);
+  }, [isDirty, effectiveIsStoryReadOnly, isLocalOnlyPaused, universeState, effectiveStoryCatalog, publicStoryCatalog, effectiveMapsCatalog, currentUser]);
 
   const setLocalOnlyPausedState = useCallback((val) => {
     const resolved = Boolean(val);
@@ -146,15 +160,16 @@ export const StoryProvider = ({ children }) => {
 
   const shared = useMemo(() => ({
     universeState, setUniverseState, universeStateRef,
-    storyCatalog, setStoryCatalog, storyCatalogRef,
+    storyCatalog: effectiveStoryCatalog, setStoryCatalog, storyCatalogRef,
     publicStoryCatalog, setPublicStoryCatalog, publicStoryCatalogRef,
-    mapsCatalog, setMapsCatalog, mapsCatalogRef,
-    allElementsCatalog, setAllElementsCatalog, allElementsCatalogRef,
+    mapsCatalog: effectiveMapsCatalog, setMapsCatalog, mapsCatalogRef,
+    allElementsCatalog: effectiveAllElementsCatalog, setAllElementsCatalog, allElementsCatalogRef,
     publicElementsCatalog, setPublicElementsCatalog, elementsCatalogRef,
     activeScenarioId, setActiveScenarioId,
     activeMapId, setActiveMapId,
     isDirty, setIsDirty, isDirtyRef,
-    isStoryReadOnly, setIsStoryReadOnly, isStoryReadOnlyRef,
+    isStoryReadOnly: effectiveIsStoryReadOnly, isGuest, canModifyStory,
+    setIsStoryReadOnly, isStoryReadOnlyRef,
     isLocalOnlyPaused, setIsLocalOnlyPaused, isLocalOnlyPausedRef,
     currentUser, setCurrentUser, currentUserRef,
     cloudSyncStatus, setCloudSyncStatus,
@@ -167,9 +182,9 @@ export const StoryProvider = ({ children }) => {
     debouncedSaveRef, treeHistoryRef,
     setLocalOnlyPausedState, setStoryReadOnlyState, actionsRef
   }), [
-    universeState, storyCatalog, publicStoryCatalog, mapsCatalog,
-    allElementsCatalog, publicElementsCatalog, activeScenarioId, activeMapId,
-    isDirty, isStoryReadOnly, isLocalOnlyPaused, currentUser,
+    universeState, effectiveStoryCatalog, publicStoryCatalog, effectiveMapsCatalog,
+    effectiveAllElementsCatalog, publicElementsCatalog, activeScenarioId, activeMapId,
+    isDirty, effectiveIsStoryReadOnly, isGuest, canModifyStory, isLocalOnlyPaused, currentUser,
     cloudSyncStatus, saveStatus, lastSavedTimestamp, saveError,
     lastCloudSavedAt, syncConflict, setLocalOnlyPausedState, setStoryReadOnlyState
   ]);
@@ -207,21 +222,23 @@ export const StoryProvider = ({ children }) => {
     ...stableActions,
     activeStoryId: universeState?.id || null,
     projectName: universeState?.projectName || universeState?.title || '',
-    storyCatalog,
+    storyCatalog: effectiveStoryCatalog,
     publicStoryCatalog,
     lastCloudSavedAt,
     isDirty,
     cloudSyncStatus,
     syncConflict,
-    isStoryReadOnly,
+    isStoryReadOnly: effectiveIsStoryReadOnly,
+    isGuest,
+    canModifyStory,
     saveStatus,
     lastSavedTimestamp,
     saveError,
     isLocalOnlyPaused
   }), [
     stableActions, universeState?.id, universeState?.projectName, universeState?.title,
-    storyCatalog, publicStoryCatalog, lastCloudSavedAt,
-    isDirty, cloudSyncStatus, syncConflict, isStoryReadOnly,
+    effectiveStoryCatalog, publicStoryCatalog, lastCloudSavedAt,
+    isDirty, cloudSyncStatus, syncConflict, effectiveIsStoryReadOnly, isGuest, canModifyStory,
     saveStatus, lastSavedTimestamp, saveError, isLocalOnlyPaused
   ]);
 
@@ -233,25 +250,30 @@ export const StoryProvider = ({ children }) => {
     activeScenarioId: scenariosSlice.activeScenarioId,
     canUndoScenarioTree: scenariosSlice.canUndoScenarioTree,
     canRedoScenarioTree: scenariosSlice.canRedoScenarioTree,
-    isStoryReadOnly
+    isStoryReadOnly: effectiveIsStoryReadOnly,
+    isGuest,
+    canModifyStory
   }), [
     stableActions, scenariosSlice.scenarios, scenariosSlice.creativeState,
     scenariosSlice.dynamicStorySessions, scenariosSlice.activeScenarioId,
     scenariosSlice.canUndoScenarioTree, scenariosSlice.canRedoScenarioTree,
-    isStoryReadOnly
+    effectiveIsStoryReadOnly, isGuest, canModifyStory
   ]);
 
   const elementsValue = useMemo(() => ({
     ...stableActions,
     elementsCatalog: elementsSlice.elementsCatalog,
     selfElementsCatalog: elementsSlice.selfElementsCatalog,
-    allElementsCatalog,
+    allElementsCatalog: effectiveAllElementsCatalog,
     publicElementsCatalog,
     galleryModifiers: elementsSlice.galleryModifiers,
-    isStoryReadOnly
+    isStoryReadOnly: effectiveIsStoryReadOnly,
+    isGuest,
+    canModifyStory
   }), [
     stableActions, elementsSlice.elementsCatalog, elementsSlice.selfElementsCatalog,
-    allElementsCatalog, publicElementsCatalog, elementsSlice.galleryModifiers, isStoryReadOnly
+    effectiveAllElementsCatalog, publicElementsCatalog, elementsSlice.galleryModifiers,
+    effectiveIsStoryReadOnly, isGuest, canModifyStory
   ]);
 
   const mapsValue = useMemo(() => ({
@@ -259,13 +281,15 @@ export const StoryProvider = ({ children }) => {
     maps: mapsSlice.maps,
     stages: mapsSlice.stages,
     customAssets: mapsSlice.customAssets,
-    mapsCatalog,
+    mapsCatalog: effectiveMapsCatalog,
     allMaps: mapsSlice.allMaps,
     activeMapId,
-    isStoryReadOnly
+    isStoryReadOnly: effectiveIsStoryReadOnly,
+    isGuest,
+    canModifyStory
   }), [
     stableActions, mapsSlice.maps, mapsSlice.stages, mapsSlice.customAssets,
-    mapsCatalog, mapsSlice.allMaps, activeMapId, isStoryReadOnly
+    effectiveMapsCatalog, mapsSlice.allMaps, activeMapId, effectiveIsStoryReadOnly, isGuest, canModifyStory
   ]);
 
   const layersValue = useMemo(() => ({
@@ -273,10 +297,12 @@ export const StoryProvider = ({ children }) => {
     layerStack: layersSlice.layerStack,
     cronicle: layersSlice.cronicle,
     availableStoriesPool: layersSlice.availableStoriesPool,
-    isStoryReadOnly
+    isStoryReadOnly: effectiveIsStoryReadOnly,
+    isGuest,
+    canModifyStory
   }), [
     stableActions, layersSlice.layerStack, layersSlice.cronicle,
-    layersSlice.availableStoriesPool, isStoryReadOnly
+    layersSlice.availableStoriesPool, effectiveIsStoryReadOnly, isGuest, canModifyStory
   ]);
 
   const value = useMemo(() => ({
@@ -284,12 +310,12 @@ export const StoryProvider = ({ children }) => {
     universeState,
     layerStack: layersSlice.layerStack,
     galleryModifiers: elementsSlice.galleryModifiers,
-    storyCatalog,
+    storyCatalog: effectiveStoryCatalog,
     elementsCatalog: elementsSlice.elementsCatalog,
     selfElementsCatalog: elementsSlice.selfElementsCatalog,
-    allElementsCatalog,
+    allElementsCatalog: effectiveAllElementsCatalog,
     publicElementsCatalog,
-    mapsCatalog,
+    mapsCatalog: effectiveMapsCatalog,
     allMaps: mapsSlice.allMaps,
     lastCloudSavedAt,
     isDirty,
@@ -300,7 +326,9 @@ export const StoryProvider = ({ children }) => {
     activeMapId,
     canUndoScenarioTree: scenariosSlice.canUndoScenarioTree,
     canRedoScenarioTree: scenariosSlice.canRedoScenarioTree,
-    isStoryReadOnly,
+    isStoryReadOnly: effectiveIsStoryReadOnly,
+    isGuest,
+    canModifyStory,
     publicStoryCatalog,
     saveStatus,
     lastSavedTimestamp,
@@ -308,11 +336,11 @@ export const StoryProvider = ({ children }) => {
     isLocalOnlyPaused
   }), [
     stableActions, universeState, layersSlice.layerStack, elementsSlice.galleryModifiers,
-    storyCatalog, elementsSlice.elementsCatalog, elementsSlice.selfElementsCatalog,
-    allElementsCatalog, publicElementsCatalog, mapsCatalog, mapsSlice.allMaps,
+    effectiveStoryCatalog, elementsSlice.elementsCatalog, elementsSlice.selfElementsCatalog,
+    effectiveAllElementsCatalog, publicElementsCatalog, effectiveMapsCatalog, mapsSlice.allMaps,
     lastCloudSavedAt, isDirty, layersSlice.cronicle, cloudSyncStatus, syncConflict,
     activeScenarioId, activeMapId, scenariosSlice.canUndoScenarioTree,
-    scenariosSlice.canRedoScenarioTree, isStoryReadOnly, publicStoryCatalog,
+    scenariosSlice.canRedoScenarioTree, effectiveIsStoryReadOnly, isGuest, canModifyStory, publicStoryCatalog,
     saveStatus, lastSavedTimestamp, saveError, isLocalOnlyPaused
   ]);
 

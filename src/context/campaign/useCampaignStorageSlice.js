@@ -70,9 +70,11 @@ export function useCampaignStorageSlice(shared) {
 
   const isInitialMount = useRef(true);
   const lastAutoSaveErrorToastRef = useRef({ at: 0, msg: '' });
+  const prevAuthUidRef = useRef(auth?.currentUser?.uid || null);
 
-  // Asynchronous StorageService hydration on initial mount
+  // Asynchronous StorageService hydration on initial mount (signed-in users only)
   useEffect(() => {
+    if (!auth?.currentUser) return undefined;
     let isMounted = true;
     async function hydrateCacheFromStorage() {
       try {
@@ -124,16 +126,50 @@ export function useCampaignStorageSlice(shared) {
     try { useAdeStore.getState()?.setStoryScope?.(scopeId); } catch {}
   }, [universeState?.id]);
 
-  // Auth listener
+  // Auth listener with full logout memory & local cache wipe
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (user) => {
+      const prevUid = prevAuthUidRef.current;
+      const nextUid = user?.uid || null;
       setCurrentUser(user);
       if (!user) {
+        if (prevUid) {
+          debouncedSaveRef.current?.cancel();
+          treeHistoryRef.current?.reset([]);
+          isSyncingFromFirestore.current = false;
+          lastSyncedCloudUpdatedAtRef.current = null;
+          universeStateRef.current = DEFAULT_UNIVERSE_STATE;
+          storyCatalogRef.current = [];
+          allElementsCatalogRef.current = [];
+          setUniverseState(DEFAULT_UNIVERSE_STATE);
+          setStoryCatalog([]);
+          setAllElementsCatalog([]);
+          setMapsCatalog([]);
+          setActiveScenarioId(null);
+          setActiveMapId(null);
+          setIsDirty(false);
+          setSyncConflict(null);
+          setStoryReadOnlyState(false);
+          try {
+            localStorage.removeItem('tangent_universe_state');
+            localStorage.removeItem('tangent_story_catalog');
+            localStorage.removeItem('tangent_maps_catalog');
+            localStorage.removeItem('tangent_elements_catalog');
+          } catch {}
+          if (typeof StorageService?.removeItem === 'function') {
+            StorageService.removeItem('tangent_universe_state');
+            StorageService.removeItem('tangent_story_catalog');
+            StorageService.removeItem('tangent_maps_catalog');
+            StorageService.removeItem('tangent_elements_catalog');
+          }
+        }
         setLocalOnlyPausedState(false);
         setCloudSyncStatus('offline');
         setSaveStatus('offline');
+        prevAuthUidRef.current = null;
         return;
       }
+      prevAuthUidRef.current = nextUid;
       const targetDefaultId = getDefaultProjectId(user);
       const curr = universeStateRef.current;
       if (curr && curr.id === LEGACY_DEFAULT_PROJECT_ID && (!curr.ownerId || curr.ownerId === 'local' || curr.ownerId === user.uid)) {
@@ -290,7 +326,7 @@ export function useCampaignStorageSlice(shared) {
       }
       const storyData = snap.data();
       const isLocalDoc = !storyData.ownerId || storyData.ownerId === 'local';
-      const isOwner = currentUser ? (isLocalDoc || storyData.ownerId === currentUser.uid) : isLocalDoc;
+      const isOwner = Boolean(currentUser && (isLocalDoc || storyData.ownerId === currentUser.uid));
       if (storyData.isPublic || isOwner) {
         debouncedSaveRef.current?.cancel();
         treeHistoryRef.current?.reset(storyData.scenarios || []);
@@ -298,7 +334,9 @@ export function useCampaignStorageSlice(shared) {
         lastSyncedCloudUpdatedAtRef.current = storyData.updatedAt || null;
         universeStateRef.current = storyData;
         setUniverseState(storyData);
-        StorageService.setItem('tangent_universe_state', storyData);
+        if (currentUser) {
+          StorageService.setItem('tangent_universe_state', storyData);
+        }
         setIsDirty(false);
         setLocalOnlyPausedState(false);
         setSyncConflict(null);
@@ -451,11 +489,11 @@ export function useCampaignStorageSlice(shared) {
     if (universeStateRef.current) return await executeCloudSave(universeStateRef.current);
   }, [isStoryReadOnlyRef, debouncedSaveRef, universeStateRef, executeCloudSave]);
 
-  // Auto-persist active universe state
+  // Auto-persist active universe state (signed-in writable users only)
   useEffect(() => {
     if (isInitialMount.current) { isInitialMount.current = false; return; }
     if (isSyncingFromFirestore.current) { isSyncingFromFirestore.current = false; return; }
-    if (isStoryReadOnly || syncConflict) return;
+    if (isStoryReadOnly || !currentUser || syncConflict) return;
 
     const currentProjectId = resolveProjectId(universeState.id, currentUser);
     unmarkStoryIdDeleted(currentProjectId);
@@ -646,6 +684,10 @@ export function useCampaignStorageSlice(shared) {
   }, [setPublicStoryCatalog]);
 
   const clonePublicStory = useCallback((storyToClone) => {
+    if (!auth?.currentUser) {
+      showToast({ type: 'info', text: 'Sign in required to clone public stories.' });
+      return null;
+    }
     const source = storyToClone || universeStateRef.current;
     const newId = `proj_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
     const ownerUid = currentUser ? currentUser.uid : 'local';
@@ -771,6 +813,10 @@ export function useCampaignStorageSlice(shared) {
   }, [universeStateRef, setIsDirty]);
 
   const handleLoadLocal = useCallback((file) => {
+    if (!auth?.currentUser || isStoryReadOnlyRef.current) {
+      showToast({ type: 'info', text: 'Sign in required to import story files.' });
+      return;
+    }
     if (!file) return;
     const reader = new FileReader();
     reader.onload = async (event) => {

@@ -126,7 +126,9 @@ vi.mock('../../../context/AuthContext', () => ({
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ roster: [], characterData: null })
-}));
+,
+  useFolioIdentity: () => ({ roster: [], characterData: null }),
+  useFolioInventory: () => ({ roster: [], characterData: null })}));
 
 vi.mock('../StoryModule/workspaces/AimeCanvasSculptor', () => ({
   default: () => <div data-testid="mock-canvas-sculptor" />

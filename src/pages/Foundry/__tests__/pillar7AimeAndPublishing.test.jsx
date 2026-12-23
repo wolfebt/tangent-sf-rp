@@ -120,11 +120,14 @@ vi.mock('../../../context/ConfirmContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: {} })
-}));
+,
+  useDBMCatalog: () => ({ dbData: {} })}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ personaRoster: [], publicCatalog: [] })
-}));
+,
+  useFolioIdentity: () => ({ personaRoster: [], publicCatalog: [] }),
+  useFolioInventory: () => ({ personaRoster: [], publicCatalog: [] })}));
 
 vi.mock('../../../services/aimeService', () => ({
   generateContent: (...args) => hoisted.generateContent(...args),

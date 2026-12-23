@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useStory } from '../../context/CampaignContext';
 import { useDBMSync } from '../../context/DBMContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/FolioContext';
 import { useAuth } from '../../context/AuthContext';
 import { persistAdeElement } from '../../utils/adeElementPersistence';
 import { exportElementJSON, exportElementMarkdown, exportElementPDF } from '../../pages/Foundry/StoryModule/exportUtils';
@@ -20,8 +20,9 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
   const isOperatorSafe = perspectiveMode === 'operator';
   const { toast } = useToast();
   const { saveEntry } = useDBMSync() || {};
-  const { saveCurrentToRoster } = useFolio() || {};
-  const { isAdmin = false } = useAuth() || {};
+  const { saveCurrentToRoster } = useFolioIdentity() || {};
+  const { currentUser = null, isAdmin = false, loginWithGoogle } = useAuth() || {};
+  const isGuest = !currentUser;
   const {
     storyCatalog,
     elementsCatalog,
@@ -56,7 +57,14 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
   } = useStory();
 
   const [activeTab, setActiveTab] = useState(initialTab); // 'stories' | 'elements' | 'maps'
-  const [storySourceTab, setStorySourceTab] = useState('my_stories'); // 'my_stories' | 'public_community'
+  const [storySourceTab, setStorySourceTab] = useState(isGuest ? 'public_community' : 'my_stories'); // 'my_stories' | 'public_community'
+
+  useEffect(() => {
+    if (isGuest && storySourceTab !== 'public_community') {
+      setStorySourceTab('public_community');
+      loadPublicStories?.();
+    }
+  }, [isGuest, storySourceTab, loadPublicStories]);
   
   // Element Editing State
   const [selectedCatalogElementId, setSelectedCatalogElementId] = useState('');
@@ -555,16 +563,18 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
             {/* Sub-tabs: My Stories vs Public Community Stories & View Layout Switcher */}
             <div className="flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2">
-                <button
-                  onClick={() => handleStorySourceSwitch('my_stories')}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
-                    storySourceTab === 'my_stories'
-                      ? 'bg-cyan-950 text-cyan-300 border border-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.2)]'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
-                  }`}
-                >
-                  <span>📖</span> My Stories ({storyCatalog.length})
-                </button>
+                {!isGuest && (
+                  <button
+                    onClick={() => handleStorySourceSwitch('my_stories')}
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
+                      storySourceTab === 'my_stories'
+                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.2)]'
+                        : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
+                    }`}
+                  >
+                    <span>📖</span> My Stories ({storyCatalog.length})
+                  </button>
+                )}
                 <button
                   onClick={() => handleStorySourceSwitch('public_community')}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
@@ -634,6 +644,22 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
               </div>
 
               {/* Actions */}
+              {isGuest ? (
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono text-amber-300">
+                    Read-only guest view
+                  </span>
+                  {loginWithGoogle && (
+                    <button
+                      type="button"
+                      onClick={() => loginWithGoogle()}
+                      className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
+                    >
+                      Sign In to Create or Clone Stories
+                    </button>
+                  )}
+                </div>
+              ) : (
               <div className="flex flex-wrap items-center gap-2">
                 {/* Pull-down List of Elements */}
                 <div className="flex items-center gap-1 bg-slate-950/90 p-1 rounded-lg border border-amber-500/40">
@@ -739,6 +765,7 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
                   onChange={handleFileUpload}
                 />
               </div>
+              )}
             </div>
 
             {/* Story Catalog Grid / List */}
@@ -750,7 +777,7 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
                   <p className="text-xs text-slate-500 mt-1 max-w-sm">
                     {storySearch ? 'No projects match your current search query.' : (storySourceTab === 'my_stories' ? 'Create a new story project or import a story file to get started.' : 'No public community stories have been shared yet.')}
                   </p>
-                  {storySourceTab === 'my_stories' && (
+                  {!isGuest && storySourceTab === 'my_stories' && (
                     <button
                       onClick={() => {
                         confirmIfDirty(() => setIsCreatingStory(true));
@@ -850,14 +877,16 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
 
                         <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
                           <div className="flex items-center gap-1">
-                            <button
-                              onClick={() => clonePublicStory(story)}
-                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded text-[10px] font-bold uppercase transition-colors cursor-pointer"
-                              title="Duplicate / Clone story project"
-                            >
-                              Clone
-                            </button>
-                            {storySourceTab === 'my_stories' && (
+                            {!isGuest && (
+                              <button
+                                onClick={() => clonePublicStory(story)}
+                                className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded text-[10px] font-bold uppercase transition-colors cursor-pointer"
+                                title="Duplicate / Clone story project"
+                              >
+                                Clone
+                              </button>
+                            )}
+                            {!isGuest && storySourceTab === 'my_stories' && (
                               <button
                                 onClick={(e) => handleDeleteStory(e, story)}
                                 className="px-2 py-1 bg-rose-950/60 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-500/40 rounded text-[10px] font-bold uppercase transition-colors cursor-pointer"
@@ -964,14 +993,16 @@ const FoundryLauncherModal = ({ isOpen, onClose, initialTab = 'stories' }) => {
                             </td>
                             <td className="py-2.5 px-3 whitespace-nowrap text-right">
                               <div className="flex items-center justify-end gap-1.5">
-                                <button
-                                  onClick={() => clonePublicStory(story)}
-                                  className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[10px] font-bold uppercase cursor-pointer"
-                                  title="Clone story project"
-                                >
-                                  Clone
-                                </button>
-                                {storySourceTab === 'my_stories' && (
+                                {!isGuest && (
+                                  <button
+                                    onClick={() => clonePublicStory(story)}
+                                    className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[10px] font-bold uppercase cursor-pointer"
+                                    title="Clone story project"
+                                  >
+                                    Clone
+                                  </button>
+                                )}
+                                {!isGuest && storySourceTab === 'my_stories' && (
                                   <button
                                     onClick={(e) => handleDeleteStory(e, story)}
                                     className="px-2 py-1 bg-rose-950/60 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-500/40 rounded text-[10px] font-bold uppercase cursor-pointer"

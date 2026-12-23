@@ -170,11 +170,14 @@ vi.mock('../../../context/AuthContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => hoisted.dbmState
-}));
+,
+  useDBMCatalog: () => hoisted.dbmState}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => hoisted.folioState
-}));
+,
+  useFolioIdentity: () => hoisted.folioState,
+  useFolioInventory: () => hoisted.folioState}));
 
 vi.mock('../../../context/CampaignContext', () => {
   const get = () => ({

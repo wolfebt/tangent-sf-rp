@@ -25,7 +25,7 @@ import { resolveSchemaFieldValue } from '../../elementSchemas';
 import { draftStructuredElementTraits } from '../guidedElementAiService';
 import { formatAimeProseToHtml } from '../../../AIME/aimeTextUtils';
 import { FOLIO_NARRATIVE_SECTIONS } from '../../../../../utils/personaBridge';
-import { useDBM } from '../../../../../context/DBMContext';
+import { useDBMCatalog } from '../../../../../context/DBMContext';
 import { showToast } from '../../../../../context/ToastContext';
 import { AudioService } from '../../../../../services/audioService';
 
@@ -50,7 +50,7 @@ export default function Stage3CoreReality({
   pendingProseDiff: controlledProseDiff,
   onChangePendingProseDiff
 }) {
-  const { dbData = {} } = useDBM() || {};
+  const { dbData = {} } = useDBMCatalog() || {};
   const playbook = useMemo(() => getPlaybookForType(draft.type), [draft.type]);
   const stage3Fields = useMemo(() => getCoreSchemaFieldsForStage3(draft.type), [draft.type]);
 

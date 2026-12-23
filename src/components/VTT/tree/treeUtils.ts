@@ -29,6 +29,7 @@ export function buildAssetTree(assets: AssetUnit[]): TreeNode {
 
     for (let i = 0; i < path.length; i++) {
       const segment = path[i];
+      if (!segment) continue;
       if (!current.children.has(segment)) {
         current.children.set(segment, {
           name: segment,

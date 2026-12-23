@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useCampaignElements, useCampaignStorage, useStoryActions } from '../../../context/CampaignContext';
-import { useDBM } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
 import { buildUnifiedAdeCatalog } from '../../../utils/cortexAdeAssetBridge';
 import { 
@@ -34,8 +34,9 @@ export const ElementSelectorModal = ({
   const { elementsCatalog, isStoryReadOnly = false } = useCampaignElements();
   const { activeStoryId = null } = useCampaignStorage();
   const { updateSavedElement } = useStoryActions();
-  const { dbData, saveEntry } = useDBM() || { dbData: {} };
-  const { personaRoster = [], publicCatalog = [], saveCurrentToRoster } = useFolio() || {};
+  const { dbData, saveEntry } = useDBMCatalog() || { dbData: {} };
+  const { personaRoster = [], saveCurrentToRoster } = useFolioIdentity() || {};
+  const { publicCatalog = [] } = useFolioInventory() || {};
   const { isAdmin = false } = useAuth() || {};
   const [searchTerm, setSearchTerm] = useState('');
 

@@ -29,7 +29,7 @@ import {
   searchOmnicortexCanonRecords
 } from '../elementPlaybooks';
 import { synthesizeQuickBlueprintMarkdown } from '../guidedElementAiService';
-import { useDBM } from '../../../../../context/DBMContext';
+import { useDBMCatalog } from '../../../../../context/DBMContext';
 import { showToast } from '../../../../../context/ToastContext';
 import { AudioService } from '../../../../../services/audioService';
 import { projectOmnicortexRecordToAdeElement } from '../../../../../utils/cortexAdeAssetBridge';
@@ -96,7 +96,7 @@ export default function Stage1SparkAndCanon({
   onDeleteCustomTemplate
 }) {
   const playbook = useMemo(() => getPlaybookForType(type), [type]);
-  const { dbData = {} } = useDBM() || {};
+  const { dbData = {} } = useDBMCatalog() || {};
 
   const [seedTab, setSeedTab] = useState(initialSeedTab || 'spark');
   const [showAllBlueprints, setShowAllBlueprints] = useState(false);

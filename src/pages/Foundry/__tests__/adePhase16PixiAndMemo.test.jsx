@@ -29,7 +29,7 @@ vi.mock('../../../services/audioService', () => ({
 
 vi.mock('../../../firebase', () => ({
   db: {},
-  auth: { currentUser: null }
+  auth: { currentUser: { uid: 'test_architect', displayName: 'TestOperator' } }
 }));
 
 vi.mock('firebase/firestore', () => ({
@@ -47,13 +47,13 @@ vi.mock('firebase/firestore', () => ({
 
 vi.mock('firebase/auth', () => ({
   onAuthStateChanged: vi.fn((_auth, cb) => {
-    cb(null);
+    cb({ uid: 'test_architect', displayName: 'TestOperator' });
     return () => {};
   })
 }));
 
 vi.mock('../../../context/AuthContext', () => ({
-  useAuth: () => ({ currentUser: null, userHandle: 'TestOperator' })
+  useAuth: () => ({ currentUser: { uid: 'test_architect', displayName: 'TestOperator' }, userHandle: 'TestOperator' })
 }));
 
 vi.mock('../../../context/ToastContext', () => ({

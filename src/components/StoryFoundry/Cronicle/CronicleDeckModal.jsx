@@ -18,8 +18,8 @@ import {
   Activity
 } from 'lucide-react';
 import { useStory } from '../../../context/CampaignContext';
-import { useDBM } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../../context/FolioContext';
 import { buildUnifiedAdeCatalog, buildUnifiedPersonaList, buildVttUnitFromPersona } from '../../../utils/cortexAdeAssetBridge';
 import { AudioService } from '../../../services/audioService';
 import { formatCronicleContextForAIME } from '../../../services/cronicleService';
@@ -70,8 +70,9 @@ export default function CronicleDeckModal({
   } = useStory();
   const perspectiveMode = useAdeStore((s) => s.perspectiveMode || 'architect');
   const isOperatorMode = perspectiveMode === 'operator';
-  const { dbData } = useDBM() || { dbData: {} };
-  const { personaRoster = [], publicCatalog = [], updateRosterPersonaFields } = useFolio() || {};
+  const { dbData } = useDBMCatalog() || { dbData: {} };
+  const { personaRoster = [], updateRosterPersonaFields } = useFolioIdentity() || {};
+  const { publicCatalog = [] } = useFolioInventory() || {};
 
   const unifiedCatalog = useMemo(() => {
     if (!isOpen) return [];

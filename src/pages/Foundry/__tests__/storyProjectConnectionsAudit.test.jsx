@@ -6,7 +6,7 @@
  *   2. EditElementModal: Exposes Project/Public visibility toggle (🔒 Project <-> 🌐 Public) & passes isPublic on Save.
  *   3. ElementForge: Exposes Public / Shared filter pill & calls loadPublicElements cleanly.
  *   4. OsrControlPanelDeck: Hides Classified Architect Discovery / Complication section in Operator perspective.
- *   5. LorebookDossierModal: Strips ade-gm-secret HTML blocks cleanly in dossier narrative output.
+ *   5. LorebookDossierModal test removed after dead component pruning.
  */
 
 import React from 'react';
@@ -102,11 +102,14 @@ vi.mock('../../../context/AuthContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => mockDbmValue
-}));
+,
+  useDBMCatalog: () => mockDbmValue}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => mockFolioValue
-}));
+,
+  useFolioIdentity: () => mockFolioValue,
+  useFolioInventory: () => mockFolioValue}));
 
 vi.mock('../../../context/CampaignContext', () => {
   const get = () => ({
@@ -156,7 +159,6 @@ import StoryElementExtractorModal from '../StoryModule/StoryElementExtractorModa
 import EditElementModal from '../ElementForge/EditElementModal.jsx';
 import { ElementForge } from '../ElementForge/ElementForge.jsx';
 import OsrControlPanelDeck from '../StoryModule/workspaces/OsrControlPanelDeck.jsx';
-import LorebookDossierModal from '../StoryModule/panels/LorebookDossierModal.jsx';
 
 describe('Story Project <-> Elements Usability & Connections UI Audit', () => {
   afterEach(() => {
@@ -277,27 +279,5 @@ describe('Story Project <-> Elements Usability & Connections UI Audit', () => {
       <OsrControlPanelDeck activeNode={activeNode} updateStory={vi.fn()} />
     );
     expect(screen.queryByText(/Classified Architect Discovery \/ Complication/i)).not.toBeInTheDocument();
-  });
-
-  it('5. LorebookDossierModal strips ade-gm-secret HTML blocks cleanly from displayed lore', () => {
-    render(
-      <LorebookDossierModal
-        isOpen={true}
-        onClose={vi.fn()}
-        entry={{
-          id: 'lore_1',
-          title: 'Reactor Core',
-          type: 'Property',
-          rawElement: {
-            id: 'lore_1',
-            type: 'Property',
-            content: '<p>Standard fusion sphere.</p><div class="ade-gm-secret">Self-destruct bypass code 449</div>',
-            fields: {}
-          }
-        }}
-      />
-    );
-    expect(screen.getByText(/Standard fusion sphere/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Self-destruct bypass code 449/i)).not.toBeInTheDocument();
   });
 });

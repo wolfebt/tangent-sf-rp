@@ -278,6 +278,10 @@ export function useCampaignLayersAndCronicleSlice(shared) {
   // ── STORY PROJECT CATALOG LIFECYCLE HELPERS ──
   const createNewStory = useCallback((name, description = '', layerOptions = {}) => {
     const user = currentUserRef.current;
+    if (!user || isStoryReadOnlyRef.current) {
+      showToast({ type: 'info', text: 'Sign in required to create or modify stories.' });
+      return null;
+    }
     const newId = `proj_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const openImmediately = layerOptions?.openImmediately !== false;
     unmarkStoryIdDeleted(newId);
@@ -375,14 +379,16 @@ export function useCampaignLayersAndCronicleSlice(shared) {
     if (!target) return false;
     const user = currentUserRef.current;
     const isLocalDoc = !target.ownerId || target.ownerId === 'local';
-    const isOwner = user ? (isLocalDoc || target.ownerId === user.uid) : isLocalDoc;
+    const isOwner = Boolean(user && (isLocalDoc || target.ownerId === user.uid));
     debouncedSaveRef.current?.cancel();
     treeHistoryRef.current?.reset(target.scenarios || []);
     isSyncingFromFirestore.current = true;
     lastSyncedCloudUpdatedAtRef.current = target.updatedAt || null;
     universeStateRef.current = target;
     setUniverseState(target);
-    StorageService.setItem('tangent_universe_state', target);
+    if (user) {
+      StorageService.setItem('tangent_universe_state', target);
+    }
     setIsDirty(false);
     setLocalOnlyPausedState(false);
     setSyncConflict(null);
@@ -428,11 +434,15 @@ export function useCampaignLayersAndCronicleSlice(shared) {
   }, [isStoryReadOnlyRef, universeStateRef, currentUserRef, actionsRef]);
 
   const deleteStoryProject = useCallback(async (storyId) => {
+    const user = currentUserRef.current;
+    if (!user || isStoryReadOnlyRef.current) {
+      showToast({ type: 'info', text: 'Sign in required to create or modify stories.' });
+      return false;
+    }
     if (!storyId) return false;
     const currentCatalog = Array.isArray(storyCatalogRef.current) ? storyCatalogRef.current : storyCatalog;
     const currentPublicCatalog = Array.isArray(publicStoryCatalogRef.current) ? publicStoryCatalogRef.current : publicStoryCatalog;
     const target = currentCatalog.find(s => s.id === storyId) || currentPublicCatalog.find(s => s.id === storyId);
-    const user = currentUserRef.current;
     if (target?.ownerId && target.ownerId !== 'local' && (!user || target.ownerId !== user.uid)) {
       showToast({ type: 'warning', text: 'Only the story owner can delete this project.' });
       return false;
@@ -692,8 +702,8 @@ export function useCampaignLayersAndCronicleSlice(shared) {
   }, [universeStateRef, updateStoryLayers]);
 
   const createChildStory = useCallback((name, options = {}) => {
-    if (isStoryReadOnlyRef.current) {
-      showToast?.({ type: 'warning', text: 'Read-only story: unlock or clone project before creating sub-stories.' });
+    if (!currentUserRef.current || isStoryReadOnlyRef.current) {
+      showToast?.({ type: 'warning', text: 'Sign in required to create sub-stories.' });
       return null;
     }
     const parentStory = universeStateRef.current;

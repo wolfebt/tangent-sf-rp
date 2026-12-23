@@ -38,7 +38,9 @@ vi.mock('../../../context/CampaignContext', () => ({
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({ personaRoster: [], characterData: null })
-}));
+,
+  useFolioIdentity: () => ({ personaRoster: [], characterData: null }),
+  useFolioInventory: () => ({ personaRoster: [], characterData: null })}));
 
 vi.mock('../../../context/ToastContext', () => ({
   showToast: vi.fn()

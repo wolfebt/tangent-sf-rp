@@ -190,7 +190,8 @@ vi.mock('../../../context/ConfirmContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => hoisted.dbmState
-}));
+,
+  useDBMCatalog: () => hoisted.dbmState}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({
@@ -203,7 +204,27 @@ vi.mock('../../../context/FolioContext', () => ({
     updateCharacterStructure: hoisted.updateCharacterStructure,
     saveCurrentToRoster: vi.fn()
   })
-}));
+,
+  useFolioIdentity: () => ({
+    roster: hoisted.folioState.roster,
+    characterData: hoisted.folioState.characterData,
+    applyVTTStatusConditions: hoisted.applyVTTStatusConditions,
+    recordTrackedModification: vi.fn(),
+    updateCharacterHealth: hoisted.updateCharacterHealth,
+    updateCharacterVitality: hoisted.updateCharacterVitality,
+    updateCharacterStructure: hoisted.updateCharacterStructure,
+    saveCurrentToRoster: vi.fn()
+  }),
+  useFolioInventory: () => ({
+    roster: hoisted.folioState.roster,
+    characterData: hoisted.folioState.characterData,
+    applyVTTStatusConditions: hoisted.applyVTTStatusConditions,
+    recordTrackedModification: vi.fn(),
+    updateCharacterHealth: hoisted.updateCharacterHealth,
+    updateCharacterVitality: hoisted.updateCharacterVitality,
+    updateCharacterStructure: hoisted.updateCharacterStructure,
+    saveCurrentToRoster: vi.fn()
+  })}));
 
 vi.mock('../../../context/CampaignContext', async () => {
   const actual = await vi.importActual('../../../context/CampaignContext');
@@ -295,58 +316,6 @@ vi.mock('../StoryModule/panels/TacticalStageViewport', () => ({
   default: () => <div data-testid="mock-stage-viewport" />
 }));
 
-vi.mock('../StoryModule/panels/ActiveModifiersPillBar', () => ({
-  default: () => <div data-testid="mock-modifiers-bar" />
-}));
-
-vi.mock('../StoryModule/panels/FireteamVitalsBar', () => ({
-  default: ({ operatives, onUpdateOperativeVitals }) => (
-    <div data-testid="mock-fireteam-bar">
-      {operatives?.[0] && (
-        <>
-          <button
-            type="button"
-            data-testid="trigger-bio-vitals"
-            onClick={() =>
-              onUpdateOperativeVitals(operatives[0].id, {
-                ...operatives[0].vitals,
-                health: 24,
-                vitality: 18,
-                strain: 9,
-                structure: 0
-              })
-            }
-          >
-            Update Bio Vitals
-          </button>
-          <button
-            type="button"
-            data-testid="trigger-synth-vitals"
-            onClick={() =>
-              onUpdateOperativeVitals(operatives[0].id, {
-                ...operatives[0].vitals,
-                health: 26,
-                vitality: 10,
-                structure: 42
-              })
-            }
-          >
-            Update Synth Structure
-          </button>
-        </>
-      )}
-    </div>
-  )
-}));
-
-vi.mock('../StoryModule/workspaces/InteractiveBookView', () => ({
-  default: () => <div data-testid="mock-book-view" />
-}));
-
-vi.mock('../StoryModule/panels/LorebookDossierModal', () => ({
-  default: () => null
-}));
-
 vi.mock('../ElementForge/EditElementModal', () => ({
   default: () => null
 }));
@@ -403,7 +372,6 @@ vi.mock('../store/adeStore', () => {
   };
 });
 
-import { createOperativeFromDatabasePersona } from '../StoryModule/interactivePlayService.js';
 import DynamicStoryWorkspace from '../../../components/dynamicStory/DynamicStoryWorkspace.jsx';
 import { persistAdeElement } from '../../../utils/adeElementPersistence.js';
 import { TokenFramerPanel } from '../../../components/StoryFoundry/TokenFramerPanel.jsx';
@@ -439,45 +407,6 @@ describe('Wave 2 — Data Safety, Sync & Cross-Tool Handoffs', () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
-  });
-
-  it('1. createOperativeFromDatabasePersona parses underscored & hyphenated Folio keys cleanly', () => {
-    const bioUnderscored = createOperativeFromDatabasePersona({
-      'character-doc-id': 'op_u',
-      'char-name': 'Underscore Hero',
-      is_synthetic: false,
-      current_health: 21,
-      max_health: 30,
-      current_vitality: 14,
-      max_vitality: 28,
-      current_structure: 0
-    }, 'folio');
-    expect(bioUnderscored.vitals.health).toBe(21);
-    expect(bioUnderscored.vitals.vitality).toBe(14);
-    expect(bioUnderscored.vitals.maxVitality).toBe(28);
-    expect(bioUnderscored.vitals.structure).toBe(0);
-
-    const bioHyphenated = createOperativeFromDatabasePersona({
-      'character-doc-id': 'op_h',
-      'char-name': 'Hyphen Hero',
-      'current-health': 19,
-      'max-health': 25,
-      'current-vitality': 11,
-      'max-vitality': 25
-    }, 'folio');
-    expect(bioHyphenated.vitals.health).toBe(19);
-    expect(bioHyphenated.vitals.vitality).toBe(11);
-
-    const synthOp = createOperativeFromDatabasePersona({
-      'character-doc-id': 'op_s',
-      'char-name': 'Unit-7',
-      is_synthetic: true,
-      current_structure: 45,
-      max_structure: 60
-    }, 'folio');
-    expect(synthOp.isSynthetic).toBe(true);
-    expect(synthOp.vitals.structure).toBe(45);
-    expect(synthOp.vitals.vitality).toBe(0);
   });
 
   it('2. DynamicStoryWorkspace reads Folio operatives read-only (zero global Folio mutations) and opens Epistemic Terminal drawer', async () => {

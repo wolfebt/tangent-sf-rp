@@ -88,7 +88,8 @@ vi.mock('../../../context/CampaignContext', () => ({
 
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => ({ dbData: {} })
-}));
+,
+  useDBMCatalog: () => ({ dbData: {} })}));
 
 vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => ({
@@ -99,7 +100,23 @@ vi.mock('../../../context/FolioContext', () => ({
     saveCurrentToRoster: vi.fn(),
     switchRosterCharacter: vi.fn()
   })
-}));
+,
+  useFolioIdentity: () => ({
+    roster: [],
+    personaRoster: [],
+    publicPersonas: [],
+    publicCatalog: [],
+    saveCurrentToRoster: vi.fn(),
+    switchRosterCharacter: vi.fn()
+  }),
+  useFolioInventory: () => ({
+    roster: [],
+    personaRoster: [],
+    publicPersonas: [],
+    publicCatalog: [],
+    saveCurrentToRoster: vi.fn(),
+    switchRosterCharacter: vi.fn()
+  })}));
 
 vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => ({

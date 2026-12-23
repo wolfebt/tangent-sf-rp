@@ -16,7 +16,7 @@ import 'react-quill-new/dist/quill.snow.css';
 import { useStory } from '../../../../context/CampaignContext';
 import { useAuth } from '../../../../context/AuthContext';
 import { useVoiceChat } from '../../../../context/VoiceChatContext';
-import { useFolio } from '../../../../context/FolioContext';
+import { useFolioIdentity } from '../../../../context/FolioContext';
 import { useDBMSync } from '../../../../context/DBMContext';
 import { persistAdeElement } from '../../../../utils/adeElementPersistence';
 import { AudioService } from '../../../../services/audioService';
@@ -684,7 +684,7 @@ export default function StoryWeaver({
   };
 
   // Folio Operatives & Story Personas for POV Context Injection
-  const { roster = [], characterData, saveCurrentToRoster } = useFolio() || {};
+  const { roster = [], characterData, saveCurrentToRoster } = useFolioIdentity() || {};
   const { saveEntry } = useDBMSync() || {};
 
   const povOptions = useMemo(() => {

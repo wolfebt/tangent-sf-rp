@@ -14,8 +14,8 @@ import { attachCreatorTag } from '../../../utils/creatorUtils';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { showToast } from '../../../context/ToastContext';
 import { useStory } from '../../../context/CampaignContext';
-import { useDBM } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../../context/FolioContext';
 import { useAuth } from '../../../context/AuthContext';
 import { buildUnifiedAdeCatalog, resolveTargetCortexCollection } from '../../../utils/cortexAdeAssetBridge';
 import { getElementSourceCollection } from '../Weaver/tabs/elementsCatalogFilters';
@@ -89,15 +89,17 @@ const EditElementModal = ({
     addGalleryModifier,
     isStoryReadOnly = false
   } = useStory();
-  const { dbData = {} } = useDBM() || {};
+  const { dbData = {} } = useDBMCatalog() || {};
   const {
     roster: folioRoster = [],
     personaRoster = [],
-    publicPersonas = [],
-    publicCatalog = [],
     saveCurrentToRoster,
     switchRosterCharacter
-  } = useFolio() || {};
+  } = useFolioIdentity() || {};
+  const {
+    publicPersonas = [],
+    publicCatalog = []
+  } = useFolioInventory() || {};
   const { currentUser, isAdmin = false } = useAuth() || {};
 
   const [editorMode, setEditorMode] = useState('guided'); // 'guided' | 'sheet'

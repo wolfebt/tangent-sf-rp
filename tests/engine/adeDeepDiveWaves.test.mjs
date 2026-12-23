@@ -28,10 +28,6 @@ import { pullElementFromOmnicortexDBM } from '../../src/utils/storyAssetAdapter.
 import { PagedPdfCompiler } from '../../src/engine/compilers/PagedPdfCompiler.ts';
 import { useADEStore } from '../../src/pages/Foundry/store/adeStore.ts';
 import { FoundryVttJsonExporter } from '../../src/engine/compilers/FoundryVttJsonExporter.ts';
-import {
-  createInteractiveSession,
-  loadAllSessions
-} from '../../src/pages/Foundry/StoryModule/interactivePlayService.js';
 
 function withMockLocalStorage(fn) {
   const prevStorage = globalThis.localStorage;
@@ -55,36 +51,6 @@ function withMockLocalStorage(fn) {
     }
   }
 }
-
-test('D1.4: createInteractiveSession preserves activeScenarioId, activeModifiers, and story scoping', () => {
-  withMockLocalStorage(() => {
-    const mod = { id: 'mod_test_1', name: 'Gravity Surge', isActive: true };
-    const sA = createInteractiveSession({
-      storyId: 'story_alpha',
-      activeScenarioId: 'scen_alpha_1',
-      activeScenarioTitle: 'Docking Bay',
-      activeModifiers: [mod]
-    });
-    const sB = createInteractiveSession({
-      storyId: 'story_beta',
-      scenarioId: 'scen_beta_1',
-      scenarioTitle: 'Orbital Lift',
-      activeModifiers: []
-    });
-
-    assert.equal(sA.activeScenarioId, 'scen_alpha_1');
-    assert.equal(sA.activeScenarioTitle, 'Docking Bay');
-    assert.deepEqual(sA.activeModifiers, [mod]);
-    assert.equal(sB.activeScenarioId, 'scen_beta_1');
-
-    const alphaOnly = loadAllSessions('story_alpha');
-    assert.equal(alphaOnly.length, 1);
-    assert.equal(alphaOnly[0].id, sA.id);
-
-    const allSessions = loadAllSessions();
-    assert.equal(allSessions.length, 2);
-  });
-});
 
 test('D1.6: Cortex consolidator & projector preserve extended schema fields for Universe, Scene, Setting, Philosophy, World', () => {
   const universeEl = {

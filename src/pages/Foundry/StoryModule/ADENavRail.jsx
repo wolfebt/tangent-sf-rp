@@ -37,8 +37,8 @@ import {
 } from '../ElementForge/elementSchemas';
 import { useAdeStore } from '../store/adeStore';
 import { useCampaignElements, useCampaignLayers } from '../../../context/CampaignContext';
-import { useDBM } from '../../../context/DBMContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
+import { useFolioIdentity, useFolioInventory } from '../../../context/FolioContext';
 import { useAdeCategoryCounts } from '../hooks/useUnifiedAdeCatalog';
 
 const EMPTY_ARRAY = [];
@@ -66,13 +66,15 @@ export const ADENavRail = ({
 }) => {
   const { elementsCatalog: contextElementsCatalog } = useCampaignElements() || EMPTY_OBJ;
   const { layerStack } = useCampaignLayers() || EMPTY_OBJ;
-  const { dbData = EMPTY_OBJ } = useDBM() || EMPTY_OBJ;
+  const { dbData = EMPTY_OBJ } = useDBMCatalog() || EMPTY_OBJ;
   const {
     roster: folioRoster = EMPTY_ARRAY,
-    personaRoster = EMPTY_ARRAY,
+    personaRoster = EMPTY_ARRAY
+  } = useFolioIdentity() || EMPTY_OBJ;
+  const {
     publicPersonas = EMPTY_ARRAY,
     publicCatalog = EMPTY_ARRAY
-  } = useFolio() || EMPTY_OBJ;
+  } = useFolioInventory() || EMPTY_OBJ;
 
   const storeActiveElementType = useAdeStore((state) => state.activeElementType);
   const setStoreActiveElementType = useAdeStore((state) => state.setActiveElementType);

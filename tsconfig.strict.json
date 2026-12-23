@@ -77,6 +77,11 @@
     "src/components/VTT/stage/useStageTriggerEngine.ts",
     "src/components/VTT/stage/useAttachedMacroRunner.ts",
     "src/components/VTT/folio/ConnectedFolioTab.tsx",
-    "src/components/VTT/PersonaLogModal.tsx"
+    "src/components/VTT/PersonaLogModal.tsx",
+    "src/pages/Foundry/MapMaker/components/AssetStudioTab.tsx",
+    "src/pages/Foundry/MapMaker/components/TileSynthesizerModal.tsx",
+    "src/pages/Foundry/MapMaker/components/VttExportTab.tsx",
+    "src/pages/Foundry/Stage/stageTypes.ts",
+    "src/components/StoryFoundry/MobileTacticalBlocker.tsx"
   ]
 }

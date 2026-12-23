@@ -20,7 +20,7 @@ import {
 import { normalizeElementType } from '../../ElementForge/elementSchemas';
 import { useStory } from '../../../../context/CampaignContext';
 import { useDBMCatalog } from '../../../../context/DBMContext';
-import { useFolio } from '../../../../context/FolioContext';
+import { useFolioIdentity, useFolioInventory } from '../../../../context/FolioContext';
 import { buildUnifiedAdeCatalog } from '../../../../utils/cortexAdeAssetBridge';
 import { AudioService } from '../../../../services/audioService';
 import { ModifierService, MODIFIER_PRESETS } from '../../../../services/modifierService';
@@ -61,9 +61,11 @@ export default function SituationalModifiersManager({
   const { dbData = EMPTY_OBJ } = useDBMCatalog() || EMPTY_OBJ;
   const {
     roster: folioRoster = EMPTY_ARRAY,
-    personaRoster = EMPTY_ARRAY,
+    personaRoster = EMPTY_ARRAY
+  } = useFolioIdentity() || EMPTY_OBJ;
+  const {
     publicPersonas = EMPTY_ARRAY
-  } = useFolio() || EMPTY_OBJ;
+  } = useFolioInventory() || EMPTY_OBJ;
 
   const [modifierFilterCategory, setModifierFilterCategory] = useState('all');
   const [isSearchDrawerOpen, setIsSearchDrawerOpen] = useState(false);

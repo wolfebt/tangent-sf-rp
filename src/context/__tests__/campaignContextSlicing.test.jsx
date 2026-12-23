@@ -11,7 +11,7 @@ import {
 
 vi.mock('../../firebase', () => ({
   db: {},
-  auth: { currentUser: null }
+  auth: { currentUser: { uid: 'test_architect', displayName: 'Architect' } }
 }));
 
 vi.mock('firebase/firestore', () => ({
@@ -28,7 +28,10 @@ vi.mock('firebase/firestore', () => ({
 }));
 
 vi.mock('firebase/auth', () => ({
-  onAuthStateChanged: vi.fn(() => () => {})
+  onAuthStateChanged: vi.fn((_auth, cb) => {
+    cb({ uid: 'test_architect', displayName: 'Architect' });
+    return () => {};
+  })
 }));
 
 vi.mock('../../services/storageService', () => ({
