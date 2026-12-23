@@ -36,7 +36,7 @@ const ArchitectConsole = ArchitectConsoleRail as unknown as React.ComponentType<
 import type { StageViewProps } from './StageView';
 import { useCampaign } from '../../context/CampaignContext';
 import { useAuth } from '../../context/AuthContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useBastion } from '../../context/BastionContext';
 import { useEngineStore, selectAllFusedTokens, type StaticEntity } from '../../engine/state/VolatileSharder.ts';
 import { useUILayoutStore, type UserVttRole } from './store/uiLayoutStore';
@@ -351,7 +351,8 @@ export const TripartiteStageView: React.FC<TripartiteStageViewProps> = ({
     };
   }, [pushStageChatCard]);
 
-  const { personaRoster = [], roster = [] } = (useFolio() as any) || {};
+  const { personaRoster = [] } = (useFolioIdentity() as any) || {};
+  const roster = personaRoster;
   const availableMaps = (Array.isArray(allMaps) && allMaps.length > 0 ? allMaps : universeState?.maps) || [];
   const currentMap = availableMaps.find((m: any) => m.id === (mapIdParam || activeMapId)) || availableMaps[0];
   const currentMapRef = useRef<any>(currentMap);

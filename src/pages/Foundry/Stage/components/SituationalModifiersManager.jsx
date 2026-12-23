@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { normalizeElementType } from '../../ElementForge/elementSchemas';
 import { useStory } from '../../../../context/CampaignContext';
-import { useDBM } from '../../../../context/DBMContext';
+import { useDBMCatalog } from '../../../../context/DBMContext';
 import { useFolio } from '../../../../context/FolioContext';
 import { buildUnifiedAdeCatalog } from '../../../../utils/cortexAdeAssetBridge';
 import { AudioService } from '../../../../services/audioService';
@@ -58,7 +58,7 @@ export default function SituationalModifiersManager({
       ? universeState.galleryModifiers
       : EMPTY_ARRAY;
 
-  const { dbData = EMPTY_OBJ } = useDBM() || EMPTY_OBJ;
+  const { dbData = EMPTY_OBJ } = useDBMCatalog() || EMPTY_OBJ;
   const {
     roster: folioRoster = EMPTY_ARRAY,
     personaRoster = EMPTY_ARRAY,

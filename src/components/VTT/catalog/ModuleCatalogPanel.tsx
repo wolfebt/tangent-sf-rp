@@ -7,8 +7,8 @@
 
 import React, { useState, useMemo } from 'react';
 import { useCampaign } from '../../../context/CampaignContext';
-import { useFolio } from '../../../context/FolioContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { DEFAULT_WEAPONRY } from '../../../data/weaponryData';
 import { DEFAULT_ARMORING } from '../../../data/armoringData';
 import { DEFAULT_FACTIONS } from '../../../data/factionsData';
@@ -30,8 +30,8 @@ export const ModuleCatalogPanel: React.FC<ModuleCatalogPanelProps> = ({
   isArchitectRole = true
 }) => {
   const { universeState, allMaps, elementsCatalog } = useCampaign();
-  const folio = (useFolio() || {}) as any;
-  const dbm = (useDBM() || {}) as any;
+  const folio = (useFolioIdentity() || {}) as any;
+  const dbm = (useDBMCatalog() || {}) as any;
   const dbData = dbm.dbData || {};
 
   const [searchQuery, setSearchQuery] = useState('');

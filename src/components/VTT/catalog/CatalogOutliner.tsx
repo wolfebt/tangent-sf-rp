@@ -26,8 +26,8 @@ import {
 import { CatalogNodeItem } from './CatalogNodeItem';
 import { useCampaign } from '../../../context/CampaignContext';
 import { useConfirm } from '../../../context/ConfirmContext';
-import { useFolio } from '../../../context/FolioContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { useEngineStore } from '../../../engine/state/VolatileSharder.ts';
 import { useUILayoutStore } from '../store/uiLayoutStore';
 import { AudioService } from '../../../services/audioService';
@@ -74,8 +74,8 @@ export const CatalogOutliner: React.FC<CatalogOutlinerProps> = ({
     deleteGalleryModifier,
     isStoryReadOnly = false
   } = useCampaign();
-  const folio = (useFolio() || {}) as any;
-  const dbm = (useDBM() || {}) as any;
+  const folio = (useFolioIdentity() || {}) as any;
+  const dbm = (useDBMCatalog() || {}) as any;
   const dbData = dbm.dbData || {};
 
   // ADE Import Modal State

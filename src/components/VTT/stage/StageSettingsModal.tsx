@@ -22,7 +22,7 @@ import {
   Plus
 } from 'lucide-react';
 import { useCampaignMaps, useStoryActions } from '../../../context/CampaignContext';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useUILayoutStore } from '../store/uiLayoutStore';
 import { GridType } from '../../../engine/math/CoordinateEngine';
 import { AudioService } from '../../../services/audioService';
@@ -52,7 +52,8 @@ export const StageSettingsModal: React.FC<StageSettingsModalProps> = ({
   const confirm = useConfirm();
   const { maps: projectMaps = [] } = useCampaignMaps();
   const { updateMap, setActiveMapId, publishSpectatorMap } = useStoryActions();
-  const { personaRoster, roster } = (useFolio() as any) || {};
+  const { personaRoster } = (useFolioIdentity() as any) || {};
+  const roster = personaRoster;
 
   const {
     gridSnap,

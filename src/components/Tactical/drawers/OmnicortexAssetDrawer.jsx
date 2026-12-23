@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { AudioService } from '../../../services/audioService';
 import DraggablePanel from '../panels/DraggablePanel';
 import { 
@@ -24,7 +24,7 @@ export const OmnicortexAssetDrawer = ({
   setShowDrawer,
   onSummonAsset
 }) => {
-  const { dbData } = useDBM() || { dbData: {} };
+  const { dbData } = useDBMCatalog() || { dbData: {} };
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('bestiary');
   const [inspectingItem, setInspectingItem] = useState(null);

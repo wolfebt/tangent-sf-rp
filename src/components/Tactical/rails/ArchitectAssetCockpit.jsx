@@ -38,7 +38,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { useCampaign, useStory } from '../../../context/CampaignContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { useFolio } from '../../../context/FolioContext';
 import { useConfirm } from '../../../context/ConfirmContext';
 import { useEngineStore } from '../../../engine/state/VolatileSharder.ts';
@@ -114,7 +114,7 @@ export const ArchitectAssetCockpit = ({
   const confirm = useConfirm();
   const { universeState, activeMapId, updateMap } = useCampaign();
   const { elementsCatalog } = useStory();
-  const { dbData } = useDBM() || { dbData: {} };
+  const { dbData } = useDBMCatalog() || { dbData: {} };
   const { roster, personaRoster, savedPersonas } = useFolio();
 
   // Internal Cockpit Sub-Tab: 'library' (Asset Library) vs 'inspector' (Selected Asset Edit Details)

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { useFolio } from '../../../context/FolioContext';
-import { useDBM } from '../../../context/DBMContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useDBMCatalog } from '../../../context/DBMContext';
 import { useGroup } from '../../../context/GroupContext';
 import { showToast } from '../../../context/ToastContext';
 import { AudioService } from '../../../services/audioService';
@@ -16,8 +16,9 @@ export const FolioHeroTokenDrawer = ({
   setShowDrawer,
   onSummonToken
 }) => {
-  const { roster, personaRoster } = useFolio();
-  const { dbData } = useDBM() || { dbData: {} };
+  const { personaRoster = [] } = useFolioIdentity() || {};
+  const roster = personaRoster;
+  const { dbData } = useDBMCatalog() || { dbData: {} };
   const { groups, activeGroup, selectGroup } = useGroup();
   const [searchQuery, setSearchQuery] = useState('');
   const [sourceFilter, setSourceFilter] = useState('ALL'); // 'ALL' | 'FOLIO' | 'MCM'

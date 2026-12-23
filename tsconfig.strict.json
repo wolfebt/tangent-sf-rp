@@ -68,6 +68,13 @@
     "src/pages/Foundry/MapMaker/pixi/**/*.tsx",
     "src/services/opfsWorkerManager.ts",
     "src/engine/database/OPFSDatabaseWorker.ts",
-    "src/services/omnicortexVectorRag.ts"
+    "src/services/omnicortexVectorRag.ts",
+    "src/pages/Foundry/Stage/stageStore.ts",
+    "src/components/VTT/stage/useStageLighting.ts",
+    "src/components/VTT/stage/useStageMultiplayerBridge.ts",
+    "src/components/VTT/stage/useStageRaycast.ts",
+    "src/components/VTT/stage/useStageTools.ts",
+    "src/components/VTT/stage/useStageTriggerEngine.ts",
+    "src/components/VTT/stage/useAttachedMacroRunner.ts"
   ]
 }
