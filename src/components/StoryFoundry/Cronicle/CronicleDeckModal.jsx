@@ -26,6 +26,12 @@ import { formatCronicleContextForAIME } from '../../../services/cronicleService'
 import { generateStoryScratchbook, findElementsUsed } from '../../../pages/Foundry/StoryModule/scratchbookService';
 import { useToast } from '../../../context/ToastContext';
 import { useAdeStore } from '../../../pages/Foundry/store/adeStore';
+import {
+  findLinkedFolioPersona,
+  detectCronicleFolioDrift,
+  mergeFolioIntoCroniclePersona,
+  buildFolioPatchFromCroniclePersona
+} from '../../../utils/cronicleFolioSync';
 
 // Extracted Sub-Tabs
 import CronicleWorkingMemoryTab from './tabs/CronicleWorkingMemoryTab';
@@ -65,7 +71,7 @@ export default function CronicleDeckModal({
   const perspectiveMode = useAdeStore((s) => s.perspectiveMode || 'architect');
   const isOperatorMode = perspectiveMode === 'operator';
   const { dbData } = useDBM() || { dbData: {} };
-  const { personaRoster = [], publicCatalog = [] } = useFolio() || {};
+  const { personaRoster = [], publicCatalog = [], updateRosterPersonaFields } = useFolio() || {};
 
   const unifiedCatalog = useMemo(() => {
     if (!isOpen) return [];
@@ -305,6 +311,8 @@ export default function CronicleDeckModal({
       id,
       sourcePersonaId: personaElem.id,
       sourceLabel: personaElem.sourceLabel || (personaElem.isMcmPersona ? 'MCM' : 'FOLIO'),
+      autoSyncFolio: !personaElem.isMcmPersona,
+      lastFolioSyncAt: personaElem.personaData?.updatedAt || new Date().toISOString(),
       name: baseName,
       role: personaElem.fields?.['char-occu'] || personaElem.fields?.mcmRole || personaElem.fields?.['char-role'] || 'Operator',
       current_status: 'active',
@@ -338,6 +346,77 @@ export default function CronicleDeckModal({
         [id]: newPersona
       }
     });
+  };
+
+  const lastAutoSyncSignatureRef = useRef('');
+
+  const linkedFolioMap = useMemo(() => {
+    const map = {};
+    Object.values(personas || {}).forEach((cp) => {
+      const folioPersona = findLinkedFolioPersona(cp, personaRoster);
+      if (folioPersona) {
+        const drift = detectCronicleFolioDrift(cp, folioPersona);
+        map[cp.id] = {
+          folioPersona,
+          hasDrift: drift.hasDrift,
+          changedFields: drift.changedFields
+        };
+      }
+    });
+    return map;
+  }, [personas, personaRoster]);
+
+  useEffect(() => {
+    if (!isOpen || isStoryReadOnly) return;
+    const driftedEntries = Object.values(personas || {})
+      .filter((cp) => cp && cp.autoSyncFolio !== false && linkedFolioMap[cp.id]?.hasDrift)
+      .map((cp) => ({
+        cp,
+        folioPersona: linkedFolioMap[cp.id].folioPersona,
+        sig: `${cp.id}:${linkedFolioMap[cp.id].folioPersona.updatedAt || ''}:${linkedFolioMap[cp.id].changedFields.join(',')}`
+      }));
+
+    if (driftedEntries.length === 0) return;
+    const batchSig = driftedEntries.map((e) => e.sig).sort().join('|');
+    if (batchSig === lastAutoSyncSignatureRef.current) return;
+    lastAutoSyncSignatureRef.current = batchSig;
+
+    const nextPersonas = { ...personas };
+    driftedEntries.forEach(({ cp, folioPersona }) => {
+      nextPersonas[cp.id] = mergeFolioIntoCroniclePersona(cp, folioPersona);
+    });
+    updateCronicle({ personas: nextPersonas });
+  }, [isOpen, isStoryReadOnly, personas, linkedFolioMap, updateCronicle]);
+
+  const handleSyncPersonaFromFolio = (croniclePersonaId) => {
+    if (isStoryReadOnly) return;
+    const cp = personas[croniclePersonaId];
+    const link = linkedFolioMap[croniclePersonaId];
+    if (!cp || !link?.folioPersona) return;
+    AudioService.playTerminalBeep(1200, 0.04);
+    const merged = mergeFolioIntoCroniclePersona(cp, link.folioPersona);
+    updateCronicle({
+      personas: {
+        ...personas,
+        [croniclePersonaId]: merged
+      }
+    });
+    toast?.({ type: 'success', text: `Synced "${merged.name}" stats from live Folio roster.` });
+  };
+
+  const handlePushPersonaToFolio = (croniclePersonaId) => {
+    if (isStoryReadOnly) return;
+    const cp = personas[croniclePersonaId];
+    const link = linkedFolioMap[croniclePersonaId];
+    if (!cp || !link?.folioPersona) return;
+    const folioId = link.folioPersona['character-doc-id'] || link.folioPersona.id;
+    const patch = buildFolioPatchFromCroniclePersona(cp, link.folioPersona);
+    if (!folioId || !patch || typeof updateRosterPersonaFields !== 'function') return;
+    const ok = updateRosterPersonaFields(folioId, patch);
+    if (ok) {
+      AudioService.playTerminalBeep(1280, 0.04);
+      toast?.({ type: 'success', text: `Pushed "${cp.name}" Chronicle status & notes to Folio.` });
+    }
   };
 
   const handleDeletePersona = (personaId) => {
@@ -850,6 +929,9 @@ export default function CronicleDeckModal({
               personas={personas}
               availablePersonas={unifiedPersonaList}
               onPullUnifiedPersona={handlePullUnifiedPersona}
+              linkedFolioMap={linkedFolioMap}
+              onSyncFromFolio={handleSyncPersonaFromFolio}
+              onPushToFolio={handlePushPersonaToFolio}
               isStoryReadOnly={isStoryReadOnly}
               newPersonaName={newPersonaName}
               setNewPersonaName={setNewPersonaName}

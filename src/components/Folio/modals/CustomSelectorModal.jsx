@@ -1,5 +1,5 @@
 import React from 'react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { UniversalCatalogModal } from '../../UI/UniversalCatalogModal';
 
 /**
@@ -8,7 +8,7 @@ import { UniversalCatalogModal } from '../../UI/UniversalCatalogModal';
  * with Clean Table & High-Tech Cards dual view modes and integrated entry building.
  */
 const CustomSelectorModal = ({ isOpen, onClose, modalConfig, onSelectItem, onOpenAssetModal }) => {
-  const { characterData } = useFolio();
+  const { characterData } = useFolioIdentity();
   if (!isOpen || !modalConfig) return null;
 
   const { title = 'Entry', browsePath = 'equipment', filterCategory, filterCategoryExclude, key } = modalConfig;

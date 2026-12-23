@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import DraggablePanel from '../../pages/Foundry/MapMaker/map/DraggablePanel';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
 import { useDBM } from '../../context/DBMContext';
 import { useCampaign } from '../../context/CampaignContext';
 import { useBastion } from '../../context/BastionContext';
@@ -150,7 +150,7 @@ export function buildDefaultBastionGreeting(sessionState) {
 
 const BastionDrawer = ({ isOpen, onClose }) => {
   const location = useLocation();
-  const { characterData, updateField, applyGuidedCharacter } = useFolio() || {};
+  const { characterData, updateField, applyGuidedCharacter } = useFolioIdentity() || {};
   const dbmContext = useDBM() || {};
   const campaignContext = useCampaign() || {};
   const bastionCtx = useBastion() || {};

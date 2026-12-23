@@ -195,6 +195,22 @@ vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => hoisted.folioState
 }));
 
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => hoisted.folioState
+}));
+
+vi.mock('../../../context/folio/FolioStatsContext', () => ({
+  useFolioStats: () => hoisted.folioState
+}));
+
+vi.mock('../../../context/folio/FolioVitalsContext', () => ({
+  useFolioVitals: () => hoisted.folioState
+}));
+
+vi.mock('../../../context/folio/FolioSyncStatusContext', () => ({
+  useFolioSyncStatus: () => ({ cloudSaveStatus: hoisted.folioState?.cloudSaveStatus || 'idle', lastSavedTime: hoisted.folioState?.lastSavedTime || null })
+}));
+
 vi.mock('../../../components/UserSettingsModal', () => ({
   UserSettingsModal: () => null
 }));

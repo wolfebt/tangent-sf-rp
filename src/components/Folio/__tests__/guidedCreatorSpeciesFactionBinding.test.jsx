@@ -45,6 +45,17 @@ vi.mock('../../../context/FolioContext', () => ({
   })
 }));
 
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => ({
+    ...hoisted.folioState,
+    applyGuidedCharacter: hoisted.applyGuidedCharacterMock
+  })
+}));
+
+vi.mock('../../../context/folio/FolioStatsContext', () => ({
+  useFolioStats: () => hoisted.folioState
+}));
+
 vi.mock('../../../context/DBMContext', () => ({
   useDBM: () => hoisted.dbmState
 }));

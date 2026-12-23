@@ -2,7 +2,10 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useDBM } from '../../context/DBMContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../context/folio/FolioStatsContext';
+import { useFolioInventory } from '../../context/folio/FolioInventoryContext';
+import { useFolioVitals } from '../../context/folio/FolioVitalsContext';
 import { resolveCanonicalOrCortexSkill } from '../../data/skillsData';
 import { useDice } from '../../context/DiceContext';
 import { Lock, Unlock, Copy, AlertTriangle, ShieldCheck, CheckCircle2, Save, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
@@ -93,48 +96,23 @@ const FolioContainer = () => {
     isCharacterSelected,
     characterData,
     updateField,
-    handleAddItem,
-    handleUpdateItem,
-    handleAddSkill,
-    handleDeleteSkill,
-    handleAddSpecialization,
-    handleUpdateSpecialization,
-    handleDeleteSpecialization,
     handleNewCharacter,
     handleSaveLocal,
     handleLoadLocal,
     handleExportAsStoryElement,
     triggerSave,
     handleLoadCloud,
-    computeSpentCP,
-    economyBreakdown,
-    derivedStats,
-    computedModifiers,
     personaRoster,
     saveCurrentToRoster,
     switchRosterCharacter,
     deleteRosterCharacter,
     duplicateRosterCharacter,
-    cloudSaveStatus,
-    lastSavedTime,
     updateRosterCharacterNote,
-    isReadOnly,
-    clonePublicPersona,
-    togglePersonaVisibility,
+    isReadOnly: identityIsReadOnly,
     togglePersonaNetworkEngaged,
-    loadPublicPersonas,
-    publicCatalog,
     applyArchetypeChassis,
     applyIdentitySelection,
     applySpeciesAdjustments,
-    isInActiveGame,
-    activeGameSession,
-    setInActiveGame,
-    toggleActiveGameLock,
-    applyGMConfirmedUpdate,
-    isGMConfirmed,
-    setIsGMConfirmed,
-    isProtectedGameStat,
     isLocked,
     folioPhase,
     isReadyForVTT,
@@ -149,7 +127,42 @@ const FolioContainer = () => {
     viewMode,
     setViewMode,
     togglePersonaVttLock
-  } = useFolio();
+  } = useFolioIdentity() || {};
+
+  const {
+    handleAddSkill,
+    handleDeleteSkill,
+    handleAddSpecialization,
+    handleUpdateSpecialization,
+    handleDeleteSpecialization,
+    computeSpentCP,
+    economyBreakdown,
+    derivedStats,
+    computedModifiers
+  } = useFolioStats() || {};
+
+  const {
+    handleAddItem,
+    handleUpdateItem,
+    clonePublicPersona,
+    togglePersonaVisibility,
+    loadPublicPersonas,
+    publicCatalog
+  } = useFolioInventory() || {};
+
+  const {
+    isInActiveGame,
+    activeGameSession,
+    setInActiveGame,
+    toggleActiveGameLock,
+    applyGMConfirmedUpdate,
+    isGMConfirmed,
+    setIsGMConfirmed,
+    isProtectedGameStat,
+    isReadOnly: vitalsIsReadOnly
+  } = useFolioVitals() || {};
+
+  const isReadOnly = Boolean(identityIsReadOnly ?? vitalsIsReadOnly);
 
   const activeTab = (typeof rawActiveTab === 'string' && rawActiveTab) ? rawActiveTab : 'identity';
 
@@ -1019,6 +1032,38 @@ const FolioContainer = () => {
     };
   }, [handleManualSave, handleOpenAssetModal, handleReturnToCatalog, handleSelectTab, characterData, derivedStats, economyBreakdown, computedModifiers]);
 
+  const handleSwitchToBuilder = useCallback(() => {
+    setViewMode('builder');
+  }, [setViewMode]);
+
+  const handleSwitchToTactical = useCallback(() => {
+    setViewMode('play');
+  }, [setViewMode]);
+
+  const handleLockSheet = useCallback(() => {
+    AudioService.playTerminalBeep(1100, 0.03);
+    if (lockPersona) {
+      const ok = lockPersona();
+      if (ok) setViewMode('play');
+    }
+  }, [lockPersona, setViewMode]);
+
+  const handleBackToFeaturesHub = useCallback(() => {
+    handleSelectTab('features');
+  }, [handleSelectTab]);
+
+  const handleBackToPropertyHub = useCallback(() => {
+    handleSelectTab('property');
+  }, [handleSelectTab]);
+
+  const handleOpenMetaphysicsModalCb = useCallback(() => {
+    setIsMetaphysicsOpen(true);
+  }, []);
+
+  const handleNavigateTabCb = useCallback((tabId) => {
+    handleSelectTab(tabId);
+  }, [handleSelectTab]);
+
   return (
     <div className="flex flex-col h-full w-full tangent-grid-bg text-slate-100 overflow-hidden font-sans relative">
       {/* Hidden File Input for Loading Files */}
@@ -1067,56 +1112,7 @@ const FolioContainer = () => {
             </button>
           ) : null
         }
-        rightSlot={
-          isCharacterSelected && activeTab !== 'catalog' ? (
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  if (cloudSaveStatus === 'error') {
-                    AudioService.playTerminalBeep(1200, 0.03);
-                    handleManualSave();
-                  }
-                }}
-                disabled={cloudSaveStatus === 'saving'}
-                className={`min-h-[26px] px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all border select-none ${
-                  cloudSaveStatus === 'saving'
-                    ? 'bg-amber-950/50 border-amber-500/40 text-amber-300 animate-pulse cursor-default'
-                    : cloudSaveStatus === 'error'
-                    ? 'bg-red-950/70 border-red-500/60 text-red-300 hover:bg-red-900/60 cursor-pointer'
-                    : 'bg-slate-900/80 border-slate-700/70 text-slate-400 cursor-default'
-                }`}
-                title={
-                  cloudSaveStatus === 'saving'
-                    ? 'Auto-syncing Persona to Cloud Vault...'
-                    : cloudSaveStatus === 'saved'
-                    ? `Auto-Synced (${lastSavedTime ? new Date(lastSavedTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'Synced'})`
-                    : cloudSaveStatus === 'error'
-                    ? 'Cloud Sync Error — Click to retry'
-                    : 'Auto-Saved to Local Roster'
-                }
-                aria-label="Cloud Sync Status"
-              >
-                <span className={`w-1.5 h-1.5 rounded-full ${
-                  cloudSaveStatus === 'saving'
-                    ? 'bg-amber-400 animate-ping'
-                    : cloudSaveStatus === 'error'
-                    ? 'bg-red-400'
-                    : 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]'
-                }`} />
-                <span>
-                  {cloudSaveStatus === 'saving'
-                    ? 'Syncing...'
-                    : cloudSaveStatus === 'error'
-                    ? 'Retry Sync'
-                    : cloudSaveStatus === 'offline'
-                    ? 'Local Synced'
-                    : 'Synced'}
-                </span>
-              </button>
-            </div>
-          ) : null
-        }
+        rightSlot={null}
       />
 
       {/* Main Workspace Layout with Folio Guide Rail and Content */}
@@ -1135,13 +1131,12 @@ const FolioContainer = () => {
             viewMode={viewMode}
             setViewMode={setViewMode}
             activeTab={activeTab}
-            setActiveTab={(tab) => handleSelectTab(tab)}
+            setActiveTab={handleNavigateTabCb}
             charName={characterData['char-name']}
             onOpenRoster={() => setIsRosterOpen(true)}
             onOpenAugmentationsCatalog={() => handleOpenSelectorModal('augmentations', 'Augmentations', 'augmentations')}
-            onOpenMetaphysicsModal={() => setIsMetaphysicsOpen(true)}
+            onOpenMetaphysicsModal={handleOpenMetaphysicsModalCb}
             onSave={handleManualSave}
-            saveStatus={cloudSaveStatus}
             onClose={() => setIsSidebarOpen(false)}
             isMobileOpen={isSidebarOpen}
           />
@@ -1254,15 +1249,9 @@ const FolioContainer = () => {
             >
               {(viewMode === 'play' || viewMode === 'preview') ? (
                 <TacticalPlayView 
-                  onSwitchToBuilder={() => setViewMode('builder')} 
+                  onSwitchToBuilder={handleSwitchToBuilder} 
                   isPreview={!isLocked}
-                  onLockSheet={() => {
-                    AudioService.playTerminalBeep(1100, 0.03);
-                    if (lockPersona) {
-                      const ok = lockPersona();
-                      if (ok) setViewMode('play');
-                    }
-                  }}
+                  onLockSheet={handleLockSheet}
                 />
               ) : (
                 <>
@@ -1294,18 +1283,18 @@ const FolioContainer = () => {
                         activeTab === 'features-standard' ? 'features' :
                         'overview'
                       }
-                      onBackToHub={() => handleSelectTab('features')}
-                      onNavigate={(tabId) => handleSelectTab(tabId)}
+                      onBackToHub={handleBackToFeaturesHub}
+                      onNavigate={handleNavigateTabCb}
                       onOpenSelectorModal={handleOpenSelectorModal}
                       onOpenAssetModal={handleOpenAssetModal}
-                      onOpenMetaphysicsModal={() => setIsMetaphysicsOpen(true)}
+                      onOpenMetaphysicsModal={handleOpenMetaphysicsModalCb}
                     />
                   )}
                   {activeTab === 'combat' && (
                     <CombatTab
                       onOpenSelectorModal={handleOpenSelectorModal}
                       onOpenAssetModal={handleOpenAssetModal}
-                      onSwitchToTactical={() => setViewMode('play')}
+                      onSwitchToTactical={handleSwitchToTactical}
                     />
                   )}
                   {activeTab === 'companions' && (
@@ -1320,8 +1309,8 @@ const FolioContainer = () => {
                           ? 'gear'
                           : (activeTab?.replace('property-', '') || 'all')
                       }
-                      onBackToHub={() => handleSelectTab('property')}
-                      onNavigate={(tabId) => handleSelectTab(tabId)}
+                      onBackToHub={handleBackToPropertyHub}
+                      onNavigate={handleNavigateTabCb}
                       onOpenSelectorModal={handleOpenSelectorModal}
                       onOpenAssetModal={handleOpenAssetModal}
                     />

@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Users } from 'lucide-react';
+import { Plus, Trash2, Users, RefreshCw, UploadCloud } from 'lucide-react';
 
 export default function CroniclePersonasTab({
   personas,
   availablePersonas = [],
   onPullUnifiedPersona,
+  linkedFolioMap = {},
+  onSyncFromFolio,
+  onPushToFolio,
   isStoryReadOnly = false,
   newPersonaName,
   setNewPersonaName,
@@ -102,18 +105,57 @@ export default function CroniclePersonasTab({
 
       {/* Personas Roster */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {Object.values(personas).map(p => (
+        {Object.values(personas).map(p => {
+          const folioLink = linkedFolioMap[p.id];
+          const isFolioLinked = Boolean(folioLink?.folioPersona);
+          const hasFolioDrift = Boolean(folioLink?.hasDrift);
+          return (
           <div key={p.id} className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-col gap-3">
             <div className="flex items-start justify-between gap-2 border-b border-slate-800 pb-2">
               <div>
-                <h4 className="text-sm font-bold text-slate-100 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-slate-100 flex items-center gap-2 flex-wrap">
                   <span>{p.name}</span>
                   <span className="text-xs text-slate-400 font-normal">({p.role})</span>
+                  {isFolioLinked && (
+                    <span
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider border ${
+                        hasFolioDrift
+                          ? 'bg-amber-950/70 border-amber-500/50 text-amber-300'
+                          : 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300'
+                      }`}
+                    >
+                      {hasFolioDrift ? 'FOLIO UPDATED' : 'FOLIO SYNCED'}
+                    </span>
+                  )}
                 </h4>
                 <span className="text-[10px] font-mono text-cyan-400">ID: {p.id}</span>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                {isFolioLinked && (
+                  <>
+                    <button
+                      type="button"
+                      disabled={isStoryReadOnly}
+                      onClick={() => onSyncFromFolio && onSyncFromFolio(p.id)}
+                      className="inline-flex items-center gap-1 px-1.5 py-1 rounded bg-slate-800 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/50 text-[10px] font-mono text-cyan-300 disabled:opacity-40 cursor-pointer transition-colors"
+                      title="Sync latest mechanical stats from live Folio roster"
+                    >
+                      <RefreshCw size={11} />
+                      <span>Sync</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isStoryReadOnly}
+                      onClick={() => onPushToFolio && onPushToFolio(p.id)}
+                      className="inline-flex items-center gap-1 px-1.5 py-1 rounded bg-slate-800 hover:bg-purple-950 border border-slate-700 hover:border-purple-500/50 text-[10px] font-mono text-purple-300 disabled:opacity-40 cursor-pointer transition-colors"
+                      title="Push Chronicle status and trait notes back to Folio"
+                    >
+                      <UploadCloud size={11} />
+                      <span>Push</span>
+                    </button>
+                  </>
+                )}
                 <select
                   value={p.current_status || 'active'}
                   onChange={(e) => {
@@ -294,7 +336,8 @@ export default function CroniclePersonasTab({
               </div>
             )}
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

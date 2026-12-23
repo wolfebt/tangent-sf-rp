@@ -1,5 +1,5 @@
 import React, { Suspense, useState, useMemo } from 'react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useAuth } from '../../../context/AuthContext';
 import { auth } from '../../../firebase';
 import { AudioService } from '../../../services/audioService';
@@ -38,8 +38,8 @@ import {
   ExternalLink
 } from 'lucide-react';
 
-export default function MediaTab() {
-  const { characterData, updateField, isLocked, isPlayerOverride, triggerSave } = useFolio();
+function MediaTab() {
+  const { characterData, updateField, isLocked, isPlayerOverride, triggerSave } = useFolioIdentity();
   const { currentUser } = useAuth();
   const activeUser = currentUser || auth?.currentUser;
   const isSheetLocked = Boolean(isLocked && !isPlayerOverride);
@@ -723,3 +723,5 @@ export default function MediaTab() {
     </div>
   );
 }
+
+export default React.memo(MediaTab);

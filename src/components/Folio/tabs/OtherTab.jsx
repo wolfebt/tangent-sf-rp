@@ -1,6 +1,6 @@
 import React, { useRef, useLayoutEffect, useEffect, useCallback, useMemo } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import ChatParser from '../../UI/ChatParser';
 import { Link2, Plus, Trash2 } from 'lucide-react';
@@ -42,7 +42,7 @@ const AutoExpandingNoteTextarea = ({ value, onChange, placeholder, className, em
 };
 
 const OtherTab = () => {
-  const { characterData, updateField, isLocked, isPlayerOverride } = useFolio();
+  const { characterData, updateField, isLocked, isPlayerOverride } = useFolioIdentity();
   const isSheetLocked = Boolean(isLocked && !isPlayerOverride);
 
   const getNotes = () => {

@@ -1,6 +1,8 @@
 import React, { useState, useRef, useLayoutEffect, useEffect, useCallback, useMemo } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
+import { useFolioInventory } from '../../../context/folio/FolioInventoryContext';
 import { useStory } from '../../../context/CampaignContext';
 import { useDBM } from '../../../context/DBMContext';
 import ChatParser from '../../UI/ChatParser';
@@ -76,14 +78,12 @@ const NarrativeTab = ({ initialSubTab = null }) => {
     characterData,
     updateField,
     updateFields,
-    derivedStats,
-    getAttrTotal,
-    computedModifiers,
     isLocked,
     isPlayerOverride,
-    personaRoster,
-    publicCatalog
-  } = useFolio();
+    personaRoster
+  } = useFolioIdentity();
+  const { derivedStats, getAttrTotal, computedModifiers } = useFolioStats();
+  const { publicCatalog } = useFolioInventory();
   const storyCtx = useStory() || {};
   const dbmCtx = useDBM() || {};
   const isSheetLocked = Boolean(isLocked && !isPlayerOverride);
@@ -304,6 +304,50 @@ const NarrativeTab = ({ initialSubTab = null }) => {
       {/* ── SUB-TABS 1–4: CANONICAL PERSONA FOLIO NARRATIVE SECTIONS + PROSE & LORE ── */}
       {FOLIO_NARRATIVE_SECTIONS.some((s) => s.id === activeTabId) && (
         <div className="bg-slate-900/60 p-4 sm:p-5 rounded-xl border border-cyan-900/40 w-full space-y-5">
+          {activeTabId === 'profile' && (characterData?.cronicle_status || (characterData?.cronicle_notes && ((characterData.cronicle_notes.physical_traits?.length > 0) || (characterData.cronicle_notes.psychological_traits?.length > 0)))) && (
+            <div
+              data-testid="cronicle-sync-status-card"
+              className="rounded-lg border border-purple-500/35 bg-purple-950/25 p-3 space-y-2"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-300">
+                    Chronicle Sync Status
+                  </span>
+                  {characterData?.cronicle_status && (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-purple-900/60 border border-purple-400/40 text-purple-100">
+                      {characterData.cronicle_status}
+                    </span>
+                  )}
+                </div>
+                {characterData?.cronicle_sync_updated_at && (
+                  <span className="text-[10px] font-mono text-slate-400">
+                    Updated {new Date(characterData.cronicle_sync_updated_at).toLocaleString()}
+                  </span>
+                )}
+              </div>
+              {Array.isArray(characterData?.cronicle_notes?.physical_traits) && characterData.cronicle_notes.physical_traits.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[10px] font-mono uppercase text-slate-400 mr-1">Physical:</span>
+                  {characterData.cronicle_notes.physical_traits.map((t, i) => (
+                    <span key={`phys_${i}`} className="px-1.5 py-0.5 rounded bg-amber-950/50 border border-amber-500/30 text-amber-200 text-[10px] font-mono">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {Array.isArray(characterData?.cronicle_notes?.psychological_traits) && characterData.cronicle_notes.psychological_traits.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[10px] font-mono uppercase text-slate-400 mr-1">Psychological:</span>
+                  {characterData.cronicle_notes.psychological_traits.map((t, i) => (
+                    <span key={`psy_${i}`} className="px-1.5 py-0.5 rounded bg-cyan-950/50 border border-cyan-500/30 text-cyan-200 text-[10px] font-mono">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
           <div className="flex items-center justify-between border-b border-cyan-900/50 pb-2">
             <h3 className="text-sm font-bold font-mono text-cyan-400 uppercase tracking-wider">
               {currentNarrativeSection.title}
@@ -545,4 +589,4 @@ const NarrativeTab = ({ initialSubTab = null }) => {
   );
 };
 
-export default NarrativeTab;
+export default React.memo(NarrativeTab);

@@ -13,9 +13,12 @@ import {
   AlertTriangle,
   X,
   Layers,
-  Sparkles
+  Sparkles,
+  GripVertical
 } from 'lucide-react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioInventory } from '../../../context/folio/FolioInventoryContext';
+import { useDBM } from '../../../context/DBMContext';
 import { useConfirm } from '../../../context/ConfirmContext';
 import { AudioService } from '../../../services/audioService';
 import {
@@ -71,16 +74,16 @@ function detectOperatorBondSubFeatures(characterData = {}) {
 }
 
 export const CompanionsTab = () => {
+  const { characterData = {} } = useFolioIdentity();
   const {
-    characterData = {},
     companions = [],
-    dbData = {},
     handleAddCompanion,
     handleUpdateCompanion,
     handleDeleteCompanion,
     handleToggleDeployCompanion,
     handleAddItem
-  } = useFolio();
+  } = useFolioInventory();
+  const { dbData = {} } = useDBM() || {};
   const confirm = useConfirm();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -507,9 +510,67 @@ export const CompanionsTab = () => {
             const compSizeIdx = SIZE_ORDER.findIndex(s => s.toLowerCase() === String(comp.size || 'Medium').toLowerCase());
             const compExceedsGate = compSizeIdx >= 0 && compSizeIdx > compMaxSizeIdx;
 
+            const handleCompanionDragStart = (e) => {
+              const resolvedMaxHp = isSynth ? 0 : (Number(maxHp ?? comp.health ?? comp.hp ?? 20) || 20);
+              const resolvedCurHp = isSynth ? 0 : (Number(curHp ?? comp.current_health ?? resolvedMaxHp) || 0);
+              const resolvedMaxVit = isSynth ? 0 : (Number(maxVit ?? comp.vitality ?? 20) || 20);
+              const resolvedCurVit = isSynth ? 0 : (Number(curVit ?? comp.current_vitality ?? resolvedMaxVit) || 0);
+              const resolvedMaxStruct = Number(maxStruct ?? comp.structure ?? 0) || 0;
+              const resolvedCurStruct = Number(curStruct ?? comp.current_structure ?? resolvedMaxStruct) || 0;
+              const resolvedDefense = Number(comp.defense ?? comp.stats?.defense ?? 12) || 12;
+              const resolvedArmorDR = Number(comp.armor ?? comp.dr ?? comp.stats?.armor ?? 0) || 0;
+              const resolvedToughness = Number(comp.toughness ?? comp.stats?.toughness ?? 0) || 0;
+              const resolvedSize = comp.size || 'Medium';
+
+              const tokenPayload = {
+                type: 'folio_hero_token',
+                isCompanion: true,
+                isSynthetic: isSynth,
+                is_synthetic: isSynth,
+                species: comp.species || (isSynth ? 'Synthetic' : 'Biological'),
+                id: `comp_${comp.id || 'item'}_${Date.now()}`,
+                heroId: `comp_${comp.id || 'item'}`,
+                ownerPersonaId: characterData?.['character-doc-id'] || characterData?.id || null,
+                name: comp.name || 'Companion',
+                health: resolvedMaxHp,
+                hp: resolvedMaxHp,
+                base_health: resolvedMaxHp,
+                current_health: resolvedCurHp,
+                maxHealth: resolvedMaxHp,
+                currentHealth: resolvedCurHp,
+                vitality: resolvedMaxVit,
+                base_vitality: resolvedMaxVit,
+                current_vitality: resolvedCurVit,
+                maxVitality: resolvedMaxVit,
+                currentVitality: resolvedCurVit,
+                structure: resolvedMaxStruct,
+                base_structure: resolvedMaxStruct,
+                current_structure: resolvedCurStruct,
+                maxStructure: resolvedMaxStruct,
+                currentStructure: resolvedCurStruct,
+                dr: resolvedArmorDR,
+                armor_dr: resolvedArmorDR,
+                armorDR: resolvedArmorDR,
+                toughness: resolvedToughness,
+                stamina_dr: resolvedToughness,
+                defense: resolvedDefense,
+                defense_dc: resolvedDefense,
+                defenseDC: resolvedDefense,
+                size_category: resolvedSize,
+                'char-size': resolvedSize,
+                avatar: comp.avatar || comp.imageUrl || null,
+                tokenUrl: comp.tokenUrl || comp.avatar || null,
+                companionData: comp
+              };
+              e.dataTransfer.setData('application/json', JSON.stringify(tokenPayload));
+              e.dataTransfer.effectAllowed = 'copy';
+            };
+
             return (
               <div
                 key={comp.id}
+                draggable
+                onDragStart={handleCompanionDragStart}
                 className={`p-4 rounded-xl bg-slate-950/90 border transition-all duration-200 flex flex-col justify-between gap-3 ${
                   isDeployed
                     ? 'border-purple-500/80 shadow-[0_0_20px_rgba(168,85,247,0.18)] ring-1 ring-purple-500/50'
@@ -520,6 +581,13 @@ export const CompanionsTab = () => {
                 <div className="space-y-1.5 pb-2 border-b border-slate-800/80">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
+                      <span
+                        className="text-slate-500 hover:text-purple-300 cursor-grab active:cursor-grabbing shrink-0"
+                        title="Drag onto Stage VTT canvas or toggle Deploy to Stage"
+                        aria-label={`Drag ${comp.name || 'Companion'} to Stage VTT`}
+                      >
+                        <GripVertical size={15} />
+                      </span>
                       <span className="text-2xl p-1.5 rounded-lg bg-slate-900 border border-slate-800">
                         {chassisInfo.icon}
                       </span>
@@ -1145,4 +1213,4 @@ export const CompanionsTab = () => {
   );
 };
 
-export default CompanionsTab;
+export default React.memo(CompanionsTab);

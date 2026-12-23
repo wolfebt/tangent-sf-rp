@@ -1,5 +1,6 @@
 import React from 'react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
 import { useDice } from '../../../context/DiceContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { rollDice } from '../../../services/diceService';
@@ -89,7 +90,8 @@ export const PropertyTab = ({
   onBackToHub,
   onNavigate
 }) => {
-  const { characterData, updateField, getAttrTotal, derivedStats } = useFolio();
+  const { characterData, updateField } = useFolioIdentity();
+  const { getAttrTotal, derivedStats } = useFolioStats();
   const { openDiceRoller } = useDice();
 
   const getArray = (key, altKey) => {

@@ -1,5 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
+import { useFolioVitals } from '../../../context/folio/FolioVitalsContext';
 import { useDice } from '../../../context/DiceContext';
 import { useAuth } from '../../../context/AuthContext';
 import { useDBM } from '../../../context/DBMContext';
@@ -21,6 +23,7 @@ import { DEFAULT_FACTIONS } from '../../../data/factionsData';
 import { resolveMetaSkillForInvocation, isSpecialAbility } from '../../../utils/metaphysicsUtils';
 import { META_KEY_ABILITY_OPTIONS, resolveAttuneKeyAttribute } from '../../../utils/metaKeyAbility';
 import FolioTooltip from '../shared/FolioTooltip';
+import { UnspentPoolBanner } from '../shared/UnspentPoolBanner';
 import { checkPrerequisite } from '../../../utils/prerequisiteEvaluator';
 import { expandSkillGroupPatterns } from '../shared/IdentityPoolPulldown';
 import SituationalModifiersPanel from './SituationalModifiersPanel';
@@ -139,17 +142,18 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
   const {
     characterData,
     updateField,
+    isLocked: isFolioLocked,
+    isPlayerOverride
+  } = useFolioIdentity();
+  const {
     handleDeleteSkill,
     handleUpdateSpecialization,
     handleDeleteSpecialization,
-    isInActiveGame,
-    isGMConfirmed,
-    isLocked: isFolioLocked,
-    isPlayerOverride,
     getSkillBreakdown,
     computedModifiers,
     getAttrTotal
-  } = useFolio();
+  } = useFolioStats();
+  const { isInActiveGame, isGMConfirmed } = useFolioVitals();
   const { openDiceRoller } = useDice();
 
   const handleOpenSkillDataset = useCallback((skill) => {
@@ -2355,6 +2359,7 @@ const SkillsTab = ({ onOpenAddSkillModal, onOpenSelectorModal, onOpenAssetModal 
 
   return (
     <div className="tab-panel active p-4 space-y-4 pb-20 w-full">
+      <UnspentPoolBanner />
       {/* Compact Segmented Sub-Pane Bar & Unspent Pool Prompt */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 bg-slate-900/70 border border-slate-800 rounded-xl p-2">
         <div className="flex flex-wrap items-center gap-1.5">

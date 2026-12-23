@@ -81,7 +81,6 @@ export const FolioSidebar = ({
   onOpenAugmentationsCatalog,
   onOpenMetaphysicsModal,
   onSave,
-  saveStatus,
   viewMode = 'builder',
   setViewMode,
   onClose,

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import FolioInput from '../shared/FolioInput';
 import FolioTooltip from '../shared/FolioTooltip';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
+import { useFolioVitals } from '../../../context/folio/FolioVitalsContext';
 import { useConfirm } from '../../../context/ConfirmContext';
 import { useDice } from '../../../context/DiceContext';
 import { showToast } from '../../../context/ToastContext';
@@ -172,12 +174,19 @@ const CoreStatsTab = () => {
   const {
     characterData,
     updateField,
+    isLocked,
+    isPlayerOverride
+  } = useFolioIdentity();
+  const {
     derivedStats,
     getAttrMod,
     getAttrTotal,
     getSubAttrBase,
     enabledMovementModes,
     computedModifiers,
+    economyBreakdown
+  } = useFolioStats();
+  const {
     spendKarma,
     gainKarma,
     resetKarmaToMax,
@@ -189,14 +198,11 @@ const CoreStatsTab = () => {
     advanceCharacterDeathTurn,
     revivifyCharacter,
     payExperienceDebt,
-    economyBreakdown,
     deathAndDyingRules,
     isInActiveGame,
     isGMConfirmed,
-    isLocked,
-    isPlayerOverride,
     updateCharacterVitality
-  } = useFolio();
+  } = useFolioVitals();
   const confirm = useConfirm();
 
   const { openDiceRoller } = useDice();

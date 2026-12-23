@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
 import { useDice } from '../../../context/DiceContext';
 import { confirmTypedDeletion } from '../../../utils/confirmationUtils';
 import { rollDice } from '../../../services/diceService';
@@ -19,15 +20,8 @@ import {
 } from '../../../utils/combatUtils';
 
 export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTactical }) => {
-  const {
-    characterData,
-    updateField,
-    derivedStats,
-    getAttrTotal,
-    computedModifiers,
-    isLocked,
-    isPlayerOverride
-  } = useFolio();
+  const { characterData, updateField, isLocked, isPlayerOverride } = useFolioIdentity();
+  const { derivedStats, getAttrTotal, computedModifiers } = useFolioStats();
   const { openDiceRoller } = useDice();
   const isSheetLocked = Boolean(isLocked && !isPlayerOverride);
 
@@ -142,18 +136,33 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
 
   const dismissedCombatItemsRef = React.useRef(new Set());
 
+  const getCombatItemKey = (item) =>
+    (typeof item === 'object' ? (item?.id || item?.name || item?.title || '') : String(item || '')).trim().toLowerCase();
+
+  const unreadiedOffensiveSignature = [
+    ...unreadiedWeapons.map(w => `w:${getCombatItemKey(w)}`),
+    ...unreadiedNaturalAttacks.map(n => `n:${getCombatItemKey(n)}`),
+    ...unreadiedInvocations.map(inv => `m:${getCombatItemKey(inv)}`)
+  ].sort().join('|');
+
+  const unreadiedArmorSignature = unreadiedArmors
+    .map(a => `a:${getCombatItemKey(a)}`)
+    .sort()
+    .join('|');
+
   // Auto-sync unreadied weapons, natural attacks, and offensive invocations into attacks unless explicitly dismissed
   useEffect(() => {
+    if (isSheetLocked) return;
     const autoWeapons = unreadiedWeapons.filter(w => {
-      const key = (typeof w === 'object' ? (w.id || w.name || w.title) : String(w || '')).trim().toLowerCase();
+      const key = getCombatItemKey(w);
       return key && !dismissedCombatItemsRef.current.has(`atk:${key}`);
     });
     const autoNatural = unreadiedNaturalAttacks.filter(n => {
-      const key = (typeof n === 'object' ? (n.id || n.name || n.title) : String(n || '')).trim().toLowerCase();
+      const key = getCombatItemKey(n);
       return key && !dismissedCombatItemsRef.current.has(`atk:${key}`);
     });
     const autoInvocations = unreadiedInvocations.filter(inv => {
-      const key = (typeof inv === 'object' ? (inv.id || inv.name || inv.title) : String(inv || '')).trim().toLowerCase();
+      const key = getCombatItemKey(inv);
       return key && !dismissedCombatItemsRef.current.has(`atk:${key}`);
     });
 
@@ -166,22 +175,29 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
       ];
       updateField('attacks', nextAttacks);
     }
-  }, [unreadiedWeapons.length, unreadiedNaturalAttacks.length, unreadiedInvocations.length]);
+  }, [unreadiedOffensiveSignature, isSheetLocked]);
 
   // Auto-sync unreadied armoring into armor defenses unless explicitly dismissed
   useEffect(() => {
+    if (isSheetLocked) return;
     const autoArmors = unreadiedArmors.filter(a => {
-      const key = (typeof a === 'object' ? (a.id || a.name || a.title) : String(a || '')).trim().toLowerCase();
+      const key = getCombatItemKey(a);
       return key && !dismissedCombatItemsRef.current.has(`arm:${key}`);
     });
     if (autoArmors.length > 0) {
       updateField('armor', [...armors, ...autoArmors.map(a => createArmorFromItem(a))]);
     }
-  }, [unreadiedArmors.length]);
+  }, [unreadiedArmorSignature, isSheetLocked]);
 
   const syncAllUnreadiedAttacks = () => {
     const totalUnreadied = unreadiedWeapons.length + unreadiedNaturalAttacks.length + unreadiedInvocations.length;
     if (totalUnreadied === 0) return;
+    [...unreadiedWeapons, ...unreadiedNaturalAttacks, ...unreadiedInvocations].forEach(item => {
+      const key = getCombatItemKey(item);
+      if (key) dismissedCombatItemsRef.current.delete(`atk:${key}`);
+      const nameKey = (typeof item === 'object' ? (item?.name || item?.title || '') : String(item || '')).trim().toLowerCase();
+      if (nameKey) dismissedCombatItemsRef.current.delete(`atk:${nameKey}`);
+    });
     const newAttacks = [
       ...attacks,
       ...unreadiedWeapons.map(w => createAttackFromWeapon(w, characterData, getAttrTotal, computedModifiers)),
@@ -193,6 +209,12 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
 
   const readyAllArmors = () => {
     if (unreadiedArmors.length === 0) return;
+    unreadiedArmors.forEach(item => {
+      const key = getCombatItemKey(item);
+      if (key) dismissedCombatItemsRef.current.delete(`arm:${key}`);
+      const nameKey = (typeof item === 'object' ? (item?.name || item?.title || '') : String(item || '')).trim().toLowerCase();
+      if (nameKey) dismissedCombatItemsRef.current.delete(`arm:${nameKey}`);
+    });
     const newArmors = [
       ...armors,
       ...unreadiedArmors.map(a => createArmorFromItem(a))
@@ -553,10 +575,10 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                       type="button"
                       onClick={syncAllUnreadiedAttacks}
                       className="px-2.5 py-1.5 bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-500/60 text-cyan-300 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
-                      title={`Sync ${totalUnreadiedOffensive} un-equipped weapon(s), natural attack(s), or invocation(s) into active loadout`}
+                      title={`Restore ${totalUnreadiedOffensive} dismissed weapon(s), natural attack(s), or invocation(s) into active loadout`}
                     >
                       <span>🔄</span>
-                      <span>Sync Loadout (+{totalUnreadiedOffensive})</span>
+                      <span>Restore Dismissed (+{totalUnreadiedOffensive})</span>
                     </button>
                   )}
                   <button
@@ -614,7 +636,7 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                         onClick={syncAllUnreadiedAttacks}
                         className="px-3 py-1 bg-cyan-950/90 border border-cyan-500/50 text-cyan-300 hover:bg-cyan-900 rounded text-xs font-bold transition-colors cursor-pointer"
                       >
-                        🔄 Sync Loadout (+{totalUnreadiedOffensive})
+                        🔄 Restore Dismissed (+{totalUnreadiedOffensive})
                       </button>
                     )}
                     <button
@@ -881,10 +903,10 @@ export const CombatTab = ({ onOpenSelectorModal, onOpenAssetModal, onSwitchToTac
                       type="button"
                       onClick={readyAllArmors}
                       className="px-3 py-1.5 bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-500/60 text-cyan-300 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-[0_0_8px_rgba(6,182,212,0.2)] cursor-pointer"
-                      title={`Ready ${unreadiedArmors.length} armor item(s) from Property Armoring`}
+                      title={`Restore ${unreadiedArmors.length} dismissed armor item(s) from Property Armoring`}
                     >
                       <span>🛡️</span>
-                      <span>Ready from Property ({unreadiedArmors.length})</span>
+                      <span>Restore Armor (+{unreadiedArmors.length})</span>
                     </button>
                   )}
                   <button

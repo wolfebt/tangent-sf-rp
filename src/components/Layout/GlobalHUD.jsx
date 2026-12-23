@@ -25,7 +25,10 @@ import { useAdeStore } from '../../pages/Foundry/store/adeStore';
 import { useAuth } from '../../context/AuthContext';
 import { useChat } from '../../context/ChatContext';
 import { useDBM, loadCompendiumCatalog } from '../../context/DBMContext';
-import { useFolio } from '../../context/FolioContext';
+import { useFolioIdentity } from '../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../context/folio/FolioStatsContext';
+import { useFolioVitals } from '../../context/folio/FolioVitalsContext';
+import { useFolioSyncStatus } from '../../context/folio/FolioSyncStatusContext';
 import { useStory } from '../../context/CampaignContext';
 import { useGroup } from '../../context/GroupContext';
 import { useDice } from '../../context/DiceContext';
@@ -83,8 +86,31 @@ export const GlobalHUD = ({ onToggleDiceDock, isDiceDockOpen, onToggleBastion, i
   const { currentUser, userHandle, openAuthModal, confirmLogout, isAdmin } = useAuth();
   const { totalUnreadCount, toggleCommsDock } = useChat();
   const { handleImportMasterJSON } = useDBM() || {};
-  const folio = useFolio() || {};
-  const { cloudSaveStatus, lastSavedTime } = folio;
+  const folioIdentity = useFolioIdentity() || {};
+  const folioStats = useFolioStats() || {};
+  const folioVitals = useFolioVitals() || {};
+  const folio = {
+    personaRoster: folioIdentity.personaRoster,
+    roster: folioIdentity.personaRoster,
+    activeTab: folioIdentity.activeTab,
+    setActiveTab: folioIdentity.setActiveTab,
+    isCharacterSelected: folioIdentity.isCharacterSelected,
+    viewMode: folioIdentity.viewMode,
+    setViewMode: folioIdentity.setViewMode,
+    characterData: folioIdentity.characterData,
+    isLocked: folioIdentity.isLocked,
+    isPlayerOverride: folioIdentity.isPlayerOverride,
+    allowPlayerOverride: folioIdentity.allowPlayerOverride,
+    lockPersona: folioIdentity.lockPersona,
+    unlockPersona: folioIdentity.unlockPersona,
+    clonePersonaVariant: folioIdentity.clonePersonaVariant,
+    handleSaveLocal: folioIdentity.handleSaveLocal,
+    handleExportAsStoryElement: folioIdentity.handleExportAsStoryElement,
+    togglePersonaNetworkEngaged: folioIdentity.togglePersonaNetworkEngaged,
+    computeSpentCP: folioStats.computeSpentCP,
+    isInActiveGame: folioVitals.isInActiveGame
+  };
+  const { cloudSaveStatus, lastSavedTime } = useFolioSyncStatus();
   const { pendingInvites = [] } = useGroup() || {};
   const { isDiceOpen, toggleDiceRoller } = useDice() || {};
 

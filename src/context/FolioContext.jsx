@@ -1,4 +1,11 @@
 import React, { createContext, useContext, useMemo } from 'react';
+import {
+  FolioSyncStatusProvider,
+  FolioSyncStatusStateContext,
+  FolioSyncStatusDispatchContext,
+  useFolioSyncStatus,
+  useFolioSyncStatusDispatch
+} from './folio/FolioSyncStatusContext';
 import { 
   FolioIdentitySliceProvider, 
   useFolioIdentity, 
@@ -52,6 +59,11 @@ export {
 
 // Re-export granular domain contexts and hooks
 export {
+  FolioSyncStatusProvider,
+  FolioSyncStatusStateContext,
+  FolioSyncStatusDispatchContext,
+  useFolioSyncStatus,
+  useFolioSyncStatusDispatch,
   useFolioIdentity,
   FolioIdentityContext,
   FolioIdentitySliceProvider,
@@ -117,9 +129,8 @@ const FolioFacadeBridge = ({ children }) => {
     handleLoadCloud: identity.handleLoadCloud,
     handleExportAsStoryElement: identity.handleExportAsStoryElement,
     triggerSave: identity.triggerSave,
-    cloudSaveStatus: identity.cloudSaveStatus,
-    lastSavedTime: identity.lastSavedTime,
     updateRosterCharacterNote: identity.updateRosterCharacterNote,
+    updateRosterPersonaFields: identity.updateRosterPersonaFields,
     applySpeciesAdjustments: identity.applySpeciesAdjustments,
     applyArchetypeChassis: identity.applyArchetypeChassis,
     applyOccupationAdjustments: identity.applyOccupationAdjustments,
@@ -249,17 +260,19 @@ const FolioFacadeBridge = ({ children }) => {
 // Complete Provider Tree (HMR-safe singleton context bridge)
 export const FolioProvider = ({ children }) => {
   return (
-    <FolioIdentitySliceProvider>
-      <FolioStatsSliceProvider>
-        <FolioInventorySliceProvider>
-          <FolioVitalsSliceProvider>
-            <FolioFacadeBridge>
-              {children}
-            </FolioFacadeBridge>
-          </FolioVitalsSliceProvider>
-        </FolioInventorySliceProvider>
-      </FolioStatsSliceProvider>
-    </FolioIdentitySliceProvider>
+    <FolioSyncStatusProvider>
+      <FolioIdentitySliceProvider>
+        <FolioStatsSliceProvider>
+          <FolioInventorySliceProvider>
+            <FolioVitalsSliceProvider>
+              <FolioFacadeBridge>
+                {children}
+              </FolioFacadeBridge>
+            </FolioVitalsSliceProvider>
+          </FolioInventorySliceProvider>
+        </FolioStatsSliceProvider>
+      </FolioIdentitySliceProvider>
+    </FolioSyncStatusProvider>
   );
 };
 

@@ -10,7 +10,7 @@ import {
   MessageSquareQuote,
   X
 } from 'lucide-react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
 import { useConfirm } from '../../../context/ConfirmContext';
 import { AudioService } from '../../../services/audioService';
 
@@ -19,7 +19,7 @@ export const TrackedModificationsModal = ({ isOpen, onClose }) => {
   const { 
     characterData, 
     revertTrackedModification
-  } = useFolio();
+  } = useFolioIdentity();
 
   if (!isOpen) return null;
 

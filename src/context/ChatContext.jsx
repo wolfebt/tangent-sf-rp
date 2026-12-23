@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-import { useFolio } from './FolioContext';
+import { useFolioIdentity } from './folio/FolioIdentityContext';
+import { useFolioSyncStatus } from './folio/FolioSyncStatusContext';
 import { useSquad } from './SquadContext';
 import { ChatService, DEFAULT_PUBLIC_CHANNELS } from '../services/chatService';
 import { AudioService } from '../services/audioService';
@@ -58,8 +59,13 @@ export const getChannelAddressingMode = (channel) => {
 
 export const ChatProvider = ({ children }) => {
   const { currentUser, userHandle, openAuthModal } = useAuth() || {};
-  const folio = useFolio() || {};
-  const { activePersona: folioActivePersona, personaRoster, roster, togglePersonaNetworkEngaged, cloudSaveStatus } = folio;
+  const {
+    activePersona: folioActivePersona,
+    personaRoster,
+    togglePersonaNetworkEngaged
+  } = useFolioIdentity() || {};
+  const roster = personaRoster;
+  const { cloudSaveStatus } = useFolioSyncStatus();
   const { groups = [], activeGroup } = useSquad() || {};
 
   const [channels, setChannels] = useState(DEFAULT_PUBLIC_CHANNELS);

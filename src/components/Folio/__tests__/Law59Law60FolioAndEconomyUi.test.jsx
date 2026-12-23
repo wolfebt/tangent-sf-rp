@@ -33,6 +33,14 @@ vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => hoisted.folioState
 }));
 
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => hoisted.folioState
+}));
+
+vi.mock('../../../context/folio/FolioInventoryContext', () => ({
+  useFolioInventory: () => hoisted.folioState
+}));
+
 vi.mock('../../../context/ConfirmContext', () => ({
   useConfirm: () => vi.fn(async () => true)
 }));

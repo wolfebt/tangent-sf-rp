@@ -8,53 +8,63 @@ import CombatTab from '../tabs/CombatTab';
 const mockUpdateField = vi.fn();
 const mockOpenDiceRoller = vi.fn();
 
+const hoistedMockFolio = {
+  characterData: {
+    'char-name': 'Kestrel',
+    'char-species': 'Human',
+    'attr-strength': 2,
+    'attr-agility': 3,
+    'attr-stamina': 2,
+    'attr-reflex': 8,
+    attacks: [{ name: 'Pulse Pistol', score: '+5', damage: '2d6', type: 'Energy' }],
+    armor: [{ name: 'Aramid Jacket', resistance: '4', type: 'Wearable' }],
+    weapons: [],
+    armoring: [],
+    features: [],
+    traits: [],
+    invocations: [],
+    karma: 3,
+    'plot-points': 1
+  },
+  updateField: (...args) => mockUpdateField(...args),
+  getAttrTotal: (id) => {
+    if (id === 'attr-reflex') return 8;
+    if (id === 'attr-agility') return 3;
+    if (id === 'attr-strength') return 2;
+    if (id === 'attr-stamina') return 2;
+    return 0;
+  },
+  derivedStats: { toughness: 2, stamina: 2, maxKarma: 4, isSynthetic: false, mitigationProfile: {} },
+  computedModifiers: { combatMods: {}, activeSkillModifiers: [] },
+  isLocked: false,
+  isPlayerOverride: false,
+  awardExperience: vi.fn(),
+  payExperienceDebt: vi.fn(),
+  allocatePoolSkillRank: vi.fn(),
+  togglePoolTrait: vi.fn(),
+  removePoolTrait: vi.fn(),
+  togglePoolFeature: vi.fn(),
+  removePoolFeature: vi.fn(),
+  updateCharacterKarma: vi.fn(),
+  awardCharacterKarma: vi.fn(),
+  resetCharacterKarma: vi.fn(),
+  spendKarma: vi.fn(),
+  gainKarma: vi.fn(),
+  resetKarmaToMax: vi.fn(),
+  spendPlotPoint: vi.fn(),
+  gainPlotPoint: vi.fn()
+};
+
 vi.mock('../../../context/FolioContext', () => ({
-  useFolio: () => ({
-    characterData: {
-      'char-name': 'Kestrel',
-      'char-species': 'Human',
-      'attr-strength': 2,
-      'attr-agility': 3,
-      'attr-stamina': 2,
-      'attr-reflex': 8,
-      attacks: [{ name: 'Pulse Pistol', score: '+5', damage: '2d6', type: 'Energy' }],
-      armor: [{ name: 'Aramid Jacket', resistance: '4', type: 'Wearable' }],
-      weapons: [],
-      armoring: [],
-      features: [],
-      traits: [],
-      invocations: [],
-      karma: 3,
-      'plot-points': 1
-    },
-    updateField: mockUpdateField,
-    getAttrTotal: (id) => {
-      if (id === 'attr-reflex') return 8;
-      if (id === 'attr-agility') return 3;
-      if (id === 'attr-strength') return 2;
-      if (id === 'attr-stamina') return 2;
-      return 0;
-    },
-    derivedStats: { toughness: 2, stamina: 2, maxKarma: 4, isSynthetic: false, mitigationProfile: {} },
-    computedModifiers: { combatMods: {}, activeSkillModifiers: [] },
-    isLocked: false,
-    isPlayerOverride: false,
-    awardExperience: vi.fn(),
-    payExperienceDebt: vi.fn(),
-    allocatePoolSkillRank: vi.fn(),
-    togglePoolTrait: vi.fn(),
-    removePoolTrait: vi.fn(),
-    togglePoolFeature: vi.fn(),
-    removePoolFeature: vi.fn(),
-    updateCharacterKarma: vi.fn(),
-    awardCharacterKarma: vi.fn(),
-    resetCharacterKarma: vi.fn(),
-    spendKarma: vi.fn(),
-    gainKarma: vi.fn(),
-    resetKarmaToMax: vi.fn(),
-    spendPlotPoint: vi.fn(),
-    gainPlotPoint: vi.fn()
-  })
+  useFolio: () => hoistedMockFolio
+}));
+
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => hoistedMockFolio
+}));
+
+vi.mock('../../../context/folio/FolioStatsContext', () => ({
+  useFolioStats: () => hoistedMockFolio
 }));
 
 vi.mock('../../../context/DiceContext', () => ({

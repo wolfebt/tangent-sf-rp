@@ -55,6 +55,7 @@ import {
 } from '../../utils/speciesDisplayUtils';
 import { showToast } from '../ToastContext';
 import { showConfirm } from '../ConfirmContext';
+import { useFolioSyncStatusDispatch } from './FolioSyncStatusContext';
 
 export const DEFAULT_CHARACTER = {
   'character-doc-id': '',
@@ -401,6 +402,7 @@ export const DEFAULT_IDENTITY_FALLBACK = {
   cloudSaveStatus: 'idle',
   lastSavedTime: null,
   updateRosterCharacterNote: () => {},
+  updateRosterPersonaFields: () => {},
   applySpeciesAdjustments: () => {},
   applyArchetypeChassis: () => {},
   applyOccupationAdjustments: () => {},
@@ -452,8 +454,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       setActiveTab('identity');
     }
   }, [activeTab]);
-  const [cloudSaveStatus, setCloudSaveStatus] = useState('idle');
-  const [lastSavedTime, setLastSavedTime] = useState(null);
+  const { setCloudSaveStatus, setLastSavedTime } = useFolioSyncStatusDispatch();
   const [isReadOnly, setIsReadOnlyState] = useState(false);
   const isReadOnlyRef = useRef(false);
   const setIsReadOnly = useCallback((nextVal) => {
@@ -526,6 +527,13 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     return [];
   });
 
+  const personaRosterRef = useRef(personaRoster);
+  personaRosterRef.current = personaRoster;
+
+  useEffect(() => {
+    personaRosterRef.current = personaRoster;
+  }, [personaRoster]);
+
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, u => setCurrentUser(u));
     return () => unsub();
@@ -580,7 +588,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         const cloudPayload = packPersonaForCloud(finalized, { docId, ownerUid: user.uid });
         await setDoc(ref, cloudPayload);
         setCloudSaveStatus('saved');
-        setLastSavedTime(new Date());
+        queueMicrotask(() => setLastSavedTime(new Date()));
       } catch (err) {
         if (handleFirestoreQuotaError(err)) {
           setCloudSaveStatus('saved');
@@ -816,7 +824,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       StorageService.setItem('personaFolioData', stamped);
       localStorage.setItem('personaFolioData', JSON.stringify(stamped));
       localStorage.setItem('tangent_folio_character', JSON.stringify(stamped));
-      setLastSavedTime(new Date());
+      queueMicrotask(() => setLastSavedTime(new Date()));
     } catch (e) {
       console.warn('[FolioIdentity] Local save failed:', e);
     }
@@ -1125,7 +1133,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
         const cloudPayload = packPersonaForCloud(finalized, { docId, ownerUid: user.uid });
         await setDoc(ref, cloudPayload);
         setCloudSaveStatus('saved');
-        setLastSavedTime(new Date());
+        queueMicrotask(() => setLastSavedTime(new Date()));
       } catch (err) {
         console.warn('[FolioIdentity] Cloud save error:', err);
         setCloudSaveStatus('error');
@@ -1136,7 +1144,7 @@ export const FolioIdentitySliceProvider = ({ children }) => {
       }
     } else {
       setCloudSaveStatus('offline');
-      setLastSavedTime(new Date());
+      queueMicrotask(() => setLastSavedTime(new Date()));
     }
 
     showToast({ type: 'success', title: 'Persona Saved', message: `Saved "${finalized['char-name'] || 'Operator'}" to Roster.` });
@@ -1750,6 +1758,50 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     });
   }, []);
 
+  const updateRosterPersonaFields = useCallback((docId, patch) => {
+    if (!docId || !patch || typeof patch !== 'object') return false;
+    const cleanId = String(docId).replace(/^folio_/, '');
+    const nowIso = new Date().toISOString();
+    const currentRoster = Array.isArray(personaRosterRef.current) ? personaRosterRef.current : [];
+    let updatedTarget = null;
+    let rosterMatched = false;
+
+    const nextRoster = currentRoster.map(p => {
+      const pId = String(p?.['character-doc-id'] || p?.id || '');
+      if (pId === String(docId) || pId === cleanId) {
+        rosterMatched = true;
+        updatedTarget = { ...p, ...patch, updatedAt: patch.updatedAt || nowIso };
+        return updatedTarget;
+      }
+      return p;
+    });
+
+    if (rosterMatched) {
+      personaRosterRef.current = nextRoster;
+      setPersonaRoster(nextRoster);
+      StorageService.setItem('personaRoster', nextRoster);
+      try {
+        localStorage.setItem('personaRoster', JSON.stringify(nextRoster));
+        localStorage.setItem('tangent_folio_roster', JSON.stringify(nextRoster));
+      } catch (e) {}
+    }
+
+    const currentActive = characterDataRef.current || characterData;
+    const activeId = String(currentActive?.['character-doc-id'] || currentActive?.id || '');
+    const activeMatched = Boolean(activeId && (activeId === String(docId) || activeId === cleanId));
+
+    if (activeMatched) {
+      const nextActive = { ...currentActive, ...patch, updatedAt: patch.updatedAt || nowIso };
+      characterDataRef.current = nextActive;
+      setCharacterData(nextActive);
+      triggerSave(nextActive);
+    } else if (updatedTarget) {
+      saveToCloudDebounced(updatedTarget);
+    }
+
+    return Boolean(rosterMatched || activeMatched);
+  }, [characterData, triggerSave, saveToCloudDebounced]);
+
   // Identity Transitions
   const applySpeciesAdjustments = useCallback((spName) => {
     setCharacterData(prev => {
@@ -2141,9 +2193,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     handleLoadCloud,
     handleExportAsStoryElement,
     triggerSave,
-    cloudSaveStatus,
-    lastSavedTime,
     updateRosterCharacterNote,
+    updateRosterPersonaFields,
     applySpeciesAdjustments,
     applyArchetypeChassis,
     applyOccupationAdjustments,
@@ -2195,9 +2246,8 @@ export const FolioIdentitySliceProvider = ({ children }) => {
     handleLoadCloud,
     handleExportAsStoryElement,
     triggerSave,
-    cloudSaveStatus,
-    lastSavedTime,
     updateRosterCharacterNote,
+    updateRosterPersonaFields,
     applySpeciesAdjustments,
     applyArchetypeChassis,
     applyOccupationAdjustments,

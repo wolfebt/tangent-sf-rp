@@ -1,5 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { useFolio } from '../../../context/FolioContext';
+import { useFolioIdentity } from '../../../context/folio/FolioIdentityContext';
+import { useFolioStats } from '../../../context/folio/FolioStatsContext';
+import { useFolioVitals } from '../../../context/folio/FolioVitalsContext';
 import { useDice } from '../../../context/DiceContext';
 import { rollDice } from '../../../services/diceService';
 import { AudioService } from '../../../services/audioService';
@@ -77,6 +79,11 @@ import { getEnrichedInvocationData } from '../../../data/invocationsData';
 import { getEnrichedAugmentationData } from '../../../data/augmentationsData';
 import { TacticalSkillsDeck } from './tactical/TacticalSkillsDeck';
 import { TacticalPropertyDeck } from './tactical/TacticalPropertyDeck';
+import { TacticalHeaderBanner } from './tactical/TacticalHeaderBanner';
+import { TacticalAspectsDeck } from './tactical/TacticalAspectsDeck';
+import { TacticalRestDeck } from './tactical/TacticalRestDeck';
+import { TacticalVitalsTriageDeck } from './tactical/TacticalVitalsTriageDeck';
+import { TacticalOffenseDefenseDeck } from './tactical/TacticalOffenseDefenseDeck';
 
 export const TacticalPlayView = ({ 
   onSwitchToBuilder, 
@@ -88,7 +95,9 @@ export const TacticalPlayView = ({
 }) => {
   const { toast } = useToast();
   const { isAdmin } = useAuth() || {};
-  const folio = useFolio();
+  const folioIdentity = useFolioIdentity() || {};
+  const folioStats = useFolioStats() || {};
+  const folioVitals = useFolioVitals() || {};
 
   const handleOpenInvocationDataset = useCallback((inv) => {
     const enriched = getEnrichedInvocationData(inv);
@@ -150,7 +159,7 @@ export const TacticalPlayView = ({
     }));
   }, []);
 
-  const rawCharacterData = characterOverride || folio.characterData || {};
+  const rawCharacterData = characterOverride || folioIdentity.characterData || {};
   const [localVitalsOverride, setLocalVitalsOverride] = useState({});
 
   // Reset local override when the persona switches
@@ -163,24 +172,24 @@ export const TacticalPlayView = ({
     ...localVitalsOverride
   }), [rawCharacterData, localVitalsOverride]);
 
-  const derivedStats = folio.derivedStats || {};
-  const getAttrTotal = folio.getAttrTotal;
-  const computedModifiers = folio.computedModifiers || null;
-  const getSkillBreakdown = folio.getSkillBreakdown || null;
-  const applyCharacterDamage = folio.applyCharacterDamage;
-  const updateCharacterHealth = folio.updateCharacterHealth;
-  const updateCharacterVitality = folio.updateCharacterVitality;
-  const updateCharacterStructure = folio.updateCharacterStructure;
-  const updateCharacterKarma = folio.updateCharacterKarma;
-  const spendKarma = folio.spendKarma;
-  const takeCharacterRest = folio.takeCharacterRest;
-  const stabilizeCharacter = folio.stabilizeCharacter;
-  const advanceCharacterDeathTurn = folio.advanceCharacterDeathTurn;
-  const revivifyCharacter = folio.revivifyCharacter;
-  const unlockPersona = folio.unlockPersona;
-  const lockPersona = folio.lockPersona;
-  const isLocked = folio.isLocked;
-  const updateField = folio.updateField;
+  const derivedStats = folioStats.derivedStats || {};
+  const getAttrTotal = folioStats.getAttrTotal;
+  const computedModifiers = folioStats.computedModifiers || null;
+  const getSkillBreakdown = folioStats.getSkillBreakdown || null;
+  const applyCharacterDamage = folioVitals.applyCharacterDamage;
+  const updateCharacterHealth = folioVitals.updateCharacterHealth;
+  const updateCharacterVitality = folioVitals.updateCharacterVitality;
+  const updateCharacterStructure = folioVitals.updateCharacterStructure;
+  const updateCharacterKarma = folioVitals.updateCharacterKarma;
+  const spendKarma = folioVitals.spendKarma;
+  const takeCharacterRest = folioVitals.takeCharacterRest;
+  const stabilizeCharacter = folioVitals.stabilizeCharacter;
+  const advanceCharacterDeathTurn = folioVitals.advanceCharacterDeathTurn;
+  const revivifyCharacter = folioVitals.revivifyCharacter;
+  const unlockPersona = folioIdentity.unlockPersona;
+  const lockPersona = folioIdentity.lockPersona;
+  const isLocked = folioIdentity.isLocked;
+  const updateField = folioIdentity.updateField;
 
   const { openDiceRoller } = useDice();
 
@@ -1570,8 +1579,8 @@ export const TacticalPlayView = ({
         if (updateCharacterVitality) updateCharacterVitality(charId, maxVitality);
       }
       const nextRests = Math.min(maxLightRests, lightRestsToday + 1);
-      if (folio.setCharacterData) {
-        folio.setCharacterData(prev => ({ ...prev, light_rests_today: nextRests }));
+      if (folioIdentity.setCharacterData) {
+        folioIdentity.setCharacterData(prev => ({ ...prev, light_rests_today: nextRests }));
       }
       AudioService.playCriticalChime(true);
       setTriageFeedback(`⚡ Minimal Rest Profile (${speciesRestProfile.subType}): Diagnostic Light Rest completed! Vitals restored to 100% (+full recovery). Used ${nextRests}/${maxLightRests} daily cycles.`);
@@ -1701,163 +1710,25 @@ export const TacticalPlayView = ({
   return (
     <div className={`space-y-4 font-sans select-none ${isModal ? 'p-1' : 'pb-20'}`}>
       {/* 1. Tactical Cockpit Header Banner */}
-      <div className="bg-slate-900/90 border border-cyan-500/50 rounded-xl p-3 sm:p-4 backdrop-blur-md shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/60 flex items-center justify-center text-cyan-300 shadow-md shrink-0">
-            {isSynthetic ? <Cpu size={22} className="text-amber-400 animate-pulse" /> : <Crosshair size={22} className="text-cyan-400 animate-pulse" />}
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={() => {
-                  AudioService.playTerminalBeep(1150, 0.02);
-                  if (folio?.triggerSave) folio.triggerSave();
-                  folio?.setActiveTab?.('catalog');
-                }}
-                className="text-base sm:text-lg font-bold font-mono uppercase text-white hover:text-cyan-300 tracking-wide truncate transition-colors cursor-pointer group flex items-center gap-1.5 text-left"
-                title="Active Persona — Click to Open Persona Catalog"
-              >
-                <span>{characterData['char-name'] || 'UNNAMED PERSONA'}</span>
-                <span className="text-[10px] text-slate-500 group-hover:text-cyan-400 font-normal hidden sm:inline">(&rarr; Catalog)</span>
-              </button>
-              {isSynthetic ? (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-950/80 border border-amber-500/60 text-amber-300 flex items-center gap-1">
-                  <Cpu size={10} /> SYNTHETIC CHASSIS
-                </span>
-              ) : (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 flex items-center gap-1">
-                  <Heart size={10} /> BIOLOGICAL
-                </span>
-              )}
-              {isDead ? (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-red-950 border border-red-500 text-red-300 flex items-center gap-1 animate-pulse">
-                  <Skull size={11} /> {isSynthetic ? 'DESTROYED' : 'DECEASED'}
-                </span>
-              ) : atDeathsDoor ? (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-950 border border-amber-500 text-amber-300 flex items-center gap-1 animate-pulse">
-                  <AlertTriangle size={11} /> {isSynthetic ? 'CHASSIS FAILING' : `DEATH'S DOOR (${stabilityCurrent}/${stabilityMax} STAB)`}
-                </span>
-              ) : isStabilized ? (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-950 border border-emerald-500 text-emerald-300 flex items-center gap-1">
-                  <ShieldCheck size={11} /> {isSynthetic ? 'CHASSIS STABILIZED' : 'STABILIZED (UNCONSCIOUS)'}
-                </span>
-              ) : isIncapacitated ? (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-rose-950 border border-rose-500 text-rose-300 flex items-center gap-1">
-                  <AlertTriangle size={11} /> INCAPACITATED
-                </span>
-              ) : (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-cyan-950 border border-cyan-500/80 text-cyan-300 flex items-center gap-1">
-                  <CheckCircle2 size={11} /> COMBAT ACTIVE
-                </span>
-              )}
-              {isPreview && (
-                <span 
-                  className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-cyan-950/80 border border-cyan-500/60 text-cyan-300 flex items-center gap-1 shadow-sm"
-                  title="Live tactical folio for VTT engagement and action checks."
-                >
-                  <Crosshair size={10} className="text-cyan-400" /> LIVE TACTICAL
-                </span>
-              )}
-            </div>
-            <div className="flex items-center gap-2 flex-wrap mt-0.5">
-              <p className="text-xs text-slate-400 font-mono truncate">
-                {characterData['char-species'] || 'Human'} • {characterData['char-archetype'] || 'Persona'} • {characterData['char-occu'] || 'Freelancer'}
-              </p>
-              {isPreview && (
-                <span className="hidden sm:inline text-[10.5px] font-mono text-cyan-400/80">
-                  &bull; Live Tactical Folio (VTT Ready)
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Builder Switcher / Close / Lock Buttons */}
-        <div className="flex items-center gap-2 self-end md:self-auto shrink-0 flex-wrap">
-          <FolioTooltip
-            title="Tangent SF RP Combat Rules"
-            badge="Core 2d10 Mechanics"
-            badgeColor="cyan"
-            maxWidth={380}
-            formula="Check / Attack = 2d10 + Ability Mod + Skill vs Target Defense Score"
-            rules={[
-              "Critical Hit: Adds +10 to the rolled 2d10 value (e.g., 20 becomes 30, 19 becomes 29 on expanded threat).",
-              "Critical Failure (Fumble): Replaces the rolled 2d10 value with a flat -10 (regardless of fumble threshold).",
-              "Advantage / Disadvantage: Roll two pairs of 2d10, take higher (Adv) or lower (Disadv). Cancels if both apply.",
-              "Defender Wins Ties: In all active opposed defense checks, defender wins all ties!",
-              "Biological Vitals: Damage depletes Vitality (stamina/shields) first, then Health (fatal flesh wounds).",
-              "Synthetic Vitals: Synthetic chassis uses Structure Points (SP) exclusively. Immune to non-lethal damage."
-            ]}
-            tags={['2d10 Base', 'Crits = Roll + 10', 'Fumbles = -10', 'Defender Wins Ties', 'Dynamic Triage']}
-            notes="Base Defense Score = 10 + Agility + Defense Rank + Modifiers. Reaction slots include Dodge (Evasion), Parry (Weapon Block), and Block (Shield). Physical Armor and Energy Shields mitigate damage before vitals attrition."
-          >
-            <button
-              type="button"
-              className="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700/90 text-cyan-300 hover:text-cyan-200 border border-cyan-500/40 hover:border-cyan-400 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
-              title="View Core 2d10 Rules Reference"
-            >
-              <BookOpen size={12} className="text-cyan-400" />
-              <span>Rules Ref</span>
-            </button>
-          </FolioTooltip>
-
-          <div className="hidden md:flex items-center gap-2">
-            {isPreview && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (onLockSheet) onLockSheet();
-                  else if (lockPersona) lockPersona();
-                }}
-                className="px-3 py-1.5 rounded-lg bg-cyan-950 hover:bg-cyan-800 text-cyan-300 border border-cyan-500/60 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all shadow-md hover:shadow-cyan-500/30 active:scale-95"
-                title="Lock & Set this Persona for VTT Play"
-              >
-                <Lock size={12} className="text-cyan-400" />
-                <span>Lock for VTT</span>
-              </button>
-            )}
-
-            {onSwitchToBuilder && (
-              <button
-                type="button"
-                onClick={onSwitchToBuilder}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
-                title="Switch to Builder Mode"
-              >
-                <span>🛠️ Builder</span>
-              </button>
-            )}
-
-            {!isPreview && isLocked && unlockPersona && (
-              <button
-                type="button"
-                onClick={() => {
-                  AudioService.playTerminalBeep(1100, 0.03);
-                  if (unlockPersona) unlockPersona();
-                  if (onSwitchToBuilder) onSwitchToBuilder();
-                }}
-                className="px-3 py-1.5 rounded-lg bg-amber-950/80 hover:bg-amber-900 border border-amber-500/60 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
-                title="Unlock persona back to development phase"
-              >
-                <Unlock size={12} className="text-amber-400" />
-                <span>Unlock</span>
-              </button>
-            )}
-          </div>
-
-          {isModal && onClose && (
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
-              title="Close Tactical Play Cockpit (ESC)"
-            >
-              <X size={16} />
-            </button>
-          )}
-        </div>
-      </div>
+      <TacticalHeaderBanner
+      atDeathsDoor={atDeathsDoor}
+      characterData={characterData}
+      folio={folioIdentity}
+      isDead={isDead}
+      isIncapacitated={isIncapacitated}
+      isLocked={isLocked}
+      isModal={isModal}
+      isPreview={isPreview}
+      isStabilized={isStabilized}
+      isSynthetic={isSynthetic}
+      lockPersona={lockPersona}
+      onClose={onClose}
+      onLockSheet={onLockSheet}
+      onSwitchToBuilder={onSwitchToBuilder}
+      stabilityCurrent={stabilityCurrent}
+      stabilityMax={stabilityMax}
+      unlockPersona={unlockPersona}
+    />
 
       {/* 2. Live Tactical Roll HUD Result Banner */}
       {latestTacticalRoll && (
@@ -2192,552 +2063,39 @@ export const TacticalPlayView = ({
                   No scrollbar - content flows naturally!
                   ======================================================== */}
               {(activeTab === 'all' || activeTab === 'aspects' || activeTab === 'features' || activeTab === 'metaphysics' || activeTab === 'augmentations') && (
-                <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3 sm:p-4 space-y-3 backdrop-blur-sm shadow-lg">
-                  {/* Aspects Header */}
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                    <div className="flex items-center gap-2">
-                      <Sparkles size={15} className="text-amber-400" />
-                      <h3 className="text-xs font-mono font-bold uppercase text-slate-200 tracking-wider">
-                        Aspects
-                      </h3>
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-amber-300 font-bold">
-                        {aspectCounts.all}
-                      </span>
-                    </div>
-
-                    <div className="relative w-full sm:w-44">
-                      <Search size={11} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
-                      <input
-                        type="text"
-                        placeholder="Filter aspects..."
-                        value={aspectSearchQuery}
-                        onChange={(e) => setAspectSearchQuery(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 text-xs pl-7 pr-6 py-1 rounded text-slate-200 outline-none focus:border-cyan-500 font-mono"
-                      />
-                      {aspectSearchQuery && (
-                        <button
-                          type="button"
-                          onClick={() => setAspectSearchQuery('')}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 text-xs cursor-pointer"
-                        >
-                          ×
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Subfeature Filter Pills (Traits, Metaphysics, Augmentations) */}
-                  <div className="flex items-center gap-1 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={() => setAspectFilter('all')}
-                      className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                        aspectFilter === 'all'
-                          ? 'bg-cyan-950 border border-cyan-500 text-cyan-300'
-                          : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                      }`}
-                    >
-                      All ({aspectCounts.all})
-                    </button>
-                    {aspectCounts.traits > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setAspectFilter('traits')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1 ${
-                          aspectFilter === 'traits'
-                            ? 'bg-amber-950 border border-amber-500 text-amber-300'
-                            : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
-                        <Sparkles size={10} className="text-amber-400" />
-                        <span>Traits ({aspectCounts.traits})</span>
-                      </button>
-                    )}
-                    {aspectCounts.metaphysics > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setAspectFilter('metaphysics')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1 ${
-                          aspectFilter === 'metaphysics'
-                            ? 'bg-purple-950 border border-purple-500 text-purple-300'
-                            : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
-                        <Flame size={10} className="text-purple-400" />
-                        <span>Metaphysics ({aspectCounts.metaphysics})</span>
-                      </button>
-                    )}
-                    {aspectCounts.augmentations > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setAspectFilter('augmentations')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1 ${
-                          aspectFilter === 'augmentations'
-                            ? 'bg-cyan-950 border border-cyan-500 text-cyan-300'
-                            : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
-                        <Zap size={10} className="text-cyan-400" />
-                        <span>Augmentations ({aspectCounts.augmentations})</span>
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Aspects List - Categorized by 4 Identity Pillars, Metaphysics, and Augmentations (No scrollbar) */}
-                  {filteredAspects.length === 0 ? (
-                    <div className="p-4 text-center text-xs font-mono text-slate-500 bg-slate-950/40 rounded-lg border border-slate-800/50">
-                      {aspectSearchQuery ? `No aspects matching "${aspectSearchQuery}".` : 'No aspects recorded in this category.'}
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {/* 1. Identity Pillar Traits (Species, Occupation, Origin, Faction) */}
-                      {(aspectFilter === 'all' || aspectFilter === 'traits') && pillarTraitsData.pillars.map(pillar => {
-                        const matchingTraits = pillar.traits.filter(t => {
-                          if (!aspectSearchQuery) return true;
-                          const q = aspectSearchQuery.toLowerCase();
-                          return t.name.toLowerCase().includes(q) || (t.description || '').toLowerCase().includes(q) || (t.source || '').toLowerCase().includes(q);
-                        });
-
-                        if (matchingTraits.length === 0) return null;
-
-                        const grantedCount = matchingTraits.filter(t => t.isGranted).length;
-                        const chosenCount = matchingTraits.filter(t => !t.isGranted).length;
-
-                        return (
-                          <div key={pillar.id} className="space-y-1.5">
-                            {/* Pillar Header (Only displayed if pillar exists and has traits) */}
-                            <div className="flex items-center justify-between px-2.5 py-1 bg-slate-950 border border-slate-800/80 rounded-lg">
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-xs">{pillar.icon}</span>
-                                <span className="text-[11px] font-mono font-bold text-slate-200 uppercase tracking-wide">
-                                  {pillar.title}: <span className="text-amber-400 normal-case">{pillar.pillarName}</span>
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-1.5 text-[9px] font-mono">
-                                {grantedCount > 0 && (
-                                  <span className="text-emerald-400 font-semibold">{grantedCount} Granted</span>
-                                )}
-                                {grantedCount > 0 && chosenCount > 0 && (
-                                  <span className="text-slate-600">•</span>
-                                )}
-                                {chosenCount > 0 && (
-                                  <span className="text-amber-400 font-semibold">{chosenCount} Chosen</span>
-                                )}
-                              </div>
-                            </div>
-
-                            {/* Traits inside this Pillar */}
-                            <div className="space-y-1 pl-1">
-                              {matchingTraits.map((trait) => {
-                                const enrichedTrait = getEnrichedTraitData(trait);
-                                return (
-                                  <div
-                                    key={`${pillar.id}_${trait.id || trait.name}`}
-                                    data-context-zone="folio"
-                                    data-context-category="traits"
-                                    data-context-subcategory="traits"
-                                    data-context-entity-id={enrichedTrait.id || trait.name}
-                                    data-context-entity-type="trait"
-                                    data-context-entity-title={trait.name}
-                                    data-context-entity-data={JSON.stringify(enrichedTrait)}
-                                    className="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 hover:border-amber-500/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-sm"
-                                  >
-                                    <div className="flex items-center gap-2 min-w-0 flex-1">
-                                      <FolioTooltip
-                                        title={trait.name}
-                                        badge={`${pillar.title} • ${trait.isGranted ? 'Granted Innate (0 CP)' : 'Chosen Trait (1 CP)'}`}
-                                        badgeColor={trait.isGranted ? 'emerald' : 'amber'}
-                                        description={trait.description || 'No description recorded.'}
-                                        modifiers={trait.modifiers}
-                                        rules={trait.rules}
-                                        showInfoIcon={true}
-                                        adminAction={isAdmin ? {
-                                          label: 'View / Edit Dataset',
-                                          onClick: () => handleOpenTraitDataset(trait)
-                                        } : null}
-                                      >
-                                        <div className="flex items-center gap-1.5 min-w-0 cursor-pointer">
-                                          <Sparkles size={12} className={trait.isGranted ? 'text-emerald-400 shrink-0' : 'text-amber-400 shrink-0'} />
-                                          <span className={`text-xs font-mono font-bold truncate ${
-                                            trait.isGranted ? 'text-emerald-200 hover:text-emerald-100' : 'text-amber-200 hover:text-amber-100'
-                                          }`}>
-                                            {trait.name}
-                                          </span>
-                                        </div>
-                                      </FolioTooltip>
-                                    </div>
-
-                                  <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-auto flex-wrap">
-                                    <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold uppercase border ${
-                                      trait.isGranted
-                                        ? 'bg-emerald-950/80 border-emerald-700/60 text-emerald-300'
-                                        : 'bg-amber-950/80 border-amber-700/60 text-amber-300'
-                                    }`}>
-                                      {trait.isGranted ? '[Granted]' : '[Chosen]'}
-                                    </span>
-                                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 uppercase">
-                                      {trait.cp === 0 ? '0 CP' : '1 CP'}
-                                    </span>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                            </div>
-                          </div>
-                        );
-                      })}
-
-                      {/* General Features */}
-                      {(aspectFilter === 'all' || aspectFilter === 'traits') && (() => {
-                        const matchingGeneral = pillarTraitsData.generalList.filter(t => {
-                          if (!aspectSearchQuery) return true;
-                          const q = aspectSearchQuery.toLowerCase();
-                          return t.name.toLowerCase().includes(q) || (t.description || '').toLowerCase().includes(q) || (t.source || '').toLowerCase().includes(q);
-                        });
-
-                        if (matchingGeneral.length === 0) return null;
-
-                        return (
-                          <div className="space-y-1.5">
-                            <div className="flex items-center justify-between px-2.5 py-1 bg-slate-950 border border-slate-800/80 rounded-lg">
-                              <span className="text-[11px] font-mono font-bold text-slate-200 uppercase tracking-wide">
-                                ⭐ General Features &amp; Perks ({matchingGeneral.length})
-                              </span>
-                            </div>
-                            <div className="space-y-1 pl-1">
-                              {matchingGeneral.map(feat => {
-                                const enrichedFeat = getEnrichedFeatureData(feat);
-                                return (
-                                  <div
-                                    key={feat.id || feat.name}
-                                    data-context-zone="folio"
-                                    data-context-category="features"
-                                    data-context-subcategory="features"
-                                    data-context-entity-id={enrichedFeat.id || feat.name}
-                                    data-context-entity-type="feature"
-                                    data-context-entity-title={feat.name}
-                                    data-context-entity-data={JSON.stringify(enrichedFeat)}
-                                    className="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 hover:border-amber-500/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-sm"
-                                  >
-                                    <div className="flex items-center gap-2 min-w-0 flex-1">
-                                      <FolioTooltip
-                                        title={feat.name}
-                                        badge={`${feat.category} • ${feat.source}`}
-                                        badgeColor="amber"
-                                        description={feat.description || 'No description recorded.'}
-                                        modifiers={feat.modifiers}
-                                        rules={feat.rules}
-                                        showInfoIcon={true}
-                                        adminAction={isAdmin ? {
-                                          label: 'View / Edit Dataset',
-                                          onClick: () => handleOpenFeatureDataset(feat)
-                                        } : null}
-                                      >
-                                        <div className="flex items-center gap-1.5 min-w-0 cursor-pointer">
-                                          <Sparkles size={12} className="text-amber-400 shrink-0" />
-                                          <span className="text-xs font-mono font-bold truncate text-amber-200 hover:text-amber-100">
-                                            {feat.name}
-                                          </span>
-                                        </div>
-                                      </FolioTooltip>
-                                    </div>
-                                  <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-auto flex-wrap">
-                                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 uppercase">
-                                      {feat.source}
-                                    </span>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                            </div>
-                          </div>
-                        );
-                      })()}
-
-                      {/* 2. Metaphysics Subfeature (Disciplines & Invocations) */}
-                      {(aspectFilter === 'all' || aspectFilter === 'metaphysics') && (awakenedDisciplines.length > 0 || invocationsList.length > 0) && (
-                        <div className="space-y-1.5">
-                          <div className="flex items-center justify-between px-2.5 py-1 bg-purple-950/50 border border-purple-800/60 rounded-lg">
-                            <div className="flex items-center gap-1.5">
-                              <Flame size={12} className="text-purple-400" />
-                              <span className="text-[11px] font-mono font-bold text-purple-200 uppercase tracking-wide">
-                                Metaphysics: Awakened Disciplines &amp; Invocations
-                              </span>
-                            </div>
-                            <span className="text-[9px] font-mono text-purple-300">
-                              {awakenedDisciplines.length + invocationsList.length} Total
-                            </span>
-                          </div>
-
-                          <div className="space-y-1 pl-1">
-                            {/* Awakened Disciplines */}
-                            {awakenedDisciplines
-                              .filter(awk => {
-                                if (!aspectSearchQuery) return true;
-                                const q = aspectSearchQuery.toLowerCase();
-                                return (awk.name || '').toLowerCase().includes(q) || (awk.description || '').toLowerCase().includes(q);
-                              })
-                              .map((awk, idx) => (
-                                <div
-                                  key={`awk_${idx}`}
-                                  className="p-2 rounded-lg bg-purple-950/20 border border-purple-900/60 hover:border-purple-500/50 transition-all flex items-center justify-between gap-2 shadow-sm"
-                                >
-                                  <div className="flex items-center gap-1.5 min-w-0">
-                                    <Flame size={12} className="text-purple-400 shrink-0" />
-                                    <span className="text-xs font-mono font-bold text-purple-200 truncate">
-                                      {awk.name}
-                                    </span>
-                                  </div>
-                                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-950 border border-purple-800/60 text-purple-400 uppercase">
-                                    Awakened Domain
-                                  </span>
-                                </div>
-                              ))}
-
-                            {/* Learned Invocations */}
-                            {invocationsList
-                              .filter(inv => {
-                                if (!aspectSearchQuery) return true;
-                                const q = aspectSearchQuery.toLowerCase();
-                                return inv.name.toLowerCase().includes(q) || (inv.desc || '').toLowerCase().includes(q) || inv.discipline.toLowerCase().includes(q);
-                              })
-                              .map((inv) => (
-                                <div
-                                  key={inv.id}
-                                  data-context-zone="folio"
-                                  data-context-category="invocations"
-                                  data-context-subcategory="invocations"
-                                  data-context-entity-id={inv.id}
-                                  data-context-entity-type="invocation"
-                                  data-context-entity-title={inv.name}
-                                  data-context-entity-data={JSON.stringify(getEnrichedInvocationData(inv))}
-                                  className="p-2 rounded-lg bg-purple-950/20 border border-purple-900/60 hover:border-purple-500/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-sm"
-                                >
-                                  <div className="flex items-center gap-2 min-w-0 flex-1">
-                                    <FolioTooltip
-                                      title={inv.name}
-                                      badge={`${inv.discipline} • Rank ${inv.rank}`}
-                                      badgeColor="purple"
-                                      description={inv.desc || `Rank ${inv.rank} invocation. Base target DC ${inv.baseDC}.`}
-                                      showInfoIcon={true}
-                                      adminAction={isAdmin ? {
-                                        label: 'View / Edit Dataset',
-                                        onClick: () => handleOpenInvocationDataset(inv)
-                                      } : null}
-                                    >
-                                      <div className="flex items-center gap-1.5 min-w-0 cursor-pointer">
-                                        <Flame size={12} className="text-purple-400 shrink-0" />
-                                        <span className="text-xs font-mono font-bold text-purple-200 hover:text-purple-100 truncate">
-                                          {inv.name}
-                                        </span>
-                                      </div>
-                                    </FolioTooltip>
-                                  </div>
-                                  <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
-                                    <span className="text-[9px] font-mono text-purple-300 bg-purple-950/60 px-1.5 py-0.5 rounded border border-purple-800/40">
-                                      DC {inv.baseDC}
-                                    </span>
-                                    {isAdmin && (
-                                      <button
-                                        type="button"
-                                        onClick={() => handleOpenInvocationDataset(inv)}
-                                        className="p-1 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 text-purple-300 hover:text-white transition-colors cursor-pointer"
-                                        title="View / Edit Invocation Dataset"
-                                      >
-                                        <Edit3 size={11} />
-                                      </button>
-                                    )}
-                                    <button
-                                      type="button"
-                                      onClick={() => handleExecuteTacticalRoll(`${inv.name} Invocation`, inv.total)}
-                                      className="px-2 py-0.5 rounded bg-purple-950 hover:bg-purple-900 border border-purple-600/70 text-purple-200 font-mono font-bold text-[10px] cursor-pointer transition-colors shadow flex items-center gap-1"
-                                      title={`Roll Invocation Check: 2d10 + ${inv.total}`}
-                                    >
-                                      <Zap size={10} className="text-purple-400" />
-                                      <span>Cast (+{inv.total})</span>
-                                    </button>
-                                  </div>
-                                </div>
-                              ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* 3. Augmentations Subfeature */}
-                      {(aspectFilter === 'all' || aspectFilter === 'augmentations') && augmentationsList.length > 0 && (
-                        <div className="space-y-1.5">
-                          <div className="flex items-center justify-between px-2.5 py-1 bg-cyan-950/50 border border-cyan-800/60 rounded-lg">
-                            <div className="flex items-center gap-1.5">
-                              <Cpu size={12} className="text-cyan-400" />
-                              <span className="text-[11px] font-mono font-bold text-cyan-200 uppercase tracking-wide">
-                                Augmentations &amp; Cyberware
-                              </span>
-                            </div>
-                            <span className="text-[9px] font-mono text-cyan-300">
-                              {augmentationsList.length} Installed
-                            </span>
-                          </div>
-
-                          <div className="space-y-1 pl-1">
-                            {augmentationsList
-                              .filter(aug => {
-                                if (!aspectSearchQuery) return true;
-                                const q = aspectSearchQuery.toLowerCase();
-                                return (aug.name || '').toLowerCase().includes(q) || (aug.description || aug.desc || '').toLowerCase().includes(q);
-                              })
-                              .map((aug, idx) => {
-                                const enrichedAug = getEnrichedAugmentationData(aug);
-                                const augName = enrichedAug.name || aug.name || 'Augmentation';
-                                return (
-                                <div
-                                  key={aug.id || `aug_${idx}`}
-                                  data-context-zone="folio"
-                                  data-context-category="augmentations"
-                                  data-context-subcategory="augmentations"
-                                  data-context-entity-id={enrichedAug.id || aug.id || augName}
-                                  data-context-entity-type="augmentation"
-                                  data-context-entity-title={augName}
-                                  data-context-entity-data={JSON.stringify(enrichedAug)}
-                                  className="p-2 rounded-lg bg-cyan-950/20 border border-cyan-900/60 hover:border-cyan-500/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-sm"
-                                >
-                                  <div className="flex items-center gap-2 min-w-0 flex-1">
-                                    <FolioTooltip
-                                      title={augName}
-                                      badge={enrichedAug.augmentation_type || aug.type || 'Chassis Cyberware'}
-                                      badgeColor="cyan"
-                                      description={enrichedAug.description || aug.description || aug.desc || aug.summary || 'Cybernetic / synthetic enhancement installed.'}
-                                      showInfoIcon={true}
-                                      adminAction={isAdmin ? {
-                                        label: 'View / Edit Dataset',
-                                        onClick: () => handleOpenAugmentationDataset(enrichedAug)
-                                      } : null}
-                                    >
-                                      <div className="flex items-center gap-1.5 min-w-0 cursor-pointer">
-                                        <Cpu size={12} className="text-cyan-400 shrink-0" />
-                                        <span className="text-xs font-mono font-bold text-cyan-200 hover:text-cyan-100 truncate">
-                                          {augName}
-                                        </span>
-                                      </div>
-                                    </FolioTooltip>
-                                  </div>
-                                  <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
-                                    {isAdmin && (
-                                      <button
-                                        type="button"
-                                        onClick={() => handleOpenAugmentationDataset(enrichedAug)}
-                                        className="p-1 rounded bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-700/60 text-cyan-300 hover:text-white transition-colors cursor-pointer"
-                                        title="View / Edit Augmentation Dataset (Admin)"
-                                      >
-                                        <Edit3 size={11} />
-                                      </button>
-                                    )}
-                                    {(enrichedAug.tech_level !== undefined || aug.tl !== undefined) && (
-                                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950 border border-cyan-800/50 text-cyan-300">
-                                        TL {enrichedAug.tech_level ?? aug.tl}
-                                      </span>
-                                    )}
-                                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 uppercase">
-                                      {enrichedAug.stage || enrichedAug.augmentation_type || aug.type || 'Installed'}
-                                    </span>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
+                <TacticalAspectsDeck
+      aspectCounts={aspectCounts}
+      aspectFilter={aspectFilter}
+      aspectSearchQuery={aspectSearchQuery}
+      augmentationsList={augmentationsList}
+      awakenedDisciplines={awakenedDisciplines}
+      filteredAspects={filteredAspects}
+      handleExecuteTacticalRoll={handleExecuteTacticalRoll}
+      handleOpenAugmentationDataset={handleOpenAugmentationDataset}
+      handleOpenFeatureDataset={handleOpenFeatureDataset}
+      handleOpenInvocationDataset={handleOpenInvocationDataset}
+      handleOpenTraitDataset={handleOpenTraitDataset}
+      invocationsList={invocationsList}
+      isAdmin={isAdmin}
+      pillarTraitsData={pillarTraitsData}
+      setAspectFilter={setAspectFilter}
+      setAspectSearchQuery={setAspectSearchQuery}
+    />
               )}
 
               {/* Rest & Recovery Tracking (At bottom of Left Column) */}
               {(activeTab === 'all' || activeTab === 'vitals') && (
-                <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3 sm:p-4 space-y-3 backdrop-blur-sm shadow-lg">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-2 flex-wrap gap-1">
-                    <span className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-slate-300 tracking-wider">
-                      {isSynthetic ? <BatteryCharging size={14} className="text-amber-400" /> : <Moon size={14} className="text-indigo-400" />}
-                      <span>{isSynthetic ? 'Maintenance & Diagnostic Cycles' : 'Rest & Recovery Economy'}</span>
-                    </span>
-                    <span className={`text-[9.5px] font-mono px-2 py-0.5 rounded border font-bold ${
-                      isMinimalRestSpecies 
-                        ? 'bg-emerald-950 border-emerald-500/60 text-emerald-300' 
-                        : 'bg-indigo-950 border-indigo-500/60 text-indigo-300'
-                    }`}>
-                      {speciesRestProfile.badgeLabel}
-                    </span>
-                  </div>
-
-                  {/* 1. Light Rest / Diagnostic Cycle */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="text-xs font-mono text-slate-200 font-bold truncate">
-                        {isSynthetic ? 'Diagnostic Cycle (10 min)' : 'Light Rest (10 min - 1 hr)'}
-                      </div>
-                      <div className="text-[10px] font-mono text-slate-400">
-                        {isMinimalRestSpecies 
-                          ? '⚡ Minimal Rest: Brief cycle restores 100% Vitals without sleep' 
-                          : `Recovers Vitality stamina & +${keyAbilityMod} Essence (Removes Exhaustion)`}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-mono text-xs text-amber-300 font-bold">
-                        {lightRestsToday} / {maxLightRests}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleExecuteRest('light')}
-                        disabled={lightRestsToday >= maxLightRests}
-                        className="px-2.5 py-1 bg-cyan-950 hover:bg-cyan-800 disabled:opacity-40 border border-cyan-600/60 text-cyan-200 rounded font-mono font-bold text-xs cursor-pointer transition-colors shadow-sm"
-                        title={isMinimalRestSpecies ? "Minimal Rest species: Light Rest provides Full Rest refresh benefits!" : "Perform Light Rest"}
-                      >
-                        {isSynthetic ? '⚡ Diagnostic' : '☕ Rest'}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* 2. Full Rest / Shipyard Overhaul */}
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/70">
-                    <div className="min-w-0">
-                      <div className="text-xs font-mono text-slate-200 font-bold truncate">
-                        {isSynthetic ? 'Full Shipyard Overhaul (8 Hours)' : 'Full Rest (6–8 Hours Uninterrupted)'}
-                      </div>
-                      <div className="text-[10px] font-mono text-slate-400">
-                        Resets daily rest counters (0/4), restores 100% vitals &amp; essence, clears exhaustion
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleExecuteRest('full')}
-                      className="px-2.5 py-1 bg-indigo-950 hover:bg-indigo-800 border border-indigo-600/60 text-indigo-200 rounded font-mono font-bold text-xs cursor-pointer transition-colors shrink-0 shadow-sm"
-                    >
-                      💤 Full Rest
-                    </button>
-                  </div>
-
-                  {/* 3. Second Wind (Karma Economy Integration) */}
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/70 bg-amber-950/20 -mx-3 -mb-3 p-2.5 rounded-b-xl border-amber-900/30">
-                    <div className="min-w-0">
-                      <div className="text-xs font-mono text-amber-300 font-bold flex items-center gap-1">
-                        <Zap size={12} className="text-amber-400" />
-                        <span>Second Wind (Karma Action)</span>
-                      </div>
-                      <div className="text-[10px] font-mono text-slate-400 truncate">
-                        1 min focus restores 50% vitals with 0 downtime (replaces Light Rest)
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleSecondWind}
-                      disabled={curKarma < 1}
-                      className="px-2.5 py-1 bg-amber-950 hover:bg-amber-900 disabled:opacity-40 border border-amber-500/70 text-amber-200 rounded font-mono font-bold text-xs cursor-pointer transition-colors shrink-0 shadow-md flex items-center gap-1"
-                      title={curKarma < 1 ? "Requires at least 1 Karma Point" : "Spend 1 Karma for instant recovery"}
-                    >
-                      <Sparkles size={11} className="text-amber-400" />
-                      <span>1 Karma</span>
-                    </button>
-                  </div>
-                </div>
+                <TacticalRestDeck
+      curKarma={curKarma}
+      handleExecuteRest={handleExecuteRest}
+      handleSecondWind={handleSecondWind}
+      isMinimalRestSpecies={isMinimalRestSpecies}
+      isSynthetic={isSynthetic}
+      keyAbilityMod={keyAbilityMod}
+      lightRestsToday={lightRestsToday}
+      maxLightRests={maxLightRests}
+      speciesRestProfile={speciesRestProfile}
+    />
               )}
 
             </div>
@@ -2770,771 +2128,69 @@ export const TacticalPlayView = ({
                   </div>
 
                   {/* 1. Consolidated Dual-Track Vitals & Damage Triage Terminal (AT TOP OF COMBAT GROUP) */}
-                  <div className="p-3 sm:p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3 shadow-md">
-                    {/* Block Header */}
-                    <div className="flex items-center justify-between border-b border-slate-800/80 pb-2 flex-wrap gap-2">
-                      <div className="flex items-center gap-2">
-                        {isSynthetic ? (
-                          <Cpu size={15} className="text-amber-400" />
-                        ) : (
-                          <Heart size={15} className="text-rose-400" />
-                        )}
-                        <h4 className="text-xs font-mono font-bold uppercase text-slate-200 tracking-wider">
-                          {isSynthetic ? 'Chassis Integrity & Damage Triage' : 'Dual-Track Vitals & Damage Triage'}
-                        </h4>
-                      </div>
-                      <div className="flex items-center gap-2 text-[10px] font-mono">
-                        <span className="text-slate-400 hidden sm:inline">
-                          {isSynthetic ? 'Synthetic Chassis System' : 'Tangent Trauma System'}
-                        </span>
-                        {atDeathsDoor && (
-                          <span className="px-2 py-0.5 rounded bg-red-950 border border-red-500 text-red-300 font-bold uppercase animate-pulse">
-                            ⚠️ Death's Door
-                          </span>
-                        )}
-                        {isIncapacitated && !atDeathsDoor && (
-                          <span className="px-2 py-0.5 rounded bg-amber-950 border border-amber-500 text-amber-300 font-bold uppercase">
-                            ⚡ Incapacitated
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Vitals Gauges with Live Damage Indicators & Previews */}
-                    {isSynthetic ? (
-                      /* SYNTHETIC: CHASSIS STRUCTURE BAR */
-                      <div className="space-y-1.5">
-                        <div className="flex justify-between items-center text-xs font-mono">
-                          <span className="text-amber-400 font-bold flex items-center gap-1.5 min-w-0 truncate mr-2">
-                            <Cpu size={12} className="shrink-0 text-amber-400" />
-                            <span className="truncate">CHASSIS STRUCTURE (SP):</span>
-                          </span>
-                          <div className="flex items-center gap-1.5 shrink-0 font-bold">
-                            <span className="text-amber-300">
-                              {curStructure} / {maxStructure} SP
-                            </span>
-                            {structDamageTaken > 0 && (
-                              <span className="text-[10px] text-amber-400/90 font-mono font-bold">
-                                (-{structDamageTaken} DMG)
-                              </span>
-                            )}
-                            {previewDamage.structLoss > 0 && (
-                              <span className="text-[10px] text-red-400 font-mono font-bold animate-pulse">
-                                (-{previewDamage.structLoss} incoming{previewDamage.remainingStruct <= 0 ? ' • 0 SP!' : ` → ${previewDamage.remainingStruct}`})
-                              </span>
-                            )}
-                            {previewHeal.structGain > 0 && (
-                              <span className="text-[10px] text-emerald-400 font-mono font-bold animate-pulse">
-                                (+{previewHeal.structGain} repair → {previewHeal.resultingStruct} SP)
-                              </span>
-                            )}
-                            {previewDamage.immune && (
-                              <span className="text-[10px] text-emerald-400 font-mono font-bold">
-                                IMMUNE (0 SP)
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <div className="w-full h-4 sm:h-4.5 bg-slate-950 rounded-full overflow-hidden border border-amber-900/60 p-0.5 relative shadow-inner flex">
-                          <div className="absolute inset-0 bg-amber-950/20 pointer-events-none" />
-                          <div 
-                            className="h-full bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-400 rounded-l-full transition-all duration-300 relative z-10"
-                            style={{ width: `${Math.min(100, Math.max(0, ((previewDamage.remainingStruct ?? curStructure) / (maxStructure || 1)) * 100))}%` }}
-                          />
-                          {previewDamage.structLoss > 0 && (
-                            <div 
-                              className="h-full bg-gradient-to-r from-red-600 via-amber-500 to-yellow-300 animate-pulse transition-all duration-300 relative z-10 border-l border-white/50"
-                              style={{ width: `${Math.min(100, Math.max(0, (previewDamage.structLoss / (maxStructure || 1)) * 100))}%` }}
-                              title={`-${previewDamage.structLoss} SP Incoming`}
-                            />
-                          )}
-                          {previewHeal.structGain > 0 && (
-                            <div 
-                              className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 animate-pulse transition-all duration-300 relative z-10 border-l border-white/50"
-                              style={{ width: `${Math.min(100, Math.max(0, (previewHeal.structGain / (maxStructure || 1)) * 100))}%` }}
-                              title={`+${previewHeal.structGain} SP Repaired`}
-                            />
-                          )}
-                        </div>
-                        <p className="text-[10px] text-slate-400 font-mono">
-                          🤖 Synthetic entities absorb all damage directly into Chassis Structure. No flesh or biological fatigue.
-                        </p>
-                      </div>
-                    ) : (
-                      /* BIOLOGICAL: HEALTH & VITALITY DUAL TRACK WITH DAMAGE PREVIEW */
-                      <div className="space-y-2.5">
-                        {/* Health Bar (Rose) */}
-                        <div className="space-y-1">
-                          <div className="flex justify-between items-center text-xs font-mono">
-                            <span className="text-rose-400 font-bold flex items-center gap-1.5 min-w-0 truncate mr-2">
-                              <Heart size={12} className="shrink-0 text-rose-400" />
-                              <span className="truncate">HEALTH <span className="text-[10px] text-rose-400/80 font-normal hidden sm:inline">(Meat / Trauma)</span>:</span>
-                            </span>
-                            <div className="flex items-center gap-1.5 shrink-0 font-bold">
-                              <span className="text-slate-200">
-                                {curHealth} / {maxHealth} HP
-                              </span>
-                              {hpDamageTaken > 0 && (
-                                <span className="text-[10px] text-rose-400/90 font-mono font-bold">
-                                  (-{hpDamageTaken} DMG)
-                                </span>
-                              )}
-                              {previewDamage.hpLoss > 0 && (
-                                <span className="text-[10px] text-amber-300 font-mono font-bold animate-pulse">
-                                  (-{previewDamage.hpLoss} incoming{previewDamage.remainingHp <= 0 ? ' • 0 HP!' : ` → ${previewDamage.remainingHp}`})
-                                </span>
-                              )}
-                              {previewHeal.hpGain > 0 && (
-                                <span className="text-[10px] text-emerald-400 font-mono font-bold animate-pulse">
-                                  (+{previewHeal.hpGain} heal → {previewHeal.resultingHp} HP)
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          <div className="w-full h-4 sm:h-4.5 bg-slate-950 rounded-full overflow-hidden border border-rose-900/60 p-0.5 relative shadow-inner flex">
-                            <div className="absolute inset-0 bg-rose-950/20 pointer-events-none" />
-                            <div 
-                              className="h-full bg-gradient-to-r from-rose-800 via-rose-600 to-rose-500 rounded-l-full transition-all duration-300 relative z-10"
-                              style={{ width: `${Math.min(100, Math.max(0, ((previewDamage.remainingHp ?? curHealth) / (maxHealth || 1)) * 100))}%` }}
-                            />
-                            {previewDamage.hpLoss > 0 && (
-                              <div 
-                                className="h-full bg-gradient-to-r from-amber-500 via-rose-500 to-red-600 animate-pulse transition-all duration-300 relative z-10 border-l border-white/50"
-                                style={{ width: `${Math.min(100, Math.max(0, (previewDamage.hpLoss / (maxHealth || 1)) * 100))}%` }}
-                                title={`-${previewDamage.hpLoss} HP Incoming`}
-                              />
-                            )}
-                            {previewHeal.hpGain > 0 && (
-                              <div 
-                                className="h-full bg-gradient-to-r from-emerald-500 to-green-400 animate-pulse transition-all duration-300 relative z-10 border-l border-white/50"
-                                style={{ width: `${Math.min(100, Math.max(0, (previewHeal.hpGain / (maxHealth || 1)) * 100))}%` }}
-                                title={`+${previewHeal.hpGain} HP Healed`}
-                              />
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Vitality Bar (Teal) */}
-                        <div className="space-y-1">
-                          <div className="flex justify-between items-center text-xs font-mono">
-                            <span className="text-teal-400 font-bold flex items-center gap-1.5 min-w-0 truncate mr-2">
-                              <Activity size={12} className="shrink-0 text-teal-400" />
-                              <span className="truncate">VITALITY <span className="text-[10px] text-teal-400/80 font-normal hidden sm:inline">(Stamina / Energy)</span>:</span>
-                            </span>
-                            <div className="flex items-center gap-1.5 shrink-0 font-bold">
-                              <span className="text-slate-200">
-                                {curVitality} / {maxVitality} VIT
-                              </span>
-                              {vitDamageTaken > 0 && (
-                                <span className="text-[10px] text-teal-400/90 font-mono font-bold">
-                                  (-{vitDamageTaken} DMG)
-                                </span>
-                              )}
-                              {previewDamage.vitLoss > 0 && (
-                                <span className="text-[10px] text-amber-300 font-mono font-bold animate-pulse">
-                                  (-{previewDamage.vitLoss} incoming{previewDamage.remainingVit <= 0 ? ' • 0 VIT!' : ` → ${previewDamage.remainingVit}`})
-                                </span>
-                              )}
-                              {previewHeal.vitGain > 0 && (
-                                <span className="text-[10px] text-emerald-400 font-mono font-bold animate-pulse">
-                                  (+{previewHeal.vitGain} heal → {previewHeal.resultingVit} VIT)
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          <div className="w-full h-4 sm:h-4.5 bg-slate-950 rounded-full overflow-hidden border border-teal-900/70 p-0.5 relative shadow-inner flex">
-                            <div className="absolute inset-0 bg-teal-950/20 pointer-events-none" />
-                            <div 
-                              className="h-full bg-gradient-to-r from-[#0d5c63] via-teal-700 to-teal-500 rounded-l-full transition-all duration-300 relative z-10"
-                              style={{ width: `${Math.min(100, Math.max(0, ((previewDamage.remainingVit ?? curVitality) / (maxVitality || 1)) * 100))}%` }}
-                            />
-                            {previewDamage.vitLoss > 0 && (
-                              <div 
-                                className="h-full bg-gradient-to-r from-yellow-400 via-amber-400 to-teal-300 animate-pulse transition-all duration-300 relative z-10 border-l border-white/50"
-                                style={{ width: `${Math.min(100, Math.max(0, (previewDamage.vitLoss / (maxVitality || 1)) * 100))}%` }}
-                                title={`-${previewDamage.vitLoss} VIT Incoming`}
-                              />
-                            )}
-                            {previewHeal.vitGain > 0 && (
-                              <div 
-                                className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 animate-pulse transition-all duration-300 relative z-10 border-l border-white/50"
-                                style={{ width: `${Math.min(100, Math.max(0, (previewHeal.vitGain / (maxVitality || 1)) * 100))}%` }}
-                                title={`+${previewHeal.vitGain} VIT Recovered`}
-                              />
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Dual Console: Damage Console + Field Recovery Console */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80">
-                      {/* Left: Damage Console */}
-                      <div className="bg-slate-900/80 border border-red-950/80 rounded-lg p-2.5 space-y-2 flex flex-col justify-between">
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between border-b border-red-950/60 pb-1">
-                            <span className="text-[10px] font-mono font-bold text-red-400 uppercase tracking-wider flex items-center gap-1">
-                              <span>💥 Incoming Damage</span>
-                            </span>
-                            {damageInput && (
-                              <button
-                                type="button"
-                                onClick={() => setDamageInput('')}
-                                className="text-slate-500 hover:text-slate-300 text-[10px] font-mono cursor-pointer"
-                              >
-                                Clear
-                              </button>
-                            )}
-                          </div>
-
-                          <div className="grid grid-cols-2 gap-2">
-                            <div>
-                              <label className="text-[9.5px] font-mono font-bold text-slate-400 uppercase block mb-1">
-                                Amount:
-                              </label>
-                              <input
-                                type="number"
-                                min="1"
-                                placeholder="e.g. 5"
-                                value={damageInput}
-                                onChange={(e) => setDamageInput(e.target.value)}
-                                className="w-full bg-slate-950 border border-slate-700 focus:border-red-400 text-white font-mono font-bold text-sm px-2.5 py-1.5 rounded-md outline-none"
-                              />
-                            </div>
-                            <div>
-                              <label className="text-[9.5px] font-mono font-bold text-slate-400 uppercase block mb-1">
-                                Type:
-                              </label>
-                              <select
-                                value={damageType}
-                                onChange={(e) => setDamageType(e.target.value)}
-                                className="w-full bg-slate-950 border border-slate-700 focus:border-red-400 text-white font-mono text-xs px-2 py-1.5 rounded-md outline-none"
-                              >
-                                {isSynthetic ? (
-                                  <>
-                                    <option value="kinetic">Kinetic (SP)</option>
-                                    <option value="energy">Energy (SP)</option>
-                                    <option value="nonlethal">Non-Lethal (IMMUNE)</option>
-                                    <option value="crit">Critical (2× SP)</option>
-                                  </>
-                                ) : (
-                                  <>
-                                    <option value="kinetic">Kinetic (Vit → HP)</option>
-                                    <option value="lethal">Lethal (HP → Vit)</option>
-                                    <option value="direct_health">Direct Health</option>
-                                    <option value="direct_vit">Direct Vitality</option>
-                                    <option value="concussive">Concussive (50/50)</option>
-                                    <option value="crit">Critical (2× Trauma)</option>
-                                  </>
-                                )}
-                              </select>
-                            </div>
-                          </div>
-
-                          {!isSynthetic && (
-                            <label className="flex items-center gap-2 cursor-pointer text-[10.5px] font-mono text-slate-300 hover:text-slate-100 select-none pt-0.5">
-                              <input
-                                type="checkbox"
-                                checked={applyToughnessSoak}
-                                onChange={(e) => setApplyToughnessSoak(e.target.checked)}
-                                className="rounded border-slate-700 bg-slate-950 text-red-500 focus:ring-0 focus:ring-offset-0 cursor-pointer"
-                              />
-                              <span>
-                                Apply Toughness Soak {effectiveToughness > 0 ? `(-${effectiveToughness} DR)` : '(0 DR)'}
-                              </span>
-                            </label>
-                          )}
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={handleApplyDamageSubmit}
-                          disabled={!damageInput || parseInt(damageInput, 10) <= 0}
-                          className="w-full py-1.5 bg-red-950 hover:bg-red-800 disabled:opacity-40 border border-red-500/60 hover:border-red-400 text-red-200 rounded-md text-xs font-mono font-bold uppercase transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
-                        >
-                          <span>💥 Apply Hit</span>
-                          {previewDamage.netDamage > 0 && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-black/50 text-red-300 border border-red-500/30">
-                              -{previewDamage.netDamage}
-                            </span>
-                          )}
-                        </button>
-                      </div>
-
-                      {/* Right: Healing & Recovery Console */}
-                      <div className="bg-slate-900/80 border border-emerald-950/80 rounded-lg p-2.5 space-y-2 flex flex-col justify-between">
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between border-b border-emerald-950/60 pb-1">
-                            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1">
-                              <span>💚 Field Recovery &amp; Heal</span>
-                            </span>
-                            {healInput && (
-                              <button
-                                type="button"
-                                onClick={() => setHealInput('')}
-                                className="text-slate-500 hover:text-slate-300 text-[10px] font-mono cursor-pointer"
-                              >
-                                Clear
-                              </button>
-                            )}
-                          </div>
-
-                          <div className="grid grid-cols-2 gap-2">
-                            <div>
-                              <label className="text-[9.5px] font-mono font-bold text-slate-400 uppercase block mb-1">
-                                Amount:
-                              </label>
-                              <input
-                                type="number"
-                                min="1"
-                                placeholder="e.g. 5"
-                                value={healInput}
-                                onChange={(e) => setHealInput(e.target.value)}
-                                className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 text-white font-mono font-bold text-sm px-2.5 py-1.5 rounded-md outline-none"
-                              />
-                            </div>
-                            <div>
-                              <label className="text-[9.5px] font-mono font-bold text-slate-400 uppercase block mb-1">
-                                Target:
-                              </label>
-                              <select
-                                value={healTarget}
-                                onChange={(e) => setHealTarget(e.target.value)}
-                                className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 text-white font-mono text-xs px-2 py-1.5 rounded-md outline-none"
-                              >
-                                {isSynthetic ? (
-                                  <option value="structure">Structure (SP)</option>
-                                ) : (
-                                  <>
-                                    <option value="smart">Smart (HP ➔ VIT)</option>
-                                    <option value="health">Health Only (HP)</option>
-                                    <option value="vitality">Vitality Only (VIT)</option>
-                                  </>
-                                )}
-                              </select>
-                            </div>
-                          </div>
-
-                          <div className="text-[10px] font-mono text-slate-400 truncate pt-0.5">
-                            {isSynthetic 
-                              ? '🤖 Repairs chassis plates and structure.' 
-                              : healTarget === 'smart' 
-                                ? '🩹 Smart triage: closes meat trauma before refilling stamina.' 
-                                : healTarget === 'health' 
-                                  ? '🩸 Direct wound suture and meat healing.' 
-                                  : '⚡ Stim breather recovering stamina only.'}
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-1.5 pt-1">
-                          <button
-                            type="button"
-                            onClick={handleApplyHealSubmit}
-                            disabled={!healInput || parseInt(healInput, 10) <= 0}
-                            className="flex-1 py-1.5 bg-emerald-950 hover:bg-emerald-800 disabled:opacity-40 border border-emerald-500/60 hover:border-emerald-400 text-emerald-200 rounded-md text-xs font-mono font-bold uppercase transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
-                          >
-                            <span>💚 Apply Heal</span>
-                            {(previewHeal.hpGain + previewHeal.vitGain + previewHeal.structGain) > 0 && (
-                              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-black/50 text-emerald-300 border border-emerald-500/30">
-                                +{previewHeal.hpGain + previewHeal.vitGain + previewHeal.structGain}
-                              </span>
-                            )}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleFullRestore}
-                            className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 border border-cyan-500/50 hover:border-cyan-400 text-cyan-300 hover:text-cyan-200 rounded-md text-xs font-mono font-bold uppercase transition-all shadow-md cursor-pointer shrink-0"
-                            title={isSynthetic ? "Fully restore Chassis Structure to 100%" : "Fully restore both Health and Vitality to 100%"}
-                          >
-                            ✨ Full Restore
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Triage Feedback */}
-                    {triageFeedback && (
-                      <div className="p-2 rounded bg-cyan-950/40 border border-cyan-800/60 text-cyan-200 text-xs font-mono animate-in fade-in duration-200 flex items-center justify-between">
-                        <span>{triageFeedback}</span>
-                        <button
-                          type="button"
-                          onClick={() => setTriageFeedback('')}
-                          className="text-cyan-400 hover:text-cyan-200 text-[10px] underline cursor-pointer ml-2"
-                        >
-                          Dismiss
-                        </button>
-                      </div>
-                    )}
-                  </div>
+                  <TacticalVitalsTriageDeck
+      applyToughnessSoak={applyToughnessSoak}
+      atDeathsDoor={atDeathsDoor}
+      curHealth={curHealth}
+      curStructure={curStructure}
+      curVitality={curVitality}
+      damageInput={damageInput}
+      damageType={damageType}
+      effectiveToughness={effectiveToughness}
+      handleApplyDamageSubmit={handleApplyDamageSubmit}
+      handleApplyHealSubmit={handleApplyHealSubmit}
+      handleFullRestore={handleFullRestore}
+      healInput={healInput}
+      healTarget={healTarget}
+      hpDamageTaken={hpDamageTaken}
+      isIncapacitated={isIncapacitated}
+      isSynthetic={isSynthetic}
+      maxHealth={maxHealth}
+      maxStructure={maxStructure}
+      maxVitality={maxVitality}
+      previewDamage={previewDamage}
+      previewHeal={previewHeal}
+      setApplyToughnessSoak={setApplyToughnessSoak}
+      setDamageInput={setDamageInput}
+      setDamageType={setDamageType}
+      setHealInput={setHealInput}
+      setHealTarget={setHealTarget}
+      setTriageFeedback={setTriageFeedback}
+      structDamageTaken={structDamageTaken}
+      triageFeedback={triageFeedback}
+      vitDamageTaken={vitDamageTaken}
+    />
 
                   {/* 2. Tactical Defenses & Reaction Saves (Visible on combat/all tabs) */}
                   {(activeTab === 'all' || activeTab === 'combat' || activeTab === 'weapons') && (
-                    <>
-                      <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10.5px] font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1">
-                        <Shield size={12} />
-                        <span>Reaction Saves &amp; Defenses</span>
-                      </span>
-                      <span className="text-[9px] font-mono text-slate-500">2d10 + Modifier • Opposed Checks</span>
-                    </div>
-
-                    {/* Passive Baseline Defenses Metrics */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      <FolioTooltip
-                        title="Base Defense Score"
-                        badge="Canonical Defense"
-                        badgeColor="cyan"
-                        description={`Base passive defense rating against incoming combat attacks.\nFormula: 10 + Agility (${attrAgi}) + Defense Skill Rank (${defRank})${sizeDefenseMod !== 0 ? ` + Size Mod (${sizeDefenseMod > 0 ? '+' : ''}${sizeDefenseMod})` : ''} = ${baseDefenseScore} DEF.`}
-                        rules="Attacker must meet or exceed this score with their attack roll (2d10 + Attack Mod) to land a hit. In opposed active rolls, defender wins all ties."
-                      >
-                        <div className="p-2 rounded-lg bg-slate-950 border border-cyan-500/40 hover:border-cyan-400 text-center cursor-pointer transition-colors shadow-sm">
-                          <span className="text-[9px] font-mono font-bold text-cyan-400/90 uppercase block">Base Defense</span>
-                          <span className="text-sm font-mono font-bold text-cyan-300">{baseDefenseScore} DEF</span>
-                        </div>
-                      </FolioTooltip>
-
-                      <div className="p-2 rounded-lg bg-slate-950 border border-yellow-500/30 text-center">
-                        <span className="text-[9px] font-mono font-bold text-yellow-500/80 uppercase block">Physical Armor</span>
-                        <span className="text-sm font-mono font-bold text-yellow-400">{physicalArmor} DR</span>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-950 border border-purple-500/30 text-center">
-                        <span className="text-[9px] font-mono font-bold text-purple-400 uppercase block">Energy Shield</span>
-                        <span className="text-sm font-mono font-bold text-purple-300">{energyShield} SHD</span>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-950 border border-slate-800 text-center">
-                        <span className="text-[9px] font-mono font-bold text-slate-400 uppercase block">Karma Points</span>
-                        <span className="text-sm font-mono font-bold text-emerald-300">{curKarma} / {maxKarma}</span>
-                      </div>
-                    </div>
-
-                    {/* Dedicated Reaction Defense Slots: Dodge, Parry, Block */}
-                    <div className="space-y-1.5 pt-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                          <ShieldCheck size={12} className="text-emerald-400" />
-                          <span>Dedicated Reaction Slots (Active Defenses)</span>
-                        </span>
-                        <span className="text-[9px] font-mono text-amber-400/90 font-semibold">
-                          ⚡ Defender Wins All Ties
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {/* 1. Dodge Slot */}
-                        <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800/80 hover:border-cyan-500/50 transition-all flex flex-col justify-between gap-1.5 shadow-sm">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs">🏃</span>
-                              <span className="text-[11px] font-mono font-bold text-slate-200">Dodge</span>
-                            </div>
-                            <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-950 border border-cyan-800 text-cyan-300">
-                              {dodgeScore} DEF
-                            </span>
-                          </div>
-                          <div className="text-[9px] font-mono text-slate-400 flex items-center justify-between">
-                            <span>Acrobatics Synergy:</span>
-                            <span className="text-slate-300 font-semibold">{dodgeBonus >= 0 ? `+${dodgeBonus}` : dodgeBonus} Check</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleExecuteTacticalRoll('Active Dodge Reaction', dodgeBonus)}
-                            className="w-full py-1 bg-rose-950/70 hover:bg-rose-900 border border-rose-700/60 hover:border-rose-400 text-rose-200 rounded font-mono font-bold text-[10px] cursor-pointer transition-colors shadow flex items-center justify-center gap-1"
-                            title="Roll Active Dodge: 2d10 + Agility + Defense Rank + Acrobatics Synergy"
-                          >
-                            <Zap size={10} className="text-rose-400" />
-                            <span>Roll Dodge (2d10{dodgeBonus >= 0 ? `+${dodgeBonus}` : dodgeBonus})</span>
-                          </button>
-                        </div>
-
-                        {/* 2. Parry Slot */}
-                        <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800/80 hover:border-amber-500/50 transition-all flex flex-col justify-between gap-1.5 shadow-sm">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-1.5">
-                              <Swords size={12} className="text-amber-400" />
-                              <span className="text-[11px] font-mono font-bold text-slate-200">Parry</span>
-                            </div>
-                            <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-amber-950 border border-amber-800 text-amber-300">
-                              {parryScore} DEF
-                            </span>
-                          </div>
-                          <div className="text-[9px] font-mono text-slate-400 flex items-center justify-between">
-                            <span>Melee Synergy:</span>
-                            <span className="text-slate-300 font-semibold">{parryBonus >= 0 ? `+${parryBonus}` : parryBonus} Check</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleExecuteTacticalRoll('Active Parry Reaction', parryBonus)}
-                            className="w-full py-1 bg-rose-950/70 hover:bg-rose-900 border border-rose-700/60 hover:border-rose-400 text-rose-200 rounded font-mono font-bold text-[10px] cursor-pointer transition-colors shadow flex items-center justify-center gap-1"
-                            title="Roll Active Parry: 2d10 + Agility/Strength + Defense Rank + Melee Synergy"
-                          >
-                            <Zap size={10} className="text-rose-400" />
-                            <span>Roll Parry (2d10{parryBonus >= 0 ? `+${parryBonus}` : parryBonus})</span>
-                          </button>
-                        </div>
-
-                        {/* 3. Block Slot */}
-                        <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800/80 hover:border-emerald-500/50 transition-all flex flex-col justify-between gap-1.5 shadow-sm">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-1.5">
-                              <ShieldAlert size={12} className="text-emerald-400" />
-                              <span className="text-[11px] font-mono font-bold text-slate-200">Block</span>
-                            </div>
-                            <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300">
-                              {blockScore} DEF
-                            </span>
-                          </div>
-                          <div className="text-[9px] font-mono text-slate-400 flex items-center justify-between">
-                            <span>Shield Bonus:</span>
-                            <span className="text-slate-300 font-semibold">+{shieldBonus} ({blockBonus >= 0 ? `+${blockBonus}` : blockBonus} Check)</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleExecuteTacticalRoll('Active Shield Block Reaction', blockBonus)}
-                            className="w-full py-1 bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-700/60 hover:border-emerald-400 text-emerald-200 rounded font-mono font-bold text-[10px] cursor-pointer transition-colors shadow flex items-center justify-center gap-1"
-                            title="Roll Active Block: 2d10 + Agility + Defense Rank + Shield Item Bonus"
-                          >
-                            <Zap size={10} className="text-emerald-400" />
-                            <span>Roll Block (2d10{blockBonus >= 0 ? `+${blockBonus}` : blockBonus})</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Opposed Defense Check Quick Roll */}
-                    <div className="flex items-center justify-between gap-2 p-1.5 bg-slate-950/70 border border-slate-800/80 rounded-lg">
-                      <div className="flex items-center gap-1.5">
-                        <Shield size={12} className="text-cyan-400 shrink-0" />
-                        <span className="text-[10px] font-mono text-slate-300">
-                          Base Opposed Defense Check: <strong className="text-cyan-300">2d10{baseDefenseCheckMod >= 0 ? `+${baseDefenseCheckMod}` : baseDefenseCheckMod}</strong>
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleExecuteTacticalRoll('Base Opposed Defense Check', baseDefenseCheckMod)}
-                        className="px-2 py-0.5 rounded bg-slate-900 hover:bg-rose-950 border border-slate-700 hover:border-rose-500 text-rose-200 font-mono font-bold text-[10px] cursor-pointer transition-colors shadow flex items-center gap-1 shrink-0"
-                      >
-                        <Zap size={10} className="text-rose-400" />
-                        <span>Roll Base Defense</span>
-                      </button>
-                    </div>
-
-                    {/* 1-Click Reaction Save Buttons (Reflex, Fortitude, Willpower) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      {reactionSaves.map(save => (
-                        <button
-                          key={save.name}
-                          type="button"
-                          onClick={() => handleRollCheck(save.name, save.bonus)}
-                          className="p-2 rounded-lg bg-slate-950/80 hover:bg-rose-950/60 border border-slate-800 hover:border-rose-500/60 transition-all flex flex-col justify-between text-left cursor-pointer group shadow-sm"
-                          title={save.desc}
-                        >
-                          <div className="flex items-center justify-between w-full">
-                            <span className="text-xs font-mono font-bold text-slate-200 group-hover:text-rose-300">
-                              {save.name}
-                            </span>
-                            <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-rose-950 border border-rose-800 text-rose-300">
-                              {save.bonus >= 0 ? `+${save.bonus}` : save.bonus}
-                            </span>
-                          </div>
-                          <span className="text-[9px] font-mono text-slate-500 mt-1 line-clamp-1">
-                            {save.desc}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 3. Tactical Arsenal & Strikes */}
-                  <div className="space-y-2.5">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-slate-800 pt-2">
-                      <h4 className="text-[10.5px] font-mono font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <Sword size={12} />
-                        <span>Tactical Arsenal &amp; Strikes ({weaponsList.length})</span>
-                      </h4>
-
-                      {/* Filter Pills */}
-                      <div className="flex items-center gap-1 flex-wrap">
-                        <button
-                          type="button"
-                          onClick={() => setAttackCategoryFilter('all')}
-                          className={`px-2 py-0.5 rounded text-[9.5px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                            attackCategoryFilter === 'all'
-                              ? 'bg-cyan-950 border border-cyan-500 text-cyan-300'
-                              : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                          }`}
-                        >
-                          All ({attackCounts.all})
-                        </button>
-                        {attackCounts.weapon > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => setAttackCategoryFilter('weapon')}
-                            className={`px-2 py-0.5 rounded text-[9.5px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1 ${
-                              attackCategoryFilter === 'weapon'
-                                ? 'bg-amber-950 border border-amber-500 text-amber-300'
-                                : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                            }`}
-                          >
-                            <span>⚔️ Weapons ({attackCounts.weapon})</span>
-                          </button>
-                        )}
-                        {attackCounts.natural > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => setAttackCategoryFilter('natural')}
-                            className={`px-2 py-0.5 rounded text-[9.5px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1 ${
-                              attackCategoryFilter === 'natural'
-                                ? 'bg-emerald-950 border border-emerald-500 text-emerald-300'
-                                : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                            }`}
-                          >
-                            <span>🐾 Natural ({attackCounts.natural})</span>
-                          </button>
-                        )}
-                        {attackCounts.metaphysics > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => setAttackCategoryFilter('metaphysics')}
-                            className={`px-2 py-0.5 rounded text-[9.5px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1 ${
-                              attackCategoryFilter === 'metaphysics'
-                                ? 'bg-purple-950 border border-purple-500 text-purple-300'
-                                : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                            }`}
-                          >
-                            <span>🔮 Meta ({attackCounts.metaphysics})</span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Attacks List - NO SCROLLBAR */}
-                    <div className="space-y-2">
-                      {filteredAttacks.length === 0 ? (
-                        <div className="p-3 text-center text-xs font-mono text-slate-500 bg-slate-950/40 rounded-lg border border-slate-800/50">
-                          No offensive capabilities in the selected category.
-                        </div>
-                      ) : (
-                        filteredAttacks.map(weapon => {
-                          const isMeta = weapon.category === 'metaphysics';
-                          const isNat = weapon.category === 'natural';
-
-                          return (
-                            <div
-                              key={weapon.uid}
-                              className={`p-2.5 rounded-lg border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 transition-colors ${
-                                isMeta
-                                  ? 'bg-purple-950/20 border-purple-900/60 hover:border-purple-500/50'
-                                  : isNat
-                                  ? 'bg-emerald-950/20 border-emerald-900/60 hover:border-emerald-500/50'
-                                  : 'bg-slate-950/90 border-slate-800/90 hover:border-cyan-800/60'
-                              }`}
-                            >
-                              <div className="min-w-0 flex-1">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="text-xs font-mono font-bold text-slate-200">
-                                    {weapon.name}
-                                  </span>
-
-                                  {isMeta ? (
-                                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-950 border border-purple-700/60 text-purple-300 uppercase flex items-center gap-1">
-                                      <Zap size={10} className="text-purple-400" />
-                                      <span>METAPHYSICS{weapon.discipline ? ` • ${weapon.discipline}` : ''}</span>
-                                    </span>
-                                  ) : isNat ? (
-                                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 border border-emerald-700/60 text-emerald-300 uppercase flex items-center gap-1">
-                                      <span>🐾 NATURAL</span>
-                                    </span>
-                                  ) : (
-                                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-800 border border-slate-700 text-slate-400 uppercase">
-                                      {weapon.type || 'WEAPON'}
-                                    </span>
-                                  )}
-
-                                  {weapon.range && (
-                                    <span className="text-[9px] font-mono text-cyan-400">
-                                      {weapon.range}
-                                    </span>
-                                  )}
-
-                                  {weapon.baseDC && (
-                                    <span className="text-[9px] font-mono text-amber-400 bg-amber-950/40 px-1 rounded border border-amber-800/50">
-                                      Target CR {weapon.baseCR || weapon.baseDC}
-                                    </span>
-                                  )}
-                                </div>
-
-                                <div className="text-[10px] font-mono text-slate-400 mt-0.5 flex items-center gap-2 flex-wrap">
-                                  <span>Base Damage: <strong className={isMeta ? 'text-purple-300' : isNat ? 'text-emerald-300' : 'text-amber-300'}>{weapon.damage}</strong></span>
-                                  {weapon.notes && (
-                                    <span className="text-slate-500 font-sans text-[10px] truncate max-w-xs sm:max-w-md" title={weapon.notes}>
-                                      • {weapon.notes}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-
-                              {/* Action Buttons */}
-                              <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-                                {isMeta ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRollCheck(`${weapon.name} Invocation Check`, weapon.attackMod)}
-                                    className="px-2.5 py-1 bg-purple-950 hover:bg-purple-900 border border-purple-500/60 text-purple-200 rounded font-mono font-bold text-xs cursor-pointer transition-colors shadow flex items-center gap-1"
-                                    title={`Roll 2d10 + Meta Check (${weapon.attackMod >= 0 ? `+${weapon.attackMod}` : weapon.attackMod}) vs CR ${weapon.baseDC || 14}`}
-                                  >
-                                    <Zap size={12} className="text-purple-400" />
-                                    <span>Cast ({weapon.attackMod >= 0 ? `+${weapon.attackMod}` : weapon.attackMod})</span>
-                                  </button>
-                                ) : isNat ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRollCheck(`${weapon.name} Strike`, weapon.attackMod)}
-                                    className="px-2.5 py-1 bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/60 text-emerald-200 rounded font-mono font-bold text-xs cursor-pointer transition-colors shadow flex items-center gap-1"
-                                    title="Roll 2d10 + Natural Strike Modifier"
-                                  >
-                                    <Dices size={12} className="text-emerald-400" />
-                                    <span>Strike ({weapon.attackMod >= 0 ? `+${weapon.attackMod}` : weapon.attackMod})</span>
-                                  </button>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRollCheck(`${weapon.name} Attack`, weapon.attackMod)}
-                                    className="px-2.5 py-1 bg-rose-950 hover:bg-rose-800 border border-rose-600/60 text-rose-200 rounded font-mono font-bold text-xs cursor-pointer transition-colors shadow flex items-center gap-1"
-                                    title="Roll 2d10 + Attack Modifier"
-                                  >
-                                    <Dices size={12} />
-                                    <span>Hit ({weapon.attackMod >= 0 ? `+${weapon.attackMod}` : weapon.attackMod})</span>
-                                  </button>
-                                )}
-
-                                <button
-                                  type="button"
-                                  onClick={() => handleRollWeaponDamage(weapon)}
-                                  className="px-2.5 py-1 bg-rose-950 hover:bg-rose-800 border border-rose-600/60 text-rose-200 rounded font-mono font-bold text-xs cursor-pointer transition-colors shadow flex items-center gap-1"
-                                  title={`Roll damage expression (${weapon.damage})`}
-                                >
-                                  <span>💥 Damage</span>
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })
-                      )}
-
-                      {latestDamageResult && (
-                        <div className="p-2 rounded-lg bg-rose-950/50 border border-rose-800/80 text-rose-200 text-xs font-mono flex items-center justify-between animate-in fade-in">
-                          <span>
-                            <strong>{latestDamageResult.weaponName}</strong> rolled: <span className="text-white font-bold">{latestDamageResult.expression}</span> = <strong className="text-amber-300 text-sm">{latestDamageResult.total} Damage</strong>
-                          </span>
-                          <span className="text-[10px] text-slate-400 font-mono">
-                            (Rolls: {JSON.stringify(latestDamageResult.rolls)})
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                    </>
+                    <TacticalOffenseDefenseDeck
+      attackCategoryFilter={attackCategoryFilter}
+      attackCounts={attackCounts}
+      attrAgi={attrAgi}
+      baseDefenseCheckMod={baseDefenseCheckMod}
+      baseDefenseScore={baseDefenseScore}
+      blockBonus={blockBonus}
+      blockScore={blockScore}
+      curKarma={curKarma}
+      defRank={defRank}
+      dodgeBonus={dodgeBonus}
+      dodgeScore={dodgeScore}
+      energyShield={energyShield}
+      filteredAttacks={filteredAttacks}
+      handleExecuteTacticalRoll={handleExecuteTacticalRoll}
+      handleRollCheck={handleRollCheck}
+      handleRollWeaponDamage={handleRollWeaponDamage}
+      latestDamageResult={latestDamageResult}
+      maxKarma={maxKarma}
+      parryBonus={parryBonus}
+      parryScore={parryScore}
+      physicalArmor={physicalArmor}
+      reactionSaves={reactionSaves}
+      setAttackCategoryFilter={setAttackCategoryFilter}
+      shieldBonus={shieldBonus}
+      sizeDefenseMod={sizeDefenseMod}
+      weaponsList={weaponsList}
+    />
                   )}
                 </div>
               )}

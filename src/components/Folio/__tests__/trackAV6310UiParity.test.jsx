@@ -63,6 +63,26 @@ vi.mock('../../../context/FolioContext', () => ({
   useFolio: () => hoisted.folioState
 }));
 
+vi.mock('../../../context/folio/FolioIdentityContext', () => ({
+  useFolioIdentity: () => hoisted.folioState
+}));
+
+vi.mock('../../../context/folio/FolioStatsContext', () => ({
+  useFolioStats: () => hoisted.folioState
+}));
+
+vi.mock('../../../context/folio/FolioInventoryContext', () => ({
+  useFolioInventory: () => hoisted.folioState
+}));
+
+vi.mock('../../../context/folio/FolioVitalsContext', () => ({
+  useFolioVitals: () => hoisted.folioState
+}));
+
+vi.mock('../../../context/DBMContext', () => ({
+  useDBM: () => ({ dbData: hoisted.folioState.dbData || {} })
+}));
+
 vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => ({ isAdmin: false, currentUser: null })
 }));
