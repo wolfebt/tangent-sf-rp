@@ -299,7 +299,7 @@ test('AI Pipeline Convergence: SSE tool parsing, AIME bare context, SuperPrompt 
     });
     assert.ok(synth.includes('Monomolecular cutter'));
 
-    // 4. cronicleService defaults to gemini-2.5-flash and forwards model via preferredModel
+    // 4. cronicleService defaults to gemini-3.8-flash and forwards model via preferredModel
     const capturedRequests = [];
     setInMemoryFirebaseIdToken('mock.firebase.jwt.token');
     globalThis.fetch = async (_url, init) => {
@@ -317,7 +317,7 @@ test('AI Pipeline Convergence: SSE tool parsing, AIME bare context, SuperPrompt 
       prose: 'Kaelen bandaged her shoulder and rebooted the reactor core carefully.',
       cronicle: { personas: { p1: { id: 'p1', name: 'Kaelen' } }, locations: {} }
     });
-    assert.equal(capturedRequests[0].model, 'gemini-2.5-flash');
+    assert.equal(capturedRequests[0].model, 'gemini-3.8-flash');
   } finally {
     globalThis.fetch = prevFetch;
     setInMemoryFirebaseIdToken(prevToken || '');

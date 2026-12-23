@@ -1078,8 +1078,7 @@ export const DiceRollerDock = ({ isOpen: propIsOpen, onClose: propOnClose }) => 
         <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto">
           <button
             type="button"
-            onClick={(e) => {
-              console.log('BUTTON CLICK EVENT RECEIVED!');
+            onClick={() => {
               handleRoll(customExpr || '2d10');
             }}
             className="w-32 sm:w-40 py-1.5 bg-gradient-to-r from-rose-500 via-rose-400 to-rose-500 hover:from-rose-400 hover:to-rose-300 active:scale-95 text-slate-950 font-black text-xs font-mono rounded-lg uppercase tracking-wider transition-all shadow-[0_0_18px_rgba(244,63,94,0.6)] border border-rose-300/80 flex items-center justify-center gap-1.5 cursor-pointer shrink-0"

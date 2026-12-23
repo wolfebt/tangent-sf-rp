@@ -754,12 +754,19 @@ export const mergeSeedsWithDocs = (docsList, catKey, tombstones = null) => {
 
       const docV5Id = (doc.v5_id || '').toString().toLowerCase().trim();
       const shortDocName = normalizeShortName(docName || docTitle);
+      const isDistinctCustomId = docId.startsWith('custom-') || docId.startsWith('entry_');
+      const nameCandidate = !isDistinctCustomId
+        ? ((docName && !ambiguousSeedNames.has(docName) ? seedByNameMap.get(docName) : null) ||
+           (docTitle && !ambiguousSeedNames.has(docTitle) ? seedByNameMap.get(docTitle) : null) ||
+           (shortDocName && !ambiguousSeedNames.has(shortDocName) ? seedByNameMap.get(shortDocName) : null))
+        : null;
+      const nameCandidateId = (nameCandidate?.id || '').toString().toLowerCase().trim();
       const matchingSeed =
         seedByIdMap.get(docId) ||
         (docV5Id ? seedByIdMap.get(docV5Id) : null) ||
-        (docName && !ambiguousSeedNames.has(docName) ? seedByNameMap.get(docName) : null) ||
-        (docTitle && !ambiguousSeedNames.has(docTitle) ? seedByNameMap.get(docTitle) : null) ||
-        (shortDocName && !ambiguousSeedNames.has(shortDocName) ? seedByNameMap.get(shortDocName) : null);
+        (nameCandidate && (!nameCandidateId || !existingIds.has(nameCandidateId) || nameCandidateId === docId)
+          ? nameCandidate
+          : null);
       if (!matchingSeed) return doc;
 
       let enriched = { ...doc };

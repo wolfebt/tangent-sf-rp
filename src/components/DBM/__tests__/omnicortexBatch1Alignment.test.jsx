@@ -121,6 +121,17 @@ vi.mock('../../../context/DBMContext', async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,
+    useDBMCatalog: () => ({ dbData: mockDbData }),
+    useDBMNav: () => ({
+      activeCategory: mockDbmNav.activeCategory,
+      setActiveCategory: (c) => { mockDbmNav.activeCategory = c; },
+      activeSubcategory: mockDbmNav.activeSubcategory,
+      setActiveSubcategory: (s) => { mockDbmNav.activeSubcategory = s; },
+      navigateToCategory: (c, s = null) => {
+        mockDbmNav.activeCategory = c;
+        mockDbmNav.activeSubcategory = s;
+      }
+    }),
     useDBM: () => ({
       dbData: mockDbData,
       activeCategory: mockDbmNav.activeCategory,

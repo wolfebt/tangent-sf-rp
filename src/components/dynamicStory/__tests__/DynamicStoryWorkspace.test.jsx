@@ -129,11 +129,15 @@ vi.mock('../../../context/CampaignContext', () => ({
 }));
 
 vi.mock('../../../context/DBMContext', () => ({
-  useDBM: () => hoisted.dbmState
+  useDBM: () => hoisted.dbmState,
+  useDBMCatalog: () => hoisted.dbmState,
+  useDBMNav: () => hoisted.dbmState
 }));
 
 vi.mock('../../../context/FolioContext', () => ({
-  useFolio: () => hoisted.folioState
+  useFolio: () => hoisted.folioState,
+  useFolioIdentity: () => hoisted.folioState,
+  useFolioInventory: () => hoisted.folioState
 }));
 
 vi.mock('../../../pages/Foundry/store/adeStore', () => ({

@@ -41,7 +41,11 @@ test('FolioSidebar: Media Tab is strictly positioned between Narrative and Notes
 test('FolioContainer: Media Tab registration and view rendering', () => {
   const content = fs.readFileSync(CONTAINER_PATH, 'utf-8');
 
-  assert.ok(content.includes("import MediaTab from './tabs/MediaTab'"), 'MediaTab must be imported');
+  assert.ok(
+    content.includes("import MediaTab from './tabs/MediaTab'") ||
+      content.includes("import('./tabs/MediaTab')"),
+    'MediaTab must be imported'
+  );
   assert.ok(content.includes("'media', 'visuals'"), "validTabs must include 'media' and 'visuals'");
   assert.ok(content.includes("'media': { parent: null"), "tabHierarchyMap must register 'media'");
   assert.ok(content.includes("<MediaTab />"), 'MediaTab component must be rendered conditionally');
